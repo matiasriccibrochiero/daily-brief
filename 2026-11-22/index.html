@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Sunday · November 22, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .search{flex:1;margin:0 10px;height:36px;border-radius:18px;background:var(--s1);color:var(--t2);font-size:14px;display:flex;align-items:center;padding:0 14px;gap:8px}
+  .search svg{width:15px;height:15px;stroke:var(--t2)}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 28px;text-align:center}
+  .actions a{color:var(--tx);font-size:12px;font-weight:500;text-decoration:none}
+  .actions .ic{width:52px;height:52px;border-radius:50%;background:var(--s2);display:grid;place-items:center;margin:0 auto 8px}
+  .actions svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .scen .cap{font-size:12px;color:var(--t2);padding:10px 0 4px}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+
+  
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Sunday · Sun 22 Nov</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Sunday edition · Weekend</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">November 22, 2026 · Sat 07:00 → Sun 07:00 ART</div>
+    <span class="pillbtn">10 min read</span>
+  </section>
+
+  <nav class="actions">
+    <a href="#featured"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div>Featured</a>
+    <a href="#ai"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg></div>Agents</a>
+    <a href="#deals"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>Deals</a>
+    <a href="#markets"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>Markets</a>
+  </nav>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">Riemann proof, in Lean</div><div class="v num">17M</div><div class="s g num">lines · certified by Lean &amp; Mathlib</div></div>
+    <div class="tile"><div class="k">Bitcoin, Sunday morning</div><div class="v num">~$60.1K</div><div class="s g num">+9% from Sat low of $55,130</div></div>
+    <div class="tile"><div class="k">COP31, Antalya</div><div class="v num">Day +2</div><div class="s r">of overtime · Germany rejects draft</div></div>
+    <div class="tile"><div class="k">Argentina country risk</div><div class="v num">1,070</div><div class="s r num">+240 bp on the week · blue $1,675</div></div>
+  </div>
+
+  <div class="card lead">
+    <span class="lbl">Overnight, in two lines</span>
+    <p style="margin-top:14px">The Riemann hypothesis, the most famous open problem in mathematics, appears to have been proved with AI. Anthropic mathematician Levent Alpöge released a 17-million-line machine-checked proof on Friday, and on Saturday the Lean and Mathlib communities said they have "full confidence" it is correct. No human-readable version exists yet.</p>
+    <p>At COP31 in Turkey, a third draft deal that avoids the words "fossil fuels" faces objections from Germany, the EU presidency and others as the summit runs into a second day of overtime. At the LA–Long Beach ports, employers and the watchmen's union reached a tentative deal on Saturday, so no strike.</p>
+  </div>
+
+  <div class="chips">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#argentina">Argentina</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 stories</span></div>
+
+  <article class="feat">
+    <span class="lbl">Science · AI</span>
+    <h3>An AI-assisted proof of the Riemann hypothesis passes every machine check. Nobody can read it yet</h3>
+    <div class="by">Lean &amp; Mathlib communities · Science · Scientific American · The Guardian · The Verge · The Next Web · Nov 20–21</div>
+    <div class="meta"><span class="stat">Posed in 1859</span><span class="stat num">17M lines of Lean</span><span class="stat num">Prose draft &gt;250,000 pages</span><span class="stat">Clay prize: 2-year wait</span></div>
+    <p><strong>What happened.</strong> On Friday, Levent Alpöge, a mathematician who works at Anthropic, posted a four-page note on his personal website: "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis." He says the method also proves the broader Generalized Riemann Hypothesis. He did not release a paper. The proof exists only as a library of about 17 million lines of code in Lean, a language in which a computer checks every logical step. Alpöge wrote that his own prose draft passed 250,000 pages and that posting it would be a "travesty of 'slop'" (The Next Web). A timeline in the note runs from October 6 to November 16. He credits Claude with the final steps: "Claude far outpaced me near the finish line." The Verge reports that Anthropic has not commented or involved itself in the announcement.</p>
+    <p><strong>How it was checked.</strong> Within hours, MIT's Andrew Sutherland and others compiled the code without errors. "Honestly the chance that anything is fishy here is approximately zero," Sutherland told Scientific American. On Saturday, the Lean and Mathlib communities, endorsed by the Lean FRO and the Mathlib Initiative, published a joint statement: "We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct." Their checks covered four questions. Is the theorem statement right? It is Mathlib's own, vetted definition. Does the code compile? Dozens of people reproduced the build. Does it prove exactly that statement? Two independent comparison tools confirmed it. Is the proof valid? It was replayed by Lean's kernel and by several independent checkers, two of which come with formal proofs that they cannot accept a false proof.</p>
+    <div class="scen">
+      <div class="cap">Where things stand</div>
+      <div class="r"><div><div class="n">Machine verification</div><div class="d">Lean/Mathlib joint statement, Nov 21</div></div><div class="a">Done</div></div>
+      <div class="r"><div><div class="n">Human understanding</div><div class="d">Tao: will take time; "years," say others (Science)</div></div><div class="a">Open</div></div>
+      <div class="r"><div><div class="n">Clay $1M prize</div><div class="d">Needs publication + 2 years of scrutiny (The Verge)</div></div><div class="a">Not yet</div></div>
+      <div class="r"><div><div class="n">Rival all-human proof</div><div class="d">Masullo/Conrad draft; problems reported (TNW)</div></div><div class="a">Unclear</div></div>
+    </div>
+    <p><strong>Reactions.</strong> Oxford's James Maynard called it "an absolute historic milestone for mathematics" and expects "some golden era of mathematics," but said that for now "it does very little for me because I never doubted the Riemann hypothesis was true" (Science). Terence Tao wrote that understanding the argument will take time. Critics focus on access and method. NYU's Maksym Radziwill said results without digestible content fit a narrative "that understanding is unnecessary" and push the work of decoding onto others. Stanford's Brian Conrad told the New York Times that releasing a proof its author does not fully understand was "frankly completely outrageous." On the same day, a separate, all-human 940-page draft proof by independent mathematician Alessandro Masullo, which Conrad had been reviewing, was released early. Several readers have since reported problems in it. Alpöge also acknowledged the timing, one day after Anthropic's IPO: "There is an obvious cynical view, to do with the timing, but it is false."</p>
+    <div class="take"><b>Why it matters (analysis)</b>The Riemann hypothesis is a statement about how prime numbers are distributed, and a great deal of number theory has been written assuming it is true. A verified proof turns those conditional results into theorems in one stroke. It is also a new kind of result: the main proof of a major problem was checked by machines before any human understood it. The open questions have changed. They are now whether the code can be distilled into ideas people can learn from, and whether frontier mathematics will depend on who can afford massive AI compute. Science quotes mathematicians estimating the effort cost millions of dollars; Alpöge did not disclose the compute used. Formal verification is what made a 17-million-line proof credible in about a day. Expect other fields that use proof-checking, such as chip design, cryptography and safety-critical software, to watch closely.</div>
+    <a class="cta" href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean statement →</a><a class="cta" href="https://www.science.org/content/article/ai-may-have-solved-math-s-greatest-mystery-can-humans-understand-answer">Science →</a><a class="cta" href="https://www.theguardian.com/technology/2026/nov/21/anthropic-riemann-hypothesis-solved-claude-ai">Guardian →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ai-assisted-proof-riemann" data-term="story-2026-11-22-ai-assisted-proof-riemann"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">Climate · Diplomacy</span>
+    <h3>COP31 runs into a second day of overtime over a draft that never says "fossil fuels"</h3>
+    <div class="by">BBC · Reuters (via Rappler) · AP · The Guardian live · AFP · Nov 21–22 · developing</div>
+    <div class="meta"><span class="stat">Antalya, Turkey</span><span class="stat">~200 delegations</span><span class="stat num">Draft: 94 paragraphs</span><span class="stat">Consensus required</span></div>
+    <p><strong>The text.</strong> After talks stalled on Saturday, the Australian and Turkish co-presidents published a third, possibly final, draft shortly after 3 a.m. local time on Sunday. It does not contain the words "fossil fuels." Instead it says countries "recall" the COP28 Dubai agreement "in its entirety," the only UN climate cover decision that ever named a transition away from fossil fuels (The Guardian). For the first time, it acknowledges that warming is on track to exceed 1.5°C, and it calls for faster development of carbon-removal technologies to eventually reverse that overshoot (Reuters). It includes a goal for electricity to supply 35% of the world's final energy by 2035, drops a hard numerical target for carbon capture, and leaves out the $120 billion adaptation-finance figure developing countries wanted, deferring that decision to future meetings (Guardian, BBC).</p>
+    <p><strong>The sides.</strong> COP31 president Murat Kurum said, "We believe that we have put forward a text which all the parties can agree upon," and warned that blockers "would be blocking the COP process." Observers told Reuters that Saudi Arabia and other large producers pushed to keep fossil fuels out and carbon removal in; the Saudi delegation declined to comment. Against the draft: Germany's climate minister Carsten Schneider said "Germany will not be able to agree" to the text as presented. Ireland, which holds the EU presidency, said it "lacks the climate ambition that is needed." France called it "backward," and Panama has vowed to formally object. The BBC reports that the Africa Group is likely to be disappointed by the missing finance number. Civil-society groups including Climate Action Network are urging governments to reject it. As of about 06:40 ART, the closing plenary was gathering. Australia's Chris Bowen, asked whether the talks would collapse, said: "Time will tell."</p>
+    <div class="take"><b>Why it matters (analysis)</b>COP decisions need consensus, so a single bloc can stop the outcome. If no text passes, negotiations could be suspended until next year, which the BBC says has happened only once since 1995. These talks are close to the longest in COP history, and as delegations leave the room the meeting could lose the numbers it needs. The fight is over wording, but the wording matters: whether "transition away from fossil fuels" stays an explicit, repeated commitment or gets referenced only indirectly will shape how much pressure later national plans face. Supporters of the draft argue that an imperfect deal keeps the process alive. Opponents argue that it locks in weaker language for years.</div>
+    <a class="cta" href="https://www.bbc.com/news/articles/cq7827z2841zo">BBC →</a><a class="cta" href="https://www.theguardian.com/environment/live/2026/nov/22/cop31-climate-crisis-talks-turkey-latest-news-updates">Guardian live →</a><a class="cta" href="https://apnews.com/article/climate-un-turkey-fossil-fuels-global-warming-f6e36c4caf13ec6fed57c9f077cbd067">AP →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-cop31-runs-second-day" data-term="story-2026-11-22-cop31-runs-second-day"></div></details>
+  </article>
+
+  <!-- AI -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">OpenAI usage policies · OpenAI blog · Nov 20</div>
+    <h3>OpenAI now requires routers and AI gateways to get its approval, and bans using its outputs to train rival models</h3>
+    <div class="meta"><span class="stat">Effective Nov 20</span><span class="stat num">Extraction success 54% → 0.2%</span></div>
+    <p>Under updated usage policies, any "model-access intermediary," such as a router or AI gateway that gives third parties direct access to OpenAI models, now needs prior review and approval from OpenAI. Ordinary apps that use OpenAI models inside their own product are exempt. The policy also bans using OpenAI models or outputs to create training data, feedback signals or data-selection processes for models meant as alternatives to OpenAI's, which covers distillation. In a companion post on "adversarial distillation," OpenAI says GPT-6.2 Astra gives up its protected reasoning in 0.2% of extraction attacks, down from 54% for GPT-6 Astra. OpenAI has not said what happens to intermediaries that don't get approval.</p>
+    <p><strong>Why it matters:</strong> routers are a common way to reach several model providers through one API, so this gives OpenAI a say over a layer of the ecosystem it doesn't run. Developers who reach OpenAI through a gateway should check whether their provider has applied.</p>
+    <a class="cta" href="https://openai.com/policies/usage-policies/">Usage policies →</a><a class="cta" href="https://openai.com/index/combatting-adversarial-distillation/">OpenAI post →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-openai-requires-routers-ai" data-term="story-2026-11-22-openai-requires-routers-ai"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">METR · MIT Technology Review · OpenAI · Thinking Machines · Nov 20</div>
+    <h3>METR: frontier models' task horizons now double about every 3.6 months, and are getting harder to measure</h3>
+    <p>In its Q4 update, the evaluation group METR estimates that the length of tasks frontier models can complete at 50% reliability is doubling roughly every 3.6 months. A naive extrapolation reaches a 200-hour horizon around July 2027. METR says its benchmarks are becoming harder to use at the frontier. OpenAI's internal data on research tasks implies a similar doubling time of about 3.8 months, and OpenAI separately reports that its agents completed 46% of 2–4-hour research tasks in October, up from 23% in March. These are estimates, and METR notes they depend on the fitting method. Separately, Thinking Machines Lab released Inkling 2 Mini, an Apache-2.0 open-weights multimodal model with 26.4 billion parameters (3.4 billion active) that it says runs locally in about 20 GB of memory, with a 1-million-token context.</p>
+    <p><strong>Why it matters:</strong> the Riemann result is one data point. This is the trend line, and METR's own warning that its measuring tools are running out of room is worth noting too.</p>
+    <a class="cta" href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR →</a><a class="cta" href="https://www.technologyreview.com/2026/11/20/1149399/the-most-misunderstood-graph-in-ai-just-got-a-major-update/">MIT Tech Review →</a><a class="cta" href="https://thinkingmachines.ai/news/inkling-2-mini/">Inkling 2 Mini →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-metr-frontier-models-task" data-term="story-2026-11-22-metr-frontier-models-task"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">TechCrunch · The Verge · Signal support · Nov 20–21</div>
+    <h3>Signal blocks OS-level AI agents from reading its screen, calling them an "existential threat" to private messaging</h3>
+    <p>Signal is extending screenshot blocking, already the default on Windows, to Android and iOS, so that on-device assistants such as Gemini and Siri AI can't read conversations. On iPhone, "Block Siri AI" is on by default in Signal 8.37+ on iOS 27; on Android, screen security activates when an assistant tries to read the screen. President Meredith Whittaker wrote that operating systems that let agents "scan" screens are "undermining Signal's ability to independently guarantee privacy," because captured data goes wherever the agent sends it. Users can turn the setting off, which she said would "break our privacy guarantees," and she called the fix "incomplete" since agents may have other ways to reach app data.</p>
+    <p><strong>Why it matters:</strong> agents that act on your behalf need to see your apps. This is the first major app to refuse them by default, which sets up a tension between OS makers and apps that will spread beyond messaging.</p>
+    <a class="cta" href="https://techcrunch.com/2026/11/21/signal-restricts-mobile-screenshots-as-it-confronts-existential-threat-of-ai-surveillance/">TechCrunch →</a><a class="cta" href="https://www.theverge.com/ai-artificial-intelligence/1038390/signal-blocking-ai-agent-screenshots-mobile-app">The Verge →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-signal-blocks-os-level" data-term="story-2026-11-22-signal-blocks-os-level"></div></details>
+  </article>
+
+  <!-- OPS -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">2</span></div>
+
+  <article class="story">
+    <div class="k">PMA · Reuters (via gCaptain) · FreightWaves · OTR News · Nov 21 · follow-up</div>
+    <h3>LA–Long Beach watchmen reach a tentative deal: strike averted, contract extended pending a vote</h3>
+    <div class="meta"><span class="stat num">~250 watchmen</span><span class="stat">Federal mediation</span><span class="stat">Terms not disclosed</span><span class="stat">Vote date TBD</span></div>
+    <p>Follow-up from yesterday. On Saturday the Pacific Maritime Association said it had reached a tentative agreement with ILWU Local 26, which represents about 250 security watchmen at the two ports. The current contract stays in force until members vote on ratification. The PMA thanked the Federal Mediation and Conciliation Service and the Labor Department. Neither side has released terms or a vote date, and the union had not commented as of Saturday (Reuters, FreightWaves). Before the deal, the PMA had described an offer including a $3,200 one-time bonus and raising average full-time pay from more than $170,000 to $198,000. The union disputed those figures, and they may not reflect the final deal (Edit USA). Talks had run more than a year since the previous contract expired in July 2025.</p>
+    <p><strong>Why it matters:</strong> the six terminals involved handle about 85% of Long Beach's cargo and 33% of Los Angeles's, and other dockworkers were expected to honor pickets. That risk is off the table for peak season unless members reject the deal. OTR News notes that the deal does not clear the container backlog already at the ports.</p>
+    <a class="cta" href="https://www.pmanet.org/press_releases/statement-from-the-pacific-maritime-association-on-contract-talks-with-ilwu-local-26-at-ports-of-la-and-long-beach-2/">PMA →</a><a class="cta" href="https://gcaptain.com/southern-california-port-employers-watchmen-union-reach-tentative-deal/">Reuters/gCaptain →</a><a class="cta" href="https://www.freightwaves.com/news/tentative-union-deal-averts-strike-at-port-of-la-long-beach">FreightWaves →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-la-long-beach-watchmen" data-term="story-2026-11-22-la-long-beach-watchmen"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Salesforce (Nov 19) · Adobe Analytics (Sept 28) · forecasts</div>
+    <h3>Cyber Week starts Tuesday: forecasts see record online sales, with about a fifth influenced by AI agents</h3>
+    <div class="meta"><span class="stat num">Global $357B (+6%)</span><span class="stat num">US $84B (+6%)</span><span class="stat num">Black Friday US $12.9B</span></div>
+    <p>Salesforce forecasts that Cyber Week (Tuesday, November 24 to Monday, November 30) will bring a record $357 billion in global online sales and $84 billion in the US, each up 6%. It expects $75.8 billion, or 21%, to be influenced by AI and agents, up from $67 billion last year. It says AI-driven traffic to retail sites is up 104% and about 20% of holiday traffic will be non-human. Its survey finds that 31% of consumers have tried a personal agent such as Meta's Muse or OpenAI's Dots and 8% have let one buy for them, while 73% aren't ready to give an agent their card details. Prices are roughly flat: US discount rates are up 8% in November and average selling prices down 1%. Adobe's earlier US forecast puts Black Friday at $12.9 billion (+9.2%), Cyber Monday at $15.1 billion (+6.2%) and the November–December season at $275.1 billion (+6.7%), with $21.3 billion going through buy-now-pay-later. Both are vendor forecasts made before this week's market sell-off.</p>
+    <p><strong>Why it matters:</strong> this is the first holiday season where agent-assisted buying is large enough to measure. Next week's actual results will test both the AI numbers and whether falling stock prices affect consumer spending.</p>
+    <a class="cta" href="https://www.salesforce.com/news/stories/cyber-week-ai-sales-2026/">Salesforce →</a><a class="cta" href="https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record">Adobe →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-cyber-week-starts-tuesday" data-term="story-2026-11-22-cyber-week-starts-tuesday"></div></details>
+  </article>
+
+  <!-- STARTUPS -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">2</span></div>
+
+  <article class="story">
+    <div class="k">NBC News · AP · CNN · BBC · Axios · Politico · Nov 19–21</div>
+    <h3>A bad week for US digital infrastructure: FBI probes an apparent breach of its crime database as the cyber chief is replaced</h3>
+    <p>The FBI is investigating an apparent breach of its National Crime Information Center, the database federal, state and local police use for warrants, criminal histories and missing persons, two people briefed on the matter told NBC News. CNN reported it first. The FBI has not commented, and no attacker or data loss has been confirmed. The same week, the Agriculture Department told employees that a system used to pay farmers had been hit by a cyberattack (NBC). Separately, a series of outages hit banks, Microsoft, air traffic control and a classified NSA network. Officials, including Secretary of State Rubio and Sen. Mark Warner, say there is no evidence that those outages were cyberattacks. The White House removed National Cyber Director Sean Cairncross, and Trump said he wasn't "good enough." Pentagon CIO Kirsten Davies is named as his replacement (Axios, BBC).</p>
+    <p><strong>Why it matters:</strong> the incidents appear unrelated, but together they raise questions about government IT resilience at a time when, as Warner and the BBC note, AI models can find vulnerabilities faster. Expect congressional pressure for a public accounting.</p>
+    <a class="cta" href="https://www.nbcnews.com/politics/justice-department/fbi-investigating-potential-breach-crime-database-rcna610536">NBC News →</a><a class="cta" href="https://www.bbc.com/news/articles/cwz0k3nn5p5mo">BBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-bad-week-us-digital" data-term="story-2026-11-22-bad-week-us-digital"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">The Information (via Dealroom) · Quartz · Tech Funding News · PYMNTS · Nov 18–21 · reported</div>
+    <h3>Private markets keep pricing up AI winners despite the public sell-off: Sierra at $30B, Ramp above $70B (talks)</h3>
+    <p>Bret Taylor's Sierra, which builds customer-service agents, is in talks to raise about $1.5 billion at a roughly $30 billion valuation, nearly double its May price, according to The Information. Ramp, the corporate card and spend platform, is in early talks to raise at least $1 billion at a valuation above $70 billion, possibly up to $75 billion, a month after a $60 billion round. Thrive Capital and Coatue are reported as possible leads (Quartz, TFN, PYMNTS). Neither round has closed, and neither company has confirmed. In Europe, Deutsche Telekom's T.Capital fund added €100 million to Mistral AI's €3 billion Series D, which values Mistral at more than €21 billion post-money. Telekom calls it the first step in a sovereign-AI partnership for German companies and public bodies.</p>
+    <p><strong>Why it matters:</strong> Crunchbase warned last week that public tech weakness could spill into private markets. These talks are the first test. Watch whether they close at the reported prices after Monday's open.</p>
+    <a class="cta" href="https://www.theinformation.com/articles/bret-taylors-sierra-talks-raise-30-billion-valuation">The Information →</a><a class="cta" href="https://qz.com/ramp-funding-talks-70-billion-valuation-thrive-capital-111726">Quartz →</a><a class="cta" href="https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/11/deutsche-telekom-advances-sovereign-ai-in-germany">Telekom →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-private-markets-keep-pricing" data-term="story-2026-11-22-private-markets-keep-pricing"></div></details>
+  </article>
+
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">Week of Nov 16–21</span></div>
+  <div class="tx">
+    <div class="day">In talks (reported, not closed)</div>
+    <a class="row" href="https://qz.com/ramp-funding-talks-70-billion-valuation-thrive-capital-111726"><div class="av" style="background:#8c6a1a">R</div><div class="mid"><div class="n">Ramp</div><div class="s">Spend management · &gt;$70B val. · Thrive/Coatue</div></div><div class="amt"><div class="a num">$1B+</div><div class="s">Talks</div></div></a>
+    <a class="row" href="https://www.theinformation.com/articles/bret-taylors-sierra-talks-raise-30-billion-valuation"><div class="av" style="background:#1a4f8c">S</div><div class="mid"><div class="n">Sierra</div><div class="s">Customer-service agents · ~$30B val.</div></div><div class="amt"><div class="a num">~$1.5B</div><div class="s">Talks</div></div></a>
+    <div class="day">Announced</div>
+    <a class="row" href="https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/11/deutsche-telekom-advances-sovereign-ai-in-germany"><div class="av" style="background:#6b1a3a">M</div><div class="mid"><div class="n">Mistral AI</div><div class="s">Deutsche Telekom joins €3B Series D · &gt;€21B post</div></div><div class="amt"><div class="a num">€100M</div><div class="s">Series D add-on</div></div></a>
+    <a class="row" href="https://valueaddvc.com/pulse/biggest-funding-rounds-week-nov-20-2026-isomorphic-5b"><div class="av" style="background:#1d6b5a">H</div><div class="mid"><div class="n">Hone Health</div><div class="s">Longevity care · $28M equity + $200M GC financing</div></div><div class="amt"><div class="a num">$228M</div><div class="s">A ext. + debt</div></div></a>
+    <a class="row" href="https://valueaddvc.com/pulse/biggest-funding-rounds-week-nov-20-2026-isomorphic-5b"><div class="av" style="background:#3a5a1a">L</div><div class="mid"><div class="n">Linq</div><div class="s">Messaging agents · led by Andreessen Horowitz</div></div><div class="amt"><div class="a num">$90M</div><div class="s">Undisclosed</div></div></a>
+    <a class="row" href="https://indianstartupnews.com/funding/satellite-data-for-farm-loans-satsure-raises-rs-60-crore-from-in-space-anchored-fund-12829119"><div class="av" style="background:#4a1a6b">S</div><div class="mid"><div class="n">SatSure</div><div class="s">Satellite data for farm lending · IN-SPACe-anchored fund</div></div><div class="amt"><div class="a num">₹60 cr</div><div class="s">Series B close 1</div></div></a>
+    <div class="day">Funds</div>
+    <a class="row" href="https://valueaddvc.com/pulse/biggest-funding-rounds-week-nov-20-2026-isomorphic-5b"><div class="av" style="background:#1f1f25">P</div><div class="mid"><div class="n">Plural Fund III</div><div class="s">European early-stage VC</div></div><div class="amt"><div class="a num">€1B</div><div class="s">Fund close</div></div></a>
+  </div>
+  <div class="card" style="font-size:14px;color:#c9c9d0"><strong>The week in one number.</strong> Value Add VC's tally of the week's ten biggest closed rounds comes to $7.08 billion. Isomorphic Labs' $5 billion Series C is about 71% of that, and seven of the ten are AI companies. Without Isomorphic, the other nine average about $231 million. Genesis AI ($500M), Science ($400M), Payhawk ($280M), Model ML ($250M), Corma ($125M), Boltz ($110M) and BrightAI ($97M) were covered earlier this week. Value Add notes that only $28 million of Hone Health's $228 million is equity, so headline round sizes can overstate how much equity was sold.</div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Weekend · crypto live</span></div>
+
+  <div class="tx stk">
+    <div class="day">Crypto, Sunday ~06:45 ART</div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:12px">BTC</div><div class="mid"><div class="n">Bitcoin</div><div class="px num">~$60,100 · Sat low $55,130 (lowest since Sep 2024)</div></div><span class="pct up num">+9% off low</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:12px">ETH</div><div class="mid"><div class="n">Ether</div><div class="px num">~$1,680 Sat afternoon ET · Fri ~$1,651</div></div><span class="pct up num">+3% 24h</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:12px">SOL</div><div class="mid"><div class="n">Solana</div><div class="px num">~$71 Sat afternoon ET</div></div><span class="pct up num">+2.3% 24h</span></div>
+    <div class="day">Week ended Fri Nov 20 (no trading since)</div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">SPX</div><div class="mid"><div class="n">S&amp;P 500</div><div class="px num">6,910.39 · in correction</div></div><span class="pct dn num">−8.6% wk</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">IXIC</div><div class="mid"><div class="n">Nasdaq Composite</div><div class="px num">22,617.73 · worst week since Mar 2020</div></div><span class="pct dn num">≈ −10% wk</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">NVDA</div><div class="mid"><div class="n">Nvidia</div><div class="px num">Worst week in 18 years (CNBC)</div></div><span class="pct dn num">−23% wk</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">ANT</div><div class="mid"><div class="n">Anthropic</div><div class="px num">$88.91 · IPO $83 · ~$1.6T fully diluted</div></div><span class="pct up num">+7.1% vs IPO</span></div>
+  </div>
+  <div class="card" style="font-size:14px;color:#c9c9d0"><strong>Weekend read.</strong> Bitcoin's drop to $55,130 on Saturday triggered about $1.8 billion in leveraged liquidations, $1.3 billion of them bullish bets (CoinGlass via CoinDesk). Glassnode says the flush cleared the biggest cluster of long positions between $59,000 and $62,000, which removes a source of forced selling. CryptoQuant called it "extreme capitulation," with $11.3 billion in realized losses over seven days. US spot bitcoin ETFs saw about $1.1 billion of net outflows last week. QCP Capital says a lasting recovery likely needs tech stocks to stabilize first. Monday's US open is the next test. CNBC's weekend analysis frames the open question for Anthropic as whether it trades with AI hardware or on its own. Price sources differ slightly by exchange and time.</div>
+
+  <!-- ARGENTINA -->
+  <div class="sec" id="argentina"><h2>Argentina</h2><span class="ct">Fri close · weekend</span></div>
+
+  <div class="tx stk">
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">EMBI</div><div class="mid"><div class="n">Country risk</div><div class="px num">1,070 bp · +240 on the week (La Nación)</div></div><span class="pct dn num">&gt;1,000</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">BLUE</div><div class="mid"><div class="n">Dólar blue</div><div class="px num">$1,655 buy / $1,675 sell (Cronista)</div></div><span class="pct dn num">Record</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">CCL</div><div class="mid"><div class="n">Contado con liquidación</div><div class="px num">~$1,800 · MEP touched $1,700 (Infobae)</div></div><span class="pct nt num">Fri</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">OFIC</div><div class="mid"><div class="n">Official dollar</div><div class="px num">$1,595 · no BCRA purchases in recent days</div></div><span class="pct nt num">Fri</span></div>
+  </div>
+
+  <article class="story">
+    <div class="k">Infobae · La Nación · Perfil · Nov 21–22</div>
+    <h3>Weekend take: the global sell-off brought forward the peso move, and political risk explains the rest of the spread</h3>
+    <p>Infobae's Pablo Wende argues that the Wall Street rout triggered the currency adjustment many industrialists and analysts had been calling for, and that it showed the government had not been holding the rate down artificially. Currencies in Brazil, Mexico, Chile and Colombia also hit yearly highs against the dollar, and the Brazilian real has weakened about 20% since Lula's runoff win. The same piece notes that Ecuador, which has the same credit rating, trades below 600 bp, and attributes the gap to political risk ahead of next year's election. Bond parities have fallen from about 80% to 60%. Economy Minister Caputo had argued early in the week that a $30 billion trade surplus had structurally decoupled bonds from the exchange rate. Coming up: Infobae expects data this week to show a technical recession (two quarters of contraction), although September rebounded. A Treasury peso auction will be watched for the yields it has to pay, and the Senate floor takes up a committee report to suspend the PASO primaries. Separately, Tesla launched sales of the Model 3 and Model Y in Argentina at US$41,590–54,590, with first deliveries expected March–April 2027 and a Supercharger network planned with YPF. Milei attended the launch.</p>
+    <p><strong>Analysis:</strong> the risk is pass-through. A weaker peso threatens disinflation mainly through real wages, and higher peso rates would slow the recovery the government needs before October.</p>
+    <a class="cta" href="https://www.infobae.com/economia/2026/11/22/el-shock-financiero-complica-al-gobierno-presiona-al-dolar-y-amenaza-el-repunte-de-la-economia/">Infobae →</a><a class="cta" href="https://www.lanacion.com.ar/economia/riesgo-pais-por-encima-de-los-1000-puntos-que-factores-llevaron-a-que-se-disparara-240-unidades-en-nid21112026/">La Nación →</a><a class="cta" href="https://www.infobae.com/economia/2026/11/21/los-autos-de-elon-musk-todo-lo-que-hay-que-saber-sobre-la-llegada-de-tesla-a-la-argentina/">Tesla (Infobae) →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-weekend-take-global-sell" data-term="story-2026-11-22-weekend-take-global-sell"></div></details>
+  </article>
+
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">Reuters · PAP · RBC-Ukraine · Anadolu · Nov 21–22 · follow-up</div>
+    <h3>Rutte in Warsaw: NATO "will defend every inch" of Poland; allies meet Monday as Russia sends 186 drones overnight at Ukraine</h3>
+    <p>A day after two probable missiles and a drone came down in southeastern Poland, NATO Secretary General Mark Rutte said in Warsaw: "I can guarantee that NATO will defend every inch of Polish territory." He said NATO's top commander in Europe, Gen. Alexus Grynkewich, will assess any threats to deterrence and make "appropriate adjustments" if needed (Reuters, citing PAP). The North Atlantic Council meets in Brussels on Monday to discuss the incursion. Polish Defense Minister Władysław Kosiniak-Kamysz said Poland would soon "receive strong support" from allies for its eastern border. Overnight into Sunday, Ukraine's air force said Russia launched 186 drones, 72 of them jet-powered, and 161 were shot down or neutralized. A five-story apartment building was hit in the Kyiv region's Vyshhorod district, injuring at least two people, with others possibly trapped (RBC-Ukraine). Denmark, citing a foiled assassination plot it links to Russian intelligence, ordered Russia's defense attaché out and halted non-essential visas for Russians (Anadolu, Nov 20). Moscow has not commented on the Polish incident in the reports cited.</p>
+    <a class="cta" href="https://www.reuters.com/3fec1b0a85a0/world/nato-will-defend-every-inch-polish-territory-rutte-says-2026-11-21/">Reuters →</a><a class="cta" href="https://newsukraine.rbc.ua/news/russia-strikes-ukraine-with-186-drones-overnight-1795330147.html">RBC-Ukraine →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-rutte-warsaw-nato-will" data-term="story-2026-11-22-rutte-warsaw-nato-will"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">The Week · TankerTrackers · Gulf News · Nov 21–22 · follow-up</div>
+    <h3>Gulf: a "blockade-breaking" Iranian tanker turns out to be a spoofed signal; about 14 tankers wait at Kharg</h3>
+    <p>Early Sunday, ship-tracking data showed a vessel calling itself "Khat Shekan" ("line-breaker") moving through the Gulf at 8.5 knots, which was widely read as a test of the US naval blockade. TankerTrackers says the tanker "does not even exist": satellite imagery showed no matching vessel, its call sign belongs to a Liberian-flagged ship, and its listed arrival time would have meant sailing from Iran to Nigeria in hours. Reports say more than 14 tankers have been crewed and flagged at Kharg Island. Foreign Minister Araghchi said on Friday that "the blockade must be broken," but Iranian officials have not confirmed a convoy. Trump said this week that he would decide on renewed strikes after the New Year (Reuters, Nov 19). The US has still not confirmed Iran's claim to have shot down an MQ-9 drone, covered yesterday.</p>
+    <p><strong>Why it matters:</strong> a real convoy would directly test the blockade. TankerTrackers' view is that Iran won't risk a supertanker "given how many were fired upon in recent months."</p>
+    <a class="cta" href="https://www.theweek.in/news/middle-east/2026/11/22/the-mystery-of-khat-shekan-alleged-iranian-oil-tanker-challenging-us-blockade-does-not-exist.html">The Week →</a><a class="cta" href="https://gulfnews.com/world/mena/iran-readies-14-tankers-to-break-us-blockade-what-happens-if-they-try-1.500756460">Gulf News →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-gulf-blockade-breaking-iranian" data-term="story-2026-11-22-gulf-blockade-breaking-iranian"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">WHO · AFP (via The Hindu) · Nov 19–21</div>
+    <h3>Congo's worst-ever Ebola outbreak passes 11,000 confirmed cases; first strain-specific vaccine trials start this week</h3>
+    <div class="meta"><span class="stat num">11,376 cases · 5,568 deaths</span><span class="stat num">400–500 new cases/week</span></div>
+    <p>WHO figures cited by AFP put the Bundibugyo-strain outbreak at 5,568 confirmed deaths out of 11,376 confirmed cases. A later WHO update cited in other reports puts it above 11,600 cases. No approved vaccine or treatment exists for this strain. WHO says Phase 2 trials of two candidate vaccines, Oxford's ChAdOx1 jab and Moderna's mRNA-1469, are set to begin on November 26 or 27 in Bunia, Ituri province, within the "Tumaini" ring-vaccination trial already testing Merck's Ervebo. Tedros said 400–500 new cases are still reported each week, two-thirds of confirmed deaths happen outside treatment centers, and children account for more than a quarter of cases and a third of deaths. Violence and mistrust are hampering the response.</p>
+    <a class="cta" href="https://www.thehindu.com/sci-tech/health/strain-specific-ebola-jab-trials-to-start-in-dr-congo-next-week-who/article71728070.ece">AFP/The Hindu →</a><a class="cta" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON630">WHO →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-congo-worst-ever-ebola" data-term="story-2026-11-22-congo-worst-ever-ebola"></div></details>
+  </article>
+
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">ART dates</span></div>
+  <div class="tx ahead">
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">22</div></div><div class="mid"><div class="n">COP31 closing plenary</div><div class="s" style="white-space:normal">Adopt, amend or suspend; Germany and others object to the current text.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">23</div></div><div class="mid"><div class="n">US markets reopen · NATO council on Poland</div><div class="s" style="white-space:normal">First session after the worst week since 2020; North Atlantic Council meets in Brussels.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">24</div></div><div class="mid"><div class="n">Cyber Week begins · LTL tender cutoff</div><div class="s" style="white-space:normal">Salesforce window runs through Cyber Monday, Nov 30.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">26</div></div><div class="mid"><div class="n">Thanksgiving, US markets closed · Ebola vaccine trials</div><div class="s" style="white-space:normal">Phase 2 in Bunia Nov 26–27. Black Friday Nov 27 with 1 p.m. ET close.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">9</div></div><div class="mid"><div class="n">FOMC decision · Broadcom earnings</div><div class="s" style="white-space:normal">25 bp hike broadly expected.</div></div></div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-11-22"></div>
+  </section>
+
+  <footer>Prepared for Matias Ricci · Sunday edition, Nov 22, 2026 · as of 07:00 ART (UTC−3)<br>Riemann from the Lean/Mathlib joint statement, Science, Scientific American, The Guardian, The Verge and The Next Web. COP31 from the BBC, Reuters (via Rappler), AP, The Guardian and AFP. AI from OpenAI, METR, MIT Technology Review, Thinking Machines, TechCrunch and The Verge. Ops from the PMA, Reuters/gCaptain, FreightWaves, OTR News, Edit USA, Salesforce and Adobe. Tech from NBC News, the BBC and Axios. Deals from The Information (via Dealroom), Quartz, Tech Funding News, PYMNTS, Deutsche Telekom, Value Add VC and Indian Startup News. Crypto from CoinDesk and Yahoo Finance; weekly equities from CNBC. Argentina from Infobae, La Nación and El Cronista. Global from Reuters/PAP, RBC-Ukraine, Anadolu, The Week, TankerTrackers, Gulf News, WHO and AFP. Reported, single-source or conflicting items are marked in the text. No giscus feedback had been posted, so the format is unchanged.</footer>
+</main>
+
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
