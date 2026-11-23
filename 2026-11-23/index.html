@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Monday · November 23, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .search{flex:1;margin:0 10px;height:36px;border-radius:18px;background:var(--s1);color:var(--t2);font-size:14px;display:flex;align-items:center;padding:0 14px;gap:8px}
+  .search svg{width:15px;height:15px;stroke:var(--t2)}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 28px;text-align:center}
+  .actions a{color:var(--tx);font-size:12px;font-weight:500;text-decoration:none}
+  .actions .ic{width:52px;height:52px;border-radius:50%;background:var(--s2);display:grid;place-items:center;margin:0 auto 8px}
+  .actions svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .scen .cap{font-size:12px;color:var(--t2);padding:10px 0 4px}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+
+  
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Monday · Mon 23 Nov</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Monday edition · Week opens</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">November 23, 2026 · Sun 07:00 → Mon 07:00 ART</div>
+    <span class="pillbtn">10 min read</span>
+  </section>
+
+  <nav class="actions">
+    <a href="#featured"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div>Featured</a>
+    <a href="#ai"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg></div>Agents</a>
+    <a href="#deals"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>Deals</a>
+    <a href="#markets"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>Markets</a>
+  </nav>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">COP31, Antalya</div><div class="v">No deal</div><div class="s r">First failed COP since Copenhagen 2009</div></div>
+    <div class="tile"><div class="k">Nasdaq-100 futures</div><div class="v num">+3.6%</div><div class="s g num">06:35 ART · Nvidia +9.7% premarket</div></div>
+    <div class="tile"><div class="k">Kospi, Monday close</div><div class="v num">4,708</div><div class="s r num">−3.3% · fund on standby</div></div>
+    <div class="tile"><div class="k">Argentina, holiday</div><div class="v num">1,070</div><div class="s r num">Country risk, Fri · EMAE Tue</div></div>
+  </div>
+
+  <div class="card lead">
+    <span class="lbl">Overnight, in two lines</span>
+    <p style="margin-top:14px">The UN climate summit in Antalya ended on Sunday with no overall agreement, the first time since Copenhagen in 2009. The EU, Panama and others rejected a final text that never mentioned fossil fuels. Saudi Arabia, Russia and India had opposed including the words.</p>
+    <p>In markets, US stock futures jumped about 3% after Wall Street's worst week since 2020, but Seoul fell another 3.3%. South Korea, Taiwan and China rolled out support measures. Separately, NATO allies meet in Brussels today on the Russian missiles that landed in Poland.</p>
+  </div>
+
+  <div class="chips">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#argentina">Argentina</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 stories</span></div>
+
+  <article class="feat">
+    <span class="lbl">Climate · Diplomacy</span>
+    <h3>COP31 collapses: the first UN climate summit since 2009 to end without a deal, over the words "fossil fuels"</h3>
+    <div class="by">Reuters · BBC · UN News · Anadolu · Washington Post · CNBC · Nov 22</div>
+    <div class="meta"><span class="stat">Longest COP on record</span><span class="stat num">196 countries + EU</span><span class="stat">Consensus required</span><span class="stat">COP32: Addis Ababa, Nov 2027</span></div>
+    <p><strong>What happened.</strong> After more than two weeks of talks and two days of overtime, Turkey's COP31 president, Murat Kurum, told the closing plenary on Sunday: "I understand that there is no agreement on this text. For that reason, these decisions have not been adopted" (UN News). "There is nothing to do. We did all that we could," he said, adding that he would not put forward a new text (Reuters). The EU formally objected to the fourth and final draft of the cover decision. Ireland's Darragh O'Brien, speaking for the bloc, said: "It is unconscionable that we would have a climate pact that makes no mention of fossil fuels." Panama also rejected it, and Pacific island delegates said they had been "let down on all sides" (BBC). Reuters says the last time UN climate talks failed to adopt a deal was Copenhagen in 2009.</p>
+    <p><strong>What the failed text said.</strong> It acknowledged for the first time that warming is on course to overshoot 1.5°C. It called for faster development of carbon-removal technology to reverse the overshoot, a point oil producers wanted included. It set a Turkish-proposed goal of raising electricity's share of final energy use to 35% by 2035, from about 23% today, and called for tripling adaptation finance, but without saying from what baseline (Reuters). It did not mention fossil fuels. It referred only indirectly to the 2023 Dubai agreement, which committed countries to "transition away" from them (Washington Post). The BBC says the oceans section was one area of progress: the text mentions oceans 19 times and launches a multi-year "Antalya Ocean Current" work plan, though none of it was adopted.</p>
+    <div class="scen">
+      <div class="cap">Who stood where (as reported)</div>
+      <div class="r"><div><div class="n">Objected to the text</div><div class="d">EU and Panama formally; Marshall Islands and Vanuatu called the silence on fossil fuels "unacceptable"</div></div><div class="a">No</div></div>
+      <div class="r"><div><div class="n">Opposed fossil-fuel wording</div><div class="d">Saudi Arabia, Russia, India (BBC); OPEC defended fossil fuels (CNBC)</div></div><div class="a">Out</div></div>
+      <div class="r"><div><div class="n">Wanted a deal anyway</div><div class="d">Pakistan: "bridges, not barriers"; Ethiopia welcomed "progress"</div></div><div class="a">Yes</div></div>
+      <div class="r"><div><div class="n">Africa Group priority</div><div class="d">Adaptation finance, which it says was "overshadowed"</div></div><div class="a">Money</div></div>
+    </div>
+    <p><strong>The arguments.</strong> Saudi Arabia's delegate said he was surprised at the resistance to carbon removal, calling it a concrete solution (Reuters). Critics worried the language would serve as "a licence to keep pumping oil." The chair of the African Group of Negotiators, Antwi-Boasiako Amoah, told the BBC the fight over fossil fuels was "over-hyped" by countries that are themselves "producers, exporters, importers and users of fossil fuels. It was hypocrisy." Australia's Chris Bowen, president of the negotiations, cited "unbridgeable red lines" and "the most complicated and fraught geopolitical environment in living memory." UN Secretary-General António Guterres blamed "powerful fossil fuel interests." UN climate chief Simon Stiell said there are "lessons that must be learnt" and that the consensus-based process would be looked at. Al Gore said it was "outrageous that a handful of petrostates have veto power" and called for COP reform.</p>
+    <div class="take"><b>Why it matters (analysis)</b>No new cover decision does not undo earlier ones. Reuters notes that the Paris goals and the Dubai "transition away" language still stand, so the immediate effect on national policy is limited. The bigger cost is the signal. Analysts cited by Reuters credit recent COPs with steering business investment, and projected warming fell from about 4°C to 2.8°C in the decade after Paris. A failed summit weakens that signal at the moment the UN has confirmed 1.5°C will be overshot. Two readings are in play. The BBC's climate reporter notes some argue that refusing a weak text shows more resolve, not less. Others see more entrenched blocs than ever. Expect pressure to change consensus rules, and compare a second consensus-based UN forum that stalled this weekend: talks on autonomous weapons (see AI). Next test: the OPEC+ meeting on November 29, and whether governments move climate commitments into smaller coalitions before COP32 in Addis Ababa.</div>
+    <a class="cta" href="https://www.reuters.com/3fec1b0a85a0/sustainability/cop/cop31-climate-talks-close-final-deal-says-summit-president-2026-11-21/">Reuters →</a><a class="cta" href="https://www.bbc.com/news/live/crly5w901n20t">BBC live →</a><a class="cta" href="https://news.un.org/en/story/2026/11/1168855">UN News →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-cop31-collapses-first-un" data-term="story-2026-11-23-cop31-collapses-first-un"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">Markets · AI trade</span>
+    <h3>After the worst week since 2020, US futures bounce about 3% while Asia keeps selling and governments step in</h3>
+    <div class="by">CNBC · Reuters · AFP · AP · Yonhap · Politico · Fox Business · Nov 22–23</div>
+    <div class="meta"><span class="stat num">S&amp;P fut. +2.8%</span><span class="stat num">Kospi −3.3%</span><span class="stat num">Taiex +2%</span><span class="stat">VIX at highest since Apr 2025</span></div>
+    <p><strong>The setup.</strong> All three major US indexes ended Friday in correction territory. The Nasdaq Composite fell 10% on the week, its worst since March 2020, and turned negative for the year. Nvidia dropped 14% on Friday alone (CNBC, Reuters). As of 4:35 a.m. ET (06:35 ART), Dow futures were up 2.0%, S&amp;P 500 futures 2.8% and Nasdaq-100 futures 3.6%. In premarket trading Nvidia was up 9.7%, CoreWeave 9.7%, Micron 7.7%, AMD 6.7% and Anthropic 5.1% (CNBC). European shares opened higher; the Stoxx 600 was up about 0.9% around 10:00 GMT. CNBC quotes Roundhill's Drew Pettit, who sees Friday's broad, indiscriminate selling as a sign the sell-off may be ending but says "the burden of proof is on the bulls."</p>
+    <p><strong>Asia didn't follow.</strong> Seoul's Kospi closed down 3.3% at 4,708.54, after falling more than 5% intraday and triggering a five-minute halt in program trading (Yonhap). CNBC says the index is now down more than 46% from its June high. "Their continued weakness suggests investors are still more interested in reducing exposure than celebrating a few hours of improved sentiment in US futures," SPI's Stephen Innes told AFP. Tokyo was closed for a holiday. Governments responded over the weekend in different ways (CNBC):</p>
+    <div class="scen">
+      <div class="cap">Weekend support measures</div>
+      <div class="r"><div><div class="n">South Korea</div><div class="d">₩10.76T (~$8B) stabilization fund ready "immediately"; buyback limits eased for three months from Nov 24</div></div><div class="a">Fund</div></div>
+      <div class="r"><div><div class="n">Taiwan</div><div class="d">Short selling below the prior close banned; higher short margins; new put warrants suspended</div></div><div class="a">Curbs</div></div>
+      <div class="r"><div><div class="n">China</div><div class="d">Minimum margin ratio cut to 80% from 100% on Nov 30 to encourage leveraged buying</div></div><div class="a">Leverage</div></div>
+    </div>
+    <p><strong>The Nvidia overhang.</strong> On CBS's "Face the Nation" on Sunday, Treasury Secretary Scott Bessent said Treasury still had no answers from Nvidia on whether it knowingly let restricted chips reach China. "We have been in touch with the temporary management, with their lead directors, and we need answers," he said, asking whether any noncompliance "went all the way to the top" (Politico). The deadline is November 25. Bessent added: "Jensen is on the outside now." The same day, President Trump again urged the board on Truth Social to rehire Jensen Huang, saying it "would be the best thing for the Company, and also, for the U.S.A." (Fox Business). Nvidia's board has said it does not intend to reinstate him.</p>
+    <div class="take"><b>Why it matters (analysis)</b>One futures session doesn't settle anything. The questions behind last week's drop are still open: whether returns on debt-funded data centers will come fast enough, whether the Fed will keep hiking (TD Securities now expects three straight hikes starting in December), and how much a Democratic Congress will slow AI spending (Reuters, AFP). The split between US futures and Korea suggests the selling is concentrated in the semiconductor supply chain. Watch the actual open, Wednesday's PCE inflation and GDP data, and Nvidia's November 25 reply. The week is also short: US markets close Thursday and at 1 p.m. ET on Friday.</div>
+    <a class="cta" href="https://www.cnbc.com/2026/11/22/stock-market-today-live-updates.html">CNBC live →</a><a class="cta" href="https://www.cnbc.com/2026/11/23/asia-markets-kospi-taiwan-china-csi300.html">Asia measures →</a><a class="cta" href="https://www.politico.com/news/2026/11/22/treasury-department-waiting-answers-nvidia-01179718">Politico →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-worst-week-since-2020" data-term="story-2026-11-23-worst-week-since-2020"></div></details>
+  </article>
+
+  <!-- AI -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">OpenAI (Jakub Pachocki) · TechCrunch · India Today · Nov 22</div>
+    <h3>OpenAI's chief scientist proposes a measurable "speed limit" for AI: an agreed perplexity threshold labs wouldn't cross</h3>
+    <div class="meta"><span class="stat num">GPT-4 ≈ 0.91 loss</span><span class="stat">Today: below 0.8</span><span class="stat">Altman: "most important" post</span></div>
+    <p>In a post titled "Perplexity and Intelligence," Jakub Pachocki argues that capability benchmarks go out of date too fast to anchor any agreement on slowing AI. Perplexity, a measure of how well a model predicts the next token, has stayed "informative." He charts OpenAI models from GPT-3.5 on and writes that GPT-4, at about 0.91, could use chain-of-thought reasoning productively, and that "as we have reached losses below 0.8, we have seen the emergence of transformative capabilities in fields like cybersecurity and mathematics" (TechCrunch). His proposal is that labs adopt perplexity as "a shared benchmark for general intelligence" and commit not to go past an agreed level "until our ability to understand and monitor AI behavior achieves a certain concrete milestone." Sam Altman called it "the most important thing OpenAI has published in a while." The post follows Anthropic CEO Dario Amodei's September plan to "pace the frontier," which called for common safety standards and "limits on the rate of unchecked AI progress."</p>
+    <p><strong>Why it matters:</strong> calls to slow down need a speedometer, and this is the first concrete one proposed by a leading lab. Open questions include whether losses are comparable across labs with different data and tokenizers, and who would verify them.</p>
+    <a class="cta" href="https://techcrunch.com/2026/11/22/openais-chief-scientist-has-thoughts-on-how-to-limit-ai-development/">TechCrunch →</a><a class="cta" href="https://www.indiatoday.in/technology/news/story/openai-ai-safety-plan-perplexity-benchmarks-common-limits-3044742-2026-11-23">India Today →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-openai-chief-scientist-proposes" data-term="story-2026-11-23-openai-chief-scientist-proposes"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">The Guardian · AP · Politico Europe · DW · Nov 21 · not covered earlier</div>
+    <h3>UN talks on "killer robots" fail to open treaty negotiations; a non-binding track runs to 2028</h3>
+    <p>At the Convention on Certain Conventional Weapons in Geneva, week-long efforts to agree on a mandate to negotiate a legally binding treaty on autonomous weapons collapsed just before 5 a.m. on Saturday after all-night talks. Diplomats blamed Russia's "filibustering" (The Guardian). Because the forum's 128 parties decide by consensus, the conference adopted a weaker mandate "to elaborate by consensus" an instrument that may carry no legal obligations, with experts to recommend by 2028 whether it should be binding (Politico). More than 100 states wanted a new law. According to The Guardian, the US, the UK, France, Germany, Japan, South Korea and Turkey preferred a non-binding agreement, and some argued existing humanitarian law is enough. "Slaughterbots are already here," said the Future of Life Institute's Max Tegmark.</p>
+    <p><strong>Why it matters:</strong> AI-assisted targeting is already used at scale in current wars, and the main forum for rules on it has now gone 13 years without a treaty. Supporters of a ban may try other venues, as they did with the 2008 cluster-munitions treaty.</p>
+    <a class="cta" href="https://www.theguardian.com/technology/2026/nov/21/international-talks-control-ai-autonomous-weapons-collapse">Guardian →</a><a class="cta" href="https://www.politico.eu/article/effort-regulate-killer-robots-delayed-until-2028-ai-un/">Politico →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-un-talks-killer-robots" data-term="story-2026-11-23-un-talks-killer-robots"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">X (@ylecun) · Moneycontrol · India Today · Nov 22 · contested</div>
+    <h3>LeCun accuses Amodei of hyping AI risk to outlaw open models; the open-versus-closed fight resurfaces after Anthropic's IPO</h3>
+    <p>Meta's Yann LeCun wrote on X that Anthropic's CEO has exaggerated AI dangers since the GPT-2 era in order to get open-weight models restricted and keep power concentrated. He compared the approach to the Ottoman ban on Arabic printing, "a new form of medieval obscurantism" (Moneycontrol, India Today). Amodei has argued the opposite case publicly: that risks justify independent evaluators inside labs, shared safety standards and limits on unchecked progress (CNN, September). Altman and Musk endorsed parts of that plan. Separately, a Wall Street Journal profile resurfaced old internal Slack messages in which Amodei floated immersive video games as a way to ease political tension from AI-driven unemployment. The Verge describes it as a reported idea, not a plan.</p>
+    <p><strong>Why it matters:</strong> with the largest closed-model lab now public and OpenAI proposing common limits (above), the question of whether any limits would cover open-weight releases is likely to become a policy fight in the new Congress.</p>
+    <a class="cta" href="https://www.moneycontrol.com/technology/yann-lecun-criticises-anthropic-s-dario-amodei-stance-on-open-weight-ai-models-says-restricting-ai-access-keeps-power-with-a-few-article-14087213.html">Moneycontrol →</a><a class="cta" href="https://www.theverge.com/ai-artificial-intelligence/1039745/dario-amodei-video-games-ai-joblessness">The Verge →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-lecun-accuses-amodei-hyping" data-term="story-2026-11-23-lecun-accuses-amodei-hyping"></div></details>
+  </article>
+
+  <!-- OPS -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">2</span></div>
+
+  <article class="story">
+    <div class="k">JMIC via UKMTO · Iran International · CNBC · Reuters · Nov 22–23</div>
+    <h3>Hormuz: no laden cargo ships crossed in three days as seven tankers have been hit since November 16</h3>
+    <div class="meta"><span class="stat num">7 tankers struck</span><span class="stat num">0 cargo transits &gt;1,000 dwt, Nov 19–21</span><span class="stat num">Brent $92.29</span></div>
+    <p>The Joint Maritime Information Centre's Sunday advisory, distributed by UK Maritime Trade Operations, says seven tankers have been struck in the Strait of Hormuz since November 16. Three were hit by unidentified projectiles 8–17 nautical miles off Khasab, Oman, within 15 hours on November 20–21, two of them about 50 minutes apart. Tracking data showed no transits by cargo vessels above 1,000 deadweight tons from November 19 to 21. Iran's claims that tankers hit naval mines remain unconfirmed (Iran International). UKMTO reported another incident involving a tanker and "military forces" in the Gulf of Oman on Sunday (CNBC). Even so, oil fell: Brent was down 0.3% at $92.29 early Monday, after a 4% drop last week, as the equity sell-off weighed. XAnalysts' Mukesh Sahdev said the number of empty tankers is building while loaded ones are not, and "this risk to flows will start to price soon" (CNBC).</p>
+    <p><strong>Why it matters:</strong> the strait carried about a fifth of the world's crude before the war (CNBC). Shippers and insurers are pricing it as effectively closed to cargo, even though oil prices aren't reflecting that yet.</p>
+    <a class="cta" href="https://www.iranintl.com/en/202611223290">Iran International →</a><a class="cta" href="https://www.cnbc.com/2026/11/23/oil-prices-fall-amid-equity-sell-off-though-iran-war-attacks-limit-losses.html">CNBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-hormuz-no-laden-cargo" data-term="story-2026-11-23-hormuz-no-laden-cargo"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">The Verge · Engadget · NYC Council (Int. 518) · Nov 21–22</div>
+    <h3>Amazon puts its fight with New York City on the shipping label: "NYC Council could add up to $5 per order"</h3>
+    <p>Amazon is printing a warning on New York City shipping labels, after showing a similar notice in its app and on its website, that the Council's Delivery Protection Act could add up to $5 to every order (The Verge). The bill, Intro. 518, would require last-mile delivery facilities to be licensed by the city and, in general, to employ delivery workers directly. That would effectively end the Delivery Service Partner contractor model Amazon uses for much of its delivery. Amazon says the bill "would likely mean slower and more expensive delivery for millions of customers" and has threatened to move warehouses out of the city. Council Speaker Julie Menin, Mayor Zohran Mamdani and labor unions say the company is trying to "threaten New Yorkers and intimidate this City Council." The bill has 34 sponsors but remains in committee with no floor vote scheduled.</p>
+    <p><strong>Why it matters:</strong> if the bill passes, it would be the most direct challenge yet to the contractor model behind US last-mile delivery, and other cities would likely follow. Putting the campaign on packages during Cyber Week is an unusual use of the delivery itself as a political channel.</p>
+    <a class="cta" href="https://www.theverge.com/tech/1039564/amazon-nyc-council-packages-shipping-label">The Verge →</a><a class="cta" href="https://intro.nyc/0518-2026%2B">Int. 518 →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-amazon-puts-fight-york" data-term="story-2026-11-23-amazon-puts-fight-york"></div></details>
+  </article>
+
+  <!-- STARTUPS -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">2</span></div>
+
+  <article class="story">
+    <div class="k">The Verge · CBS "Face the Nation" · CNN · Nov 22</div>
+    <h3>Microsoft and the DNI warn of more major outages as the world's IT is "upgraded" under AI-era pressure</h3>
+    <p>In the past week or so, the US saw a nationwide FAA ground stop, a multi-day Outlook outage that left some companies at a standstill, and a JPMorgan Chase banking outage (The Verge). None is believed to have been a cyberattack. On Sunday, Microsoft President Brad Smith told "Face the Nation": "I think we have to be prepared, frankly, for the coming months because this isn't the type of thing that just gets done in a couple of weeks … The whole information infrastructure of the world is in effect being upgraded right now." He said AI makes flaws easier to find, for whoever is looking, whether to patch them or to attack. Director of National Intelligence Jay Clayton told CNN that Americans "should be prepared for a great deal of investment in upgrading our systems" and for "bumps in the road." This follows the apparent FBI crime-database breach covered on Sunday.</p>
+    <p><strong>Why it matters:</strong> a large platform vendor and the top US intelligence official are both telling the public to expect more outages. That shifts resilience planning, through redundancy, offline fallbacks and vendor diversity, from best practice toward necessity.</p>
+    <a class="cta" href="https://www.theverge.com/tech/1039851/major-tech-outages">The Verge →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-microsoft-dni-warn-more" data-term="story-2026-11-23-microsoft-dni-warn-more"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">WSJ (via Reuters, TNW) · Reuters · Bloomberg · CNBC · Nov 20–23 · reported</div>
+    <h3>The deal market keeps moving: Databricks seeks $225B privately, and CrowdStrike is in talks to buy Zscaler</h3>
+    <p>Databricks is in early talks to raise several billion dollars at about a $225 billion valuation, nearly 20% above its August price of $190 billion, the Wall Street Journal reported. Terms could change. The company had passed a $7 billion annualized revenue run rate by August, and CEO Ali Ghodsi has signaled no rush to go public. Separately, Reuters and Bloomberg reported on Friday that CrowdStrike is in talks to acquire Zscaler. No price was disclosed. Zscaler's market value of roughly $32–33 billion would make it a major cybersecurity deal (Reuters). Zscaler jumped about 16% after hours and CrowdStrike fell (CNBC). Neither company has confirmed. Today, ABB, Brookfield and Tata Steel announced acquisitions totaling about $6 billion (see Deals).</p>
+    <p><strong>Why it matters:</strong> last week's public sell-off hasn't yet stopped private capital or M&amp;A. Today's open will show whether these talks hold at the reported prices.</p>
+    <a class="cta" href="https://thenextweb.com/news/databricks-valuation-225bn-funding-talks-ghodsi-ipo">TNW →</a><a class="cta" href="https://www.cnbc.com/2026/11/20/zscaler-crowdstrike-deal.html">CNBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-deal-market-keeps-moving" data-term="story-2026-11-23-deal-market-keeps-moving"></div></details>
+  </article>
+
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">Nov 20–23</span></div>
+  <div class="tx">
+    <div class="day">Announced Monday</div>
+    <a class="row" href="https://new.abb.com/news/detail/140614/abb-to-acquire-ziehl-abegg-expanding-offering-for-hvac-and-industrial-cooling-applications"><div class="av" style="background:#8c1a1a">A</div><div class="mid"><div class="n">ABB → Ziehl-Abegg</div><div class="s">EC fans for HVAC and data-center cooling · 18.6x EBITDA</div></div><div class="amt"><div class="a num">$2.65B</div><div class="s">EV · H2 2027</div></div></a>
+    <a class="row" href="https://www.business-standard.com/companies/news/brookfield-agrees-to-acquire-pgp-glass-from-blackstone-for-1-7-billion-126112300264_1.html"><div class="av" style="background:#1a4f8c">B</div><div class="mid"><div class="n">Brookfield → PGP Glass</div><div class="s">From Blackstone · Indian glass packaging, 13 furnaces</div></div><div class="amt"><div class="a num">$1.7B</div><div class="s">Buyout</div></div></a>
+    <a class="row" href="https://www.cnbc.com/2026/11/23/tata-steel-acquisition-deal-apl-india.html"><div class="av" style="background:#1d6b5a">T</div><div class="mid"><div class="n">Tata Steel → APL Apollo</div><div class="s">Up to 26.38% + open offer for 26% more · steel tubes</div></div><div class="amt"><div class="a num">$1.67B</div><div class="s">₹15,511 cr</div></div></a>
+    <div class="day">Raised</div>
+    <a class="row" href="https://technode.com/2026/11/23/ant-group-leads-100-million-round-in-humanoid-startup-simplexity-robotics/"><div class="av" style="background:#4a1a6b">S</div><div class="mid"><div class="n">Simplexity Robotics</div><div class="s">Humanoids, China · Ant Group lead · $1.6B val.</div></div><div class="amt"><div class="a num">$100M</div><div class="s">Pre-Series A</div></div></a>
+    <a class="row" href="https://tech.eu/2026/11/23/defence-startup-agon-raises-70m-with-uk-sovai-and-nssif-investing/"><div class="av" style="background:#3a5a1a">A</div><div class="mid"><div class="n">Agon</div><div class="s">Defense AI, UK · synthetic battlefield · $450M val.</div></div><div class="amt"><div class="a num">$70M</div><div class="s">Series A</div></div></a>
+    <a class="row" href="https://siliconangle.com/2026/11/23/robotics-component-maker-coprod-raises-6m-to-take-on-robotics-integration-hell/"><div class="av" style="background:#6b4a1a">C</div><div class="mid"><div class="n">coprod</div><div class="s">Robotics components, Switzerland</div></div><div class="amt"><div class="a num">$6M</div><div class="s">Pre-seed</div></div></a>
+    <div class="day">In talks (reported, not closed)</div>
+    <a class="row" href="https://www.cnbc.com/2026/11/20/zscaler-crowdstrike-deal.html"><div class="av" style="background:#8c1a3a">C</div><div class="mid"><div class="n">CrowdStrike → Zscaler</div><div class="s">Zscaler mkt cap ~$32–33B · no price disclosed</div></div><div class="amt"><div class="a num">~$33B</div><div class="s">Talks</div></div></a>
+    <a class="row" href="https://thenextweb.com/news/databricks-valuation-225bn-funding-talks-ghodsi-ipo"><div class="av" style="background:#8c3a1a">D</div><div class="mid"><div class="n">Databricks</div><div class="s">Data/AI platform · up from $190B in Aug (WSJ)</div></div><div class="amt"><div class="a num">$225B</div><div class="s">Val. talks</div></div></a>
+    <div class="day">Capital markets</div>
+    <a class="row" href="https://www.oracle.com/news/announcement/oracle-statement-2026-11-20/"><div class="av" style="background:#8c1a1a">O</div><div class="mid"><div class="n">Oracle</div><div class="s">~$10B stock + ~$10B notes; says OpenAI contract fully funded</div></div><div class="amt"><div class="a num">$20B</div><div class="s">Nov 20</div></div></a>
+  </div>
+  <div class="card" style="font-size:14px;color:#c9c9d0"><strong>Read-through.</strong> Monday's three acquisitions are industrial and packaging deals, not AI software. ABB's comes closest to AI: it is a bet on data-center and industrial cooling. ABB says a fan is about 5% of a cooling system's capital cost but about 80% of its lifetime energy use. Ziehl-Abegg expects about $1.4 billion of revenue in 2026. Oracle's statement came one minute after Friday's close and pre-empted contrary media reports (TNW). Commentators on X read it as defensive, so it is worth watching how its shares and credit trade today.</div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Mon pre-open</span></div>
+
+  <div class="tx stk">
+    <div class="day">US futures &amp; premarket, 06:35 ART (CNBC)</div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">ES</div><div class="mid"><div class="n">S&amp;P 500 futures</div><div class="px num">Cash close Fri 6,910.54 · correction</div></div><span class="pct up num">+2.8%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">NQ</div><div class="mid"><div class="n">Nasdaq-100 futures</div><div class="px num">Near bear territory Fri (intraday)</div></div><span class="pct up num">+3.6%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">NVDA</div><div class="mid"><div class="n">Nvidia, premarket</div><div class="px num">Fri $125.53 (−14.0%)</div></div><span class="pct up num">+9.7%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">ANT</div><div class="mid"><div class="n">Anthropic, premarket</div><div class="px num">Fri $88.91 · IPO $83</div></div><span class="pct up num">+5.1%</span></div>
+    <div class="day">Asia &amp; Europe, Monday</div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">KOSPI</div><div class="mid"><div class="n">Kospi</div><div class="px num">4,708.54 · intraday −5.1%</div></div><span class="pct dn num">−3.3%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">TWSE</div><div class="mid"><div class="n">Taiwan Taiex</div><div class="px num">After −17.5% week · short-sale curbs</div></div><span class="pct up num">+2%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">HSI</div><div class="mid"><div class="n">Hang Seng</div><div class="px num">22,383.74 · Nikkei closed (holiday)</div></div><span class="pct dn num">−0.1%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">SXXP</div><div class="mid"><div class="n">Stoxx 600</div><div class="px num">631.33 at ~10:00 GMT</div></div><span class="pct up num">+0.9%</span></div>
+    <div class="day">Rates, commodities, crypto</div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">10Y</div><div class="mid"><div class="n">10-year Treasury</div><div class="px num">Just below 5% · DXY ~103.6 (FXStreet)</div></div><span class="pct nt num">&lt;5%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">BRENT</div><div class="mid"><div class="n">Brent crude</div><div class="px num">$92.29 · WTI $83.26</div></div><span class="pct dn num">−0.3%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">XAU</div><div class="mid"><div class="n">Gold</div><div class="px num">~$3,630 after −9% week · silver ~$42.80</div></div><span class="pct up num">+2.6%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:12px">BTC</div><div class="mid"><div class="n">Bitcoin</div><div class="px num">~$61,500 · ether ~$1,720</div></div><span class="pct up num">+2% vs Sun</span></div>
+  </div>
+  <div class="card" style="font-size:14px;color:#c9c9d0"><strong>Week ahead, compressed.</strong> Today brings flash PMIs for the US, euro area and UK, plus a speech by New York Fed President John Williams. Wednesday has US GDP, PCE inflation and the Beige Book. Markets are closed Thursday and close at 1 p.m. ET Friday. Separately, Nasdaq and NYSE Arca start 23-hours-a-day, five-days-a-week trading on Sunday, December 6, adding an overnight session from 9 p.m. to 4 a.m. ET. Nasdaq will accept only limit orders in it (Nasdaq, NYSE). Critics such as Muddy Waters argue it favors algorithms. Supporters say it matches round-the-clock demand from Asia and crypto.</div>
+
+  <!-- ARGENTINA -->
+  <div class="sec" id="argentina"><h2>Argentina</h2><span class="ct">Fri close · holiday Mon</span></div>
+
+  <div class="tx stk">
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">EMBI</div><div class="mid"><div class="n">Country risk</div><div class="px num">1,070 bp · from ~400 in early Aug (FT)</div></div><span class="pct dn num">&gt;1,000</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">BLUE</div><div class="mid"><div class="n">Dólar blue</div><div class="px num">$1,655 buy / $1,675 sell</div></div><span class="pct dn num">Record</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">MEP</div><div class="mid"><div class="n">MEP · CCL</div><div class="px num">MEP ~$1,743 · CCL $1,772 (iProfesional)</div></div><span class="pct nt num">Fri</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">MAY</div><div class="mid"><div class="n">Wholesale dollar</div><div class="px num">$1,580 · BNA retail $1,600</div></div><span class="pct dn num">+2.4% wk</span></div>
+  </div>
+
+  <article class="story">
+    <div class="k">Financial Times (via Infobae) · iProfesional · Bloomberg Línea · Nov 22–23</div>
+    <h3>Markets closed for the Soberanía holiday; Tuesday brings the reopening and the data likely to confirm a technical recession</h3>
+    <p>Banks, the official FX market and BYMA are closed Monday for the Día de la Soberanía Nacional holiday and reopen Tuesday. That leaves Friday's levels as the starting point after the official rate's biggest weekly rise in 19 months: wholesale up 2.4% to $1,580 (iProfesional). Over the weekend, the Financial Times (summarized by Infobae) laid out the government's financing problem. The Treasury faces about US$17 billion in payments to private bondholders, and higher rates leave a gap of about US$10 billion. Local-law dollar bond issuance has been suspended since August. Milei's approval has fallen from above 40% in January to the mid-30s. "Milei remains competitive, but for a long time the market assumed he would almost certainly be re-elected, and the polls tell us we face a much more uncertain scenario," StoneX's Ramiro Blazquez Giomi told the FT. On Tuesday INDEC publishes September's EMAE activity index. Bloomberg Economics expects a strong rebound, but one that probably won't prevent a sizable third-quarter contraction, which after Q2 would mean two quarters in a row. Economy Minister Caputo has said the roughly US$30 billion trade surplus rules out a currency crisis.</p>
+    <p><strong>Analysis:</strong> the first test after the long weekend is whether the wholesale rate holds near $1,580 as Asia's sell-off and the regional currency slide continue. The real dropped about 20% after Lula's runoff win, and Mexico's peso lost 3.5% last week (Bloomberg Línea).</p>
+    <a class="cta" href="https://www.infobae.com/economia/2026/11/22/el-financial-times-destaco-el-desafio-financiero-y-electoral-de-milei-por-la-suba-del-riesgo-pais-y-la-recesion-de-la-economia/">Infobae/FT →</a><a class="cta" href="https://www.iprofesional.com/actualidad/469760-dolar-a-cuanto-cotizara-el-martes-24-de-noviembre-tras-el-feriado">iProfesional →</a><a class="cta" href="https://www.bloomberglinea.com/economia/agenda-de-la-semana-pib-y-pce-en-eeuu-inflacion-en-brasil-y-mexico-y-actividad-en-argentina/">Bloomberg Línea →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-markets-closed-soberan-holiday" data-term="story-2026-11-23-markets-closed-soberan-holiday"></div></details>
+  </article>
+
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">4</span></div>
+
+  <article class="story">
+    <div class="k">DW · Reuters · Stars and Stripes · Kyiv Post (FT) · Nov 20–23 · follow-up</div>
+    <h3>NATO allies meet today on the Russian missiles in Poland, as Washington reportedly wants a Ukraine deal by early January</h3>
+    <p>The 32 NATO members' representatives meet in Brussels today on Friday's incident. Polish prosecutors say three Russian missiles entered Polish airspace and crashed in the southeast (Reuters), and Warsaw is asking for stronger eastern-flank air defenses (DW). Rutte, Germany's Wadephul and Zelensky, by video, also address the NATO Parliamentary Assembly in Berlin. Finland reported a suspected airspace violation by a manned Russian military helicopter near Loviisa on Saturday (DW). On diplomacy, the Financial Times reported, citing four people briefed, that the Trump administration has told Europeans and Ukrainians it wants a peace deal by early January, before Democrats take control of Congress. "The Americans are in a hurry, [Putin] is in no hurry," a European official told the FT. Ukrainian officials fear pressure to settle on Moscow's terms. The White House had not commented (Kyiv Post). On Sunday Under Secretary Elbridge Colby set out a plan for Europe to handle most conventional support for Ukraine. Rep. Don Bacon called it a "Pro-Russian vantage point."</p>
+    <a class="cta" href="https://www.dw.com/en/nato-members-to-discuss-russian-airspace-violations/live-80016415">DW →</a><a class="cta" href="https://www.kyivpost.com/post/90759">Kyiv Post/FT →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-nato-allies-meet-today" data-term="story-2026-11-23-nato-allies-meet-today"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">CNBC · Reuters · Xinhua · Fox News interview · Nov 21–23 · follow-up</div>
+    <h3>Gulf: the Houthis claim a hit on Saudi Arabia's Rabigh refinery; Trump says he is inclined to strike Iran next year without a deal</h3>
+    <p>Yemen's Houthis said Sunday they "directly" hit the Rabigh refinery on the Red Sea, about 165 km north of Jeddah. Earlier, the Saudi-led coalition said it had "intercepted and destroyed" a Houthi drone headed for the western region. The extent of any damage is unclear and Saudi authorities had not confirmed a strike. Bahrain said an Iranian attack on an industrial facility injured two people on Saturday (CNBC). In a Fox News interview on Saturday, Trump said he was inclined to order strikes on Iran next year if no agreement is reached, calling Iranian officials "professional tap dancers" who are "more aggressive now than before the election." Iran's deputy foreign minister said after meeting Qatari mediators that talks continue "to see whether another opportunity can be given to diplomacy."</p>
+    <a class="cta" href="https://www.cnbc.com/2026/11/23/trump-iran-war-hormuz-saudi-.html">CNBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-gulf-houthis-claim-hit" data-term="story-2026-11-23-gulf-houthis-claim-hit"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Reuters · WHO · Actualité.cd · Nov 22 · follow-up</div>
+    <h3>Congo Ebola: health workers trapped for more than 24 hours by fighting near an Ituri hospital, days before vaccine trials</h3>
+    <div class="meta"><span class="stat num">11,613 cases · 5,678 deaths (WHO, Nov 17)</span></div>
+    <p>WHO chief Tedros said heavy fighting near a hospital in Ituri, close to where the outbreak began, forced health workers and aid partners to shelter in a maternity ward for more than 24 hours. WHO is working on a safe exit and says attacks across eastern Congo have increased since late October, "seriously" affecting the response (Reuters). Reuters describes the outbreak as out of control six months after it was declared, with cases and deaths rising at a record pace. Phase 2 trials of two strain-specific vaccines are still scheduled to start in Bunia, Ituri's capital, on November 26–27.</p>
+    <a class="cta" href="https://www.internazionale.it/ultime-notizie-reuters/2026/11/22/who-chief-says-fighting-near-congo-ebola-outbreak-area-disrupts-response-efforts">Reuters →</a><a class="cta" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON630">WHO →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-congo-ebola-health-workers" data-term="story-2026-11-23-congo-ebola-health-workers"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">US Justice Department · AP · BBC · Al Jazeera · Nov 20–22 · not covered earlier</div>
+    <h3>Also: Mexico captures "El Chapo Isidro," a Sinaloa-linked boss on the FBI's Ten Most Wanted list, in a firefight that left 11 dead</h3>
+    <p>Mexican military special forces captured Fausto Isidro Meza Flores in Guasave, Sinaloa, on November 20. Seven suspected gunmen and four soldiers were killed in the raid. His second-in-command and the group's financial operator were also detained and flown to Mexico City (AP, Al Jazeera). The US Justice Department called it the arrest of a senior Sinaloa Cartel leader after a Homeland Security Task Force investigation. Whether and when he will be extradited has not been announced.</p>
+    <a class="cta" href="https://apnews.com/article/mexico-cartels-el-chapo-isidro-sinaloa-violence-7301b67a1b1b974bc6bd20c9d030ce07">AP →</a><a class="cta" href="https://www.justice.gov/opa/pr/senior-leader-sinaloa-cartel-and-one-fbis-ten-most-wanted-fugitives-arrested-mexico">DOJ →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-also-mexico-captures-el" data-term="story-2026-11-23-also-mexico-captures-el"></div></details>
+  </article>
+
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">ART dates</span></div>
+  <div class="tx ahead">
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">23</div></div><div class="mid"><div class="n">NATO council on Poland · flash PMIs</div><div class="s" style="white-space:normal">Brussels meeting; Fed's Williams speaks. Argentina and Japan closed for holidays.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">24</div></div><div class="mid"><div class="n">Argentina reopens · INDEC EMAE · Cyber Week starts</div><div class="s" style="white-space:normal">Korea's buyback relief begins; Dell and Xiaomi earnings.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">25</div></div><div class="mid"><div class="n">Nvidia's Treasury deadline · US GDP, PCE, Beige Book</div><div class="s" style="white-space:normal">Bessent wants answers on chips reaching China.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">26</div></div><div class="mid"><div class="n">Thanksgiving, US closed · Ebola vaccine trials · Korea rates</div><div class="s" style="white-space:normal">EU extraordinary summit begins. Black Friday Nov 27 with a 1 p.m. ET close.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">29</div></div><div class="mid"><div class="n">OPEC+ meetings on 2027 output</div><div class="s" style="white-space:normal">First producer decision since COP31's collapse.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">6</div></div><div class="mid"><div class="n">US 23/5 trading begins</div><div class="s" style="white-space:normal">Nasdaq and NYSE Arca overnight session, 9 p.m. to 4 a.m. ET.</div></div></div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-11-23"></div>
+  </section>
+
+  <footer>Prepared for Matias Ricci · Monday edition, Nov 23, 2026 · as of 07:00 ART (UTC−3)<br>COP31 from Reuters, the BBC, UN News, Anadolu, The Washington Post and CNBC. Markets from CNBC, Reuters (via Investing.com), AFP, AP, Yonhap, Seeking Alpha, FXStreet, Placera and exchange data (OKX, Kraken). Nvidia from Politico and Fox Business. AI from OpenAI via TechCrunch and India Today, The Guardian, Politico Europe, Moneycontrol and The Verge. Ops from JMIC/UKMTO via Iran International, CNBC, The Verge and the NYC Council. Tech from The Verge (citing CBS and CNN). Deals from ABB, Reuters/Business Standard, CNBC, TechNode, Tech.eu, SiliconANGLE, The Next Web and Oracle. Argentina from Infobae (FT), iProfesional and Bloomberg Línea. Global from DW, Reuters, Kyiv Post, CNBC, WHO, AP, Al Jazeera and the US Justice Department. X news summaries were used only to find stories; every item was checked against the outlets named. Reported, single-source or contested items are marked in the text. No giscus feedback had been posted, so the format is unchanged.</footer>
+</main>
+
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
