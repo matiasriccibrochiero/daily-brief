@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Tuesday · November 24, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .search{flex:1;margin:0 10px;height:36px;border-radius:18px;background:var(--s1);color:var(--t2);font-size:14px;display:flex;align-items:center;padding:0 14px;gap:8px}
+  .search svg{width:15px;height:15px;stroke:var(--t2)}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 28px;text-align:center}
+  .actions a{color:var(--tx);font-size:12px;font-weight:500;text-decoration:none}
+  .actions .ic{width:52px;height:52px;border-radius:50%;background:var(--s2);display:grid;place-items:center;margin:0 auto 8px}
+  .actions svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .scen .cap{font-size:12px;color:var(--t2);padding:10px 0 4px}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+
+  
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Tuesday · Tue 24 Nov</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Tuesday edition · The reversal</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">November 24, 2026 · Mon 07:00 → Tue 07:00 ART</div>
+    <span class="pillbtn">10 min read</span>
+  </section>
+
+  <nav class="actions">
+    <a href="#featured"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div>Featured</a>
+    <a href="#ai"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg></div>Agents</a>
+    <a href="#deals"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>Deals</a>
+    <a href="#markets"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>Markets</a>
+  </nav>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">Nvidia, Monday close</div><div class="v num">+31.5%</div><div class="s g num">$165.05 · ~$1T added (Reuters)</div></div>
+    <div class="tile"><div class="k">S&amp;P 500</div><div class="v num">7,237</div><div class="s g num">+4.73% · best day since Apr 2025</div></div>
+    <div class="tile"><div class="k">Taiex, Tuesday close</div><div class="v num">+8.99%</div><div class="s g num">40,122 · record point gain</div></div>
+    <div class="tile"><div class="k">CrowdStrike → Zscaler</div><div class="v num">$43.9B</div><div class="s">Largest cybersecurity deal on record</div></div>
+  </div>
+
+  <div class="card lead">
+    <span class="lbl">Overnight, in two lines</span>
+    <p style="margin-top:14px">Nvidia's board reinstated Jensen Huang as CEO on Monday, less than a week after saying it would not, and after President Trump said he had urged the move. Nvidia rose 31.5% and added nearly $1 trillion in market value. The Nasdaq had its best day since April 2025, and Taiwan's market posted its biggest one-day point gain on record on Tuesday. Lawmakers from both parties objected, and the company's investigations are still open.</p>
+    <p>Monday also brought two deals above $40 billion: CrowdStrike is buying Zscaler for $43.9 billion in stock, and Sanofi is buying Insmed for $41 billion in cash. Elsewhere, Ukraine says naval drones sank a Russian corvette in a Libyan port, and NATO is sending an AWACS radar plane to Poland.</p>
+  </div>
+
+  <div class="chips">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#argentina">Argentina</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 stories</span></div>
+
+  <article class="feat">
+    <span class="lbl">Chips · Governance · Markets</span>
+    <h3>Nvidia brings Jensen Huang back after Trump steps in, and the AI trade has its biggest day in years</h3>
+    <div class="by">Nvidia · Reuters · AP · CNBC · Focus Taiwan · Yonhap · Nov 23–24</div>
+    <div class="meta"><span class="stat">Board vote: unanimous</span><span class="stat num">NVDA +31.48%</span><span class="stat num">Nasdaq +6.51%</span><span class="stat">Senate hearing Dec 3</span></div>
+    <p><strong>What happened.</strong> Nvidia said on Monday that its board had voted unanimously to reinstate Huang as president, CEO and director, effective immediately. The board said it was "satisfied with respect to Mr. Huang's candor and ability to lead," and that it had received input from "senior levels of the United States government" and was confident his return "poses no national security risk." Huang resigned on November 12 after reports of extramarital affairs, including one with a woman reported to be a Chinese intelligence asset. China denies the espionage allegations. Less than a week ago, board chair Harvey Jones said Nvidia would not rehire him because his conduct was inconsistent with the company's code of conduct (Reuters). CFO Colette Kress, the interim CEO, keeps her CFO role.</p>
+    <p><strong>The Trump factor.</strong> "I believe my intervention was very important to get Jensen Huang back," Trump told CNBC. He said Huang "did nothing wrong" and that he had spoken to the board. Reuters, reviewing his disclosures, says Trump owns between $11 million and $55 million of Nvidia stock. The White House says the portfolio is managed independently. CNBC's analysis reads the episode as Treasury Secretary Scott Bessent, who on November 15 said the board should "go outside the company," losing an internal argument to Commerce Secretary Howard Lutnick.</p>
+    <div class="scen">
+      <div class="cap">Who said what (as reported)</div>
+      <div class="r"><div><div class="n">For the return</div><div class="d">Trump, Elon Musk, many investors; a petition drew 180,000+ signatures (Reuters)</div></div><div class="a">Back</div></div>
+      <div class="r"><div><div class="n">Against, both parties</div><div class="d">Schumer: Trump put "his own financial interests" first. Sen. Ricketts (R): return "doesn't absolve Nvidia"</div></div><div class="a">Probe</div></div>
+      <div class="r"><div><div class="n">Governance critics</div><div class="d">Ocean Park's James St. Aubin: a "troubling message" about corporate governance</div></div><div class="a">Board</div></div>
+      <div class="r"><div><div class="n">Still open</div><div class="d">Independent-director probe into a foreign intelligence effort; government inquiries; shareholder suit</div></div><div class="a">Open</div></div>
+    </div>
+    <p><strong>Same-day crackdown.</strong> On Monday the Commerce Department added seven entities to its Entity List. They include Megaspeed, the Singapore company formerly run by the woman linked to Huang, and Alibaba's Singapore subsidiary Apex Enterprise Solutions, with license applications presumed to be denied (Federal Register, CNA). Alibaba called the allegation that its subsidiary diverted chips "erroneous" and says it will seek legal remedies. Singapore's prime minister, Lawrence Wong, said his country's own Megaspeed investigation continues. Nvidia says it is creating a Chief Compliance Officer post and a national-security committee of the board. Huang has agreed to testify publicly before the Senate Banking Committee on December 3.</p>
+    <p><strong>The market reaction.</strong> The S&amp;P 500 rose 4.73% to 7,237.17 and the Nasdaq Composite 6.51% to 24,089.56, both their best days since April 2025, after all three major indexes had ended Friday in correction. Micron rose 19%, CoreWeave 22% and Dell 20% (CNBC, Reuters). In Asia on Tuesday, Taiwan's Taiex closed up 8.99% at 40,122.35, its biggest point gain ever, with 335 main-board stocks at the 10% daily limit, TSMC among them (Focus Taiwan). Seoul's Kospi rose 6.32% back above 5,000, triggering a buy-side trading pause (Yonhap). By early Tuesday the rally had cooled: Nasdaq-100 futures were down 0.3% and Nvidia about 3% lower premarket (Yahoo Finance).</p>
+    <div class="take"><b>Why it matters (analysis)</b>One CEO decision moved global markets by trillions of dollars, which shows how much of the AI trade rests on one company and one founder. What it did not change: the board's investigation, congressional scrutiny of chip diversion to China, and the macro worries behind last week's slide. Rate futures still price a 96% chance of a Fed hike in December (CME via Reuters). Governance experts quoted by Reuters say the reversal raises questions about board independence. Supporters say it simply restores the leader investors trust. Both readings will be tested at the December 3 hearing.</div>
+    <a class="cta" href="https://www.reuters.com/3fec1b0a85a0/technology/nvidia-reinstates-jensen-huang-ceo-2026-11-23/">Reuters →</a><a class="cta" href="https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director">Nvidia →</a><a class="cta" href="https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-trump-bessent-china.html">CNBC analysis →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-nvidia-brings-jensen-huang" data-term="story-2026-11-24-nvidia-brings-jensen-huang"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">Cybersecurity · M&amp;A</span>
+    <h3>CrowdStrike agrees to buy Zscaler for $43.9 billion in stock, the largest cybersecurity deal on record</h3>
+    <div class="by">CrowdStrike/Zscaler · Reuters · CNBC · Nov 23</div>
+    <div class="meta"><span class="stat num">1.135 CRWD per ZS share</span><span class="stat num">~34% premium</span><span class="stat num">&gt;$10B combined ARR</span><span class="stat">Close: 2H 2027</span></div>
+    <p><strong>The deal.</strong> Zscaler shareholders will receive 1.135 CrowdStrike shares per share, valuing Zscaler at about $43.9 billion. Reuters calculates a premium of about 34% to Zscaler's last close and calls it the biggest cybersecurity acquisition on record. CrowdStrike holders will own about 84% of the combined company. George Kurtz will lead it, and Zscaler founder Jay Chaudhry will run the Zscaler business and join CrowdStrike's board. Zscaler owes a $1.4 billion breakup fee if it walks away under certain conditions, such as accepting a rival offer. Both companies reported quarters that beat estimates alongside the announcement: CrowdStrike's revenue rose 28% to $1.58 billion and Zscaler's 20% to $949.3 million (Reuters).</p>
+    <p><strong>The logic, in the companies' words.</strong> CrowdStrike secures devices, workloads and identities, while Zscaler secures the connections between users, apps and, increasingly, AI agents. The companies say the deal adds more than $185 billion to CrowdStrike's addressable market, opens cross-selling to about 8,000 Zscaler customers that don't use CrowdStrike, and should produce about $1 billion in annual revenue synergies within 30 months. "Today, safety is required to let AI in," Kurtz said.</p>
+    <p><strong>How investors took it.</strong> CrowdStrike fell 8.9% to $208.97 on a day the Nasdaq jumped 6.5%. Zscaler rose more than 13% but traded well below the deal's implied $260.41 a share, a gap Reuters links to possible antitrust scrutiny. "It would be premature to assume that regulators will necessarily try to block it," said IG's Axel Rudolph. Analysts at Jefferies and JPMorgan kept positive views while flagging dilution and margin risk (Investing.com, Yahoo Finance).</p>
+    <div class="take"><b>Why it matters (analysis)</b>Customers have been cutting the number of security vendors they use, and this deal combines two of the largest platforms. Together with Sanofi–Insmed ($41B) and TPG–Corpay's $6B take-private of BILL, it shows big deals still getting signed during last week's market slide. The open questions are regulatory review, which is expected to run into the second half of 2027, and whether CrowdStrike shareholders accept the dilution.</div>
+    <a class="cta" href="https://www.crowdstrike.com/en-us/press-releases/crowdstrike-to-acquire-zscaler-bringing-network-security-and-zero-trust-to-the-falcon-platform/">Release →</a><a class="cta" href="https://www.investing.com/news/stock-market-news/crowdstrike-bets-on-network-security-with-439-billion-zscaler-deal-5044856">Reuters →</a><a class="cta" href="https://www.cnbc.com/2026/11/23/crowdstrike-zscaler-deal-ceo-george-kurtz.html">CNBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-crowdstrike-agrees-buy-zscaler" data-term="story-2026-11-24-crowdstrike-agrees-buy-zscaler"></div></details>
+  </article>
+
+  <!-- AI -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">Anthropic (research) · Nov 23 · company study</div>
+    <h3>Anthropic interviews 58 enterprise customers: AI value mostly comes from more output, and hiring, not layoffs, is where jobs shift</h3>
+    <div class="meta"><span class="stat num">66 interviews</span><span class="stat num">58 companies</span><span class="stat">Few AI-driven layoffs</span></div>
+    <p>In "Working with AI," Anthropic economists Nathan Wilmers, Maxim Massenkoff and Peter McCrory report on 66 interviews with 58 of the company's enterprise customers. Most interviewees said AI adds value by increasing output rather than cutting costs. Coding agents are increasingly bringing software capabilities to nontechnical staff. The authors saw "very few examples of domestic layoffs" driven by AI automation. Most companies, however, reported hiring less because of AI, and many said they had cut contractors, especially offshore ones. The authors flag this as a possible "early warning" for international business-services jobs. The highest-value uses involved reorganization, such as broader roles and moving staff to the "bottleneck" tasks models can't do. Purely top-down rollouts tended to trigger resistance and fears of surveillance.</p>
+    <p><strong>Why it matters:</strong> this is a rare look at what changes inside firms rather than in benchmark scores. Keep the source in mind: the companies are Anthropic customers, it was a qualitative interview study, and Anthropic sells the product being studied.</p>
+    <a class="cta" href="https://www.anthropic.com/research/working-with-ai">Anthropic →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-anthropic-interviews-58-enterprise" data-term="story-2026-11-24-anthropic-interviews-58-enterprise"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Anthropic · OpenAI &amp; Cisco · Nov 23 · product launches</div>
+    <h3>Agents move further into software operations: Claude can now approve pull requests, and OpenAI and Cisco release a live-patching "shield" runtime</h3>
+    <p>Anthropic launched Claude Ship in beta for Team and Enterprise customers on GitHub. It combines Code Review, which is already generally available, with two new agents. PR Steward fixes failing CI checks, merge conflicts and review comments, but is designed not to approve or merge. Claude Approvals can approve routine changes on its own if a policy file in the repository allows it. Anthropic recommends starting in observe-only mode. It says that on its own Claude Code team, merged PRs more than doubled from June to September while the share reverted fell by more than 40%. Separately, OpenAI and Cisco open-sourced Shirudo, an eBPF-based runtime that lets operators deploy signed, temporary "shields" that block a vulnerable code path on a running Linux system while patches roll out. In a controlled test, a Codex-generated shield blocked a Java exploit attempt against a live Elasticsearch service without a restart.</p>
+    <p><strong>Why it matters:</strong> both launches put agents in steps that used to be human checkpoints, merge approval and production security. Both companies keep a human gate in the design: policy files, observe-only modes and operator approval. How teams set those gates will decide how much of the claimed speed is real.</p>
+    <a class="cta" href="https://claude.com/resources/articles/introducing-claude-ship">Claude Ship →</a><a class="cta" href="https://openai.com/index/introducing-shirudo/">Shirudo →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-agents-move-further-software" data-term="story-2026-11-24-agents-move-further-software"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Google DeepMind · Nov 23 · research claim</div>
+    <h3>DeepMind uses teams of Gemini 4 agents, checked in Lean, to cut the cost of key quantum algorithms by 11.8x</h3>
+    <p>DeepMind says teams of Gemini 4 agents improved well-known quantum algorithms used to simulate problems in fusion energy, chemistry and enzymes. Because circuits this large can't be run on today's hardware or simulated classically, each result was proved mathematically with the Lean theorem prover. The team reports cutting a combined qubit-and-operations cost metric by 11.8 times and reducing required memory from 5,650 to 4,338 error-corrected qubits. The Lean library, problem specifications and verified solutions are being open-sourced.</p>
+    <p><strong>Why it matters:</strong> it follows last week's AI-assisted Riemann-hypothesis claim, which mathematicians are still reviewing. Pairing AI agents with formal proof checkers is becoming a standard way to make AI research results checkable, and this one comes with code others can verify.</p>
+    <a class="cta" href="https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/">DeepMind →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-deepmind-uses-teams-gemini" data-term="story-2026-11-24-deepmind-uses-teams-gemini"></div></details>
+  </article>
+
+  <!-- OPS -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">2</span></div>
+
+  <article class="story">
+    <div class="k">CNBC · IRNA via CNBC · WSJ via Iran International · Maersk via VESYL · Nov 23–24 · claims unverified</div>
+    <h3>Hormuz: Iran says three more tankers hit mines, and the US reportedly suspects Iran of cyberattacks on up to 50 ships</h3>
+    <div class="meta"><span class="stat num">Brent $88.97</span><span class="stat">Lowest close since Aug 31</span><span class="stat num">Maersk Hormuz surcharge $1,000/box</span></div>
+    <p>Iran's Revolutionary Guards said three "offending" tankers suffered "a severe explosion and fire after hitting naval mines" in the Strait of Hormuz on Monday, despite US air cover and escort (IRNA, via CNBC). The claim has not been independently confirmed. The Wall Street Journal reported that US officials are investigating Iran as the main suspect in cyberattacks on as many as 50 ships carrying oil, LPG, chemicals and other hazardous cargo. Some ships also received bomb threats. Russia is being looked at as another possible culprit, and responsibility has not been established. Iran and Russia did not respond to CNBC. Also on Monday, Treasury sanctioned more than two dozen Iranian exchange houses, front companies and people. Operationally, Maersk has paused some Gulf bookings and charges emergency rates of $1,800 per 20-foot and $3,000 per 40-foot container, plus $1,000 per container for Hormuz transits (VESYL). Even so, oil fell. Brent was at $88.97 early Tuesday after its lowest close since August 31, as Libyan and Russian supply recovered and Deutsche Bank estimated an October oversupply of 1.7 million barrels a day (CNBC).</p>
+    <p><strong>Why it matters:</strong> cheaper crude hasn't made Gulf shipping cheaper or more predictable. ANZ's Daniel Hynes describes the market as moving "from acute scarcity towards persistent vulnerability." If the cyber angle is confirmed, the risk would extend to ships and ports far from the Gulf.</p>
+    <a class="cta" href="https://www.cnbc.com/2026/11/24/iran-trump-hormuz-crude-.html">CNBC →</a><a class="cta" href="https://www.iranintl.com/en/202611243672">Iran Intl/WSJ →</a><a class="cta" href="https://www.cnbc.com/2026/11/24/oil-wti-brent-hormuz-supply.html">Oil →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-hormuz-iran-says-three" data-term="story-2026-11-24-hormuz-iran-says-three"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Reuters (via CNA) · AFP via Al Jazeera · The Daily Star · Nov 23</div>
+    <h3>Bangladesh garment wage talks fail as workers reject an offer of over 14,500 taka; about 500 factories have shut</h3>
+    <div class="meta"><span class="stat num">Current min. 12,500 taka</span><span class="stat num">Ask: 30,000–32,000</span><span class="stat num">$428M lost, Nov 1–18</span></div>
+    <p>At Monday's wage-board meeting, factory owners offered a monthly minimum that the board's chairman said was above 14,500 taka (about $116), and worker representatives rejected it. "The offer … falls far short," said workers' representative Babul Akhter (AFP). Workers want 30,000–32,000 taka, up from 12,500 set in 2023. Industry leaders told Reuters anything above about 15% would be unsustainable given rising costs and weak demand. Unrest since October has closed about 500 of the country's more than 4,000 garment factories (Al Jazeera), and dozens more stayed shut in Ashulia and Gazipur on Monday. The exporters' association says 317 factories lost about $428 million in output between November 1 and 18, and buyers moved about $254 million of orders elsewhere. The ACT group, whose members include H&amp;M, Inditex, Primark and PVH, has backed a "meaningful" increase and says members will reflect wage rises in the prices they pay suppliers.</p>
+    <p><strong>Why it matters:</strong> Bangladesh is the world's second-largest garment exporter, and clothing is about 80% of its export earnings. Disruption during holiday replenishment shows up in brands' lead times, and the eventual settlement will reset sourcing costs for 2027.</p>
+    <a class="cta" href="https://www.channelnewsasia.com/business/bangladesh-garment-makers-eye-15-wage-hike-far-short-workers-demand-6574591">Reuters/CNA →</a><a class="cta" href="https://www.aljazeera.com/news/2026/11/23/protesting-bangladesh-garment-workers-reject-pay-offer">Al Jazeera →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-bangladesh-garment-wage-talks" data-term="story-2026-11-24-bangladesh-garment-wage-talks"></div></details>
+  </article>
+
+  <!-- STARTUPS -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">2</span></div>
+
+  <article class="story">
+    <div class="k">TechCrunch · Nov 23</div>
+    <h3>Sierra raises $1.75 billion at a $30 billion valuation, double its price from six months ago</h3>
+    <p>Sierra, the customer-service AI agent company co-founded by former Salesforce co-CEO Bret Taylor, raised a $1.75 billion Series F led by Greenoaks and Lightspeed, with Benchmark, Sequoia, GV and Tiger Global participating. Its previous round, less than six months ago, valued it at $15 billion. Sierra says it serves almost half of the Fortune 50, with clients including BNY, HSBC, Wells Fargo and JPMorganChase. Last month it said outcome-based pricing helped double its run-rate revenue to $400 million in five months. The money is going to product and to enterprise sales hiring. TechCrunch lists peers at high valuations too: ElevenLabs at $22 billion, Wonderful at $5 billion, Decagon at $4.5 billion and Parloa at $3 billion.</p>
+    <p><strong>Why it matters:</strong> customer service is one of the few enterprise uses with measurable results per conversation, and investors are paying for that. The round closed while public AI stocks were swinging sharply, a sign that late-stage private money is still committing.</p>
+    <a class="cta" href="https://techcrunch.com/2026/11/23/sierra-doubles-valuation-to-30b-within-six-months-as-demand-for-ai-in-cx-takes-off/">TechCrunch →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-sierra-raises-1-75" data-term="story-2026-11-24-sierra-raises-1-75"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">CNBC · Nov 23 · lawsuits filed, allegations unproven</div>
+    <h3>Virginia and Oregon become the first US states to sue SpaceX over Grok-generated sexual deepfakes</h3>
+    <p>Oregon Attorney General Dan Rayfield and Virginia Attorney General Jay Jones filed separate state-court complaints. They allege that SpaceX, which now owns xAI and X, failed to stop users from making and sharing non-consensual explicit deepfakes, including alleged AI-generated child sexual abuse material, and falsely marketed Grok and X as generally safe, in violation of state consumer-protection laws. They seek injunctions, civil penalties and disgorgement, and Virginia also seeks restitution. SpaceX said that when users try to break its safeguards it actions accounts and notifies law enforcement, and that such people "should be prosecuted to the fullest extent of the law." In other cases the company has argued that Section 230 shields it and that Grok is "a neutral tool, subject to user control."</p>
+    <p><strong>Why it matters:</strong> state attorneys general recently got about $17 billion out of Meta over youth harms. If this approach to generative image tools works, it would set a template that other states can copy.</p>
+    <a class="cta" href="https://www.cnbc.com/2026/11/23/oregon-virginia-spacex-grok-deepfake-lawsuits.html">CNBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-virginia-oregon-become-first" data-term="story-2026-11-24-virginia-oregon-become-first"></div></details>
+  </article>
+
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">Nov 20–24</span></div>
+  <div class="tx">
+    <div class="day">Announced</div>
+    <a class="row" href="https://www.crowdstrike.com/en-us/press-releases/crowdstrike-to-acquire-zscaler-bringing-network-security-and-zero-trust-to-the-falcon-platform/"><div class="av" style="background:#8c1a3a">C</div><div class="mid"><div class="n">CrowdStrike → Zscaler</div><div class="s">All-stock · 1.135x · close 2H 2027</div></div><div class="amt"><div class="a num">$43.9B</div><div class="s">Nov 23</div></div></a>
+    <a class="row" href="https://www.sanofi.com/en/media-room/press-releases/2026/2026-11-24-06-30-00-3409002"><div class="av" style="background:#4a1a6b">S</div><div class="mid"><div class="n">Sanofi → Insmed</div><div class="s">$175/sh cash · respiratory drugs · 1H 2027</div></div><div class="amt"><div class="a num">$41B</div><div class="s">Nov 24</div></div></a>
+    <a class="row" href="https://www.fintechfutures.com/m-a/bill-agrees-to-6bn-acquisition-by-tpg-and-corpay"><div class="av" style="background:#1a4f8c">B</div><div class="mid"><div class="n">TPG + Corpay → BILL</div><div class="s">$63.25/sh take-private · Corpay $1.1B for ~1/3</div></div><div class="amt"><div class="a num">$6B</div><div class="s">Nov 23</div></div></a>
+    <a class="row" href="https://www.texaspacific.com/investors/news-events/press-releases/detail/191/texas-pacific-land-to-acquire-eaglerock-in-all-stock"><div class="av" style="background:#6b4a1a">T</div><div class="mid"><div class="n">Texas Pacific Land → EagleRock</div><div class="s">All-stock · Permian land and water</div></div><div class="amt"><div class="a num">~$3.0B</div><div class="s">Nov 23</div></div></a>
+    <div class="day">Raised</div>
+    <a class="row" href="https://techcrunch.com/2026/11/23/sierra-doubles-valuation-to-30b-within-six-months-as-demand-for-ai-in-cx-takes-off/"><div class="av" style="background:#1d6b5a">S</div><div class="mid"><div class="n">Sierra</div><div class="s">AI customer-service agents · $30B val. · Greenoaks, Lightspeed</div></div><div class="amt"><div class="a num">$1.75B</div><div class="s">Series F</div></div></a>
+    <a class="row" href="https://tech.eu/2026/11/24/playbook-raises-eur8m-to-help-pharma-companies-keep-ai-agents-compliant/"><div class="av" style="background:#3a5a1a">P</div><div class="mid"><div class="n">Playbook</div><div class="s">SOPs as data for pharma AI agents, Munich · Heal Capital</div></div><div class="amt"><div class="a num">€8M</div><div class="s">Round</div></div></a>
+    <div class="day">Closed</div>
+    <a class="row" href="https://newsroom.fedex.com/consortium-of-advent-fedex-a-r-and-ppf-completes-acquisition-of-inpost"><div class="av" style="background:#8c3a1a">I</div><div class="mid"><div class="n">Advent, FedEx, A&amp;R, PPF → InPost</div><div class="s">70,000+ lockers · FedEx 37% · delisted</div></div><div class="amt"><div class="a num">Closed</div><div class="s">Nov 20</div></div></a>
+    <a class="row" href="https://ir.iqvia.com/press-releases/press-release-details/2026/IQVIA-Announces-Acquisition-of-Quotient-Sciences/default.aspx"><div class="av" style="background:#1a5a6b">I</div><div class="mid"><div class="n">IQVIA → Quotient Sciences</div><div class="s">From Permira · price undisclosed; ~$1.1B (Bloomberg)</div></div><div class="amt"><div class="a num">~$1.1B</div><div class="s">Reported</div></div></a>
+  </div>
+  <div class="card" style="font-size:14px;color:#c9c9d0"><strong>Read-through.</strong> More than $90 billion of announced M&amp;A in about 24 hours, and the two biggest deals use opposite currencies. CrowdStrike pays in its own stock, and fell 8.9% on the news. Sanofi pays cash, funded by debt and cash on hand, and rose 5.6% in Europe on Tuesday (Reuters). Sanofi's offer is 46% above Insmed's price before Bloomberg first reported the talks. The BILL deal is an example of a common structure in fintech: a private-equity buyer, a strategic partner with a minority stake, and an option to buy the rest in 2030.</div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Tue pre-open</span></div>
+
+  <div class="tx stk">
+    <div class="day">US, Monday close (CNBC, Reuters)</div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">SPX</div><div class="mid"><div class="n">S&amp;P 500</div><div class="px num">7,237.17 · ended 7-day losing streak</div></div><span class="pct up num">+4.73%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">IXIC</div><div class="mid"><div class="n">Nasdaq Composite</div><div class="px num">24,089.56 · Dow 49,595.31 (+3.01%)</div></div><span class="pct up num">+6.51%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">NVDA</div><div class="mid"><div class="n">Nvidia</div><div class="px num">$165.05 · ~3% lower premarket Tue</div></div><span class="pct up num">+31.48%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">CRWD</div><div class="mid"><div class="n">CrowdStrike</div><div class="px num">$208.97 · Zscaler +13% intraday</div></div><span class="pct dn num">−8.92%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">ES</div><div class="mid"><div class="n">S&amp;P 500 futures, Tue</div><div class="px num">~4 a.m. ET · Nasdaq-100 fut. −0.3%, Dow +0.1%</div></div><span class="pct nt num">Flat</span></div>
+    <div class="day">Asia &amp; Europe, Tuesday</div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">TWSE</div><div class="mid"><div class="n">Taiwan Taiex</div><div class="px num">40,122.35 · TSMC +10% limit-up</div></div><span class="pct up num">+8.99%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">KOSPI</div><div class="mid"><div class="n">Kospi</div><div class="px num">5,006.03 · buy-side sidecar triggered</div></div><span class="pct up num">+6.32%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">N225</div><div class="mid"><div class="n">Nikkei 225</div><div class="px num">58,644.63 · biggest gain since Jul 31</div></div><span class="pct up num">+3.91%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">HSI</div><div class="mid"><div class="n">Hang Seng</div><div class="px num">22,219.65 (RTHK)</div></div><span class="pct dn num">−0.73%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">SXXP</div><div class="mid"><div class="n">Stoxx 600</div><div class="px num">635.92 at 09:20 GMT · Sanofi +5.6%</div></div><span class="pct dn num">−0.16%</span></div>
+    <div class="day">Rates, commodities, crypto</div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">FED</div><div class="mid"><div class="n">December hike odds</div><div class="px num">25 bp 96% · 50 bp 4% (CME via Reuters)</div></div><span class="pct nt num">96%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">BRENT</div><div class="mid"><div class="n">Brent crude</div><div class="px num">$88.97 · WTI $79.94 · 3-month lows</div></div><span class="pct dn num">−0.45%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">XAU</div><div class="mid"><div class="n">Gold</div><div class="px num">$3,611.99 at 08:27 GMT · silver $42.04</div></div><span class="pct dn num">−0.5%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:12px">BTC</div><div class="mid"><div class="n">Bitcoin</div><div class="px num">~$60,000 · ether ~$1,690 (ET, Exa)</div></div><span class="pct nt num">~$60K</span></div>
+  </div>
+  <div class="card" style="font-size:14px;color:#c9c9d0"><strong>Today and the short week.</strong> Today brings Conference Board consumer confidence (92.1 expected) and earnings from Dell, HP, Best Buy, Workday, Autodesk, Analog Devices and Dollar Tree. Dell rose 20% on Monday ahead of its report. October PCE inflation comes Wednesday, the last major inflation reading before the Fed's December meeting. New York Fed President John Williams said Monday that persistently high inflation still points toward tighter policy (Reuters). US markets are closed Thursday and close early Friday. Analysis: Monday's rally was concentrated in AI hardware, and Europe's tech index gave back 0.87% on Tuesday morning. "We're in the late innings of this whole AI-led bull market," said Morningstar Wealth's Mike Coop.</div>
+
+  <!-- ARGENTINA -->
+  <div class="sec" id="argentina"><h2>Argentina</h2><span class="ct">Reopens today</span></div>
+
+  <div class="tx stk">
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">EMBI</div><div class="mid"><div class="n">Country risk</div><div class="px num">1,035 bp · from 1,070 Fri, one-year high</div></div><span class="pct up num">−35 bp</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">ADR</div><div class="mid"><div class="n">ADRs in New York, Mon</div><div class="px num">Globant +9.2% · Galicia +5.5% · MELI +5.4%</div></div><span class="pct up num">Up</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">BLUE</div><div class="mid"><div class="n">Dólar blue · BNA</div><div class="px num">$1,665 · BNA retail $1,595 (Fri)</div></div><span class="pct nt num">Fri</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">MEP</div><div class="mid"><div class="n">MEP · CCL</div><div class="px num">MEP $1,682.79 · CCL $1,790.39 (Fri)</div></div><span class="pct nt num">Fri</span></div>
+  </div>
+
+  <article class="story">
+    <div class="k">MDZ (EFE) · Infobae · Perfil · Nov 24</div>
+    <h3>Markets reopen after the holiday with a Wall Street tailwind, and INDEC's activity data may confirm a technical recession</h3>
+    <p>Local markets were closed Monday for the Soberanía holiday, but Argentine assets in New York rose with the global rebound. Dollar bonds gained about 1.5% on average, and country risk fell 35 points to 1,035 after touching about 1,015 intraday. Friday's 1,070 had been the highest in a year (MDZ, citing EFE). Globant led the ADRs with a 9.2% gain, and Tenaris was the only decliner. FX trading resumes today from Friday's levels. Today INDEC publishes September's EMAE activity index. Private estimates cited by Perfil see a small monthly rebound but a third-quarter contraction of 1.2% to 2.6% from the second quarter. After the second quarter's 0.6% decline, that would meet the usual definition of a technical recession (Infobae, Perfil).</p>
+    <p><strong>Analysis:</strong> Monday's bounce came from abroad. Investors are still focused on how the government will cover 2027 debt payments and rebuild reserves (MDZ). Today's first test is whether the wholesale peso holds once local trading meets the EMAE print.</p>
+    <a class="cta" href="https://www.mdzol.com/economia/2026/11/24/asi-abre-el-dolar-tras-el-mejor-clima-en-wall-street-de-la-mano-del-regreso-del-ceo-de-nvidia-1997436.html">MDZ →</a><a class="cta" href="https://www.infobae.com/economia/2026/11/24/hoy-se-conoce-un-dato-clave-sobre-el-rumbo-de-la-economia-la-actividad-entro-en-recesion-tecnica/">Infobae →</a><a class="cta" href="https://www.perfil.com/economia/el-indec-revelara-el-emae-de-septiembre-que-podria-confirmar-una-recesion-tecnica-en-argentina-a40-abbPA7j1Pt8e">Perfil →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-markets-reopen-holiday-wall" data-term="story-2026-11-24-markets-reopen-holiday-wall"></div></details>
+  </article>
+
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">4</span></div>
+
+  <article class="story">
+    <div class="k">The Guardian · Reuters · BBC · AP · CNBC · Nov 22–23</div>
+    <h3>Ukraine says seven naval drones sank the Russian corvette Merkury in Libya's Benghazi port, 2,400 km from the front</h3>
+    <p>Ukraine's SBU security service said seven domestically made naval drones, launched from a mothership, struck the Merkury at its berth in Benghazi on Sunday. Satellite images show the corvette capsized and largely submerged (The Independent, Reuters). Zelensky said the Russian cargo ship MV Angara, which he said carried weapons, was also hit. The Merkury, one of Russia's newest warships and one Putin publicly praised, had stopped to refuel under an agreement with Khalifa Haftar's eastern Libyan authorities (The Guardian, ISW). Libya's UN-recognised government in Tripoli rejected "any foreign military operations" on its territory, and the UN mission called for an independent investigation. The Kremlin has accused Kyiv of "terrorist activity" in the Baltic after a separate drone strike on a Russian cargo ship on Saturday (Reuters). Russia had made no immediate comment on the Libya strike.</p>
+    <p><strong>Why it matters:</strong> the war at sea now reaches the Mediterranean and the Baltic, pulling in third countries such as Libya. RUSI's Jalel Harchaoui called the strikes "exceptionally brazen and provocative" and said the question now is how Russia, and the Haftar family, respond.</p>
+    <a class="cta" href="https://www.theguardian.com/world/2026/nov/23/ukraine-naval-drones-strike-russian-warship-libya">Guardian →</a><a class="cta" href="https://www.cnbc.com/2026/11/23/ukraine-russia-warship-libya.html">CNBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ukraine-says-seven-naval" data-term="story-2026-11-24-ukraine-says-seven-naval"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Reuters · UPI · PAP · Euronews · Nov 23 · follow-up</div>
+    <h3>NATO sends an AWACS radar plane to Poland after the Kh-101 missile incursion, while the US and EU split over how to sequence Ukraine talks</h3>
+    <p>After Monday's North Atlantic Council meeting, NATO's top commander, Gen. Alexus Grynkewich, authorized forward deployment of an AWACS early-warning aircraft to Poland and is "examining the deployment of additional assets" (NATO via Reuters, UPI). Polish prosecutors say three Russian Kh-101 cruise missiles came down in the southeast on Friday, causing no recorded injuries. Poland did not invoke Article 4. On diplomacy, US envoy Jared Kushner wrote that Ukraine's security guarantees "cannot be finalised in isolation from post-war European security architecture." The European Commission replied that such talks can happen only "once there is a ceasefire," with NATO and EU states fully involved (Euronews). NATO's Mark Rutte said the alliance cannot be "forced to roll back NATO to the 1997 borders." The New York Times reported that a Russian paper in Abu Dhabi demanded exactly that.</p>
+    <p><strong>Why it matters:</strong> the alliance's immediate response to missiles landing on its territory is surveillance, not escalation. The transatlantic split is over sequencing: Washington wants a single package, and Europe wants a ceasefire first.</p>
+    <a class="cta" href="https://www.upi.com/Top_News/World-News/2026/11/24/belgium-NATO-warning-aircraft-Poland/4441795509101/">UPI →</a><a class="cta" href="https://www.euronews.com/2026/11/23/von-der-leyen-and-kushner-clash-over-peace-talks-sequence">Euronews →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-nato-sends-awacs-radar" data-term="story-2026-11-24-nato-sends-awacs-radar"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">NDR/WDR/Süddeutsche Zeitung via Reuters · Nov 23 · reported, unconfirmed</div>
+    <h3>German media report NATO intelligence believes Russia plans to launch a nuclear-armed satellite this year</h3>
+    <p>According to broadcasters NDR and WDR and the newspaper Süddeutsche Zeitung, Western intelligence services, including Germany's BND, have shared information that a satellite called Sputnik-S, assembled several years ago and kept in the Moscow region, is due to be launched with a nuclear weapon on board this year (Reuters summary). The report has not been confirmed by NATO or any government, and Russia had not commented in the coverage reviewed.</p>
+    <p><strong>Why it matters:</strong> if accurate, it would violate the 1967 Outer Space Treaty and threaten satellite networks used by militaries and civilians alike. Treat it as a single-chain media report until officials comment.</p>
+    <a class="cta" href="https://www.devdiscourse.com/article/international/4010829-reuters-world-news-summary">Reuters summary →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-german-media-report-nato" data-term="story-2026-11-24-german-media-report-nato"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Reuters · UN News · AP · Nov 23</div>
+    <h3>Also: Indonesia factory fire kills 24 with about 30 missing; Congo's Ebola count passes 11,700 as fighting hampers the response</h3>
+    <div class="meta"><span class="stat num">11,762 cases · 5,775 deaths (as of Nov 20)</span></div>
+    <p>Indonesian authorities confirmed 24 deaths in a weekend fire at the PT Fonusa Agung Mulia confectionery factory in Cikande, Banten province, about an hour from Jakarta. Rescuers are searching for about 30 people still missing, and the cause is under investigation (Reuters). In eastern Congo, UN News reports 11,762 confirmed Bundibugyo-strain Ebola cases and 5,775 deaths across eight provinces as of November 20. WHO chief Tedros has pleaded for peace after fighting near an Ituri hospital trapped health workers. Phase 2 vaccine trials are still scheduled to begin in Bunia on November 26–27.</p>
+    <a class="cta" href="https://news.un.org/en/story/2026/11/1168858">UN News →</a><a class="cta" href="https://www.devdiscourse.com/article/international/4010829-reuters-world-news-summary">Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-also-indonesia-factory-fire" data-term="story-2026-11-24-also-indonesia-factory-fire"></div></details>
+  </article>
+
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">ART dates</span></div>
+  <div class="tx ahead">
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">24</div></div><div class="mid"><div class="n">Argentina reopens · INDEC EMAE · US confidence</div><div class="s" style="white-space:normal">Dell, HP, Best Buy, Workday and Autodesk report.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">25</div></div><div class="mid"><div class="n">US October PCE inflation</div><div class="s" style="white-space:normal">Last major inflation print before the Fed's December meeting.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">26</div></div><div class="mid"><div class="n">Thanksgiving, US closed · Ebola vaccine trials</div><div class="s" style="white-space:normal">Trials in Bunia Nov 26–27. Black Friday Nov 27, 1 p.m. ET close.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">29</div></div><div class="mid"><div class="n">OPEC+ meetings on 2027 output</div><div class="s" style="white-space:normal">With Brent at three-month lows and surplus estimates rising.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">3</div></div><div class="mid"><div class="n">Huang testifies to Senate Banking</div><div class="s" style="white-space:normal">Public hearing on Nvidia, chip diversion and export controls.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">6</div></div><div class="mid"><div class="n">US 23/5 trading begins</div><div class="s" style="white-space:normal">Nasdaq and NYSE Arca overnight session, 9 p.m. to 4 a.m. ET.</div></div></div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-11-24"></div>
+  </section>
+
+  <footer>Prepared for Matias Ricci · Tuesday edition, Nov 24, 2026 · as of 07:00 ART (UTC−3)<br>Nvidia from the company, Reuters, AP, CNBC, the Federal Register, CNA and The Straits Times. Markets from CNBC, Reuters (via Investing.com and BusinessLine), AP, Yahoo Finance, Yonhap, Focus Taiwan, Nikkei Indexes, RTHK, The Economic Times and Exa market data. CrowdStrike–Zscaler from the companies, Reuters and CNBC. AI from Anthropic, OpenAI and Google DeepMind. Ops from CNBC, IRNA (via CNBC), the WSJ (via Iran International), VESYL, Reuters (via CNA), AFP (via Al Jazeera) and The Daily Star. Tech from TechCrunch and CNBC. Deals from CrowdStrike, Sanofi, Reuters, FinTech Futures, Texas Pacific Land, Tech.eu, FedEx and IQVIA/Bloomberg Law. Argentina from MDZ (EFE), Infobae and Perfil. Global from The Guardian, Reuters, BBC, AP, CNBC, UPI, PAP, Euronews and UN News. X news summaries were used only to find stories; every item was checked against the outlets named. Reported, single-source or contested items are marked in the text. No giscus feedback had been posted, so the format is unchanged.</footer>
+</main>
+
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
