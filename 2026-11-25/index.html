@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Wednesday · November 25, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .search{flex:1;margin:0 10px;height:36px;border-radius:18px;background:var(--s1);color:var(--t2);font-size:14px;display:flex;align-items:center;padding:0 14px;gap:8px}
+  .search svg{width:15px;height:15px;stroke:var(--t2)}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 28px;text-align:center}
+  .actions a{color:var(--tx);font-size:12px;font-weight:500;text-decoration:none}
+  .actions .ic{width:52px;height:52px;border-radius:50%;background:var(--s2);display:grid;place-items:center;margin:0 auto 8px}
+  .actions svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .scen .cap{font-size:12px;color:var(--t2);padding:10px 0 4px}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+
+  
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Wednesday · Wed 25 Nov</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Wednesday edition · The unwind</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">November 25, 2026 · Tue 07:00 → Wed 07:00 ART</div>
+    <span class="pillbtn">10 min read</span>
+  </section>
+
+  <nav class="actions">
+    <a href="#featured"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div>Featured</a>
+    <a href="#ai"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg></div>Agents</a>
+    <a href="#deals"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>Deals</a>
+    <a href="#markets"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>Markets</a>
+  </nav>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">Kospi, Wednesday close</div><div class="v num">−6.16%</div><div class="s r num">4,697.51 · Samsung −9.9%, SK Hynix −11%</div></div>
+    <div class="tile"><div class="k">Anthropic (ANT), Tue close</div><div class="v num">$81.91</div><div class="s r num">−6.55% · below $83 IPO price</div></div>
+    <div class="tile"><div class="k">US chip index, Tuesday</div><div class="v num">−7.9%</div><div class="s r num">Nvidia −5.9% · Nasdaq −1.48%</div></div>
+    <div class="tile"><div class="k">Dell, fiscal Q3 revenue</div><div class="v num">$54.9B</div><div class="s g num">+103% y/y · AI backlog $132.3B</div></div>
+  </div>
+
+  <div class="card lead">
+    <span class="lbl">Overnight, in two lines</span>
+    <p style="margin-top:14px">The AI rally that followed Nvidia's reinstatement of Jensen Huang faded within a day. On Tuesday the US semiconductor index fell 7.9%, the Nasdaq lost 1.48%, and Anthropic, five days after the largest IPO on record, closed below its $83 offer price. On Wednesday the selloff reached Asia: Seoul's Kospi dropped 6.16%, falling back under 5,000 in a single session.</p>
+    <p>Also overnight: a US jury convicted Huawei on 10 of 12 counts but acquitted it of racketeering, Washington is reported to be about to announce new tariffs on 16 trading partners, Iran says more tankers hit mines in Hormuz, and Argentina's data confirmed a technical recession.</p>
+  </div>
+
+  <div class="chips">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#argentina">Argentina</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 stories</span></div>
+
+  <article class="feat">
+    <span class="lbl">AI · IPOs · Markets</span>
+    <h3>Anthropic falls below its IPO price in four trading days, as the AI trade gives back Monday's gains</h3>
+    <div class="by">Anthropic · Reuters · CNBC · Yonhap · AP · Nov 19–25</div>
+    <div class="meta"><span class="stat num">IPO $83.00</span><span class="stat num">Close $81.91</span><span class="stat num">Raised $93.5B</span><span class="stat num">Chips −7.9%</span></div>
+    <p><strong>What happened.</strong> Anthropic began trading on the Nasdaq on November 19 under the symbol ANT. Its IPO, with the underwriters' option fully exercised, sold 1.127 billion shares at $83 for gross proceeds of about $93.5 billion, the largest IPO to date and ahead of SpaceX's $85.7 billion listing in June (company release, Reuters). A concurrent private placement sold a further $26.0 billion of shares at the same price to AMD, Broadcom, Google, Micron, Microsoft, Nvidia and TSMC. The stock opened at $111.50 and touched a roughly $2 trillion valuation on day one. On Tuesday it traded as low as about $76.60 before closing at $81.91, down 6.55%, for a value near $1.5 trillion, about 40 times trailing 12-month sales (Reuters).</p>
+    <p><strong>Why the whole sector moved.</strong> Tuesday's selloff was broad. Nvidia fell 5.9% and the US semiconductor index 7.9%. Three company-specific triggers, per Reuters, CNBC and others: Micron fell about 11% after a BNP Paribas downgrade warning memory supply could outrun demand; Analog Devices fell about 17% after its guidance range's low end missed consensus; and HPE fell about 16% because it guided its cloud and AI margin down from 18.4% to about 14%, even with raised revenue guidance. Reuters also pointed to fears of new US tariffs and rising interest rates. Gene Goldman of Cetera Financial told Reuters that "one headline doesn't really resolve investor questions about the AI trade."</p>
+    <div class="scen">
+      <div class="cap">Dell's quarter, reported after the close (Reuters, Nov 24)</div>
+      <div class="r"><div><div class="n">Revenue vs. estimate</div><div class="d">Record $54.94B vs. $49.32B expected (LSEG)</div></div><div class="a">+103%</div></div>
+      <div class="r"><div><div class="n">AI server revenue</div><div class="d">$22.03B; full-year AI guide raised to $78B from $74B</div></div><div class="a">+291%</div></div>
+      <div class="r"><div><div class="n">AI server backlog</div><div class="d">Record $132.3B after $60.2B of new orders in the quarter</div></div><div class="a">$132B</div></div>
+      <div class="r"><div><div class="n">Shares</div><div class="d">Fell 11.8% to $295.28 in the regular session; about +5% after hours on results and a new $25B buyback</div></div><div class="a">+5% AH</div></div>
+    </div>
+    <p><strong>Two readings of the same tape.</strong> Dell shows that spending on AI hardware is still accelerating: orders, backlog and guidance all rose, and Dell expects the memory shortage to last into 2027. HPE and Analog Devices show that investors are now punishing margin and guidance disappointments even inside strong demand. Anthropic sits between the two. Anthropic received about $91.6 billion of the proceeds, but it faces insider selling (Dario and Daniela Amodei each sold more than 3.37 million shares, worth over $280 million apiece, to underwriters a day after the debut, per a filing), competition from cheaper open-weight models such as DeepSeek, Mistral and Moonshot AI, and the question of whether data-center spending slows.</p>
+    <p><strong>Possible support.</strong> MSCI will add Anthropic to its global standard indexes at the November 30 close, and index-analytics firm Intropic estimates passive funds could buy up to 30% of the shares offered by year-end (Reuters). Reuters also notes that early breaks below the offer price are not unusual: SpaceX took about a month, and Facebook did it on its second trading day in 2012, and neither is a reliable guide to long-run performance.</p>
+    <div class="take"><b>Why it matters (analysis)</b>For three weeks the market has been asking whether debt-funded AI infrastructure spending will earn its return. Monday's 31% Nvidia jump looked like an answer; Tuesday looked like the question coming back. Anthropic is the first frontier lab with a daily public price, so it now doubles as a gauge of that debate. One day's move says little about its long-run value, but the combination of a record raise, a rapid fall and big insider sales will keep scrutiny high, especially with rate-hike pricing for December still elevated.</div>
+    <a class="cta" href="https://www.investing.com/news/economy-news/anthropic-breaks-below-83-ipo-price-as-debut-rally-unravels-5047654">Reuters →</a><a class="cta" href="https://www.anthropic.com/news/ipo-close">Anthropic →</a><a class="cta" href="https://www.investing.com/news/stock-market-news/dell-lifts-annual-forecasts-after-record-quarter-on-surging-ai-server-demand-5049024">Dell, Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-anthropic-falls-below-ipo" data-term="story-2026-11-25-anthropic-falls-below-ipo"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">Law · Technology · US–China</span>
+    <h3>A US jury convicts Huawei on 10 of 12 counts, but rejects the racketeering charge prosecutors called the heart of the case</h3>
+    <div class="by">US Justice Department · AP · BBC · The Guardian · NBC · Nov 24</div>
+    <div class="meta"><span class="stat">10 of 12 counts</span><span class="stat">Racketeering: acquitted</span><span class="stat">Sentencing Sep 14, 2027</span></div>
+    <p><strong>The verdict.</strong> After a roughly two- to three-month trial in federal court in Brooklyn (outlets differ on the length), a jury convicted Huawei Technologies and three subsidiaries, including Futurewei and Huawei Device USA, of charges including bank fraud, wire fraud, money laundering, conspiracy to steal trade secrets, conspiracy to defraud the United States and violating US sanctions on Iran. It acquitted Huawei of racketeering conspiracy and of conspiracy to obstruct justice. Prosecutors called more than 60 witnesses; the defense called 15. Sentencing is set for September 2027 (BBC, Guardian).</p>
+    <p><strong>What prosecutors said they proved.</strong> The Justice Department says Huawei lied to banks about its Iran business, which it ran as "Skycom," to obtain US-dollar clearing, and helped Iran's government build and monitor its internet networks. It also says the company stole intellectual property from US firms: a part of T-Mobile's "Tappy" testing robot carried out in a backpack, Cisco router source code, antenna technology and other material. The case dates to the 2018 arrest of CFO Meng Wanzhou in Canada; she later entered a deferred prosecution agreement and returned to China, and the charges against her were dropped.</p>
+    <div class="scen">
+      <div class="cap">The two framings (as reported)</div>
+      <div class="r"><div><div class="n">US government</div><div class="d">Attorney General Todd Blanche: "No person or company is above the law"; Huawei built business "on the basis of lies and theft"</div></div><div class="a">Guilty</div></div>
+      <div class="r"><div><div class="n">Huawei</div><div class="d">Says the racketeering acquittal "confirms that these allegations lack factual basis"; its lawyer calls the RICO count "a significant overreach"; says the other charges lack legal merit and expects to appeal</div></div><div class="a">Appeal</div></div>
+      <div class="r"><div><div class="n">Context</div><div class="d">Experts quoted by the Guardian say the long case has not undermined Huawei's business: 200,000+ staff, about 170 countries, a central role in China's AI push</div></div><div class="a">Intact</div></div>
+    </div>
+    <div class="take"><b>Why it matters (analysis)</b>The split verdict gives both sides something. The government secured convictions on the core fraud, sanctions and trade-secret counts. Huawei defeated the broadest theory, that the whole company was a criminal enterprise, which is the charge that would most easily support sweeping penalties. The practical effect depends on the sentence, expected appeals and whether Washington and Beijing treat the verdict as leverage: the US-China tariff truce expires January 10, and the two sides have been working on tariff cuts for $30 billion of non-strategic goods each (Reuters). None of the outlets reported an immediate Chinese government response in the pieces reviewed.</div>
+    <a class="cta" href="https://www.justice.gov/opa/pr/chinese-tech-giant-huawei-and-subsidiaries-convicted-sanctions-violations-fraud-conspiracy">DOJ →</a><a class="cta" href="https://www.bbc.com/news/articles/cmy49ngydqzpo">BBC →</a><a class="cta" href="https://www.theguardian.com/technology/2026/nov/24/huawei-china-convicted-deceiving-banks-stealing-us-trade-secrets">Guardian →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-us-jury-convicts-huawei" data-term="story-2026-11-25-us-jury-convicts-huawei"></div></details>
+  </article>
+
+  <!-- AI -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">TechCrunch · Futurum · Nov 23–24 · deal value reported</div>
+    <h3>Amazon agrees to buy Decart's AI-optimization technology and team for a reported $7.5 billion, aiming at Nvidia's software lead</h3>
+    <div class="meta"><span class="stat num">~$7.5B (reported)</span><span class="stat">Not the world models</span><span class="stat">Target: Trainium</span></div>
+    <p>Amazon will acquire Decart's team, including co-founders Dean and Orian Leitersdorf and Moshe Shalev, and its Decart Optimization Stack, which helps AI models run efficiently on non-Nvidia chips. The $7.5 billion figure is reported, not confirmed in the sources I read. Amazon says it has worked with Decart since 2025 on its Trainium chips and is not interested in the startup's world models. TechCrunch reports Anthropic had tried to buy Decart at a similar price and that Nvidia, which invested in Decart's $300 million round at a $4 billion valuation, was rumored as a buyer.</p>
+    <p><strong>Why it matters:</strong> Nvidia's lead rests partly on software that makes its chips easy to use. This deal is Amazon's attempt to narrow that gap for Trainium, which Anthropic already uses. Sequoia's Dean Meyer, an early investor, called it potentially "one of the most strategically important acquisitions in many, many years"; that is an investor's view, and Amazon still has far to go against Nvidia's market share.</p>
+    <a class="cta" href="https://techcrunch.com/2026/11/24/amazons-decart-acquisition-is-a-bet-on-using-software-to-narrow-the-gap-with-nvidia-in-the-ai-chip-race/">TechCrunch →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-amazon-agrees-buy-decart" data-term="story-2026-11-25-amazon-agrees-buy-decart"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">TechCrunch · ShellBench · Nov 24</div>
+    <h3>A new benchmark finds even top agent models fail more than a third of everyday tasks, and 15.7% of attempts break a safety requirement</h3>
+    <div class="meta"><span class="stat num">10M+ interactions studied</span><span class="stat num">15.7% safety failures</span><span class="stat num">40.3% invoice errors</span></div>
+    <p>ShellBench, built with The OpenClaw Foundation, Parsewave, Hugging Face, Red Hat and UC Berkeley, draws on more than 10 million anonymized real agent interactions. OpenAI's GPT-6 Astra scored highest but got all three repeated attempts right less than half the time. Agents recommended duplicate or incorrect invoice payments 40.3% of the time and failed to account for a child's school pickup 79.5% of the time. In 18.6% of laptop-custody tasks they failed to withhold a sensitive bank upload token.</p>
+    <p><strong>Why it matters:</strong> consistency, not peak ability, is the weak point for unsupervised agents. Caveats from the report: the models were not tested in their consumer products' own harnesses (Meta's Muse, OpenAI's Dots, Anthropic's Claude Duet), so results may differ from what users actually experience; TechCrunch had asked the companies and researchers for comment.</p>
+    <a class="cta" href="https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/">TechCrunch →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-benchmark-finds-even-top" data-term="story-2026-11-25-benchmark-finds-even-top"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">TechCrunch · Dell · HPE · Nov 24</div>
+    <h3>Memory is the pinch point: Dell expects shortages into 2027, HP warns of cost pressure, and Micron falls on a downgrade</h3>
+    <div class="meta"><span class="stat">Dell: shortage into 2027</span><span class="stat num">Micron −11%</span><span class="stat num">HP Q4 rev. $16B</span></div>
+    <p>Both Dell and HP warned of continued memory-cost pressure (Reuters). Dell's PC revenue grew only 3% to $12.89 billion versus 20% a quarter earlier as buyers prioritized servers and storage. HP reported fourth-quarter revenue of $16 billion against a $15.42 billion estimate. At the same time, BNP Paribas warned that memory supply could outpace demand and prices could fall, which sent Micron down about 11%.</p>
+    <p><strong>Why it matters:</strong> device makers are paying more for memory while memory makers' shares are being repriced on a possible future glut. Both can be true at once, because the cost squeeze is current and the downgrade is about later supply.</p>
+    <a class="cta" href="https://www.fool.com/investing/2026/11/24/why-micron-stock-dove-today/">Motley Fool →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-memory-pinch-point-dell" data-term="story-2026-11-25-memory-pinch-point-dell"></div></details>
+  </article>
+
+  <!-- OPS -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">TechCrunch · Nov 24</div>
+    <h3>Walmart lets Meta's Muse agent shop its Black Friday deals; Amazon is taking the opposite stance on outside agents</h3>
+    <div class="meta"><span class="stat">Walmart Agent Gateway</span><span class="stat">Spending limits</span><span class="stat">Instacart also on Muse</span></div>
+    <p>Through Walmart's Agent Gateway, launched in October, users can sign in to their Walmart account inside Muse, ask it to find and compare products, and have it build a cart. Walmart says Muse does not see shopping history or personal information, and users can set spending limits, require approval before purchases, and review orders. Walmart plans to open the Gateway to more developers and AI platforms. Instacart has also joined Muse. Meta separately put Muse into Instagram DMs on Tuesday.</p>
+    <p><strong>Why it matters:</strong> TechCrunch contrasts Walmart's approach with Amazon, which has taken steps to stop third-party AI agents from buying on customers' behalf. Retailers are choosing between owning the customer interface and exposing inventory to outside assistants; this week's Black Friday traffic will be an early test, though no results are available yet.</p>
+    <a class="cta" href="https://techcrunch.com/2026/11/24/walmart-teams-up-with-meta-to-bring-black-friday-deals-to-ai-agent-muse/">TechCrunch →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-walmart-lets-meta-muse" data-term="story-2026-11-25-walmart-lets-meta-muse"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">TechCrunch · PR Newswire · KrASIA · Nov 19–24</div>
+    <h3>Everful, which sources from Chinese factories for small retailers, raised $48.5 million and says it is near $100 million in annualized revenue</h3>
+    <div class="meta"><span class="stat num">$48.5M Series A</span><span class="stat num">5M+ items/month</span><span class="stat num">30,000+ factories</span></div>
+    <p>The round was led by Vertex Ventures Southeast Asia &amp; India and January Capital, with Square Peg and Lightspeed participating. Everful says it ships over 5 million items a month to customers in more than 60 countries and expects about $100 million in annualized revenue by year-end, roughly two and a half years after launch (company claims). It handles sourcing, consolidation, quality control and fulfillment, including dropshipping with Shopify integration. TechCrunch notes the space is competitive, with Alibaba and Faire among the incumbents.</p>
+    <p><strong>Why it matters:</strong> the pitch is that AI agents can take over the manual work of finding and vetting factories. The revenue and shipment figures are company-reported. The funding also arrives as new US tariffs on Chinese and Southeast Asian goods are being prepared (see Global).</p>
+    <a class="cta" href="https://techcrunch.com/2026/11/19/former-alibaba-execs-everful-raises-48-5m-to-connect-retailers-with-chinese-factories/">TechCrunch →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-everful-which-sources-chinese" data-term="story-2026-11-25-everful-which-sources-chinese"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Atlanta Business Journal · KrASIA · Nov 24 · single-source for Gridwise</div>
+    <h3>Two logistics-software raises: Gridwise takes $18 million for fleet analytics, Botsync $11 million for warehouse robot coordination</h3>
+    <div class="meta"><span class="stat num">Gridwise $18M Series A</span><span class="stat num">Botsync $11M</span></div>
+    <p>Gridwise, in Atlanta, raised a Series A led by Overline with FreightTech Capital to build predictive dispatch and fuel-planning tools, and plans to grow from 32 to about 77 staff over 18 months. It says 28 regional trucking and last-mile companies use it and declined to disclose revenue. Singapore's Botsync raised $11 million led by IvyCap Ventures for its SyncOS software, which coordinates robots and machines from different vendors; it lists Caterpillar, Ford, Nestlé and Coca-Cola as customers (company statement).</p>
+    <p><strong>Why it matters:</strong> both sell a coordination layer on top of existing equipment rather than replacing it, which is the approach buyers in logistics tend to accept fastest.</p>
+    <a class="cta" href="https://abjdigital.com/ArticleDetail?slug=atlanta-startup-gridwise-raises-18-million-to-expand-ai-logistics-platform-1795506111232">ABJ →</a><a class="cta" href="https://kr-asia.com/deals-in-brief-everful-raises-series-a-funding-ivycap-leads-botsyncs-usd-11-million-round-ten-china-investments-and-more">KrASIA →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-two-logistics-software-raises" data-term="story-2026-11-25-two-logistics-software-raises"></div></details>
+  </article>
+
+  <!-- STARTUPS -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">2</span></div>
+
+  <article class="story">
+    <div class="k">VC Post · Unite.AI · Nov 23–24</div>
+    <h3>UK defence-AI startup Agon raises $70 million at a $450 million valuation, with two UK government funds investing together for the first time</h3>
+    <div class="meta"><span class="stat num">$70M Series A</span><span class="stat num">$450M valuation</span><span class="stat">Led by Northzone</span></div>
+    <p>Agon builds software environments, described as synthetic battlefields, for training and testing autonomous defence systems. Backers include the UK's Sovereign AI Fund and the National Security Strategic Investment Fund. Total funding is about $100 million after a $30 million seed earlier in 2026. The company has not disclosed customers, contracts or revenue, and the size of each government fund's contribution is undisclosed.</p>
+    <p><strong>Why it matters:</strong> it is a sign of European governments directing capital into home-grown defence AI. A high Series A valuation with no disclosed revenue means investors are pricing team and demand, not traction. State investment can signal future buyers but can also bring ownership and export conditions (VC Post's framing).</p>
+    <a class="cta" href="https://www.vcpost.com/articles/131052/20261124/defence-ai-startup-agon-raises-70-million-450-million-valuation-first-joint-uk-government-fund.htm">VC Post →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-uk-defence-ai-startup" data-term="story-2026-11-25-uk-defence-ai-startup"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">TechCrunch · Maple · Nov 24</div>
+    <h3>Maple raises $5.3 million for an AI assistant built so the company cannot read user chats</h3>
+    <div class="meta"><span class="stat num">$5.3M seed</span><span class="stat">EPIC Ventures</span><span class="stat">Series A planned 1H 2027</span></div>
+    <p>Co-founded by a former Apple privacy engineer, Maple offers a chat app and a desktop agent, Maple Work, that can control a user's computer and browser. Its next product is a cloud agent that keeps working when the computer is off. Draper Associates, Planetary VC and Epoch VC also joined the oversubscribed round. Maple says its design is verifiable, meaning no one at the company can see chats.</p>
+    <p><strong>Why it matters:</strong> as agents gain access to files, email and browsers, privacy architecture becomes a product feature. The claim is the company's own, and ShellBench (above) shows safety failures in agent behavior are a separate risk from data access.</p>
+    <a class="cta" href="https://techcrunch.com/2026/11/24/maple-raises-5-3m-to-build-ai-products-that-protect-your-data-even-from-itself/">TechCrunch →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-maple-raises-5-3" data-term="story-2026-11-25-maple-raises-5-3"></div></details>
+  </article>
+
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">Nov 19–24</span></div>
+  <div class="tx">
+    <div class="day">Announced</div>
+    <a class="row" href="https://techcrunch.com/2026/11/24/amazons-decart-acquisition-is-a-bet-on-using-software-to-narrow-the-gap-with-nvidia-in-the-ai-chip-race/"><div class="av" style="background:#8c3a1a">A</div><div class="mid"><div class="n">Amazon → Decart</div><div class="s">AI optimization stack and team · Trainium</div></div><div class="amt"><div class="a num">~$7.5B</div><div class="s">Reported</div></div></a>
+    <div class="day">Raised</div>
+    <a class="row" href="https://aifundingtracker.com/ai-funding-news-november-24-2026/"><div class="av" style="background:#1d6b5a">Z</div><div class="mid"><div class="n">Zipher</div><div class="s">AI agents for data workloads, Israel · TLV Partners lead · Hertz cited 25–40% compute savings (company)</div></div><div class="amt"><div class="a num">$53M</div><div class="s">Seed + A</div></div></a>
+    <a class="row" href="https://www.vcpost.com/articles/131052/20261124/defence-ai-startup-agon-raises-70-million-450-million-valuation-first-joint-uk-government-fund.htm"><div class="av" style="background:#1a4f8c">A</div><div class="mid"><div class="n">Agon</div><div class="s">Defence AI, UK · Northzone · $450M valuation</div></div><div class="amt"><div class="a num">$70M</div><div class="s">Series A</div></div></a>
+    <a class="row" href="https://techcrunch.com/2026/11/19/former-alibaba-execs-everful-raises-48-5m-to-connect-retailers-with-chinese-factories/"><div class="av" style="background:#4a1a6b">E</div><div class="mid"><div class="n">Everful</div><div class="s">Factory-direct sourcing · Vertex SEA&amp;I, January Capital</div></div><div class="amt"><div class="a num">$48.5M</div><div class="s">Series A · Nov 19</div></div></a>
+    <a class="row" href="https://abjdigital.com/ArticleDetail?slug=atlanta-startup-gridwise-raises-18-million-to-expand-ai-logistics-platform-1795506111232"><div class="av" style="background:#6b4a1a">G</div><div class="mid"><div class="n">Gridwise</div><div class="s">Fleet analytics, Atlanta · Overline, FreightTech Capital</div></div><div class="amt"><div class="a num">$18M</div><div class="s">Series A</div></div></a>
+    <a class="row" href="https://kr-asia.com/deals-in-brief-everful-raises-series-a-funding-ivycap-leads-botsyncs-usd-11-million-round-ten-china-investments-and-more"><div class="av" style="background:#1a5a6b">B</div><div class="mid"><div class="n">Botsync</div><div class="s">Robot coordination software, Singapore · IvyCap lead</div></div><div class="amt"><div class="a num">$11M</div><div class="s">Round</div></div></a>
+    <a class="row" href="https://exa.ai/library/news/story/k25m5qm0jhdf2pgxcwphvqhwr"><div class="av" style="background:#3a5a1a">L</div><div class="mid"><div class="n">Leash Biosciences</div><div class="s">Training environments for scientific AI · Innovation Endeavors, Insight</div></div><div class="amt"><div class="a num">$11M</div><div class="s">Round</div></div></a>
+    <a class="row" href="https://techcrunch.com/2026/11/24/maple-raises-5-3m-to-build-ai-products-that-protect-your-data-even-from-itself/"><div class="av" style="background:#3a3a8c">M</div><div class="mid"><div class="n">Maple</div><div class="s">Private AI assistant · EPIC Ventures</div></div><div class="amt"><div class="a num">$5.3M</div><div class="s">Seed</div></div></a>
+    <div class="day">Capital markets</div>
+    <a class="row" href="https://www.anthropic.com/news/ipo-close"><div class="av" style="background:#8c1a3a">A</div><div class="mid"><div class="n">Anthropic IPO</div><div class="s">$93.5B IPO + $26.0B placement at $83 · closed Nov 20</div></div><div class="amt"><div class="a num">$119.5B</div><div class="s">Gross</div></div></a>
+  </div>
+  <div class="card" style="font-size:14px;color:#c9c9d0"><strong>Read-through.</strong> Private funding kept flowing on Tuesday even as public AI stocks fell: the rounds above are all in applied AI, infrastructure software, defence and logistics. The Zipher, Gridwise and Everful figures come from company statements or single outlets. Yesterday's Sanofi–Insmed deal ($41 billion, $175 per share cash) is still pricing in: Insmed closed at $170.15, up 14.1%, and Sanofi rose 10.9% in Paris (CNBC), and the deal is expected to close in the first half of 2027.</div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Wed 07:00 ART</span></div>
+
+  <div class="tx stk">
+    <div class="day">US, Tuesday close (Reuters, CNBC, Xinhua)</div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">SPX</div><div class="mid"><div class="n">S&amp;P 500</div><div class="px num">7,201.09 · eighth loss in nine sessions (AP)</div></div><span class="pct dn num">−0.50%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">IXIC</div><div class="mid"><div class="n">Nasdaq Composite</div><div class="px num">23,733.54</div></div><span class="pct dn num">−1.48%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">DJIA</div><div class="mid"><div class="n">Dow Jones</div><div class="px num">50,018.70 · health care +2.88%, tech −2.77%</div></div><span class="pct up num">+0.85%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">NVDA</div><div class="mid"><div class="n">Nvidia</div><div class="px num">$155.38 · after +31% Monday</div></div><span class="pct dn num">−5.86%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">MU</div><div class="mid"><div class="n">Micron</div><div class="px num">$629.79 · BNP Paribas downgrade</div></div><span class="pct dn num">−11.01%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">HPE</div><div class="mid"><div class="n">HPE</div><div class="px num">$40.19 · AI margin outlook cut</div></div><span class="pct dn num">−16.31%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">ANT</div><div class="mid"><div class="n">Anthropic</div><div class="px num">$81.91 · IPO price $83</div></div><span class="pct dn num">−6.55%</span></div>
+    <div class="day">Asia, Wednesday close</div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">KOSPI</div><div class="mid"><div class="n">Kospi</div><div class="px num">4,697.51 · sell-side sidecar triggered (Yonhap)</div></div><span class="pct dn num">−6.16%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">N225</div><div class="mid"><div class="n">Nikkei 225</div><div class="px num">57,011.62 (SGX data)</div></div><span class="pct dn num">−2.78%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">HSI</div><div class="mid"><div class="n">Hang Seng</div><div class="px num">21,966.01 (SGX data)</div></div><span class="pct dn num">−1.14%</span></div>
+    <div class="day">Rates, commodities, crypto</div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">UST</div><div class="mid"><div class="n">10-year Treasury yield</div><div class="px num">4.90% (Globicus)</div></div><span class="pct nt num">4.90%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">BRENT</div><div class="mid"><div class="n">Brent crude</div><div class="px num">$91.40 · WTI $82.05 · up on Hormuz attacks (CNBC)</div></div><span class="pct up num">+2.27%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">XAU</div><div class="mid"><div class="n">Gold</div><div class="px num">$3,561.90 · every metal settled lower (The Edge)</div></div><span class="pct dn num">−2.45%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:12px">BTC</div><div class="mid"><div class="n">Bitcoin</div><div class="px num">~$59,923 (The Edge)</div></div><span class="pct dn num">−1.97%</span></div>
+  </div>
+  <div class="card" style="font-size:14px;color:#c9c9d0"><strong>Today and the short week.</strong> October PCE inflation is due today, the last major inflation reading before the Fed's December 9 meeting; a 25-basis-point hike is priced at roughly 90% to 99% depending on the source (CME FedWatch via Investing.com and others). US markets are closed Thursday for Thanksgiving and close early Friday. Analysis: the Dow's gain against a Nasdaq loss was a rotation toward health care and staples, and out of technology. The bond, gold and bitcoin figures come from aggregator sites and should be read as approximate.</div>
+
+  <!-- ARGENTINA -->
+  <div class="sec" id="argentina"><h2>Argentina</h2><span class="ct">Tue close</span></div>
+
+  <div class="tx stk">
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">EMBI</div><div class="mid"><div class="n">Country risk</div><div class="px num">1,094 bp (Rava)</div></div><span class="pct dn num">+5.7%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">BLUE</div><div class="mid"><div class="n">Dólar blue · MEP</div><div class="px num">Blue $1,690 sell · MEP $1,689.77 (Ámbito)</div></div><span class="pct nt num">Tue</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">YPF</div><div class="mid"><div class="n">YPF (NYSE)</div><div class="px num">$31.71 · Cresud −4%</div></div><span class="pct dn num">−4.4%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">GLOB</div><div class="mid"><div class="n">Globant</div><div class="px num">Rose against the trend (Infobae)</div></div><span class="pct up num">+9.9%</span></div>
+  </div>
+
+  <article class="story">
+    <div class="k">INDEC · Infobae · Buenos Aires Times · Nov 24</div>
+    <h3>INDEC data show a technical recession: September activity rose 1.1% on the month, but the third quarter still contracted</h3>
+    <div class="meta"><span class="stat num">Sept +1.1% m/m</span><span class="stat num">−1.2% y/y</span><span class="stat num">Q2 −0.6%</span><span class="stat">Official GDP Dec 16</span></div>
+    <p>The follow-up to yesterday's item: the EMAE was published on Tuesday, not today. Activity rose 1.1% from August after seasonal adjustment but was 1.2% below September 2025 and up 1% year to date. Infobae calculates September would have needed a roughly 8% monthly jump to avoid a second quarterly decline; the best month this year was +2.5% in March. Only five of 15 sectors grew year on year. Mining rose 11.1%, utilities 4% and construction 3.5%, while fishing fell 48.6%, financial intermediation 11.5% and manufacturing 1.8%.</p>
+    <p><strong>Two sides.</strong> Economy Minister Luis Caputo acknowledged that the government's "best 18 months" projection did not materialize, blaming the Middle East war and political uncertainty, and says recovery has been visible since August. The central bank's market survey cut its 2026 growth estimate to 0.7% from 3.5% at the start of the year but still projects a 2% rebound in Q4 and 2.1% growth in 2027. The trend-cycle series the government prefers showed zero monthly growth for eight straight months. INDEC's official GDP release on December 16 is the formal confirmation.</p>
+    <a class="cta" href="https://www.infobae.com/economia/2026/11/24/la-actividad-economica-registro-dos-trimestres-de-caida-y-argentina-entro-en-recesion/">Infobae →</a><a class="cta" href="https://www.indec.gob.ar/uploads/informesdeprensa/emae_11_26C3D902DB86.pdf">INDEC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-indec-data-show-technical" data-term="story-2026-11-25-indec-data-show-technical"></div></details>
+  </article>
+
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">5</span></div>
+
+  <article class="story">
+    <div class="k">Reuters (via Globe and Mail) · Nov 24 · reported, not yet announced</div>
+    <h3>The US is reported to be about to announce new tariffs on 16 trading partners after a probe into excess industrial capacity</h3>
+    <div class="meta"><span class="stat">Reported · unconfirmed</span><span class="stat">Section 301</span><span class="stat">15%–25% possible</span></div>
+    <p>Reuters, citing three people with knowledge, reported that the US Trade Representative would release findings imminently, with duties stacking on existing tariffs and partly replacing those the Supreme Court struck down in February. The 16 economies include China, the EU, Japan, South Korea, Mexico, India, Vietnam and Taiwan. Mexico and Norway are unlikely to face immediate levies, and caps in existing deals (15% for the EU, Japan and South Korea; 19% for Malaysia) are expected to be honored. Former trade official Ryan Majerus said proposed rates could be 15% to 25%, or lower with escalation clauses. As of Reuters' report, no rates or product lists had been published, and the USTR and White House did not respond.</p>
+    <p><strong>Two sides:</strong> the administration says China in particular is flooding markets with steel, solar, EVs and other goods; China rejects this, citing competitive advantage. A Reuters/Ipsos poll found 62% of respondents would support repealing the tariffs. Reuters and Yonhap cite tariff fears as one factor in Tuesday's technology selloff.</p>
+    <a class="cta" href="https://www.theglobeandmail.com/business/article-trump-tariffs-excess-factory-capacity-november-24/">Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-us-reported-about-announce" data-term="story-2026-11-25-us-reported-about-announce"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">CNBC · Anadolu · Arab News · Nov 24–25 · Iranian claims unverified</div>
+    <h3>Iran says tankers hit mines in Hormuz despite US escorts; oil settles up 2.3% but remains far below October's peak</h3>
+    <div class="meta"><span class="stat">IRGC claims · unverified</span><span class="stat num">Brent $91.40</span><span class="stat num">Oct high ~$105</span></div>
+    <p>Iran's Revolutionary Guards said three tankers (reported Tuesday) and two more early Wednesday caught fire after hitting naval mines on "unauthorized" routes, and that US escorts failed to prevent it. The reports came from Iranian state media and were not independently verified in the sources reviewed. The UK maritime agency UKMTO said three vessels were struck by unidentified projectiles on Monday; all continued and crews were safe. The US Navy has three carriers enforcing a blockade of Iranian ports, and Treasury added sanctions on more than two dozen Iranian exchange houses and front companies. The WSJ reports the US is investigating Iran as a primary suspect in cyberattacks on as many as 50 energy tankers.</p>
+    <p><strong>Why it matters:</strong> Brent settled at $91.40 after a session low of $88.10, its lowest since August 27. Analysts told CNBC oversupply expectations (Deutsche Bank estimates a 1.7 million barrel per day surplus in October) are restraining prices unless attacks actually interrupt deliveries. Separately, Saudi Civil Defense says a Houthi drone attack on a tower in Riyadh's financial district injured 11, the second such attack in six days, and Saudi forces intercepted four more drones over Ras Tanura on Wednesday (Anadolu).</p>
+    <a class="cta" href="https://www.cnbc.com/2026/11/24/iran-trump-hormuz-crude-.html">CNBC →</a><a class="cta" href="https://www.cnbc.com/2026/11/24/oil-wti-brent-hormuz-supply.html">Oil →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-iran-says-tankers-hit" data-term="story-2026-11-25-iran-says-tankers-hit"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">AP · Anadolu · Nov 24–25</div>
+    <h3>Two Libyan naval officers die after the Ukrainian strike on a Russian warship; Putin says retaliation for refinery attacks is "inevitable"</h3>
+    <div class="meta"><span class="stat">2 deaths</span><span class="stat">New theater: Libya</span></div>
+    <p>AP reports two Libyan naval officers died Tuesday of wounds from the Ukrainian drone attack on a Russian warship moored in eastern Libya, which opened a new theater far from the front lines. Speaking on Tuesday, Putin said Kyiv keeps striking Russian refineries despite a direct request from President Trump to stop, and that "retaliatory actions on our part are inevitable." Zelenskyy said Ukraine was responsible for a drone attack on a Russian cargo ship in the Gulf of Finland over the weekend.</p>
+    <p><strong>Why it matters:</strong> deaths of Libyan personnel in an attack on a Russian vessel raise the diplomatic stakes for Libya and for Russia's naval presence there. Russia's response, and its form, is not yet known.</p>
+    <a class="cta" href="https://apnews.com/article/mideast-israel-gaza-ukraine-libya-israel-november-25-2026-6995de4ee91278459742a359eeb7439e">AP →</a><a class="cta" href="https://www.aa.com.tr/en/world/morning-briefing-nov-25-2026/4136600">Anadolu →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-two-libyan-naval-officers" data-term="story-2026-11-25-two-libyan-naval-officers"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Reuters (via NBC) · Xinhua · Nov 24</div>
+    <h3>China opens an investigation into Shanghai party chief Chen Jining, the fourth Politburo member probed since 2025</h3>
+    <div class="meta"><span class="stat">Politburo member</span><span class="stat">Age 62</span><span class="stat">4th probed since 2025</span></div>
+    <p>Xinhua said the Central Commission for Discipline Inspection is investigating Chen for "suspected severe violations of discipline and laws," a standard euphemism for corruption. He joins He Weidong, Zhang Youxia and Ma Xingrui among Politburo members already purged. Chen is a trained environmental scientist who led Tsinghua University, served as environmental minister and Beijing mayor, and has run Shanghai since the 2022 Politburo was formed; Xi, Premier Li Qiang and Vice President Han Zheng all held the Shanghai post before moving up. No details of the allegations were given.</p>
+    <p><strong>Why it matters:</strong> a public announcement at this rank generally signals political downfall (Reuters). Headlines tie it to a leadership reshuffle the ruling party is preparing for next year; the allegations themselves are unconfirmed.</p>
+    <a class="cta" href="https://www.nbcnews.com/world/china/china-probes-shanghai-party-boss-politburos-chen-jining-rcna611061">Reuters via NBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-china-opens-investigation-shanghai" data-term="story-2026-11-25-china-opens-investigation-shanghai"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Reuters (via The World.fyi) · Nov 24 · headline-level reporting</div>
+    <h3>Colombia: a bomb injures 23 in a central city, and gunmen hold hostages in a Cartagena supermarket</h3>
+    <div class="meta"><span class="stat">23 injured</span><span class="stat">20+ held (per police)</span></div>
+    <p>Prosecutors are investigating whether the FARC-EMC rebel group carried out the bomb attack in a central Colombian city. Separately, armed men were holding at least 20 people in a Cartagena supermarket after a failed armoured-car raid and releasing 10, according to President Abelardo de la Espriella and national police. I read only summaries of these reports, so details may have changed since.</p>
+    <a class="cta" href="https://theworld.fyi/today">The World.fyi →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-colombia-bomb-injures-23" data-term="story-2026-11-25-colombia-bomb-injures-23"></div></details>
+  </article>
+
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">ART dates</span></div>
+  <div class="tx ahead">
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">25</div></div><div class="mid"><div class="n">US October PCE inflation</div><div class="s" style="white-space:normal">Last major inflation print before the Fed's December 9 meeting.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">26</div></div><div class="mid"><div class="n">Thanksgiving, US markets closed</div><div class="s" style="white-space:normal">Black Friday follows; US markets close early.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">30</div></div><div class="mid"><div class="n">MSCI adds Anthropic at the close</div><div class="s" style="white-space:normal">Passive buying could support the stock (Reuters).</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">3</div></div><div class="mid"><div class="n">Huang testifies to Senate Banking</div><div class="s" style="white-space:normal">Public hearing on Nvidia, chip diversion and export controls.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">9</div></div><div class="mid"><div class="n">Fed decision</div><div class="s" style="white-space:normal">A 25 bp hike is heavily priced.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">16</div></div><div class="mid"><div class="n">INDEC third-quarter GDP</div><div class="s" style="white-space:normal">Official confirmation of Argentina's technical recession.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Jan</div><div class="d">10</div></div><div class="mid"><div class="n">US–China tariff truce expires</div><div class="s" style="white-space:normal">Unless extended (Reuters).</div></div></div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-11-25"></div>
+  </section>
+
+  <footer>Prepared for Matias Ricci · Wednesday edition, Nov 25, 2026 · as of 07:00 ART (UTC−3)<br>Markets from Reuters (via Investing.com and NBC), CNBC, AP, Xinhua, Yonhap, SGX, The Edge, Globicus, Rava and Ámbito. AI and deals from Anthropic, Dell (via Reuters), TechCrunch, VC Post, KrASIA, Atlanta Business Journal and AI Funding Tracker. Huawei from the US Justice Department, AP, BBC, The Guardian and NBC. Trade, Hormuz and global from Reuters (via the Globe and Mail, NBC and CNBC), Anadolu, Arab News, AP and The World.fyi. Argentina from INDEC and Infobae. Items marked reported or unverified rest on anonymous sources, state media claims or aggregator data. Figures are as published at the time of reading; they are not investment advice.</footer>
+</main>
+
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
