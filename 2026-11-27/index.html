@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Friday · November 27, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .search{flex:1;margin:0 10px;height:36px;border-radius:18px;background:var(--s1);color:var(--t2);font-size:14px;display:flex;align-items:center;padding:0 14px;gap:8px}
+  .search svg{width:15px;height:15px;stroke:var(--t2)}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 28px;text-align:center}
+  .actions a{color:var(--tx);font-size:12px;font-weight:500;text-decoration:none}
+  .actions .ic{width:52px;height:52px;border-radius:50%;background:var(--s2);display:grid;place-items:center;margin:0 auto 8px}
+  .actions svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .scen .cap{font-size:12px;color:var(--t2);padding:10px 0 4px}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+
+  
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Friday · Fri 27 Nov</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Friday edition · The Gulf widens</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">November 27, 2026 · Thu 07:00 → Fri 07:00 ART</div>
+    <span class="pillbtn">10 min read</span>
+  </section>
+
+  <nav class="actions">
+    <a href="#featured"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div>Featured</a>
+    <a href="#ai"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg></div>Agents</a>
+    <a href="#deals"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>Deals</a>
+    <a href="#markets"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>Markets</a>
+  </nav>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">Hormuz transits per week</div><div class="v num">147</div><div class="s r num">From 217 on Nov 1 · Kpler</div></div>
+    <div class="tile"><div class="k">Hyperscaler AI exposure, BoE est.</div><div class="v num">$4T+</div><div class="s">Debt plus off-balance-sheet commitments</div></div>
+    <div class="tile"><div class="k">Nasdaq futures, Friday</div><div class="v num">+2.8%</div><div class="s g num">S&amp;P futures +2% · half-day session</div></div>
+    <div class="tile"><div class="k">Argentina Senate, PASO suspension</div><div class="v num">43</div><div class="s">Votes in favour · goes to Diputados</div></div>
+  </div>
+
+  <div class="card lead">
+    <span class="lbl">Overnight, in two lines</span>
+    <p style="margin-top:14px">The US–Iran war spread further around the Gulf on Thursday. Kuwait said debris from intercepted Iranian drones killed two Italian radar technicians at a military site. Iran denied involvement and offered a joint investigation. Iran's Revolutionary Guards said two more tankers hit mines in the Strait of Hormuz, a strike shut part of a Saudi refinery, and the Saudi-led coalition said it destroyed 50 Houthi targets in Yemen. The EU's Ursula von der Leyen called for more pressure on Tehran.</p>
+    <p>Also overnight: the Bank of England warned that AI financing has become "complex, circular and opaque"; Nvidia reportedly paused server shipments to four Southeast Asian countries; euro-area leaders picked Pablo Hernández de Cos to run the ECB, and their budget summit broke up without a deal; and Argentina's Senate voted to suspend the 2027 primaries. US markets were closed Thursday and close early today; Wednesday's closes are used below.</p>
+  </div>
+
+  <div class="chips">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#argentina">Argentina</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 stories</span></div>
+
+  <article class="feat">
+    <span class="lbl">Geopolitics · Energy · Shipping</span>
+    <h3>The Iran war spreads around the Gulf: deadly drone debris in Kuwait, more tanker strikes in Hormuz, and a Saudi refinery hit</h3>
+    <div class="by">AP · CBS News · ABC News · Reuters (via Arab News) · Anadolu · Nov 26–27 · attribution of the Kuwait attack is disputed</div>
+    <div class="meta"><span class="stat">2 Italians killed (Kuwait MoD)</span><span class="stat num">141 ship attacks since Feb (IMO)</span><span class="stat num">50 Houthi targets hit (coalition)</span></div>
+    <p><strong>What happened.</strong> Kuwait's defence ministry said it shot down several drones from Iran on Thursday, the second time this month the US-allied state has been targeted (AP). Falling debris killed two Italian civilians, air-defence technicians working on radar maintenance for a defence contractor, and injured a Kuwaiti and a Pakistani. Italian Foreign Minister Antonio Tajani told the Senate the drones targeted Kuwaiti military installations at about 2 p.m. Iran's armed forces spokesman "categorically" denied the attack and suggested a "false flag" operation by Israel and the US. Foreign Minister Abbas Araghchi told his Kuwaiti counterpart Iran was not involved and offered a joint investigation (Anadolu). European Commission President Ursula von der Leyen said: "We must step up pressure on Iran to put an end to these unacceptable attacks against its neighbours and our partners in the Gulf" (CBS).</p>
+    <p><strong>At sea and on land.</strong> Iran's Revolutionary Guards said two "non-compliant" tankers, one a supertanker carrying more than 2 million barrels, exploded after hitting mines north of Oman's Khasab port while using lanes Tehran has warned ships to avoid. Independent maritime agencies did not immediately corroborate the claim. Separately, the UK's UKMTO agency reported an explosion from an "unknown projectile" near a tanker about 50 nautical miles west of Dubai, with no damage (Reuters via Arab News, CBS). In Saudi Arabia, a strike on the Jazan refinery killed a Nepali worker and temporarily halted some operations, the Saudi Press Agency said. The Saudi-led coalition blamed the Houthis and said it destroyed 50 Houthi military targets in Sanaa, Hodeidah and Saada provinces (Anadolu, Saxo).</p>
+    <div class="scen">
+      <div class="cap">The Strait of Hormuz in numbers (Kpler and IMO, via CBS)</div>
+      <div class="r"><div><div class="n">Ships transiting per week</div><div class="d">Fell from 217 to 147 between Nov 1 and Nov 23</div></div><div class="a">147</div></div>
+      <div class="r"><div><div class="n">Tanker crossings per day</div><div class="d">Week to Nov 21, versus about 50 a day before the war; many sail "dark"</div></div><div class="a">11</div></div>
+      <div class="r"><div><div class="n">Oil and products leaving the Gulf</div><div class="d">Share of pre-war volumes</div></div><div class="a">~50%</div></div>
+      <div class="r"><div><div class="n">Attacks on ships since February</div><div class="d">At least 15 in November; October was the worst month, with at least 35</div></div><div class="a">141</div></div>
+    </div>
+    <p><strong>Context.</strong> The war began in February with joint US–Israeli strikes on Iran that killed Supreme Leader Ali Khamenei. A memorandum of understanding signed in June has not produced a settlement. The US says it is enforcing a naval blockade of Iran's ports, while Iran claims control of the strait (ABC). On a Thanksgiving call with troops, President Trump said "we have victory at hand," adding that Washington was "giving them every chance to make a deal" (Anadolu). He also said China and Russia are "very little involved" with Iran (CBS/AFP). Oil, which CBS says fell about 20% in recent weeks as the war stalled, has been rising again: Brent traded around $97 on Friday after dropping below $90 on Monday (Saxo).</p>
+    <div class="take"><b>Analysis</b>Two things stand out. First, the casualties were European civilians, which pulled the EU into the diplomacy, as von der Leyen's response shows. Second, the conflict is now running on several fronts at once: mines and projectiles in Hormuz, Houthi–Saudi strikes on refineries and ports, and drones over Kuwait. Each claim is disputed: Iran denies the Kuwait attack, and Iranian mine claims often do not match what maritime agencies report. For energy markets, the key number is the volume still getting out of the Gulf, which at about half of pre-war levels already prices in a lot of disruption. OPEC+ meets on Sunday.</div>
+    <a class="cta" href="https://www.cbsnews.com/live-updates/iran-war-us-military-ai-weapons-oil/">CBS live →</a><a class="cta" href="https://apnews.com/article/gaza-iran-israel-uae-hormuz-november-26-2026-522676f17532b878878ff7a4347d0e31">AP →</a><a class="cta" href="https://www.aa.com.tr/en/world/morning-briefing-nov-27-2026/4139900">Anadolu →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-iran-war-spreads-around" data-term="story-2026-11-27-iran-war-spreads-around"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">AI · Credit · Financial stability</span>
+    <h3>The Bank of England maps the debt behind the AI build-out, as banks reportedly start shopping their AI loans</h3>
+    <div class="by">Bank of England FSR · Reuters · City A.M. · Semafor (via Benzinga) · Investing.com · Nov 26 · bank-loan sales are reported, not confirmed</div>
+    <div class="meta"><span class="stat num">$305B+ hyperscaler bonds in 2026</span><span class="stat num">~8% of global IG issuance</span><span class="stat">"Complex, circular and opaque"</span></div>
+    <p><strong>The warning.</strong> In its half-yearly Financial Stability Report, the Bank of England's Financial Policy Committee said AI investment has supported global growth, but that "the very rapid expansion and broadening of its financing – in a form that is increasingly complex, circular and opaque" makes it "increasingly likely for stress in one area to propagate to another." The report describes companies across the AI supply chain relying on equity, leases, purchase agreements, backstops and guarantees from a small number of hyperscalers and chip designers. In some cases, those large firms are investor, customer and supplier at once. Off-balance-sheet arrangements, joint ventures and special-purpose vehicles make it harder to see where exposures sit.</p>
+    <div class="scen">
+      <div class="cap">The numbers in the report (BoE FSR, Nov 2026)</div>
+      <div class="r"><div><div class="n">Hyperscaler bond issuance, 2026</div><div class="d">About 8% of global investment-grade issuance; AI-infrastructure borrowing almost double 2025</div></div><div class="a">$305B+</div></div>
+      <div class="r"><div><div class="n">Hyperscalers' total potential exposure</div><div class="d">Debt plus off-balance-sheet commitments (internal Bank estimate)</div></div><div class="a">$4T+</div></div>
+      <div class="r"><div><div class="n">Data-centre capex to be funded by private credit, 2026–28</div><div class="d">Morgan Stanley estimate; J.P. Morgan sees $1.4T of AI capex from alternative capital</div></div><div class="a">$700B</div></div>
+      <div class="r"><div><div class="n">Whole private-credit market today</div><div class="d">US private-credit default rate 6.3% in the year to Sept (Fitch)</div></div><div class="a">~$2.5T</div></div>
+    </div>
+    <p><strong>What the market is doing.</strong> The report notes that spreads have widened sharply for some lower-quality AI borrowers and that some private-credit funds are "becoming more selective" about AI and data-centre financing, with some looking to offload exposures. Separately, Semafor reported (via Benzinga) that Citigroup and JPMorgan are among banks marketing portfolios of AI-related loans, in some cases through synthetic risk transfers that keep the loans on the books but shift losses to investors. Citi declined to comment. Some of this is normal year-end balance-sheet management, the report said. Credit-default-swap spreads on Oracle and CoreWeave hit records this week (Reuters, citing S&amp;P Global), and CoreWeave's 2031 bonds yielded about 17.9% (Investing.com).</p>
+    <p><strong>Other side.</strong> The Bank says spillovers have been "limited" so far and the UK system resilient. On the same day it proposed cutting capital requirements for domestically focused UK lenders. Governor Andrew Bailey declined to say whether the turmoil at Nvidia reflects wider US governance weaknesses. The report also flags the growing capabilities of AI agents and open-weight models as a cyber and operational risk, and asks systemically important firms to move to quantum-resistant cryptography ahead of the 2031 and 2035 deadlines (Reuters, City A.M.).</p>
+    <div class="take"><b>Analysis</b>The report does not say AI is a bubble. Its point is about plumbing: the same few firms sit on several sides of the same contracts, and the debt increasingly lives in places with little disclosure, such as private credit, SPVs and lease commitments. That matters for how a downturn would spread, not whether one happens. Friday's 2–3% futures rally shows equity sentiment can swing fast, but credit markets (CDS spreads, banks shifting loans) are where the stress has been building, and they reprice more slowly.</div>
+    <a class="cta" href="https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026">BoE FSR →</a><a class="cta" href="https://www.investing.com/news/economy-news/bank-of-england-sees-growing-financial-risks-as-ai-borrowing-surges-5052592">Reuters →</a><a class="cta" href="https://www.benzinga.com/markets/tech/26/11/63664911/citigroup-jpmorgan-chase-banks-reportedly-shop-ai-loans-synthetic-risk-transfer">Benzinga →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-bank-england-maps-debt" data-term="story-2026-11-27-bank-england-maps-debt"></div></details>
+  </article>
+
+  <!-- AI -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">WSJ (via TechCrunch) · Engadget · Investing.com · Nov 26 · reported, not confirmed by Nvidia</div>
+    <h3>Nvidia reportedly pauses AI-server shipments to Malaysia, Singapore, Thailand and Indonesia while it checks export compliance</h3>
+    <div class="meta"><span class="stat">4 countries</span><span class="stat num">~24% of China's AI compute via remote data centres (IFP)</span><span class="stat">Duration unspecified</span></div>
+    <p>According to the Wall Street Journal, Nvidia told manufacturing partners including Dell and Super Micro to stop shipping servers to the four countries for an unspecified period while it assesses whether regional partners meet US export requirements. Chinese companies have been using Nvidia chips remotely from data centres in the region, a loophole the US Commerce Department closed earlier this month. The Institute for Progress estimates such remote data centres supply about 24% of China's AI computing power (TechCrunch). Separately, Nvidia and Kioxia announced a collaboration using SSDs to extend effective GPU memory: a proof of concept with 144 Kioxia drives in a GB200 NVL72 system gave about 1.1 petabytes of raw capacity. Kioxia shares rose as much as 14.5% on Thursday (Investing.com).</p>
+    <p><strong>Why it matters:</strong> Southeast Asia has become a major data-centre hub, and a supplier-imposed pause, on top of new US rules, tests how much of that growth relied on Chinese demand. Nvidia was already under pressure this week after S&amp;P put its credit rating on watch.</p>
+    <a class="cta" href="https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/">TechCrunch →</a><a class="cta" href="https://www.investing.com/news/stock-market-news/kioxia-jumps-14-after-nvidia-collaboration-as-chip-stocks-rebound-5052074">Kioxia →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-nvidia-reportedly-pauses-ai" data-term="story-2026-11-27-nvidia-reportedly-pauses-ai"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Anthropic engineering · InfoWorld · Nov 25 · performance figures are company claims</div>
+    <h3>Anthropic describes how Claude agents rewrote its main API from Python to Rust with no downtime, using live traffic as the test</h3>
+    <div class="meta"><span class="stat num">~70% less CPU per request</span><span class="stat num">~20% faster first token</span><span class="stat num">Traffic up ~1,800× since early 2024</span></div>
+    <p>The Messages API is how customers, and Anthropic's own apps such as Claude Code, reach Claude. Claude wrote a first version of the core request path in about a week. The hard part was proving it behaved the same as the Python service, which kept changing, gave nondeterministic outputs and handled customer requests engineers could not read. Anthropic turned the production service into a verifier: it shadowed live traffic, compared the two versions and automatically sent agents to fix differences, with humans reviewing changes. Public traffic moved to Rust in September. Anthropic notes that the CPU figure covers one region and the latency figure a shorter period of Claude Code requests.</p>
+    <p><strong>Why it matters:</strong> it is a detailed, first-party case of coding agents migrating a live, high-traffic system. The lesson the authors draw is that the bottleneck is building reliable checks, not writing the code.</p>
+    <a class="cta" href="https://www.anthropic.com/research/migrating-api-to-rust">Anthropic →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-anthropic-describes-claude-agents" data-term="story-2026-11-27-anthropic-describes-claude-agents"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Google Workspace Updates · TechRepublic · announced Nov 24, widely discussed Nov 26</div>
+    <h3>Google will require AI agents to reach Gmail, Drive and Calendar through its own MCP servers or CLI from February 1</h3>
+    <div class="meta"><span class="stat">Enforcement Feb 1, 2027</span><span class="stat">Paid "Scaled" tier from Apr 1</span><span class="stat">99%+ of developers on free tier</span></div>
+    <p>Google made its hosted Workspace MCP servers (covering Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat and Tasks) and an official Workspace CLI generally available. It said AI agents "must use" one of them rather than calling Workspace REST APIs directly, with technical enforcement from February 1, 2027. Agents must identify themselves with dedicated OAuth clients so admins can manage them like apps. Admins can require users to confirm sensitive actions, existing data-loss-prevention rules apply automatically, and audit logs record agent actions. A new AI Tools Addendum bans scraping and limits retention of data derived from Workspace. Usage above free quotas will be billed from April 1, 2027.</p>
+    <p><strong>Why it matters:</strong> one of the largest office-data platforms is setting rules for agent access, routing it through a channel it controls and can meter, an approach other platforms may copy.</p>
+    <a class="cta" href="https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html">Google →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-google-will-require-ai" data-term="story-2026-11-27-google-will-require-ai"></div></details>
+  </article>
+
+  <!-- OPS -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">2</span></div>
+
+  <article class="story">
+    <div class="k">Bloomberg Línea · Nov 25 · sales shares are company figures</div>
+    <h3>Despegar plugs into ChatGPT and Meta's Muse while large airlines and retailers keep AI shopping agents out</h3>
+    <div class="meta"><span class="stat num">AI agent "Sofía" = 8% of sales</span><span class="stat num">400 physical stores</span><span class="stat num">iFood: 28% of Brazil sales</span></div>
+    <p>The Prosus-owned Latin American travel agency has listed its inventory inside ChatGPT and Muse and plans to join Google's Gemini booking when it reaches the region, CEO Gonzalo Estebarena told Bloomberg Línea. That contrasts with large airlines and e-commerce companies that block agents from their real-time prices and catalogues. Estebarena said firms that block see "more to lose in being part of the experimentation than to gain." Despegar's own agent, Sofía, now generates 8% of sales, more than its 400 stores. He expects agents to choose suppliers on price, after-sales service and fulfilment, which would make intermediaries like Despegar look more like B2B aggregators for Latin America's roughly 120,000 hotels.</p>
+    <p><strong>Why it matters:</strong> it is a concrete data point in the debate over whether AI agents will cut out travel intermediaries. A regional challenger is betting that opening up beats protecting its direct traffic.</p>
+    <a class="cta" href="https://www.bloomberglinea.com/latinoamerica/argentina/despegar-se-abre-a-chatgpt-y-muse-mientras-aerolineas-y-gigantes-del-e-commerce-se-resisten/">Bloomberg Línea →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-despegar-plugs-chatgpt-meta" data-term="story-2026-11-27-despegar-plugs-chatgpt-meta"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Reuters (via Investing.com) · Nov 26 · attack claim is Ukraine's</div>
+    <h3>Ukraine says Russia hit two grain ships off Odesa, as Black Sea exports stay largely shut</h3>
+    <div class="meta"><span class="stat num">100,000+ t of grain aboard</span><span class="stat num">7.6M t exported so far vs 11.5M</span></div>
+    <p>Prime Minister Sergiy Koretskyi said Russia attacked two foreign cargo ships near Odesa overnight. Ukraine says shipments from the Odesa ports, which handled about 90% of its agricultural and metallurgical exports before the escalation, have all but stopped since late July. Kyiv has not banned port use, but shipowners avoid the ports and insurance costs have soared. Exports have shifted to Danube ports and rail. Grain exports in the season starting July total 7.6 million tonnes, down from 11.5 million a year earlier. Russia says it does not attack civilian targets.</p>
+    <p><strong>Why it matters:</strong> two of the world's key chokepoints, the Black Sea and Hormuz, are disrupted at the same time, raising freight and insurance costs for food and energy trade.</p>
+    <a class="cta" href="https://www.investing.com/news/commodities-news/ukraine-says-russia-hits-two-grain-ships-near-odesa-ports-5052479">Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ukraine-says-russia-hit" data-term="story-2026-11-27-ukraine-says-russia-hit"></div></details>
+  </article>
+
+  <!-- STARTUPS -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">2</span></div>
+
+  <article class="story">
+    <div class="k">ProPublica · Politico · Nov 24–26 · reported; no loan has been approved</div>
+    <h3>The Pentagon is weighing a $15 billion loan to Hadrian, a defence-manufacturing startup backed by Donald Trump Jr.'s fund, ProPublica reports</h3>
+    <div class="meta"><span class="stat num">$15B requested</span><span class="stat">12 automated factories</span><span class="stat">1789 Capital: minority stake</span></div>
+    <p>According to ProPublica, the Office of Strategic Capital is considering lending Hadrian Automation $15 billion to build a dozen automated factories for munitions, drones and other equipment with partner companies. ProPublica says the amount would be almost twice Hadrian's estimated valuation from this summer's round and 10 times the largest loan in the Pentagon's recent lending spree. 1789 Capital, where Trump Jr. is a partner, says it holds a minority stake. Pentagon staff raised concerns about how fast Hadrian could scale. Politico reports the request has not entered OSC's formal funding process. Incoming House Democrats have raised conflict-of-interest questions.</p>
+    <p><strong>Why it matters:</strong> it would be one of the largest federal loans to a venture-backed company, testing how far government credit will be used to scale defence startups, and under what oversight.</p>
+    <a class="cta" href="https://www.propublica.org/article/donald-trump-jr-hadrian-pentagon-loan">ProPublica →</a><a class="cta" href="https://www.politico.com/newsletters/politico-influence/2026/11/25/the-companies-asking-the-pentagon-for-15-billion-01183830">Politico →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-pentagon-weighing-15-billion" data-term="story-2026-11-27-pentagon-weighing-15-billion"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">TechCrunch · California and Colorado AGs · Nov 25</div>
+    <h3>42 attorneys general move to stop bankrupt Character.AI from auctioning users' private chats on December 1</h3>
+    <div class="meta"><span class="stat num">21M+ US accounts</span><span class="stat num">2.1M+ minors</span><span class="stat">Sale hearing Dec 3–4</span></div>
+    <p>Character.AI filed for Chapter 11 in October. The only disclosed bidder for its chat data is Smirks and Pangs Acquisition LLC, a Delaware company formed on November 13 and picked as the base bid the next day. The AGs say the company promised users their data would not be sold, that the buyer could resell the chats freely, and that new chatbot-safety laws in several states take effect January 1. Character.AI says user information remains protected under its privacy policy. A separate $20 million licensing deal with Disney, which also faced AG objections, is still awaiting final approval.</p>
+    <p><strong>Why it matters:</strong> it is an early test of what happens to intimate conversational data when an AI company fails, and whether bankruptcy can override privacy promises.</p>
+    <a class="cta" href="https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/">TechCrunch →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-42-attorneys-general-move" data-term="story-2026-11-27-42-attorneys-general-move"></div></details>
+  </article>
+
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">Nov 25–26</span></div>
+  <div class="tx">
+    <div class="day">Acquisitions</div>
+    <a class="row" href="https://www.ogj.com/general-interest/news/55421625/us-led-consortium-agrees-to-acquire-lukoil-internationals-energy-portfolio"><div class="av" style="background:#1d4e89">E</div><div class="mid"><div class="n">Eldridge-led group → Lukoil International</div><div class="s">With US DFC, Catena, Xtellus · share swap · needs OFAC</div></div><div class="amt"><div class="a">Undisclosed</div><div class="s">Signed</div></div></a>
+    <a class="row" href="https://www.theguardian.com/business/2026/nov/26/marlboro-maker-altria-considering-takeover-bid-for-imperial-brands"><div class="av" style="background:#8c1a3a">A</div><div class="mid"><div class="n">Altria → Imperial Brands?</div><div class="s">Possible cash offer · Imperial valued ~£26bn after +14%</div></div><div class="amt"><div class="a">Possible</div><div class="s">Deadline Dec 24</div></div></a>
+    <div class="day">Funding rounds</div>
+    <a class="row" href="https://aifundingtracker.com/ai-funding-news-november-26-2026/"><div class="av" style="background:#8a5a1d">A</div><div class="mid"><div class="n">Altair Semiconductor</div><div class="s">Low-power modems for wearables, Israel · Maverick Silicon</div></div><div class="amt"><div class="a num">$100M</div><div class="s">Series A</div></div></a>
+    <a class="row" href="https://aifundingtracker.com/ai-funding-news-november-26-2026/"><div class="av" style="background:#30507a">X</div><div class="mid"><div class="n">XEBO.ai</div><div class="s">AI experience management, Dubai · Emirates Growth Fund</div></div><div class="amt"><div class="a num">$10.5M</div><div class="s">Series A</div></div></a>
+    <a class="row" href="https://aifundingtracker.com/ai-funding-news-november-26-2026/"><div class="av" style="background:#1f6f5c">A</div><div class="mid"><div class="n">Avra</div><div class="s">Credit foundation model, Brazil · NXTP lead</div></div><div class="amt"><div class="a num">$6M</div><div class="s">Round</div></div></a>
+    <a class="row" href="https://crosswalk.to/crosswalk/deals/2026-11-26"><div class="av" style="background:#3c6e2f">M</div><div class="mid"><div class="n">Maple</div><div class="s">Encrypted AI chat and agents · EPIC Ventures (TechCrunch)</div></div><div class="amt"><div class="a num">$5.3M</div><div class="s">Seed</div></div></a>
+    <a class="row" href="https://aifundingtracker.com/ai-funding-news-november-26-2026/"><div class="av" style="background:#6b4a2b">S</div><div class="mid"><div class="n">SPCTR</div><div class="s">AI-guided cancer surgery imaging, Netherlands</div></div><div class="amt"><div class="a num">€2.8M</div><div class="s">Seed</div></div></a>
+    <div class="day">Funds</div>
+    <a class="row" href="https://aifundingtracker.com/ai-funding-news-november-26-2026/"><div class="av" style="background:#555">M</div><div class="mid"><div class="n">Monterro B1</div><div class="s">Builds AI-native B2B software companies · hard cap</div></div><div class="amt"><div class="a num">€150M</div><div class="s">Closed</div></div></a>
+  </div>
+  <div class="card" style="font-size:14px;color:#c9c9d0"><strong>Read-through.</strong> With the US on holiday, deal flow was thin and mostly outside the US. The Lukoil deal would move assets producing about 350,000 barrels of oil equivalent a day, three refineries (Burgas, Zeeland, Petrotel) and more than 2,000 fuel stations out of Russian ownership. Proceeds go into a restricted account for five years or until sanctions lift, and earlier bids by Gunvor and Carlyle failed to win OFAC approval (Oil &amp; Gas Journal). Imperial says it has received no approach. Bloomberg reported Japan Tobacco is also evaluating a bid (The Guardian). Venture rounds were all industry-specific AI; AI Funding Tracker counted no qualifying North American round. Not in the list: ElevenLabs is reported to be in early talks at a $33B valuation, with no round agreed.</div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Fri 07:00 ART</span></div>
+
+  <div class="tx stk">
+    <div class="day">US, Wednesday close · closed Thursday · half day Friday (1 p.m. ET)</div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">SPX</div><div class="mid"><div class="n">S&amp;P 500</div><div class="px num">7,182.78 · futures +2% Friday (Reuters)</div></div><span class="pct dn num">−0.25%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">IXIC</div><div class="mid"><div class="n">Nasdaq Composite</div><div class="px num">23,585.80 · Nasdaq 100 futures +2.8%</div></div><span class="pct dn num">−0.62%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">DJIA</div><div class="mid"><div class="n">Dow Jones</div><div class="px num">50,182.95 · futures +1% (Yahoo Finance)</div></div><span class="pct up num">+0.33%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">NVDA</div><div class="mid"><div class="n">Nvidia</div><div class="px num">$149.30 Wed · up nearly 4% premarket Friday</div></div><span class="pct dn num">−3.91%</span></div>
+    <div class="day">Asia Friday, Europe Thursday</div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">N225</div><div class="mid"><div class="n">Nikkei 225</div><div class="px num">58,711.11 · Tokyo core CPI at 16-month high</div></div><span class="pct up num">+2.11%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">KOSPI</div><div class="mid"><div class="n">Kospi</div><div class="px num">4,915.68 · stabilisation fund expansion reviewed (Yonhap, Saxo)</div></div><span class="pct up num">+4.34%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">CSI</div><div class="mid"><div class="n">China blue chips</div><div class="px num">State Council pledges market support (Reuters)</div></div><span class="pct up num">+4.2%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">SXXP</div><div class="mid"><div class="n">Stoxx 600, Thursday</div><div class="px num">DAX +2.1% · up ~1% more Friday (Saxo, Reuters)</div></div><span class="pct up num">+1.8%</span></div>
+    <div class="day">Rates, commodities, crypto · Friday morning</div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">UST</div><div class="mid"><div class="n">10-year Treasury yield</div><div class="px num">~4.92% · +6–7 bp · Dec Fed hike ~99% priced</div></div><span class="pct nt num">4.92%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">BRENT</div><div class="mid"><div class="n">Brent crude</div><div class="px num">~$97 · below $90 on Monday · first weekly gain in five (Saxo)</div></div><span class="pct up num">~$97</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">XAU</div><div class="mid"><div class="n">Gold</div><div class="px num">~$3,660 · from $3,427 Wednesday low · copper +5%</div></div><span class="pct up num">+2.6%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:12px">BTC</div><div class="mid"><div class="n">Bitcoin</div><div class="px num">~$61,369 · record $5.39B ETF outflows in Nov (Saxo)</div></div><span class="pct up num">+1.44%</span></div>
+  </div>
+
+  <article class="story">
+    <div class="k">Council of the EU · Reuters · Nov 26</div>
+    <h3>Euro-area leaders pick Pablo Hernández de Cos to succeed Lagarde at the ECB, with Laurence Boone and Markus Brunnermeier for the board</h3>
+    <div class="meta"><span class="stat">Lagarde leaves Feb 7, 2027</span><span class="stat">8-year, non-renewable term</span><span class="stat">Formal decision in December</span></div>
+    <p>The former governor of Spain's central bank was put forward by the European Council; the European Parliament and the ECB's Governing Council will now be consulted before a formal decision. Boone and Brunnermeier would replace Isabel Schnabel, who steps down January 3, and Philip Lane, whose term ends May 31. Reuters described the choice as well telegraphed and signalling policy continuity; the euro barely moved.</p>
+    <p><strong>Why it matters:</strong> the next ECB president will set policy for 21 countries at a time when energy prices from the Middle East war are pushing inflation and rates higher across Europe.</p>
+    <a class="cta" href="https://www.consilium.europa.eu/en/press/press-releases/2026/11/26/european-council-puts-forward-pablo-hernandez-de-cos-as-next-president-of-the-european-central-bank/">Council →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-euro-area-leaders-pick" data-term="story-2026-11-27-euro-area-leaders-pick"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Reuters (via Investing.com) · G1 · Infobae · Nov 26</div>
+    <h3>Brazil's stocks jump 6% after Bradesco chairman Luiz Carlos Trabuco agrees to be Lula's finance minister</h3>
+    <div class="meta"><span class="stat num">Ibovespa ~176,700</span><span class="stat num">Debt ~83% of GDP</span><span class="stat num">Selic 13.75%</span></div>
+    <p>The government confirmed that Trabuco, a four-decade Bradesco veteran and its CEO from 2009 to 2018, will take the finance ministry when Lula's new term begins. Brazilian assets had fallen since Lula beat Flávio Bolsonaro in October on worries about debt, which Reuters says has risen about 11 percentage points of GDP since 2023. G1 called it the Ibovespa's second-biggest daily gain since 2021. Analysts say more spending cuts will be needed beyond the 0.5%-of-GDP package announced November 11.</p>
+    <p><strong>Why it matters:</strong> markets read the appointment as a signal of fiscal discipline from Latin America's largest economy. The rally in the real also eased pressure on the Argentine peso on Thursday (see Argentina).</p>
+    <a class="cta" href="https://www.investing.com/news/stock-market-news/brazils-lula-sounds-out-bradescochairman-as-finance-minister-sources-say-5052498">Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-brazil-stocks-jump-6" data-term="story-2026-11-27-brazil-stocks-jump-6"></div></details>
+  </article>
+
+  <!-- ARGENTINA -->
+  <div class="sec" id="argentina"><h2>Argentina</h2><span class="ct">Thu close</span></div>
+
+  <div class="tx stk">
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">EMBI</div><div class="mid"><div class="n">Country risk</div><div class="px num">1,067 bp · unchanged, no US trading (Infobae)</div></div><span class="pct nt num">0.0%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">MAY</div><div class="mid"><div class="n">Dólar mayorista</div><div class="px num">$1,601.50 · ends 7-day rise · BCRA no purchases 4th day</div></div><span class="pct up num">−0.2%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">BLUE</div><div class="mid"><div class="n">Dólar blue · CCL</div><div class="px num">Blue $1,710 flat · CCL ~$1,760 (−1%) · gap 10%</div></div><span class="pct nt num">0.0%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">MERV</div><div class="mid"><div class="n">S&amp;P Merval</div><div class="px num">84,155 · bonds +2.1% · YPF +5.8%</div></div><span class="pct up num">+2.9%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25;font-size:11px">RES</div><div class="mid"><div class="n">BCRA gross reserves</div><div class="px num">USD 48,733M · lowest since Oct 2</div></div><span class="pct dn num">−$15M</span></div>
+  </div>
+  <p style="font-size:12px;color:var(--t2);padding:0 4px 10px">Pill colours show the effect on Argentine assets: a weaker peso is shown in red.</p>
+
+  <article class="story">
+    <div class="k">Bloomberg Línea · Infobae · TN · Nov 26</div>
+    <h3>The Senate votes to suspend the 2027 primaries, as the economy slips into a technical recession</h3>
+    <div class="meta"><span class="stat num">43 votes in favour</span><span class="stat">Now goes to Diputados</span><span class="stat num">Milei approval ~36%</span></div>
+    <p>The bill, sent by the government in April, would scrap the PASO primaries for next year's elections and bar people with confirmed convictions for intentional crimes from public and party office, a provision that won PRO's support. Bloomberg Línea reported 43 votes in favour and 26 against; TN reported 29 against. Patricia Bullrich says the government has the votes in the lower house. Supporters say shortening the election cycle would reduce the peso pressure that past primaries caused. Critics note it removes the divided Peronist opposition's main way to choose a candidate. The lower house also approved Milei's bill banning central-bank money printing. Separately, Infobae reports that leading activity data point to a technical recession in the third quarter. Economists it cites blame both global factors and local ones: no return to debt markets, weak consumption and a strong peso.</p>
+    <p><strong>Why it matters:</strong> the reform reshapes the 2027 calendar at a fragile moment. Dollar bonds are down about 25% since early August (Bloomberg Línea), and Infobae notes country risk was near 400 bp in July.</p>
+    <a class="cta" href="https://www.bloomberglinea.com/latinoamerica/argentina/senado-argentino-aprueba-suspender-las-paso-y-el-proyecto-pasa-a-diputados/">Bloomberg Línea →</a><a class="cta" href="https://www.infobae.com/economia/2026/11/26/el-dolar-cedio-tras-siete-subas-consecutivas-y-repuntaron-las-acciones-y-los-bonos/">Infobae markets →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-senate-votes-suspend-2027" data-term="story-2026-11-27-senate-votes-suspend-2027"></div></details>
+  </article>
+
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">4</span></div>
+
+  <article class="story">
+    <div class="k">Euronews · Reuters · Council of the EU · Nov 26–27</div>
+    <h3>The EU budget summit ends without a deal as "frugal" countries boycott sessions and Macron sets a December 31 deadline</h3>
+    <div class="meta"><span class="stat num">€1.78T proposal</span><span class="stat">10% below original draft</span><span class="stat">Friday session cancelled</span></div>
+    <p>European Council President António Costa's compromise for the 2028–2034 budget drew pushback from both camps: seven "frugal" countries want deeper cuts, and 17 "Friends of Cohesion" oppose them. The frugals boycotted Costa's small-group format. Emmanuel Macron said negotiations cannot continue after December 31, citing France's presidential campaign. Friedrich Merz said cuts "will become less," meaning the budget will shrink further. Giorgia Meloni said a deal was "light years away." A planned discussion of a €45 billion loan for Ukraine was sidelined (Euronews).</p>
+    <p><strong>Why it matters:</strong> the EU needs a new budget by January 2028. A Paris–Berlin split this deep puts Costa's year-end target in doubt.</p>
+    <a class="cta" href="https://www.euronews.com/2026/11/27/a-lot-of-political-theatre-eu-summit-ends-in-disarray-as-leaders-cling-to-red-lines">Euronews →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-eu-budget-summit-ends" data-term="story-2026-11-27-eu-budget-summit-ends"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Kyiv Independent · Reuters · Nov 26 · casualty figures from Ukrainian officials</div>
+    <h3>Russian strikes kill 10 across Ukraine in a day, including a ballistic-missile attack on a Kyiv shopping centre</h3>
+    <div class="meta"><span class="stat num">10 killed · 58 injured</span><span class="stat num">113 drones launched</span></div>
+    <p>Kyiv's mayor said ballistic missiles hit a shopping centre, injuring seven. Ukraine's Air Force said Russia also launched 113 drones, 87 of which were downed or suppressed. Attacks on energy infrastructure caused blackouts in 85 settlements in Mykolaiv oblast. The grain-ship attacks are covered under Ops &amp; commerce. Diplomacy has produced no breakthrough, and the EU summit put off its discussion of financing for Kyiv.</p>
+    <p><strong>Why it matters:</strong> strikes on cities and energy are continuing into winter while both diplomacy and European funding stall.</p>
+    <a class="cta" href="https://kyivindependent.com/russian-attacks-kill-10-injure-58-across-ukraine-over-past-day-strike-kyiv-with-ballistic-missiles/">Kyiv Independent →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-russian-strikes-kill-10" data-term="story-2026-11-27-russian-strikes-kill-10"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">AP · Al Jazeera · Nov 26 · figures from local health officials</div>
+    <h3>Israeli strikes kill 10 in Gaza, including a senior Hamas official, as Hamas weighs its response</h3>
+    <div class="meta"><span class="stat">10 killed</span><span class="stat">Senior Hamas official among dead</span></div>
+    <p>Strikes killed Khaled Abu Nada, Hamas's official for economic and education affairs, and his wife in Deir al-Balah. Other strikes and a shooting killed eight more people, according to AP and Al Jazeera. Yesterday's brief covered the killing of Hamas security chief Mohammad Abuelouf.</p>
+    <p><strong>Why it matters:</strong> Israel has now killed several senior Hamas officials within days, and Arab News reports Hamas is weighing its response.</p>
+    <a class="cta" href="https://apnews.com/article/gaza-iran-israel-uae-hormuz-november-26-2026-522676f17532b878878ff7a4347d0e31">AP →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-israeli-strikes-kill-10" data-term="story-2026-11-27-israeli-strikes-kill-10"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Reuters (via Devdiscourse) · Nov 26</div>
+    <h3>Also: UK net migration falls to 77,000, Serbia sets a December 27 presidential vote, and Germany arrests two over a synagogue plot</h3>
+    <div class="meta"><span class="stat num">UK: 77k from 204k</span><span class="stat">Serbia: Dec 27</span></div>
+    <p>Britain's net migration in the year to June was the lowest since 1997, excluding the pandemic, after tighter rules for workers, students and asylum seekers. Serbia will hold a presidential election after a student-led protest movement won October's parliamentary vote. German prosecutors arrested two Iraqi nationals suspected of belonging to a group, which the US calls an Iranian front, that allegedly plotted attacks on Jewish targets in Europe, including a Cologne synagogue (Reuters, CBS/AFP).</p>
+    <a class="cta" href="https://www.devdiscourse.com/article/international/4012656-reuters-world-news-summary">Reuters summary →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-also-uk-net-migration" data-term="story-2026-11-27-also-uk-net-migration"></div></details>
+  </article>
+
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">ART dates</span></div>
+  <div class="tx ahead">
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">27</div></div><div class="mid"><div class="n">Black Friday; US stocks close 1 p.m. ET</div><div class="s" style="white-space:normal">Adobe forecasts $12.9B of US online sales today.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">29</div></div><div class="mid"><div class="n">OPEC+ ministerial meeting</div><div class="s" style="white-space:normal">Output targets widely expected unchanged (Saxo).</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">1</div></div><div class="mid"><div class="n">Character.AI chat-data auction</div><div class="s" style="white-space:normal">Sale hearing Dec 3–4; 42 AGs object.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">9</div></div><div class="mid"><div class="n">Fed decision</div><div class="s" style="white-space:normal">A hike is about 99% priced; a half-point move now seen as unlikely.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">24</div></div><div class="mid"><div class="n">Altria's put-up-or-shut-up deadline</div><div class="s" style="white-space:normal">Firm offer for Imperial Brands or walk away.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Feb</div><div class="d">1</div></div><div class="mid"><div class="n">Google enforces MCP/CLI for Workspace agents</div><div class="s" style="white-space:normal">Lagarde leaves the ECB on Feb 7.</div></div></div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-11-27"></div>
+  </section>
+
+  <footer>Prepared for Matias Ricci · Friday edition, Nov 27, 2026 · as of 07:00 ART (UTC−3) · US markets closed Thursday for Thanksgiving; US index figures are Wednesday's closes, futures and other assets as of Friday morning<br>Gulf from AP, CBS News, ABC News, Reuters (via Arab News), Anadolu and Saxo. AI finance from the Bank of England, Reuters, City A.M., Semafor (via Benzinga) and Investing.com. AI from the WSJ (via TechCrunch), Investing.com, Anthropic and Google. Commerce and startups from Bloomberg Línea, Reuters, ProPublica, Politico and TechCrunch. Deals from Oil &amp; Gas Journal, The Guardian, AI Funding Tracker and Crosswalk. Markets from Reuters, Yahoo Finance, Saxo, Report.az, Nikkei, Yonhap, G1 and the Council of the EU. Argentina from Infobae, Bloomberg Línea and TN. Global from Euronews, Kyiv Independent, AP, Al Jazeera and Reuters (via Devdiscourse). Items marked reported or unconfirmed rest on anonymous sources, party claims or single outlets. Figures are as published at the time of reading; they are not investment advice.</footer>
+</main>
+
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
