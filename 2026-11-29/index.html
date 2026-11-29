@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Sunday · November 29, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .search{flex:1;margin:0 10px;height:36px;border-radius:18px;background:var(--s1);color:var(--t2);font-size:14px;display:flex;align-items:center;padding:0 14px;gap:8px}
+  .search svg{width:15px;height:15px;stroke:var(--t2)}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 28px;text-align:center}
+  .actions a{color:var(--tx);font-size:12px;font-weight:500;text-decoration:none}
+  .actions .ic{width:52px;height:52px;border-radius:50%;background:var(--s2);display:grid;place-items:center;margin:0 auto 8px}
+  .actions svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .scen .cap{font-size:12px;color:var(--t2);padding:10px 0 4px}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+
+  
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Sunday · Sun 29 Nov</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Sunday edition · Ballots and coalitions</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">November 29, 2026 · Sat 07:00 → Sun 07:00 ART</div>
+    <span class="pillbtn">9 min read</span>
+  </section>
+
+  <div class="card lead">
+    <p>Taiwan's local elections reshaped its political map. The ruling DPP doubled the number of cities and counties it runs, from 5 to 10. The opposition KMT held Taipei. Voters also approved, by 62%, a referendum to end the "nuclear-free homeland" policy. In Israel, Benjamin Netanyahu offered to step aside first in a rotation with Gadi Eisenkot, and the two began talks on Sunday morning. Spain is voting today.</p>
+    <p>Also: OpenAI countersued Apple over hardware suppliers and trade secrets. Japan drafted penalties for frontier-AI providers. Adobe's final Black Friday count is $13.1B, up 11%. The Trump-linked WLFI token fell about 50%. A UN maritime tribunal turned down Argentina's bid to halt Falklands/Malvinas oil drilling.</p>
+  </div>
+
+  <div class="chips">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#argentina">Argentina</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 stories</span></div>
+
+  <article class="feat">
+    <span class="lbl">Taiwan · Elections · Energy</span>
+    <h3>Taiwan's ruling DPP doubles its local footprint while the KMT keeps Taipei, and voters reopen the door to nuclear power</h3>
+    <div class="by">Central Election Commission results via Focus Taiwan (CNA) · Taipei Times · BBC · AP · RTI · Nov 28–29 · winners are certified by the CEC on Dec 4</div>
+    <div class="meta"><span class="stat num">KMT 11 · DPP 10 · Ind. 1</span><span class="stat num">DPP was 5, KMT 14</span><span class="stat num">Nuclear "yes" 61.99%</span></div>
+    <p><strong>The results.</strong> Taiwan elected mayors and magistrates for all 22 cities and counties. According to CNA, the DPP took six from the KMT: Taichung, Chiayi City, Hsinchu County, Yunlin, Changhua and Yilan. It lost Penghu, which still left it with 10, up from 5. The KMT dropped from 14 to 11 but held the three largest northern cities: Taipei, New Taipei and Taoyuan. An independent backed by the KMT and the TPP won Hsinchu City. In Taipei, the KMT's Chiang Wan-an won a second term with 53.72% against the DPP's Puma Shen, who got 45.69%. Turnout was 72.1%. Shen's 664,586 votes are the DPP's second-highest total ever in a Taipei mayoral race.</p>
+    <p><strong>The referendum.</strong> On a record 62.79% turnout, 7.43 million people voted to approve using nuclear power "to boost the economy" and drop the nuclear-free homeland policy, against 4.56 million who voted no. That cleared the legal threshold of 25% of eligible voters (Taipei Times). Supporters pointed to stable, low-carbon power for the chip and AI industries. Anti-nuclear groups called the question a "push poll" and raised seismic and waste concerns. The Cabinet said it respects the result but that its policy is unchanged: it will speed up renewables and require nuclear safety, a waste solution and social consensus before anything else.</p>
+    <div class="scen">
+      <div class="cap">How the map moved (CEC via CNA, RTI)</div>
+      <div class="r"><div><div class="n">DPP local governments</div><div class="d">Flipped Taichung, Hsinchu County and four others; lost Penghu</div></div><div class="a num">5 → 10</div></div>
+      <div class="r"><div><div class="n">KMT local governments</div><div class="d">Held Taipei, New Taipei, Taoyuan</div></div><div class="a num">14 → 11</div></div>
+      <div class="r"><div><div class="n">Taipei mayor, Chiang (KMT)</div><div class="d">781,312 votes vs Shen's 664,586</div></div><div class="a num">53.72%</div></div>
+      <div class="r"><div><div class="n">Nuclear referendum, yes</div><div class="d">Needed 5.0M yes votes; got 7.43M</div></div><div class="a num">61.99%</div></div>
+    </div>
+    <p><strong>Reactions.</strong> China's Taiwan Affairs Office said that however the island's politics change, "reunification" is inevitable (BBC). Before the vote, Beijing had called Shen a "danger to stability," and BBC Verify found deepfake videos targeting him and President Lai Ching-te. Analysts quoted by CNA put the DPP's gains down to a wish for change and a spillover from Shen's campaign, which focused on housing and transport. Other coverage, including AP and CNA's own reporting, describes the result as a modest DPP win, since the KMT kept the biggest cities.</p>
+    <div class="take"><b>Analysis</b>Local races don't set China policy, but they are the main test of party strength before the early-2028 presidential election. The KMT losing Taichung, whose mayor Lu Shiow-yen is seen as a possible 2028 candidate, matters there. The referendum is advisory in practice: the DPP still controls the Cabinet, and restarting or building reactors takes years. Still, a clear majority for nuclear power in the world's main advanced-chip producer, whose power demand is rising, makes it harder to keep energy policy unchanged.</div>
+    <a class="cta" href="https://focustaiwan.tw/politics/202611290007">Focus Taiwan →</a><a class="cta" href="https://www.taipeitimes.com/News/front/archives/2026/11/29/2003868573">Taipei Times →</a><a class="cta" href="https://www.bbc.com/news/articles/c58j4mw1ndwyo">BBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-taiwan-ruling-dpp-doubles" data-term="story-2026-11-29-taiwan-ruling-dpp-doubles"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">Israel · Politics</span>
+    <h3>Netanyahu offers to let Eisenkot be prime minister first in a rotation as his rival edges toward a majority without him</h3>
+    <div class="by">Reuters · Ynet · Haaretz · Times of Israel · Nov 28–29 · talks under way at publication; some terms are reported from unnamed sources</div>
+    <div class="meta"><span class="stat">Eisenkot's mandate ends Dec 6</span><span class="stat">+14-day extension possible</span><span class="stat">Election held Oct 27</span></div>
+    <p><strong>What happened.</strong> On Saturday evening, Netanyahu said he was willing to join a unity government in which Eisenkot, a former military chief who leads the Yashar party, would serve first as prime minister and Netanyahu would be alternate. He said he should lead, but that "the magnitude of the existential threat" made it his responsibility as a leader to "put everything aside" (Reuters). President Isaac Herzog gave Eisenkot the mandate to form a government after the October 27 election left no one with a clear majority. This week Eisenkot signed coalition deals with the left-wing Democrats and the right-wing Yisrael Beiteinu.</p>
+    <p><strong>The two sides.</strong> Eisenkot replied that Likud had shown "refusal and evasion" for weeks and had not answered a confidential proposal with "significant compromises" from his side. He said talks should be about policy, not just the rotation. The two men met on Sunday morning at the Kirya military headquarters in Tel Aviv, starting with a security briefing, and Netanyahu aide Ron Dermer attended. Ynet reports that Netanyahu will ask that the rotation begin only after he handles an unspecified "sensitive security event." Eisenkot's party rejects that condition. Yashar is also negotiating separately with Naftali Bennett's party.</p>
+    <div class="take"><b>Why it matters</b>This is the first time in this cycle that Israel's longest-serving prime minister has publicly offered to give up the top job, even temporarily. Whichever coalition forms will set policy on the war with Iran, Gaza and the judiciary. Analysis: the outcome depends on whether Eisenkot can get a majority without Likud before his deadline, since that decides how much Netanyahu's offer is worth to him.</div>
+    <a class="cta" href="https://www.reuters.com/3fec1b0a85a0/world/middle-east/risk-losing-power-netanyahu-makes-long-shot-unity-appeal-rival-eisenkot-2026-11-28/">Reuters →</a><a class="cta" href="https://www.ynetnews.com/article/hkcit4tjxl">Ynet →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-netanyahu-offers-let-eisenkot" data-term="story-2026-11-29-netanyahu-offers-let-eisenkot"></div></details>
+  </article>
+
+  <!-- AI -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">Financial Times and Bloomberg (via Reuters, TechCrunch) · BBC · CBS · court filing, N.D. Cal. · Nov 27–28 · allegations, not findings</div>
+    <h3>OpenAI countersues Apple, accusing it of pressuring shared hardware suppliers and taking OpenAI trade secrets</h3>
+    <div class="meta"><span class="stat">Countersuit to Apple's summer case</span><span class="stat">Apple: "transparent attempt to distract"</span></div>
+    <p>OpenAI's filing in the Northern District of California says that as OpenAI moved into consumer devices, Apple responded "by unlawfully pressuring vendors not to work with OpenAI" and by using "expansive employment restraints" to keep engineers from joining it (Bloomberg, via TechCrunch). It also says Apple obtained OpenAI hardware secrets by rehiring an employee who had sent confidential design, manufacturing and supplier data to personal accounts. Apple told the FT that the countersuit is a distraction from its own case, in which a court has already ordered OpenAI to stop using Apple's confidential information. Apple alleges that OpenAI recruiters, including hardware chief Tang Tan, asked candidates to bring Apple components to interviews. OpenAI says it has "no interest in other companies' trade secrets."</p>
+    <p><strong>Why it matters:</strong> the two companies partnered on ChatGPT in Siri in 2024, and now they are fighting over the same small group of contract manufacturers and hardware engineers. How the court rules on supplier exclusivity could affect any new entrant trying to build consumer AI devices.</p>
+    <a class="cta" href="https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/">TechCrunch →</a><a class="cta" href="https://www.bbc.com/news/articles/cm15ekqvlezeo">BBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-openai-countersues-apple-accusing" data-term="story-2026-11-29-openai-countersues-apple-accusing"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Jiji (via The Japan Times) · Nikkei Asia · Kyodo · Cabinet Office working-group papers · Nov 27–28 · draft outline, not yet a bill</div>
+    <h3>Japan drafts amendments that would let it order frontier-AI providers to fix weak safeguards, with penalties for ignoring orders</h3>
+    <div class="meta"><span class="stat">Incident reporting required</span><span class="stat">Fines up to ¥100M (reported)</span><span class="stat">On-site inspections</span></div>
+    <p>Japan's 2025 AI law mainly promotes adoption and gives the government little power over companies. The outline seen on Friday would require providers of advanced AI services with large numbers of Japanese users to take measures against misuse such as cyberattacks, and to report serious incidents. Jiji says the drafters appear to have OpenAI and Anthropic in mind. The government would be able to recommend fixes and then issue binding orders. Penalties would apply only for failing to comply with orders or reporting requests, not for developing or using AI. Nikkei reports possible on-site inspections and fines of up to ¥100 million. The government wants to send the bill to parliament soon.</p>
+    <p><strong>Why it matters:</strong> Japan has been one of the most permissive major AI markets, and this moves it toward the EU and California approach of targeting frontier models. It follows a year of AI-assisted intrusions, including the ARTEX campaigns Microsoft documented last week.</p>
+    <a class="cta" href="https://www.japantimes.co.jp/news/2026/11/28/japan/politics/japan-revise-ai-law-penalties/">Japan Times →</a><a class="cta" href="https://asia.nikkei.com/business/technology/artificial-intelligence/ai-firms-with-poor-safeguards-face-inspections-under-japan-draft-law">Nikkei Asia →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-japan-drafts-amendments-would" data-term="story-2026-11-29-japan-drafts-amendments-would"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Reuters (via CNBC) · OpenAI Help Center · The Verge · Nov 27–28 · Musk claim unconfirmed by Google</div>
+    <h3>Also in AI: Musk says Google wants more SpaceX compute, and ChatGPT and Codex will share one usage allowance from Dec 1</h3>
+    <div class="meta"><span class="stat num">Google pays SpaceX $920M/month</span><span class="stat">Shared limits: Plus, Pro, Business</span></div>
+    <p>In a post on X, Elon Musk said Google is interested in renting more computing capacity from SpaceX. He gave no details, and Google did not comment. Google already pays SpaceX $920 million a month from October 2026 to June 2029 for capacity that includes about 110,000 Nvidia GPUs. SpaceX has disclosed more than $70 billion in compute agreements with Google and Anthropic combined (CNBC). Separately, OpenAI says that from December 1, Plus, Pro and Business subscribers will draw on a single token-based allowance across ChatGPT and Codex. Heavier models and tasks will use it up faster, and Instant chat is excluded. This follows last week's billing correction that tightened GPT-6.2 limits.</p>
+    <a class="cta" href="https://www.cnbc.com/2026/11/28/musk-says-google-wants-to-rent-more-computing-capacity-from-spacex.html">CNBC →</a><a class="cta" href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits">OpenAI →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-also-ai-musk-says" data-term="story-2026-11-29-also-ai-musk-says"></div></details>
+  </article>
+
+  <!-- OPS -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">Adobe Analytics (via Reuters) · PassBy · Nov 28 · Adobe panel; other trackers differ</div>
+    <h3>Final count: US Black Friday online spending hits a record $13.1 billion, up 11%, while store visits fall 2.2%</h3>
+    <div class="meta"><span class="stat num">$13.1B (+11.1%)</span><span class="stat num">Forecast was ~$12.9B</span><span class="stat num">AI-referred traffic converts +68%</span></div>
+    <p>Adobe's final figure beat its own forecast, driven by toys, AI-enabled gadgets, electronics and gaming. Shoppers also used discounts to stock up on essentials such as cleaning supplies, pet care and hygiene products. Reuters links that to 3.8% inflation and high gasoline prices. PassBy counted nearly 930 million US store visits on Black Friday, down 2.2% from last year. Adobe still expects Cyber Monday to be the biggest day of the season at $15.1 billion, up 6.2%, with $47.5 billion across the five days. It says traffic from chatbots and AI browsers converted to purchases 68% better than a year ago.</p>
+    <p><strong>Why it matters:</strong> spending is moving online and toward essentials, not growing across the board. The AI-referral number is small in absolute terms but growing fast, and it is the figure retailers now watch in their fight over whether to let shopping agents in.</p>
+    <a class="cta" href="https://www.investing.com/news/stock-market-news/black-friday-online-shopping-rises-to-131-billion-in-the-us-adobe-analytics-data-shows-5054328">Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-final-count-us-black" data-term="story-2026-11-29-final-count-us-black"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">European Commission · Ireland's CCPC · Euronews · FTC · AP · CNBC · Nov 24–26</div>
+    <h3>Regulators rein in the cross-border discounters: Temu commits to EU rules on fake discounts, and Shein settles with the FTC for $100 million</h3>
+    <div class="meta"><span class="stat">Temu: 30-day lowest-price rule</span><span class="stat num">Shein: $100M redress</span></div>
+    <p>After action by national consumer authorities, Temu committed that any "discount" it shows in the EU will be measured against the lowest price it charged in the previous 30 days. Recommended retail prices may appear only with a clear label, with no strikethrough or percentage-off badge. Taxes and fees must be shown before checkout, and it will drop pressure tactics such as false scarcity and mandatory games (Commission, CCPC). In the US, Shein agreed on November 24 to pay $100 million to settle FTC allegations about delivery promises, late or missing orders, customer service and sourcing claims. The redress process has not been announced (AP, CNBC).</p>
+    <p><strong>Why it matters:</strong> both cases target the conversion tactics, not the low prices, that powered the ultra-cheap marketplaces' growth. Both arrived during the peak sales week.</p>
+    <a class="cta" href="https://www.euronews.com/2026/11/26/temu-agrees-to-change-commercial-practices-in-eu-says-commission">Euronews →</a><a class="cta" href="https://apnews.com/article/shein-federal-trade-commission-100-million-1552732fdc2210858ff9f777ac3227a3">AP →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-regulators-rein-cross-border" data-term="story-2026-11-29-regulators-rein-cross-border"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Drewry (via World Ports Organization) · ContainerSignal · Nov 26–28</div>
+    <h3>Container rates fall for a fifth straight week on average, but carriers cancel 47 sailings and push Mediterranean surcharges</h3>
+    <div class="meta"><span class="stat num">Drewry WCI $4,032/FEU (−3%)</span><span class="stat num">47 of 725 sailings blanked</span></div>
+    <p>Drewry's composite World Container Index fell 3% to $4,032 per 40-foot container, its fifth weekly decline, led by transpacific lanes, while Asia–Mediterranean rates kept rising. Carriers plan to cancel 47 of 725 scheduled east–west sailings through January 3 to support prices. Maersk is adding a $2,000-per-container peak-season surcharge on Mediterranean routes from December 14, and Maersk and MSC have set a second December rate increase. The Hormuz closure remains the main source of disruption.</p>
+    <a class="cta" href="https://www.worldports.org/container-ocean-freight-rates-accumulate-five-consecutive-weeks-of-decline-and-stand-at-usd-4032/">World Ports →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-container-rates-fall-fifth" data-term="story-2026-11-29-container-rates-fall-fifth"></div></details>
+  </article>
+
+  <!-- STARTUPS -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">2</span></div>
+
+  <article class="story">
+    <div class="k">Linq · Andreessen Horowitz · The Next Web · Gunderson Dettmer · Nov 27</div>
+    <h3>Linq raises $90 million from a16z at a reported $1 billion valuation to give AI agents a phone line and a computer</h3>
+    <div class="meta"><span class="stat num">$90M Series B</span><span class="stat">Ben Horowitz joins board</span><span class="stat num">~$1B valuation (reported)</span></div>
+    <p>Linq provides infrastructure that lets developers' AI agents talk to customers over Apple Messages for Business, RCS and WhatsApp. It is expanding into voice calls and computer use, so agents can complete tasks rather than just send messages. Andreessen Horowitz led the round.</p>
+    <p><strong>Why it matters:</strong> funding for agents is moving down the stack, from the models to the channels and execution layers agents need to act in the real world. That is where carrier rules, platform approvals and spam controls apply, and where these products will be won or lost.</p>
+    <a class="cta" href="https://linqapp.com/blog/linq-raises-90m-welcomes-ben-horowitz-to-the-board">Linq →</a><a class="cta" href="https://a16z.com/announcement/investing-in-linq/">a16z →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-linq-raises-90-million" data-term="story-2026-11-29-linq-raises-90-million"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">The Information (via Investing.com) · Dealroom · HKET · Nov 27–28 · rounds disclosed in aggregate</div>
+    <h3>Seven months after its founding, Beijing's Naive AI is valued at $1.42 billion after raising $400 million</h3>
+    <div class="meta"><span class="stat num">$100M + $180M + $120M</span><span class="stat">Tencent, IDG, HSG</span></div>
+    <p>The startup, founded by Tsinghua professor Jifeng Dai, raised the money over three rounds. Its investors include Tencent, IDG Capital, MPCi and HSG (formerly Sequoia China). Its strategy is to compete with larger labs on mid- and post-training rather than on pretraining scale. HKET reports that a first model could come as soon as this month.</p>
+    <p><strong>Why it matters:</strong> it comes the same week Reuters reported that US compute rules and anti-distillation measures are slowing China's frontier labs. Investors are betting that training efficiency can make up for limited hardware.</p>
+    <a class="cta" href="https://www.investing.com/news/stock-market-news/naive-ai-valuation-hits-14-billion-after-400-million-raise--information-93CH-4907451">Investing.com →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-seven-months-founding-beijing" data-term="story-2026-11-29-seven-months-founding-beijing"></div></details>
+  </article>
+
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">Rounds, settlements</span></div>
+  <div class="tx">
+    <div class="day">Rounds</div>
+    <a class="row" href="https://www.datacenterdynamics.com/en/news/ramonspace-raises-124m-series-b-after-claiming-earth-grade-computing-in-space/"><div class="av" style="background:#3d7bff">R</div><div class="mid"><div class="n">Ramon.Space</div><div class="s">Series B · space-based computing hardware · DCD</div></div><div class="amt"><div class="a num">$124M</div><div class="s">Series B</div></div></a>
+    <a class="row" href="https://linqapp.com/blog/linq-raises-90m-welcomes-ben-horowitz-to-the-board"><div class="av" style="background:#2fa36b">L</div><div class="mid"><div class="n">Linq</div><div class="s">AI-agent messaging infrastructure · led by a16z</div></div><div class="amt"><div class="a num">$90M</div><div class="s">~$1B val.</div></div></a>
+    <a class="row" href="https://www.investing.com/news/stock-market-news/naive-ai-valuation-hits-14-billion-after-400-million-raise--information-93CH-4907451"><div class="av" style="background:#ff7a45">N</div><div class="mid"><div class="n">Naive AI</div><div class="s">Beijing LLM lab; three rounds · The Information</div></div><div class="amt"><div class="a num">$400M</div><div class="s">$1.42B post</div></div></a>
+    <a class="row" href="https://cutoffreport.com/posts/ai-startup-funding-roundup-2026-11-28"><div class="av" style="background:#5d5d66">S</div><div class="mid"><div class="n">Salvia BioElectronics</div><div class="s">Medtech round · Cutoff Report</div></div><div class="amt"><div class="a num">€25M</div><div class="s">Round</div></div></a>
+    <div class="day">Settlements and exits</div>
+    <a class="row" href="https://apnews.com/article/shein-federal-trade-commission-100-million-1552732fdc2210858ff9f777ac3227a3"><div class="av" style="background:#1f1f25">S</div><div class="mid"><div class="n">Shein · FTC</div><div class="s">Delivery and customer-service claims; consumer redress · AP</div></div><div class="amt"><div class="a num">$100M</div><div class="s">Settlement</div></div></a>
+    <a class="row" href="https://www.moneycontrol.com/technology/phonepe-resumes-ipo-process-likely-to-list-in-q4-of-fy-27-at-12-billion-article-14088831.html"><div class="av" style="background:#2a2a31">P</div><div class="mid"><div class="n">PhonePe IPO (update)</div><div class="s">Still targeting a Jan–Mar 2027 listing; reported · Moneycontrol</div></div><div class="amt"><div class="a num">$12–15B</div><div class="s">Valuation</div></div></a>
+  </div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Weekend</span></div>
+  <div class="tiles">
+    <div class="tile"><div class="k">S&amp;P 500, Friday close</div><div class="v num">7,297</div><div class="s g">Week +5.6%</div></div>
+    <div class="tile"><div class="k">Bitcoin, Sat close</div><div class="v num">$59.3K</div><div class="s r">−0.91% day</div></div>
+  </div>
+  <div class="tx stk">
+    <div class="day">Crypto · trades through the weekend</div>
+    <div class="row"><div class="av" style="background:#f7931a">₿</div><div class="mid"><div class="n">Bitcoin</div><div class="px num">$59,321 Saturday close (CoinMarketCap)</div></div><span class="pct dn num">−0.91%</span></div>
+    <div class="row"><div class="av" style="background:#c9a227">W</div><div class="mid"><div class="n">World Liberty (WLFI)</div><div class="px num">Record low near $0.016</div></div><span class="pct dn num">~−50%</span></div>
+    <div class="day">Oil · OPEC+ meets today</div>
+    <div class="row"><div class="av" style="background:#1f1f25">B</div><div class="mid"><div class="n">Brent crude</div><div class="px">~$97 Friday; no weekend trading</div></div><span class="pct nt num">Closed</span></div>
+  </div>
+  <p style="font-size:12px;color:var(--t2);padding:0 6px 8px">Stock and oil markets were closed Saturday. Friday's full closes are in yesterday's brief. Bitcoin from CoinMarketCap's daily snapshot; WLFI from CoinDesk and CNBC.</p>
+
+  <article class="story">
+    <div class="k">CNBC · Reuters · CoinDesk · The Block · Nov 28 · cause disputed between World Liberty and Binance</div>
+    <h3>The Trump-family-backed WLFI token halves overnight, and World Liberty blames Binance's futures liquidations</h3>
+    <div class="meta"><span class="stat num">~−50%</span><span class="stat num">~$20M ETH sold for collateral</span></div>
+    <p>WLFI fell to a record low near $0.016. World Liberty Financial said Binance automatically settled and closed WLFI perpetual-futures positions, which made the drop worse. Binance said it was reviewing execution data (CNBC, Reuters). CoinDesk and The Block report that the slide came after World Liberty sold about $20 million of ether to add collateral and repay a WLFI-backed loan on Dolomite, a lending protocol co-founded by World Liberty's CTO. That raised fears of a forced liquidation. Tron founder Justin Sun called on exchanges to delist the token.</p>
+    <p><strong>Why it matters:</strong> WLFI is the most politically prominent crypto project in the US. The episode shows the risk when a token's issuer, its main lender and its collateral are tied together.</p>
+    <a class="cta" href="https://www.cnbc.com/2026/11/28/trump-world-liberty-wlfi-token-binance.html">CNBC →</a><a class="cta" href="https://www.coindesk.com/markets/2026/11/28/trump-linked-crypto-token-wlfi-plunges-over-50">CoinDesk →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-trump-family-backed-wlfi" data-term="story-2026-11-29-trump-family-backed-wlfi"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Reuters (via Business Recorder, Investing.com) · Rystad Energy · Rapidan · Nov 27–29 · based on sources; meeting outcome pending</div>
+    <h3>OPEC+ is expected to hold output steady for early 2027 as capacity disputes stall new quotas, and Reuters reports the US pressed Venezuela and Iraq to leave OPEC</h3>
+    <div class="meta"><span class="stat">Q1 2027 targets unchanged (expected)</span><span class="stat num">2027 surplus: ~5M bpd (Rystad)</span></div>
+    <p>OPEC+ had planned to set 2027 quotas using its first independent review of members' production capacity. Iraq and Kazakhstan objected that their assessments were too low, and sources say the group has agreed in principle to keep targets unchanged for the first quarter instead. Rystad projects a 2027 surplus of about 5 million barrels a day, roughly 5% of demand, even if Gulf supply only partly recovers. In a separate exclusive, Reuters reported that the Trump administration urged Venezuela and Iraq to consider leaving OPEC and blocked a Venezuelan membership payment, before Saudi Crown Prince Mohammed bin Salman persuaded Washington not to push further. Iraq's oil ministry rejected the idea. The UAE left OPEC and OPEC+ earlier this year.</p>
+    <a class="cta" href="https://www.brecorder.com/news/40451250/opec-set-to-keep-oil-output-unchanged-as-iran-war-capacity-rifts-persist">Reuters (OPEC+) →</a><a class="cta" href="https://www.investing.com/news/commodities-news/exclusiveus-pushed-venezuela-iraq-to-consider-leaving-opec-sources-say-5052970">Reuters (exclusive) →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-opec-expected-hold-output" data-term="story-2026-11-29-opec-expected-hold-output"></div></details>
+  </article>
+
+  <!-- ARGENTINA -->
+  <div class="sec" id="argentina"><h2>Argentina</h2><span class="ct">2</span></div>
+
+  <article class="story">
+    <div class="k">ITLOS order, Case 37 · UN News · Buenos Aires Times · Infobae · Nov 28</div>
+    <h3>UN sea-law tribunal rejects, 18–3, Argentina's request to halt the Sea Lion oil project off the Falklands/Malvinas</h3>
+    <div class="meta"><span class="stat num">18–3 vote</span><span class="stat">Drilling not before Mar 21, 2027 (UK)</span><span class="stat">Arbitration to follow</span></div>
+    <p>The International Tribunal for the Law of the Sea found it lacked prima facie jurisdiction to order provisional measures, because Argentina's claims under UNCLOS would require ruling on sovereignty over the islands, which falls outside UNCLOS arbitration. It recorded the UK's assurance that drilling would not begin before March 21, 2027, and extraction not before March 2028. Two judges, Horinouchi and ad hoc judge Vinuesa, wrote a joint dissent, and Judge Patel dissented separately. Milei's office said the decision is "not the last word." It said Argentina will set up an arbitral tribunal "without delay," has opened sanction proceedings against five parties, and welcomed the order's acknowledgment of a sovereignty dispute. It also urged Diputados to pass the "Ley Malvinas" next week.</p>
+    <a class="cta" href="https://news.un.org/en/story/2026/11/1168895">UN News →</a><a class="cta" href="https://www.infobae.com/politica/2026/11/28/el-gobierno-cuestiono-el-fallo-del-tribunal-del-mar-aunque-destaco-el-reconocimiento-de-la-disputa-de-soberania-de-malvinas/">Infobae →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-un-sea-law-tribunal" data-term="story-2026-11-29-un-sea-law-tribunal"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Infobae · TN · MDZ · Nov 28</div>
+    <h3>Milei formally calls Congress into extraordinary sessions from Dec 1 to 31 with 11 items, including the 2027 budget and "Súper RIGI"</h3>
+    <div class="meta"><span class="stat">Decree 1433/2026</span><span class="stat num">11 items</span></div>
+    <p>The decree, signed by Milei and Cabinet Chief Diego Santilli, lists the 2027 budget, comprehensive electoral reform (including the suspension of the PASO primaries), the Ley Malvinas sovereignty bill, the "Súper RIGI" investment incentive regime for new industries, the trade agreement with the US, biofuels, illegal gambling, and judicial nominations (Infobae, TN). MDZ reports that Milei called off a cabinet meeting planned for Monday, and that year-end strategy will be set by the political committee instead. Markets were closed Saturday. Friday's country risk was 960 bp.</p>
+    <a class="cta" href="https://www.infobae.com/politica/2026/11/28/el-gobierno-convoco-al-congreso-a-sesiones-extraordinarias-del-1-al-31-de-diciembre/">Infobae →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-milei-formally-calls-congress" data-term="story-2026-11-29-milei-formally-calls-congress"></div></details>
+  </article>
+
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">5</span></div>
+
+  <article class="story">
+    <div class="k">Al Jazeera · BBC · NPR · France 24 · Nov 29 · voting under way; polls, not results</div>
+    <h3>Spain votes today in a snap election that could bring the far-right Vox into national government for the first time since Franco</h3>
+    <div class="meta"><span class="stat">Polls close 16:00 ART</span><span class="stat num">176 of 350 for majority</span></div>
+    <p>Polls opened at 9 a.m. local time and close at 8 p.m. (16:00 ART), with first results about an hour later. Pedro Sánchez called the vote eight months early after parliament rejected his housing measures, in a country short an estimated 750,000 homes, where a general strike took place this month. Most polls show Alberto Núñez Feijóo's People's Party ahead but needing Vox, either in a coalition or supporting from outside. Some polls show the Socialists catching up, but by taking votes from the parties to their left that Sánchez would need to govern. Vox leader Santiago Abascal rejects the "far right" label.</p>
+    <a class="cta" href="https://www.aljazeera.com/news/2026/11/29/spain-votes-as-far-right-eyes-first-government-role-in-half-a-century">Al Jazeera →</a><a class="cta" href="https://www.bbc.com/news/articles/cxvg29m9393do">BBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-spain-votes-today-snap" data-term="story-2026-11-29-spain-votes-today-snap"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Al Jazeera · AP · Reuters · RFE/RL · Nov 28 · casualty and damage claims from each side's officials</div>
+    <h3>Russian drones kill at least 10 in Ukraine as Kyiv hits Russian oil sites, with no reply yet to its Black Sea truce offer</h3>
+    <div class="meta"><span class="stat">7 killed in Nizhyn</span><span class="stat">Novoshakhtinsk hit twice in 5 days</span></div>
+    <p>Ukrainian officials said a strike on a business in Nizhyn, in the Chernihiv region, killed seven, and one woman died in Kyiv. Russia confirmed hitting a Kyiv substation and a thermal plant in the Kyiv region, and Kyiv's mayor warned of power and water cuts. Ukraine said it struck the Novoshakhtinsk refinery in Rostov, the Samara crude hub and a pumping station in Bashkortostan. Russia reported downing a near-record number of drones overnight. Kyiv is still waiting for Moscow's answer to its proposed Black Sea ceasefire for commercial shipping (RFE/RL).</p>
+    <a class="cta" href="https://www.aljazeera.com/news/2026/11/28/russia-and-ukraine-strike-energy-infrastructure-as-attacks-kill-10">Al Jazeera →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-russian-drones-kill-least" data-term="story-2026-11-29-russian-drones-kill-least"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Iran International · Al Jazeera · Euronews · Nov 28</div>
+    <h3>Iran's army chief says Hormuz stays closed until Tehran's conditions are met</h3>
+    <p>Army chief Amir Hatami said the Strait of Hormuz will remain closed "until the Islamic Republic's conditions are met" under Supreme Leader Mojtaba Khamenei (Iran International). A navy official said forces were awaiting orders to act against the US blockade of Iranian ports. Italy maintains that the drone that killed two Italian technicians in Kuwait on November 26 was Iranian-made. Iran denies involvement and has offered a joint investigation.</p>
+    <a class="cta" href="https://www.iranintl.com/en/202611282694">Iran International →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-iran-army-chief-says" data-term="story-2026-11-29-iran-army-chief-says"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Politico Europe · AFP · Nov 28</div>
+    <h3>Albania's Independence Day turns violent as protesters demanding PM Rama's resignation clash with riot police</h3>
+    <p>Demonstrators in Tirana threw stones and petrol bombs, and police responded with tear gas, rubber bullets, water cannon and tear gas dropped from drones. Protesters, journalists and officers were injured. The protests began in May against a coastal resort linked to Jared Kushner and have become daily demands for new elections, joined in October by students. Rama has refused to resign, and the ruling Socialists rule out early elections. Organizers plan to march again today.</p>
+    <a class="cta" href="https://www.politico.eu/article/albania-independence-day-rocked-by-violent-protests-over-corruption/">Politico →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-albania-independence-day-turns" data-term="story-2026-11-29-albania-independence-day-turns"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">The Hindu (AP, Reuters) · Nov 28 · casualty figures vary by source</div>
+    <h3>Explosion at a school in Afghanistan's Kunar province kills at least seven and wounds more than 90</h3>
+    <p>Provincial officials said the blast on the outskirts of Asadabad appeared to start in a neighbouring depot storing explosives for mining companies, and blamed negligence. An investigation is under way. AP put the toll at 10 dead. About 15 of the wounded remained in hospital.</p>
+    <a class="cta" href="https://www.thehindu.com/news/top-news-of-the-day-november-28-2026/article71754286.ece">The Hindu →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-explosion-school-afghanistan-kunar" data-term="story-2026-11-29-explosion-school-afghanistan-kunar"></div></details>
+  </article>
+
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">ART dates</span></div>
+  <div class="tx ahead">
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">29</div></div><div class="mid"><div class="n">Spain results (~17:00 ART); OPEC+ meeting</div><div class="s" style="white-space:normal">Netanyahu–Eisenkot talks continue.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Nov</div><div class="d">30</div></div><div class="mid"><div class="n">Cyber Monday</div><div class="s" style="white-space:normal">Adobe forecasts $15.1B of US online sales.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">1</div></div><div class="mid"><div class="n">Argentina's extraordinary sessions open</div><div class="s" style="white-space:normal">ChatGPT and Codex shared limits take effect.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">3</div></div><div class="mid"><div class="n">Jensen Huang testifies to the US Senate</div><div class="s" style="white-space:normal">TSMC Phoenix groundbreaking with Trump on Dec 4.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">4</div></div><div class="mid"><div class="n">Taiwan's CEC certifies election winners</div><div class="s" style="white-space:normal">Final official results.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">6</div></div><div class="mid"><div class="n">Eisenkot's coalition deadline</div><div class="s" style="white-space:normal">A 14-day extension is possible.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">9</div></div><div class="mid"><div class="n">Fed decision</div><div class="s" style="white-space:normal">Hike about 99% priced as of Friday.</div></div></div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-11-29"></div>
+  </section>
+
+  <footer>Prepared for Matias Ricci · Sunday edition, Nov 29, 2026 · as of 07:00 ART (UTC−3) · stock and oil markets were closed Saturday<br>Taiwan from the Central Election Commission via Focus Taiwan (CNA), Taipei Times, BBC, AP and RTI. Israel from Reuters, Ynet, Haaretz and The Times of Israel. AI from the FT and Bloomberg via Reuters and TechCrunch, BBC, CBS, Jiji via The Japan Times, Nikkei Asia, Kyodo, CNBC, OpenAI and The Verge. Ops from Adobe Analytics via Reuters, PassBy, the European Commission, CCPC, Euronews, the FTC, AP, CNBC, Drewry via World Ports Organization and ContainerSignal. Startups and deals from Linq, a16z, The Next Web, The Information via Investing.com, Dealroom, HKET, DCD, Cutoff Report and Moneycontrol. Markets from CoinMarketCap, CNBC, Reuters, CoinDesk, The Block, Business Recorder, Rystad and Rapidan. Argentina from ITLOS, UN News, Buenos Aires Times, Infobae, TN and MDZ. Global from Al Jazeera, BBC, NPR, France 24, AP, RFE/RL, Iran International, Euronews, Politico Europe and The Hindu. Items marked reported or unconfirmed rest on anonymous sources, party claims or single outlets. Figures are as published at the time of reading; they are not investment advice.</footer>
+</main>
+
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
