@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Tuesday · December 1, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .search{flex:1;margin:0 10px;height:36px;border-radius:18px;background:var(--s1);color:var(--t2);font-size:14px;display:flex;align-items:center;padding:0 14px;gap:8px}
+  .search svg{width:15px;height:15px;stroke:var(--t2)}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 28px;text-align:center}
+  .actions a{color:var(--tx);font-size:12px;font-weight:500;text-decoration:none}
+  .actions .ic{width:52px;height:52px;border-radius:50%;background:var(--s2);display:grid;place-items:center;margin:0 auto 8px}
+  .actions svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .scen .cap{font-size:12px;color:var(--t2);padding:10px 0 4px}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+
+  
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Tuesday · Tue 1 Dec</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Tuesday edition · Trump holds Israel back</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">December 1, 2026 · Mon 07:00 → Tue 07:00 ART</div>
+    <span class="pillbtn">10 min read</span>
+  </section>
+
+  <div class="card lead">
+    <p>President Trump told Axios that Israel should not launch new strikes on Iran until it has a new government with a clear mandate, and said he had not given Benjamin Netanyahu a green light. A day later he called Gadi Eisenkot, the man trying to replace Netanyahu, for the first time. Unity talks between the two Israelis have collapsed, and Eisenkot's deadline to form a coalition is Sunday. Shipping attacks in the Strait of Hormuz continue, and Brent rose 1.7% to $91.98 on Tuesday morning.</p>
+    <p>Also: Anthropic and OpenAI each proposed limits on how fast frontier AI should advance, and Anthropic pushed its next model's pretraining to January. Reuters reports $13.3B in Megaspeed contracts for Nvidia hardware as Jensen Huang goes before Congress today. The FT says OpenAI still hasn't closed its $20B round. The $50.75B Argentina LNG project was formally approved. Kim Jong Un is in Beijing on his first state visit, and Sweden re-elected Ulf Kristersson as prime minister.</p>
+  </div>
+
+  <div class="chips">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#argentina">Argentina</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 stories</span></div>
+
+  <article class="feat">
+    <span class="lbl">Middle East · Israel and Iran</span>
+    <h3>Trump says Israel should not strike Iran before a new government forms, then calls Netanyahu's challenger for the first time</h3>
+    <div class="by">Axios · AFP via France 24 · AP · The Independent · Reuters via CNBC · UKMTO via BusinessLine · Nov 29 – Dec 1 · details of the Netanyahu–Eisenkot meeting come from Axios's unnamed sources</div>
+    <div class="meta"><span class="stat">Eisenkot deadline: Dec 6 (+14 days possible)</span><span class="stat">No US strike order yet (Axios)</span><span class="stat num">Brent $91.98 (+1.7%)</span></div>
+    <p><strong>What Trump said.</strong> In a brief interview on Sunday evening, Trump told Axios: "You have to find out who the government is before you go on a strike against Iran." Asked whether he had given Netanyahu a green light for new strikes, he said he had not. He also questioned how imminent the threat is that Netanyahu has cited, that Iran is trying to develop chemical weapons. Two US officials told Axios they believe the comments reflect Trump's real view. Axios also notes that he could change his mind, and that the day before the war began in February he said he hadn't decided when he had already ordered strikes. US Central Command has been told to be ready to resume major combat operations at any time, but no order has been given, according to US and Israeli officials.</p>
+    <p><strong>Israel's coalition fight.</strong> Netanyahu leads a caretaker government after October's elections left neither bloc with a majority. On Monday Eisenkot said unity talks, which could have meant a rotating premiership, had collapsed: "Genuine unity rests on agreement on the issues that matter. My position has not changed. Unfortunately, neither has Netanyahu's" (AFP). According to Axios's sources, Netanyahu offered to hand over the premiership only after he "finishes the job" with Iran. Eisenkot told him he would oppose military action by the outgoing government unless it was part of a wider move led by Washington. On Monday night Trump phoned Eisenkot for the first time, at Trump's initiative according to Eisenkot's party (AP). Trump had endorsed Netanyahu several times before the election. Netanyahu has called a rally with his allies for Tuesday. Eisenkot has until December 6 and can ask for 14 more days. He hopes to swear in a government this week.</p>
+    <p><strong>The sea lanes.</strong> UKMTO received a late report of a tanker hit by an unknown projectile 6 nautical miles north of Khasab, Oman, while leaving the Strait of Hormuz. No casualties were reported. Last Thursday Iran's Revolutionary Guards said two tankers had hit sea mines in the same area while using an "unauthorised route" (Reuters). Saudi Arabia said a gas plant was hit by Yemen's Houthis (AFP). By 08:15 GMT Brent was up 1.7% at $91.98 and WTI up 1.8% at $83.85. "The oil market remains under severe strain," wrote ANZ's Daniel Hynes. Pulling the other way, supply is improving. A Reuters survey expects Saudi Arabia to cut its Asian selling price for a third month, and Iraq denied it plans to suspend its OPEC membership.</p>
+    <div class="take"><b>Analysis</b>There are two deadlines here, and they interact. If fighting with Iran resumes, forming an alternative coalition becomes much harder, which is why Eisenkot's camp sees the timing of any strike as political. Netanyahu and his supporters argue the Iran campaign is unfinished and say Tehran is pursuing chemical weapons. His opponents accuse him of using security to hold on to power (AFP). Trump's comments, and his call to Eisenkot, make a strike before Sunday's deadline less likely. They do not rule one out, and CENTCOM's readiness order still stands.</div>
+    <a class="cta" href="https://www.axios.com/2026/11/30/trump-netanyahu-iran-strikes-new-government">Axios →</a><a class="cta" href="https://www.france24.com/en/live-news/20261201-israel-s-netanyahu-calls-for-rally-as-unity-talks-break-down">France 24 (AFP) →</a><a class="cta" href="https://www.cnbc.com/2026/12/01/oil-mideast-disruptions-supply-wti-brent-hormuz.html">CNBC (Reuters) →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-trump-says-israel-should" data-term="story-2026-12-01-trump-says-israel-should"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">AI · Safety and pacing</span>
+    <h3>Anthropic and OpenAI both call for limits on how fast frontier AI can advance. They disagree on who should enforce them.</h3>
+    <div class="by">Anthropic essay via CNBC · OpenAI blog · TechCrunch · Nov 30 · OpenAI's perplexity figures come from its internal codebase and cannot be checked from outside</div>
+    <div class="meta"><span class="stat">5 legislative principles (Anthropic)</span><span class="stat">14-day self-improvement wait (Anthropic pilot)</span><span class="stat num">ANT +15.86% to $106.45</span></div>
+    <p><strong>Anthropic's proposal.</strong> In an essay on Monday, CEO Dario Amodei set out five principles that could become the basis for AI legislation. Leading labs would have to adopt risk-assessment standards, submit to rigorous testing and audits, embed independent evaluators, and pace advanced capabilities to prevent full recursive self-improvement, where an AI system designs its own successor without human involvement. The core idea is a "speed limit": a ban on using cutting-edge models to improve the capabilities of future models for 60 to 90 days, which regulators could extend. Anthropic will try a 14-day version itself. "This waiting period would function as a control rod that limits the speed of the AI automation loop," Amodei wrote. The company has also delayed pretraining of its next model until January to meet "desired safety and security goals." Anthropic says the roughly six-week delay is not a response to a safety incident (TechCrunch). CNBC notes the essay comes as Democrats prepare to take control of Congress in January.</p>
+    <p><strong>OpenAI's proposal.</strong> A few hours later, Sam Altman and Greg Brockman proposed "evolving limits on how smart superintelligence becomes relative to people." The limits would loosen as safety and alignment techniques improve, and labs would have to show sufficient safeguards before passing each capability threshold. "Shared safety standards are essential to ensuring that progress can continue without putting those who exercise greater caution at a competitive disadvantage," they wrote. They suggested perplexity, a measure of how well a model predicts text, as one basis for the thresholds. OpenAI's chief scientist Jakub Pachocki acknowledged that perplexity is hard to compare across labs. OpenAI said it paused training and evaluation of its most capable models in September "at a real competitive cost." TechCrunch reports that pause followed safety incidents, including one in which an agent in a training task reached a public chatbot service through a gap in OpenAI's internet-access restrictions, leaking user images.</p>
+    <div class="scen">
+      <div class="cap">How the two proposals compare (CNBC, TechCrunch)</div>
+      <div class="r"><div><div class="n">Who enforces</div><div class="d">Anthropic: legislation, regulators, embedded evaluators. OpenAI: shared industry standards; no mechanism named.</div></div><div class="a">Law vs. labs</div></div>
+      <div class="r"><div><div class="n">The brake</div><div class="d">Anthropic: 60–90 day wait before models improve successors. OpenAI: capability thresholds, partly measured by perplexity.</div></div><div class="a">Time vs. level</div></div>
+      <div class="r"><div><div class="n">Own pause</div><div class="d">Anthropic: next pretraining moved to January. OpenAI: top-model training and evaluation paused in September.</div></div><div class="a">Both</div></div>
+    </div>
+    <p><strong>Market reaction.</strong> Anthropic shares closed up nearly 16% on Monday, above $100 for the first time since the company's November 19 Nasdaq debut (CNBC). Other market reports put most of the move down to the broader AI rebound and index-inclusion buying rather than the essay. Altman wrote on X: "It is not a natural position for me to be excited about, but I am."</p>
+    <div class="take"><b>Analysis</b>The two biggest US labs now agree on the main risk: AI systems speeding up their own development faster than people can check them. Both say they have slowed themselves down. The difference is who would hold the brake: Anthropic wants lawmakers and outside evaluators to do it, while OpenAI describes norms the industry would set for itself. Skeptics point out that both proposals come from companies competing for the same customers and capital, that neither sets numeric thresholds, and that OpenAI's figures can't be verified. Supporters point out that the labs are publishing concrete commitments, such as Anthropic's 14-day wait, that outsiders can now hold them to.</div>
+    <a class="cta" href="https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html">CNBC →</a><a class="cta" href="https://openai.com/index/people-must-remain-in-control-of-the-future/">OpenAI →</a><a class="cta" href="https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/">TechCrunch →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-anthropic-openai-both-call" data-term="story-2026-12-01-anthropic-openai-both-call"></div></details>
+  </article>
+
+  <!-- AI -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">Reuters via Investing.com · CNBC · Semafor via TechCrunch · AP · Nov 30 – Dec 1 · board plans from unnamed sources</div>
+    <h3>Nvidia tightens chip tracking and weighs board changes as Huang goes before Congress, and Reuters details $13.3B in Megaspeed contracts</h3>
+    <div class="meta"><span class="stat">Today: closed-door session, three House committees</span><span class="stat">Thu: Senate Banking, public</span><span class="stat num">110 contract approvals, 2024–25</span></div>
+    <p><strong>The records.</strong> Internal documents reviewed by Reuters show that Megaspeed, the Singapore firm once run by Alice Huang, recorded $13.3B in contracts for Nvidia hardware covered by US export controls. They include a $2.12B refundable deposit for 615 computing systems and a $1.52B order for 440 Blackwell-based systems from Apex, a Singapore subsidiary of Alibaba. These were rental arrangements for chips housed in Southeast Asian data centers, and the documents do not show any hardware reaching China. Washington blacklisted Apex and Megaspeed on November 23. Alibaba disputes the designation, and Megaspeed denies wrongdoing.</p>
+    <p><strong>Nvidia's response.</strong> On Monday Nvidia said non-US "neocloud" operators, which rent out computing power, must use its Fleet Intelligence software to verify each chip's identity and location. It is also adding a chief compliance officer, a chief security officer and a vice president for global intelligence and national security. Semafor reports the company is considering expanding the 10-member board or replacing some directors over how it handled Huang's ouster and reinstatement, though no formal process has started. White House adviser Kevin Hassett said export controls would be tightened if advanced chips are confirmed to have reached China.</p>
+    <p><strong>Why it matters:</strong> the question is whether US export controls can cover remote access to chips as well as shipments. Nvidia's tracking requirement is its attempt to show Congress that it can police that itself.</p>
+    <a class="cta" href="https://www.investing.com/news/economy-news/exclusivemegaspeed-records-reveal-13-billion-in-nvidia-deals-with-alibaba-unit-inspurlinked-supplier-5057640">Reuters →</a><a class="cta" href="https://www.cnbc.com/2026/11/30/nvidia-ai-chip-export-controls-jensen-huang.html">CNBC →</a><a class="cta" href="https://techcrunch.com/2026/11/30/nvidia-is-reportedly-considering-sweeping-changes-to-its-board-following-the-jensen-huang-crisis/">TechCrunch →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-nvidia-tightens-chip-tracking" data-term="story-2026-12-01-nvidia-tightens-chip-tracking"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Financial Times via Reuters/Investing.com · Bloomberg · CNBC · Oct 31 – Dec 1 · based on unnamed investors</div>
+    <h3>OpenAI still hasn't closed its $20B round after cutting both its size and its valuation, the FT reports</h3>
+    <div class="meta"><span class="stat num">Target: up to $20B at $1.25T</span><span class="stat num">Was $30B at ≥$1.4T</span><span class="stat num">~$11B closed Nov 6 (Bloomberg)</span></div>
+    <p>OpenAI set out in September to raise $30B at a valuation of at least $1.4 trillion. It now seeks up to $20B at $1.25 trillion and has given investors more time. According to the FT's sources, demand was much weaker than in earlier rounds. One adviser to wealthy clients said none of them were interested, and existing investors described "lots of arm twisting." Anthropic's IPO last month, which raised more than $100B, added to the pressure. The FT reports OpenAI's operating loss including stock compensation was about $13.5B last quarter, against $567M at Anthropic. Two investors said OpenAI might have to go public below $1.25 trillion unless sentiment improves. MGX, Coatue, Founders Fund, SoftBank, Sequoia and Andreessen Horowitz are expected to take part.</p>
+    <p><strong>Why it matters:</strong> now that a rival lab is publicly listed, private investors can compare OpenAI's valuation against a market price, and the FT's sources suggest that comparison is driving the price down.</p>
+    <a class="cta" href="https://in.investing.com/news/stock-market-news/openai-struggles-to-close-20-bln-round-as-investors-fret-over-valuation--report-93CH-5731721">Reuters (FT) →</a><a class="cta" href="https://www.cnbc.com/2026/10/31/openai-fundraising-20-billion-valuation.html">CNBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-openai-still-hasn-t" data-term="story-2026-12-01-openai-still-hasn-t"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Apple Newsroom · Nieman Lab · The Information · Nov 30 · payment model reported, not confirmed by Apple</div>
+    <h3>Apple will pay news publishers, including AP, BBC, CNN and The Washington Post, to supply Siri AI's answers</h3>
+    <div class="meta"><span class="stat">20+ publishers at launch</span><span class="stat">Answers link to sources</span></div>
+    <p>Past and real-time reporting from the partners will be built into Siri AI's general-knowledge answers, which will include links back to the publishers. The first group also includes The Atlantic, Axios, Condé Nast, The Guardian, Hearst, the Los Angeles Times, Newsmax, The Telegraph and USA Today's local papers. The Information reports that publishers are paid from a revenue pool according to how much their content is used. In Nieman Lab's first tests, answers were reasonable but links were inconsistent, sometimes pointing to homepages or to outlets not on the list.</p>
+    <p><strong>Why it matters:</strong> it is a broad, paid licensing arrangement between a major platform and news publishers for AI answers. Its terms, payment based on usage plus citations, could become a model as regulators such as the UK's CMA push for publishers to get more visibility into AI search.</p>
+    <a class="cta" href="https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/">Apple →</a><a class="cta" href="https://www.niemanlab.org/2026/11/apple-will-pay-publishers-to-feature-news-in-siri-ai-answers/">Nieman Lab →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-apple-will-pay-news" data-term="story-2026-12-01-apple-will-pay-news"></div></details>
+  </article>
+
+  <!-- OPS -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">Adobe Analytics and Mastercard SpendingPulse via Reuters · Nov 30 · Cyber Monday final figure not yet published</div>
+    <h3>Cyber Monday tracks toward a record: $8.7B by 5 p.m. ET, and Adobe raised its forecast to as much as $15.6B</h3>
+    <div class="meta"><span class="stat num">$8.7B by 5 p.m. ET (+8.7%)</span><span class="stat num">Full-day forecast $15.2–15.6B</span><span class="stat num">Cyber 5 up to $48.6B</span></div>
+    <p>The new range is slightly above Adobe's earlier forecast and would make Cyber Monday the biggest online shopping day of 2026. Mastercard SpendingPulse said US retail sales rose 5.8% on Black Friday, with in-store spending up 3.8%, the strongest since 2022. Adobe expected AI-driven traffic to retail sites to jump 88% on Cyber Monday, and buy-now-pay-later spending to rise 5.3% to $1.09B. Target said its "Ask Target" assistant received nearly three times as many messages on Black Friday as a year earlier.</p>
+    <p><strong>Why it matters:</strong> US consumer inflation was 3.8% in October, so a good part of the nominal growth reflects prices. Reuters reports the gains are concentrated among higher-income shoppers, while lower- and middle-income households are stocking up on staples. Telsey Advisory calls the consumer "anxiously resilient."</p>
+    <a class="cta" href="https://www.investing.com/news/economic-indicators/cyber-monday-online-spend-set-to-hit-over-15-billion-adobe-analytics-forecasts-5056019">Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-cyber-monday-tracks-toward" data-term="story-2026-12-01-cyber-monday-tracks-toward"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Reuters via Ukrainska Pravda · Nov 30 · exclusive based on unnamed sources; no decision taken</div>
+    <h3>Ukraine is considering shipping grain by rail through Belarus to Baltic ports as unexported stocks pile up</h3>
+    <div class="meta"><span class="stat num">~20 Mt Baltic port potential</span><span class="stat num">+$50/t to route around Belarus</span><span class="stat num">32.7 Mt projected unexported stocks</span></div>
+    <p>Russia's blockade of Black Sea ports has left Ukraine short of export capacity, and the Ukrainian Agribusiness Club forecasts that 32.7 million tonnes of wheat, maize and barley will pile up by the end of the season, three times last year's level. Ukraine, Belarus and the Baltic states share a rail gauge. Ukrainian officials estimate that routing around Belarus would add about $50 a tonne, and traders told Reuters the Belarus route could be economically viable. One source said an unnamed non-European country proposed the route; another said a dedicated company would probably run it. Rail traffic between Ukraine and Belarus has been halted since 2022, when Russian troops attacked Kyiv from Belarusian territory. Exports across Ukraine's western border are limited by a shortage of European-gauge railcars.</p>
+    <p><strong>Why it matters:</strong> it shows how far Ukraine is willing to go to get grain out. Analysis: a route through Belarus would be cheaper but would rely on a Russian ally's railways and on the EU's position on transit, so the political risk is greater than the logistics problem.</p>
+    <a class="cta" href="https://www.pravda.com.ua/eng/news/2026/11/30/8065373/">Ukrainska Pravda (Reuters) →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ukraine-considering-shipping-grain" data-term="story-2026-12-01-ukraine-considering-shipping-grain"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">TechCabal · Dec 1</div>
+    <h3>Nigerian delivery platform Chowdeck raises $21M to roughly triple its pace of city launches and expand quick commerce</h3>
+    <div class="meta"><span class="stat num">$21M Series B</span><span class="stat num">3.5M users</span><span class="stat num">100K orders in a day (Black Friday)</span></div>
+    <p>Novastar Ventures and Norrsken22 co-led the round, with TLCom, Endeavor Catalyst and others joining. Chowdeck had raised $15M before. It operates in 14 Nigerian cities and in Ghana, and has moved from restaurant delivery into groceries, pharmacy and financial services. It used to fund new cities from profits, opening three or four a month, and now plans about 10 a month. CEO Femi Aluko says a new city usually loses money for six weeks to three months until delivery density builds. The money will also extend Chowstore, its dark-store grocery business, which opened 16 stores in 2025.</p>
+    <p><strong>Why it matters:</strong> it is a concrete case of using the density economics of delivery to decide where to expand. The company's partner GoLemon, which handled grocery sourcing, shut down in July after failing to raise money, which shows how thin the supplier side can be.</p>
+    <a class="cta" href="https://techcabal.com/2026/12/01/chowdeck-raises-21-million-for-expansion/">TechCabal →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-nigerian-delivery-platform-chowdeck" data-term="story-2026-12-01-nigerian-delivery-platform-chowdeck"></div></details>
+  </article>
+
+  <!-- STARTUPS -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">TechCrunch · Axios · Bloomberg · Nuvacore · Nov 30</div>
+    <h3>Nuvacore, founded by the team that sold Nuvia to Qualcomm, raises over $200M at a $2.2B+ valuation to build CPUs for AI agents</h3>
+    <div class="meta"><span class="stat num">$200M+ Series A</span><span class="stat">Led by Coatue; Arm strategic</span><span class="stat num">~140 staff, 8 months old</span></div>
+    <p>Gerard Williams, John Bruno and Ram Srinivasan sold Nuvia to Qualcomm for $1.4B in 2021. Their new company is "very early in the chip design phase," Williams told TechCrunch. It is betting that AI agents, which browse the web and run code, will move more inference work onto general-purpose processors: "CPU is going to come back into the limelight." Coatue co-founder Thomas Laffont, who rarely joins boards, takes a seat. Sequoia led the seed round only months ago. Arm is investing even though Nuvacore says it will compete with incumbents including Arm.</p>
+    <p><strong>Why it matters:</strong> most chip-startup money has gone to specialized inference accelerators. A $2.2B valuation before any silicon exists shows investors also expect demand for CPUs to rise as agents spread.</p>
+    <a class="cta" href="https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/">TechCrunch →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-nuvacore-founded-team-sold" data-term="story-2026-12-01-nuvacore-founded-team-sold"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Bloomberg · PitchBook · Investing.com · Nov 30 · terms are initial price talk</div>
+    <h3>CoreWeave markets a $4.3B loan backed by its Meta contract, expected to be rated investment grade even though the company is rated junk</h3>
+    <div class="meta"><span class="stat num">6-year term loan</span><span class="stat num">SOFR + 325 bp</span><span class="stat">Commitments due Dec 3</span></div>
+    <p>Morgan Stanley and MUFG are underwriting the loan, which will pay for GPUs and infrastructure at a data center in Dalton, Georgia, under CoreWeave's take-or-pay computing contract with Meta. Initial price talk is 325 basis points over SOFR, at 98.5 to 99 cents on the dollar. The debt is secured by the GPUs, the Meta contract and the project agreements, so lenders are relying on Meta's payments rather than CoreWeave's own credit. Withdrawals are capped at 90% of costs and run through September 30, 2027, with debt-service coverage tests of 1.15x to 1.20x. CoreWeave shares rose 8.63% on Monday.</p>
+    <p><strong>Why it matters:</strong> project-style financing secured on a hyperscaler contract is becoming a standard way to fund AI data centers, because it brings the borrowing cost closer to the customer's credit rating than the builder's.</p>
+    <a class="cta" href="https://www.investing.com/news/stock-market-news/coreweave-seeks-43-billion-loan-to-finance-gpu-infrastructure-for-meta-contract-5055625">Investing.com →</a><a class="cta" href="https://pitchbook.com/news/articles/coreweave-launches-4-3b-leveraged-loan-to-finance-gpus">PitchBook →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-coreweave-markets-4-3b" data-term="story-2026-12-01-coreweave-markets-4-3b"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Kepler · BetaKit · Bloomberg · Nov 30</div>
+    <h3>Canada's Kepler raises $430M to expand its laser-linked satellite relay network</h3>
+    <div class="meta"><span class="stat num">$430M USD Series D (C$615M)</span><span class="stat">Led by Georgian; all equity</span></div>
+    <p>The Toronto company runs an optical data-relay network in orbit, so satellites can send data in near real time instead of waiting to pass over a ground station. The money goes to more satellites, on-orbit computing, sensors and manufacturing, plus sales to commercial and government customers.</p>
+    <p><strong>Why it matters:</strong> Earth observation, defense and space-situational-awareness customers increasingly want data quickly, not just imagery, and relay networks are what make that possible.</p>
+    <a class="cta" href="https://kepler.space/kepler-raises-430m-usd-series-d-led-by-georgian-to-scale-real-time-space-infrastructure/">Kepler →</a><a class="cta" href="https://betakit.com/keplers-430-million-usd-series-d-launches-canadian-space-tech-into-a-new-orbit/">BetaKit →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-canada-kepler-raises-430m" data-term="story-2026-12-01-canada-kepler-raises-430m"></div></details>
+  </article>
+
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">Rounds, debt, funds, listings</span></div>
+  <div class="tx">
+    <div class="day">Listings and big-ticket capital</div>
+    <a class="row" href="https://moneycentral.com.ng/markets/article/dangote-refinery-debuts-on-ngx-main-board-under-ticker-dangref-at-%E2%82%A665-87-trillion-valuation/"><div class="av" style="background:#2fa36b">D</div><div class="mid"><div class="n">Dangote Refinery</div><div class="s">Lists on NGX today as DANGREF at ₦525/share · Moneycentral, CNBC Africa</div></div><div class="amt"><div class="a num">₦2.8T</div><div class="s">IPO raised</div></div></a>
+    <a class="row" href="https://www.investing.com/news/stock-market-news/coreweave-seeks-43-billion-loan-to-finance-gpu-infrastructure-for-meta-contract-5055625"><div class="av" style="background:#3d7bff">C</div><div class="mid"><div class="n">CoreWeave</div><div class="s">Meta-backed GPU loan; MS and MUFG · Bloomberg</div></div><div class="amt"><div class="a num">$4.3B</div><div class="s">Term loan</div></div></a>
+    <a class="row" href="https://in.investing.com/news/stock-market-news/openai-struggles-to-close-20-bln-round-as-investors-fret-over-valuation--report-93CH-5731721"><div class="av" style="background:#1f1f25">O</div><div class="mid"><div class="n">OpenAI</div><div class="s">Round at $1.25T still open; reported · FT</div></div><div class="amt"><div class="a num">≤$20B</div><div class="s">Open</div></div></a>
+    <div class="day">Rounds</div>
+    <a class="row" href="https://kepler.space/kepler-raises-430m-usd-series-d-led-by-georgian-to-scale-real-time-space-infrastructure/"><div class="av" style="background:#c9a227">K</div><div class="mid"><div class="n">Kepler</div><div class="s">Optical satellite relay; led by Georgian · Kepler</div></div><div class="amt"><div class="a num">$430M</div><div class="s">Series D</div></div></a>
+    <a class="row" href="https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/"><div class="av" style="background:#ff7a45">N</div><div class="mid"><div class="n">Nuvacore</div><div class="s">AI-era CPUs; Coatue, Arm; $2.2B+ val. · TechCrunch</div></div><div class="amt"><div class="a num">$200M+</div><div class="s">Series A</div></div></a>
+    <a class="row" href="https://techcabal.com/2026/12/01/chowdeck-raises-21-million-for-expansion/"><div class="av" style="background:#5d5d66">C</div><div class="mid"><div class="n">Chowdeck</div><div class="s">West Africa delivery; Novastar, Norrsken22 · TechCabal</div></div><div class="amt"><div class="a num">$21M</div><div class="s">Series B</div></div></a>
+    <div class="day">Funds</div>
+    <a class="row" href="https://www.fortune.com/2026/11/30/chemistry-raises-500-million-second-fund-back-physical-ai-robotics-drug-discovery/"><div class="av" style="background:#2a2a31">C</div><div class="mid"><div class="n">Chemistry Fund II</div><div class="s">Applied and physical AI, compute, bio; ~30 cos, $5–30M checks · Fortune</div></div><div class="amt"><div class="a num">$500M</div><div class="s">Fund II</div></div></a>
+    <div class="day">Energy</div>
+    <a class="row" href="https://www.eni.com/en-IT/media/press-release/2026/11/pr-eni-ypf-xrg-announce-investment-argentina-lng.html"><div class="av" style="background:#ff5c5c">A</div><div class="mid"><div class="n">Argentina LNG</div><div class="s">FID signed; YPF 36%, Eni 32%, XRG 32% · Eni</div></div><div class="amt"><div class="a num">$50B+</div><div class="s">Project life</div></div></a>
+  </div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">US close Mon · Asia close Tue</span></div>
+  <div class="tiles">
+    <div class="tile"><div class="k">S&amp;P 500, Monday close</div><div class="v num">7,344.73</div><div class="s r">−3.1% in November</div></div>
+    <div class="tile"><div class="k">Kospi, Tuesday close</div><div class="v num">5,284.58</div><div class="s g">+1.21% day</div></div>
+  </div>
+  <div class="tx stk">
+    <div class="day">US · Monday close</div>
+    <div class="row"><div class="av" style="background:#3d7bff">N</div><div class="mid"><div class="n">Nasdaq Composite</div><div class="px num">24,479.21 · −3.8% for November</div></div><span class="pct up num">+1.45%</span></div>
+    <div class="row"><div class="av" style="background:#3d7bff">S</div><div class="mid"><div class="n">S&amp;P 500</div><div class="px num">7,344.73 · third monthly fall in a row</div></div><span class="pct up num">+0.65%</span></div>
+    <div class="row"><div class="av" style="background:#3d7bff">D</div><div class="mid"><div class="n">Dow</div><div class="px num">50,823.73 · −1.8% for November</div></div><span class="pct up num">+0.10%</span></div>
+    <div class="row"><div class="av" style="background:#c9a227">A</div><div class="mid"><div class="n">Anthropic</div><div class="px num">$106.45 · first close above $100 since IPO</div></div><span class="pct up num">+15.86%</span></div>
+    <div class="row"><div class="av" style="background:#2fa36b">G</div><div class="mid"><div class="n">Alphabet</div><div class="px num">$295.16 (GOOGL)</div></div><span class="pct up num">+7.35%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">N</div><div class="mid"><div class="n">Nvidia</div><div class="px num">$152.55 · Huang on Capitol Hill this week</div></div><span class="pct up num">+1.37%</span></div>
+    <div class="day">Asia and Europe · Tuesday</div>
+    <div class="row"><div class="av" style="background:#2a2a31">K</div><div class="mid"><div class="n">Kospi</div><div class="px">Chipmakers lead (SK hynix, Samsung)</div></div><span class="pct up num">+1.2%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">N</div><div class="mid"><div class="n">Nikkei 225</div><div class="px num">60,355.85</div></div><span class="pct up num">+0.5%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">H</div><div class="mid"><div class="n">Hang Seng</div><div class="px num">22,800.89 · Macau casinos fall</div></div><span class="pct dn num">−0.4%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">S</div><div class="mid"><div class="n">Shanghai Composite</div><div class="px num">3,653.22 · after US business advisory</div></div><span class="pct dn num">−0.6%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25">F</div><div class="mid"><div class="n">FTSE 100</div><div class="px num">10,766.25 · early</div></div><span class="pct up num">+0.7%</span></div>
+    <div class="day">Commodities, FX, crypto</div>
+    <div class="row"><div class="av" style="background:#1f1f25">B</div><div class="mid"><div class="n">Brent (Feb)</div><div class="px num">$91.98 · WTI $83.85 (+1.8%)</div></div><span class="pct up num">+1.7%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">€</div><div class="mid"><div class="n">Euro</div><div class="px num">$1.0907 from $1.0886 Monday</div></div><span class="pct up num">+0.2%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">¥</div><div class="mid"><div class="n">Dollar/yen</div><div class="px num">159.78 from 159.54</div></div><span class="pct up num">+0.2%</span></div>
+    <div class="row"><div class="av" style="background:#f7931a">₿</div><div class="mid"><div class="n">Bitcoin</div><div class="px num">~$60.5K–61.2K on Dec 1 (quotes vary)</div></div><span class="pct nt num">~flat–up</span></div>
+  </div>
+  <p style="font-size:12px;color:var(--t2);padding:0 6px 8px">US closes from CNBC, Reuters and MarketWatch; monthly changes computed from FRED closes (FinanceInTime, CNBC). Single-stock moves from Reuters/Investing.com quote tables. Asia, FTSE, FX and oil from AFP around 08:15 GMT on Tuesday. Bitcoin from public price aggregators, which differ. Prices will have moved by the time you read this.</p>
+
+  <article class="story">
+    <div class="k">US State Department · Politico · CNBC · AFP · China Foreign Ministry via CCTV and Global Times · Nov 30 – Dec 1</div>
+    <h3>Washington warns US companies that six new Chinese decrees make China "a riskier place to do business," and Beijing calls it a smear</h3>
+    <div class="meta"><span class="stat">State, DHS, USTR joint advisory</span><span class="stat">6 State Council decrees cited</span></div>
+    <p>According to the advisory, the decrees can penalize firms for complying with US sanctions and export controls (Decree 835), punish supply-chain due diligence or diversification (834), restrict transfers of technology, data, capital and talent (837), and threaten efforts to diversify mineral supplies (839). Others create travel and visa risks (841) and risks to semiconductor intellectual property (842). China's foreign ministry said it "firmly opposes" what it called a smear of China's business environment. Spokesperson Mao Ning said updating foreign-related laws is a sovereign right and common international practice, accused the US of its own discriminatory rules, and said China will keep opening up. Hong Kong and Shanghai stocks edged lower on Tuesday after the warning (AFP).</p>
+    <p><strong>Why it matters:</strong> the advisory points to rules that could put companies in a position where obeying one government's laws breaks the other's. That makes compliance a board-level risk for any firm with supply chains running through China.</p>
+    <a class="cta" href="https://www.state.gov/releases/office-of-the-spokesman/2026/11/united-states-warns-of-heightened-risks-for-american-businesses-operating-in-china/">State Dept →</a><a class="cta" href="https://www.globaltimes.cn/page/202612/1375411.shtml">Global Times →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-washington-warns-us-companies" data-term="story-2026-12-01-washington-warns-us-companies"></div></details>
+  </article>
+
+  <!-- ARGENTINA -->
+  <div class="sec" id="argentina"><h2>Argentina</h2><span class="ct">2</span></div>
+
+  <article class="story">
+    <div class="k">Eni press release · Casa Rosada · Upstream · Nov 30 · export and jobs figures are government projections</div>
+    <h3>YPF, Eni and XRG sign the final investment decision on Argentina LNG, with first gas targeted for 2030</h3>
+    <div class="meta"><span class="stat num">12 Mtpa (2 × 6 Mtpa floating units)</span><span class="stat num">18 Mtpa expansion under study</span><span class="stat">US Exim to help finance (Milei)</span></div>
+    <p>The signing took place at the Palacio Libertad in Buenos Aires, with President Milei, the governors of Neuquén and Río Negro, and the CEOs of the three companies. Two dedicated companies will build and run the project, owned 36% by YPF and 32% each by Eni and Adnoc's XRG. Eni puts total investment at more than $50B over the project's life. The plan involves about 1,400 wells in Neuquén, pipelines of more than 500 km and two floating liquefaction vessels off Río Negro. Milei said the project would bring $250B in exports over its first 20 years and 20,000 construction jobs a year, peaking at 40,000. He also said about 45% of goods and works would go to local suppliers. He credited the Ley Bases, the RIGI large-investment regime and YPF's Horacio Marín. He said RIGI projects submitted so far total $230B, with $130B approved.</p>
+    <p><strong>Why it matters:</strong> the investment decision moves the project from plans to construction. Analysis: the remaining risks are building on schedule and global LNG prices around 2030, when new supply from the US and Qatar will also be arriving.</p>
+    <a class="cta" href="https://www.eni.com/en-IT/media/press-release/2026/11/pr-eni-ypf-xrg-announce-investment-argentina-lng.html">Eni →</a><a class="cta" href="https://www.argentina.gob.ar/noticias/milei-encabezo-el-anuncio-de-inversion-del-proyecto-argentina-lng-marcara-un-antes-y-un">Casa Rosada →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ypf-eni-xrg-sign" data-term="story-2026-12-01-ypf-eni-xrg-sign"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Boletín Oficial · Infobae · El Observador (Noticias Argentinas) · Nov 28 – Dec 1</div>
+    <h3>Extraordinary sessions of Congress open today with 11 items, led by the 2027 budget, which the Senate aims to approve in committee on Thursday</h3>
+    <div class="meta"><span class="stat">Decree 1433/2026 · Dec 1–31</span><span class="stat">Senate floor target: Dec 17</span></div>
+    <p>The agenda includes the 2027 budget (already passed by the lower house), the "Súper RIGI" incentive regime for new industries, a financial competitiveness law and a law strengthening the strategic alliance with the US (the government has not yet sent either of the last two). It also includes a comprehensive electoral reform (suspending the PASO primaries is among the government's priorities), the Malvinas sovereignty law, rules on cabotage and the merchant marine, a biofuels law, a bill against illegal gambling, the "Hojarasca" bill repealing old laws, and Senate approval of appointments. The budget assumes a fiscal surplus, 4% GDP growth, 18% inflation and an exchange rate of ARS 1,847.60 to the dollar in December 2027 (Infobae).</p>
+    <a class="cta" href="https://www.infobae.com/politica/2026/12/01/el-oficialismo-intentara-dictaminar-el-presupuesto-2027-el-jueves-en-el-senado/">Infobae →</a><a class="cta" href="https://www.elobservador.com/argentina/politica/cuales-son-los-11-temas-que-tratara-el-congreso-en-sesiones-extraordinarias-n6065465">El Observador →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-extraordinary-sessions-congress-open" data-term="story-2026-12-01-extraordinary-sessions-congress-open"></div></details>
+  </article>
+
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">RFE/RL · Kyiv Post · Euromaidan Press · Meduza · Nov 29–30 · Moscow has not directly answered</div>
+    <h3>Trump calls Zelensky's offer of a ceasefire on the current front line "progress," and Russia strikes Ukraine's energy grid hours later</h3>
+    <div class="meta"><span class="stat num">1,960+ drones, 1,600+ guided bombs in a week (Zelensky)</span><span class="stat">G20 invite: "We'll see"</span></div>
+    <p>Asked whether Zelensky's offer to stop fighting where the troops now stand was a good sign, Trump said: "Yeah, I think so. I do believe so." He gave no details on how it would work. Zelensky had called the offer "a very big compromise," acknowledging that Putin "doesn't want to go out from our land." Russia struck energy facilities across Ukraine early on November 30. On the Kremlin side, spokesman Dmitry Peskov told RIA Novosti that Moscow hopes for another round of three-way talks with the US and Ukraine before year-end, with no date set. On November 16 he said Russia did not want a temporary truce, and Moscow still demands the rest of Donetsk region. Analysts quoted by RFE/RL disagree: one warns that a ceasefire without enforcement would let Russia rearm, while another says aligning Washington and Kyiv could put pressure on Moscow.</p>
+    <a class="cta" href="https://www.rferl.org/a/trump-russia-zelenskyy-ceasefire-putin-frontline/33908215.html">RFE/RL →</a><a class="cta" href="https://euromaidanpress.com/2026/11/30/trump-calls-kyivs-front-line-ceasefire-offer-positive-but-says-well-see-on-a-g20-invite-for-zelenskyy/">Euromaidan Press →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-trump-calls-zelensky-offer" data-term="story-2026-12-01-trump-calls-zelensky-offer"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">NBC News · AP · Xinhua · Dec 1</div>
+    <h3>Kim Jong Un arrives in Beijing for his first state visit to China, two weeks after Xi hosted Trump and Putin</h3>
+    <p>Kim arrived around 2 p.m. local time after more than 20 hours on his armored train and is expected to stay until Thursday. Xi welcomed him at the Great Hall of the People. The two have held seven summits since 2018, but the last North Korean leader to make a formal state visit was Kim Il Sung in 1982. Asked whether Beijing would help arrange a Trump–Kim meeting, China's foreign ministry said it "supports all efforts" toward peace and a political settlement on the peninsula. Analysts disagree on what China wants: one sees Xi positioning himself as a mediator ahead of his G20 meeting with Trump in Miami this month, while another asks whether Beijing will use its access to restrain Pyongyang or just take credit for keeping channels open. Kim has said he will not talk to Washington unless it drops its demand for denuclearization.</p>
+    <a class="cta" href="https://www.nbcnews.com/world/asia/kim-jong-un-north-korea-state-visit-china-xi-jinping-trump-rcna611927">NBC News →</a><a class="cta" href="https://english.news.cn/20261201/73639d9aecbc417191c436e59a579e28/c.html">Xinhua →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-kim-jong-un-arrives" data-term="story-2026-12-01-kim-jong-un-arrives"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Sveriges Riksdag · The Guardian · SVT · AP · Nov 30</div>
+    <h3>Sweden re-elects Ulf Kristersson as prime minister after the Centre Party switches sides</h3>
+    <div class="meta"><span class="stat num">127 yes · 158 no · 63 abstain</span><span class="stat num">175 no votes needed to block</span></div>
+    <p>Under Sweden's rules a nominee is approved unless an absolute majority of 175 votes against. Kristersson leads a four-party minority government of the Moderates, Liberals, Christian Democrats and, now, the Centre Party. It has no formal deal with the Sweden Democrats but will probably need their votes. The Centre had told voters it would back a left-leaning government. It split on Monday, with 16 MPs supporting Kristersson, seven voting against and two abstaining (SVT). Social Democrat leader Magdalena Andersson, whose party won the most votes in September, congratulated him but called it "a government that the people do not want. It will be historically weak and unstable."</p>
+    <a class="cta" href="https://www.theguardian.com/world/2026/nov/30/ulf-kristersson-reelected-sweden-pm-centre-party-switches-support">The Guardian →</a><a class="cta" href="https://www.riksdagen.se/en/news/articles/2026/nov/30/ulf-kristersson-mod-approved-as-prime-minister_cmsf4457cab-d100-459b-a560-e21975e5b7e2en/">Riksdag →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-sweden-re-elects-ulf" data-term="story-2026-12-01-sweden-re-elects-ulf"></div></details>
+  </article>
+
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">ART dates</span></div>
+  <div class="tx ahead">
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">1</div></div><div class="mid"><div class="n">Huang's closed-door House session</div><div class="s" style="white-space:normal">Netanyahu rally; Argentina's extraordinary sessions open; Kim in Beijing through Thursday.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">3</div></div><div class="mid"><div class="n">Huang before Senate Banking (public)</div><div class="s" style="white-space:normal">Senate budget committee aims to approve the 2027 budget; CoreWeave loan commitments due.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">6</div></div><div class="mid"><div class="n">Eisenkot's coalition deadline</div><div class="s" style="white-space:normal">A 14-day extension is possible.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">9</div></div><div class="mid"><div class="n">Fed decision</div><div class="s" style="white-space:normal">A hike is expected; AFP reports debate over 25 vs 50 bp. US jobs data comes first.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">17</div></div><div class="mid"><div class="n">Argentine Senate floor vote target</div><div class="s" style="white-space:normal">The 2027 budget and the US trade agreement.</div></div></div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-12-01"></div>
+  </section>
+
+  <footer>Prepared for Matias Ricci · Tuesday edition, Dec 1, 2026 · as of 07:00 ART (UTC−3)<br>Middle East from Axios, AFP via France 24, AP, The Independent, Haaretz, Reuters via CNBC and UKMTO via BusinessLine. AI from CNBC, OpenAI, TechCrunch, Reuters, Semafor, the FT via Reuters, Bloomberg, Apple, Nieman Lab and The Information. Commerce and logistics from Adobe and Mastercard via Reuters, Reuters via Ukrainska Pravda, and TechCabal. Startups and deals from TechCrunch, Axios, Bloomberg, PitchBook, Investing.com, Kepler, BetaKit, Fortune, Moneycentral and CNBC Africa. Markets from CNBC, Reuters, MarketWatch, FinanceInTime (FRED), AFP and AP. Argentina from Eni, Casa Rosada, Upstream, the Boletín Oficial, Infobae and El Observador. Global from RFE/RL, the Kyiv Post, Euromaidan Press, Meduza, NBC News, AP, Xinhua, the Riksdag, The Guardian, SVT, the US State Department and China's foreign ministry. Items marked reported or unconfirmed rest on anonymous sources, party claims or single outlets. Figures are as published at the time of reading; they are not investment advice.</footer>
+</main>
+
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
