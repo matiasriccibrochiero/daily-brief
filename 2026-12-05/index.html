@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Saturday · December 5, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .search{flex:1;margin:0 10px;height:36px;border-radius:18px;background:var(--s1);color:var(--t2);font-size:14px;display:flex;align-items:center;padding:0 14px;gap:8px}
+  .search svg{width:15px;height:15px;stroke:var(--t2)}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 28px;text-align:center}
+  .actions a{color:var(--tx);font-size:12px;font-weight:500;text-decoration:none}
+  .actions .ic{width:52px;height:52px;border-radius:50%;background:var(--s2);display:grid;place-items:center;margin:0 auto 8px}
+  .actions svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .scen .cap{font-size:12px;color:var(--t2);padding:10px 0 4px}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+
+  
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Saturday · Sat 5 Dec</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Saturday edition · Nvidia admits control failures as the AI sell-off resumes</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">December 5, 2026 · Fri 07:00 → Sat 07:00 ART</div>
+    <span class="pillbtn">11 min read</span>
+  </section>
+
+  <div class="card lead">
+    <p>Nvidia missed the deadline for its quarterly report and told the SEC it has "material weaknesses" in internal control over financial reporting because "senior management failed to set an appropriate tone at the top." The board's investigation now covers possible export-control violations and a former sales chief's relationship with an executive at customer Super Micro. The stock fell 7.81% on Friday, its first late 10-Q since 2006, and pulled the Nasdaq down 2.37%. Nvidia says past results were not misstated and it expects to file within the five-day extension.</p>
+    <p>Also: US payrolls unexpectedly fell by 6,000 in November, but unemployment dipped to 4.0% and futures still price a Fed hike on Wednesday at about 94%. Bitcoin briefly fell below $42,000 in a leveraged sell-off. The OECD raised its world growth forecast to 3.2% while warning that an AI market correction could spread. Milei took over the Mercosur presidency in an open clash with Lula. MI6's chief called for AI crisis hotlines with China. Militants took hostages at Barrick's Reko Diq mine in Pakistan. Covenant raised $500M at $4B, and F5 is buying agent-security startup Zenity for about $700M.</p>
+  </div>
+
+  <div class="chips">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#argentina">Argentina</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 stories</span></div>
+
+  <article class="feat">
+    <span class="lbl">Governance · Chips · Markets</span>
+    <h3>Nvidia misses its 10-Q deadline and admits "material weaknesses," saying senior management failed to set the right tone at the top</h3>
+    <div class="by">Reuters · Semafor · FT · CNBC · The Information · Dec 4 · details of internal disagreements are from Semafor's unnamed sources; the board probe's findings are not public</div>
+    <div class="meta"><span class="stat num">NVDA −7.81%</span><span class="stat">First late 10-Q since 2006</span><span class="stat">Filing expected by Wed</span><span class="stat">House Intel hearing Dec 10</span></div>
+    <p><strong>What Nvidia disclosed.</strong> In a late-filing notice to the SEC after Friday's close, Nvidia said it "did not design and maintain an effective control environment as senior management failed to set an appropriate tone at the top," and that "senior management failed to report their relationships as required by Nvidia's Code of Conduct and Conflict of Interest Policy" (Reuters, Semafor). It said the weaknesses did not cause a misstatement of previously issued results, but that they "could result in a material misstatement" that would not be caught in time (FT). Auditor PwC's report on the effectiveness of internal controls as of Jan 25 should no longer be relied on (Reuters). Nvidia says it will file within the SEC's five-day extension, which CNBC puts at Wednesday.</p>
+    <p><strong>A wider probe.</strong> The filing says the board opened an investigation on Nov 8 into whether Jensen Huang's relationship with Alice Huang, a former executive at Singapore customer Megaspeed whom US officials accuse of ties to Chinese intelligence (Beijing denies it), broke US law or company policy, and that "the investigation is reviewing whether there have been violations of export control rules" (CNBC). It also covers former sales chief Ajay Puri, who the Wall Street Journal reported married then-Super Micro executive Cenly Chen in March; Semafor reports the filing says whistleblower reports about that relationship were ignored. Semafor says internal disagreements over the filing's wording and Huang's Thursday testimony contributed to the delay. CFO Colette Kress had said on Tuesday the company was "well into completing our 10-Q." CNBC says this is Nvidia's first late quarterly filing since September 2006, during a stock-option review that ended in restated results.</p>
+    <p><strong>The market.</strong> Semafor's midday report that a delay was likely sent Nvidia down 7.81%, taking 33 points off the S&amp;P 500 by itself; Broadcom fell 7.82%, AMD 8.01% and Microsoft 3.66% (Portfolio Terminal). The iShares Semiconductor ETF fell more than 6% (Investopedia). Nvidia slipped further after hours (Reuters reported −3.5% and CNBC about −1%, at different times). The stock lost 25% in November, its worst month since 2022 (CNBC). The FT notes the SEC is already investigating Nvidia's accounting practices. Huang will appear at a classified House Intelligence Committee hearing on Dec 10, his third time testifying (Reuters).</p>
+    <div class="scen">
+      <div class="r"><div><div class="n">Contained view</div><div class="d">Nvidia: no misstatement of past results; filing coming within days. The weakness is about conduct and disclosure, not revenue recognition.</div></div><div class="a">Days</div></div>
+      <div class="r"><div><div class="n">Escalation view</div><div class="d">The probe now includes export controls; PwC's prior opinion is withdrawn; SEC, Senate and House inquiries are running at once.</div></div><div class="a">Months</div></div>
+      <div class="cap">Both views rest on the same filing. What would settle it is the 10-Q's risk factors and any findings from the board's outside counsel.</div>
+    </div>
+    <div class="take"><b>Analysis</b>A material-weakness finding is not a restatement, and companies often fix them within a year. What makes this one unusual is the cause: governance at the top of the world's most important AI supplier, not an accounting error. In practice, the questions for investors and customers are narrower than the headlines. Does the 10-Q quantify any export-control exposure? Does the board probe change who leads the company? And does Wednesday's filing arrive on time? Friday's broad chip sell-off also shows how much of the AI trade still runs through one company's credibility.</div>
+    <a class="cta" href="https://www.reuters.com/world/china/nvidia-likely-delay-its-quarterly-financial-report-semafor-reports-2026-12-04/">Reuters →</a><a class="cta" href="https://www.semafor.com/article/12/04/2026/nvidia-likely-to-delay-quarterly-filing-in-midst-of-ceo-jensen-huangs-dc-testimony">Semafor →</a><a class="cta" href="https://www.ft.com/content/5b6c122b-1b13-4d06-8f4e-b43705b68803">FT →</a><a class="cta" href="https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html">CNBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-nvidia-misses-10-q" data-term="story-2026-12-05-nvidia-misses-10-q"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">US economy · Rates</span>
+    <h3>US payrolls fall by 6,000 in November against forecasts of a gain near 90,000, but unemployment slips to 4.0% and a Fed hike is still priced</h3>
+    <div class="by">BLS · Reuters · CNBC · Dec 4 · hike odds are CME FedWatch pricing, not a forecast</div>
+    <div class="meta"><span class="stat num">Payrolls −6K</span><span class="stat num">Unemployment 4.0%</span><span class="stat num">3-mo avg +47K</span><span class="stat num">Dec 9 hike odds ~94%</span></div>
+    <p><strong>The numbers.</strong> Nonfarm payrolls were "essentially unchanged" at −6,000, after an average monthly gain of 67,000 over the prior year (BLS). Dow Jones' consensus was +86,000 and Reuters' poll +90,000. Revisions cut 78,000 from September and October, leaving September at just +3,000, so the three-month average fell to 47,000 from 111,000 (Reuters, CNBC). Unemployment fell to 4.0% from 4.1%, mostly because the labor force shrank by 178,000; participation slipped to 61.8%. Hourly earnings rose 0.2% on the month and 3.0% on the year, a bit softer than expected. The broader U-6 rate fell 0.4 points to 7.5%, its lowest since January 2025 (CNBC).</p>
+    <p><strong>Where jobs fell.</strong> Leisure and hospitality lost 31,000, nearly all at restaurants and bars; transportation and warehousing lost 13,000, including 22,000 couriers and messengers; retail lost 6,000 going into the holidays; government lost 12,000. Health care added 17,000 and manufacturing 13,000 (BLS, Reuters). Economists cited by Reuters blamed part of the volatility on a falling survey response rate, 57% in November versus 74% a year earlier, and expect some of the losses to be revised away.</p>
+    <p><strong>Two readings.</strong> "This was a shocking jobs report. It paints a much weaker picture of the job market in recent months," said Navy Federal's Heather Long (CNBC). Goldman Sachs Asset Management's Lindsay Rosner said the market "remains solid" and, with above-target inflation, leaves the Fed "little option but to keep tightening"; she expects a hike next week and another in January or March. Traders agree for now: CME FedWatch shows about 94% odds of a quarter-point hike on Dec 9 from the current 3.75%–4% range. The 10-year yield fell 6 bp to 5.016% and the 2-year about 5 bp to 4.804% (CNBC).</p>
+    <div class="take"><b>Analysis</b>The Fed is caught between two signals. Payrolls and revisions point to a hiring stall, while unemployment, wage growth and inflation (the OECD projects 3.4% US inflation this year) still argue for tightening. Futures say the Fed will hike anyway. If December's data confirm the slowdown, the debate shifts from "how many more hikes" to "was this the last one." The weak spots (restaurants, couriers, retail) are consumer-facing, so holiday sales data over the next three weeks matter more than usual.</div>
+    <a class="cta" href="https://www.bls.gov/news.release/empsit.nr0.htm">BLS →</a><a class="cta" href="https://www.reuters.com/world/us/us-economy-unexpectedly-shed-jobs-november-unemployment-rate-falls-40-2026-12-04/">Reuters →</a><a class="cta" href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html">CNBC jobs →</a><a class="cta" href="https://www.cnbc.com/2026/12/04/treasury-yields-bonds-fed.html">CNBC yields →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-us-payrolls-fall-6" data-term="story-2026-12-05-us-payrolls-fall-6"></div></details>
+  </article>
+
+  <!-- AI -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">4</span></div>
+
+  <article class="story">
+    <div class="k">Bloomberg via Business Standard · Reuters · Dec 5 · speech in Doha</div>
+    <h3>MI6 chief calls for AI crisis hotlines between the West and China, warning of "unprecedented danger" and that recursive self-improvement is "imminent"</h3>
+    <div class="meta"><span class="stat">Speech: Doha, Dec 5</span><span class="stat">3 asks of AI labs</span></div>
+    <p>Blaise Metreweli, head of Britain's foreign intelligence service, said MI6 "is tracking emerging, potentially catastrophic risks, where AI might accelerate access to or the development of chemical, biological or autonomous weapons, attacks on CNI and the cryptography which underpins our economy." She said that "in recent weeks, we've seen the impact on cyber security as defenders race to patch vulnerabilities discovered by AI," and told governments and businesses to expect "a period of broad, complex cyber disruption."</p>
+    <p>She asked AI developers from the US to China to open models to independent testing, prioritize defensive uses and "keep a human at the decision point," and said the West and China "can agree on crisis hotlines and incident reporting." Reuters' account adds that she said conflict with Russia is not "inexorable," while Russia is escalating operations in Europe.</p>
+    <p><strong>Why it matters:</strong> it is unusual for a serving spy chief to call for AI-specific channels with Beijing. It follows this week's NSA guidance on cryptography and adds official weight to the view that AI-driven security risk is a near-term issue for governments.</p>
+    <a class="cta" href="https://www.business-standard.com/world-news/uk-mi6-chief-urges-crisis-hotlines-to-address-unprecedented-ai-danger-126120500428_1.html">Business Standard (Bloomberg) →</a><a class="cta" href="https://www.reuters.com/world/uk/uk-mi6-spy-chief-warns-ai-peril-says-conflict-with-russia-not-inexorable-2026-12-05/">Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-mi6-chief-calls-ai" data-term="story-2026-12-05-mi6-chief-calls-ai"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">The New York Times via The Verge · Reuters · Dec 4 · reported, citing unnamed US officials; Reuters could not verify; no agency has formally attributed the intrusions</div>
+    <h3>NYT: China-linked hackers likely used an open-source AI tool to break into US agency networks, including sensitive CIA and FBI systems</h3>
+    <div class="meta"><span class="stat">Tool: Artex (open source)</span><span class="stat">Unconfirmed attribution</span></div>
+    <p>US officials told the Times they are "more confident" that people with ties to China carried out recent intrusions into federal systems, pointing to the use of Artex, an open-source AI platform popular with hackers (The Verge). Reuters reported the story but said it could not immediately verify it. Separately, Reuters reported that an Iran-linked group calling itself Handala Team stole inmate data in several US states and used jail tablets to send bomb threats.</p>
+    <p><strong>Why it matters:</strong> if confirmed, it would be one of the clearest public cases of a state-linked group using an AI tool against high-value government targets. That is the scenario officials cited this week when they urged faster security upgrades.</p>
+    <a class="cta" href="https://www.theverge.com/ai-artificial-intelligence/1050787/china-linked-hackers-may-have-used-ai-to-attack-fbi-and-cia-nyt-reports">The Verge (NYT) →</a><a class="cta" href="https://www.nytimes.com/2026/12/04/us/politics/ai-china-computer-security.html">NYT →</a><a class="cta" href="https://www.devdiscourse.com/article/international/4016890-reuters-world-news-summary">Reuters summary →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-nyt-china-linked-hackers" data-term="story-2026-12-05-nyt-china-linked-hackers"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">GeekWire · F5 · Dec 3–4 · deal terms are the companies'</div>
+    <h3>F5 agrees to buy Zenity for about $700M, its third AI-security deal in 15 months, to police what AI agents are allowed to do</h3>
+    <div class="meta"><span class="stat">~$700M + retention stock</span><span class="stat">Close: Jan–Mar 2027</span></div>
+    <p>Zenity tracks the AI agents a company uses and builds, what each can access and what it is supposed to do, and blocks actions that stray from that job. F5 will fund the deal with cash and a new loan of up to $500 million, and raised its fiscal-year revenue growth forecast to 9%–10% from 8%–9%, including about $20 million from Zenity; it says the deal will weigh on margins near term. "Agents now act with an employee's authority, but having permission is not the same as having the right intent," said CEO François Locoh-Donou. Zenity, founded in 2021 with R&amp;D in Tel Aviv, had raised about $185 million and has more than 230 staff (GeekWire). Ctech put the total value at $900 million including retention packages.</p>
+    <p><strong>Why it matters:</strong> agent identity and permissions are becoming a separate security category. Incumbents are buying rather than building it, after F5 paid $180M for CalypsoAI and bought SurePath AI in June.</p>
+    <a class="cta" href="https://www.geekwire.com/2026/seattles-f5-to-buy-ai-agent-security-startup-zenity-for-700m-as-it-raises-revenue-outlook/">GeekWire →</a><a class="cta" href="https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity">F5 →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-f5-agrees-buy-zenity" data-term="story-2026-12-05-f5-agrees-buy-zenity"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">OpenAI · Dec 4 · company announcement</div>
+    <h3>OpenAI offers ChatGPT Enterprise to California state and local agencies with no per-seat fee and half-price usage</h3>
+    <div class="meta"><span class="stat">$0 platform fee per user</span><span class="stat">50% off usage</span><span class="stat">No minimums</span></div>
+    <p>Under a statewide agreement in its OneGov 2.0 program, eligible agencies pay no monthly per-user platform fee and get a 50% discount on usage, with no minimum seat count or spending commitment. OpenAI cites uses such as Minnesota translators drafting translations in under 48 hours.</p>
+    <p><strong>Why it matters:</strong> moving from per-seat to usage-only pricing removes the main procurement hurdle for small public bodies. It also shifts OpenAI's revenue from subscriptions toward consumption, the same metric investors are scrutinizing after this week's WSJ report on its revenue.</p>
+    <a class="cta" href="https://openai.com/index/expanding-ai-access-california-government/">OpenAI →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-openai-offers-chatgpt-enterprise" data-term="story-2026-12-05-openai-offers-chatgpt-enterprise"></div></details>
+  </article>
+  <!-- OPS -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">BLS · Reuters · Dec 4</div>
+    <h3>Courier jobs drop by 22,000 in the peak shipping month, and retail sheds jobs going into the holidays</h3>
+    <div class="meta"><span class="stat">Couriers &amp; messengers −22K</span><span class="stat">Transport &amp; warehousing −13K</span><span class="stat">Retail −6K</span></div>
+    <p>November's jobs report showed transportation and warehousing down 13,000, pulled down by a 22,000 drop in courier and messenger jobs. Retail fell 6,000, including 17,000 at sporting goods, hobby, musical instrument, book and miscellaneous retailers. Restaurants and bars drove a 31,000 loss in leisure and hospitality (Reuters, BLS). Economists quoted by Reuters expect these losses to be revised away in December's report, saying spending stayed strong as the season began.</p>
+    <p><strong>Why it matters:</strong> November is usually when carriers and retailers add seasonal staff. A drop in courier headcount could reflect weak hiring, more automation and gig labor that the survey does not count, or noise from a 57% response rate. Next month's revisions will show which.</p>
+    <a class="cta" href="https://www.reuters.com/world/us/us-economy-unexpectedly-shed-jobs-november-unemployment-rate-falls-40-2026-12-04/">Reuters →</a><a class="cta" href="https://www.bls.gov/news.release/empsit.nr0.htm">BLS →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-courier-jobs-drop-22" data-term="story-2026-12-05-courier-jobs-drop-22"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">FreightWaves · Dec 4 · performance figures are the company's, from an unnamed initial cohort</div>
+    <h3>Freightmate launches an agent-run operating system for small and midsize freight forwarders, keeping a human on customs filings</h3>
+    <div class="meta"><span class="stat">−59% time on shipments (company)</span><span class="stat">Seed: $5M, FUSE</span></div>
+    <p>The Seattle-area startup's agents pull carrier rates, draft quotes, read shipping documents from email and update tracking from terminal and carrier sites. CEO Bryan Lacaillade said a single forwarder quote can take more than a day today. Freightmate says its first cohort spent 59% less time managing shipments than in legacy systems and could handle up to 84% more shipments with the same team. Because customs brokers must keep "responsible supervision and control," a licensed person still reviews and submits filings. Operators can work escalated tasks through Anthropic's Claude. Freightmate plans to raise its next round in 2027.</p>
+    <p><strong>Why it matters:</strong> freight forwarding is a $300B+ market (per a figure the company cites) that still runs on email, PDFs and re-keying. Agent tools are targeting that manual middle layer, and the claimed benchmarks have yet to be tested beyond a handful of design partners.</p>
+    <a class="cta" href="https://www.freightwaves.com/news/freightmate-launches-ai-forwarding-platform">FreightWaves →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-freightmate-launches-agent-run" data-term="story-2026-12-05-freightmate-launches-agent-run"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">Financial Post · Dealroom · Dec 4 · revenue figures are the company's</div>
+    <h3>Ottawa's Trexity raises $15M from US investors to expand same-day local delivery across the US and Canada</h3>
+    <div class="meta"><span class="stat">Series A: $15M</span><span class="stat">Revenue ~$20M run (company)</span></div>
+    <p>Trexity says its revenue has doubled every year and will reach nearly $20 million by year-end (Financial Post). Dealroom and Fundz list Rock Creek Group as lead, with United Airlines Ventures participating. The company already runs local delivery for businesses in Chicago, Denver and Houston alongside Canadian cities.</p>
+    <p><strong>Why it matters:</strong> independent last-mile networks for merchants that are not on Amazon or DoorDash are still raising money, but in rounds far smaller than in the 2021 delivery boom.</p>
+    <a class="cta" href="https://financialpost.com/technology/ottawa-delivery-startup-trexity-raises-15-million-to-fuel-north-american-expansion/">Financial Post →</a><a class="cta" href="https://dealroom.co/news/179065-trexity-raises-15m-series-a-to-push-last-mile-delivery-across-the-us/">Dealroom →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ottawa-trexity-raises-15m" data-term="story-2026-12-05-ottawa-trexity-raises-15m"></div></details>
+  </article>
+  <!-- STARTUPS -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">2</span></div>
+
+  <article class="story">
+    <div class="k">Tech Funding News · Business Wire · Dec 4–5 · production targets and unit costs are the company's</div>
+    <h3>Defense startup Covenant raises $500M at $4B, about four times its value in September, to mass-produce a cheap long-range missile in Germany and the US</h3>
+    <div class="meta"><span class="stat">Series C: $500M, a16z</span><span class="stat">$4B valuation</span><span class="stat">Target: 10,000 units/yr</span></div>
+    <p>Covenant, founded in 2024 and based in Washington, says its Anthem precision-strike missile costs "a six-figure sum" per unit, against several million dollars for comparable systems. Its largest factory is in Leipzig, where it aims to build 1,000 units in the first year of production starting in 2027, with less than 5% non-European components. A contract with Germany's procurement agency starts Anthem on the path to Bundeswehr qualification. Other plants are in Dallas and Israel. Customers include the US Army, US Navy and Denmark's defense ministry. Existing investors 8VC, Altimeter, Lightspeed and Lux returned, and D1 joined. "Defense is full of companies with great demos and no factory," said a16z's David Ulevitch.</p>
+    <p><strong>Why it matters:</strong> it continues the year's run of mega-rounds for defense startups (Castelion at $13B, Helsing at $18B), driven by European rearmament and demand for cheap munitions in volume. As TFN notes, qualification is not yet a purchase order.</p>
+    <a class="cta" href="https://techfundingnews.com/defence-tech-startup-covenant-raises-500m-at-4b-with-its-largest-factory-in-germany/">TFN →</a><a class="cta" href="https://www.businesswire.com/news/home/20261204257926/en/">Business Wire →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-defense-startup-covenant-raises" data-term="story-2026-12-05-defense-startup-covenant-raises"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">Ctech · Dec 3–4 · company announcement</div>
+    <h3>Antidote Health, an insurer built around its own virtual primary care, raises $200M in equity and credit at a $1.2B valuation</h3>
+    <div class="meta"><span class="stat">$200M equity + debt</span><span class="stat">$1.2B valuation</span><span class="stat">Lead: Flint Capital</span></div>
+    <p>The New York company, founded in Israel, sells health plans built around its own virtual primary-care providers and AI-assisted care coordination. It is expanding into Texas and Georgia (Ctech).</p>
+    <p><strong>Why it matters:</strong> with US premiums rising, investors are backing insurers that own the care layer and use software to cut costs. The debt portion is typical for insurers, which must hold capital against claims.</p>
+    <a class="cta" href="https://www.calcalistech.com/ctechnews/article/yrejivai5">Ctech →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-antidote-health-insurer-built" data-term="story-2026-12-05-antidote-health-insurer-built"></div></details>
+  </article>
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">Rounds, M&amp;A</span></div>
+  <div class="tx">
+    <div class="day">M&amp;A</div>
+    <a class="row" href="https://www.geekwire.com/2026/seattles-f5-to-buy-ai-agent-security-startup-zenity-for-700m-as-it-raises-revenue-outlook/"><div class="av" style="background:#ff7a45">Z</div><div class="mid"><div class="n">F5 → Zenity</div><div class="s">AI agent security, Tel Aviv/NY; close Q1 2027 · GeekWire</div></div><div class="amt"><div class="a num">~$700M</div><div class="s">+ retention stock</div></div></a>
+    <div class="day">Rounds</div>
+    <a class="row" href="https://techfundingnews.com/defence-tech-startup-covenant-raises-500m-at-4b-with-its-largest-factory-in-germany/"><div class="av" style="background:#2a2a31">C</div><div class="mid"><div class="n">Covenant</div><div class="s">Anthem strike missile; a16z lead · TFN</div></div><div class="amt"><div class="a num">$500M</div><div class="s">$4B val.</div></div></a>
+    <a class="row" href="https://www.calcalistech.com/ctechnews/article/yrejivai5"><div class="av" style="background:#2fa36b">A</div><div class="mid"><div class="n">Antidote Health</div><div class="s">Insurer + virtual primary care; Flint Capital · Ctech</div></div><div class="amt"><div class="a num">$200M</div><div class="s">$1.2B val.</div></div></a>
+    <a class="row" href="https://financialpost.com/technology/ottawa-delivery-startup-trexity-raises-15-million-to-fuel-north-american-expansion/"><div class="av" style="background:#3d7bff">T</div><div class="mid"><div class="n">Trexity</div><div class="s">Local delivery, Ottawa; Rock Creek lead (Dealroom) · FP</div></div><div class="amt"><div class="a num">$15M</div><div class="s">Series A</div></div></a>
+  </div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Friday close · week</span></div>
+  <div class="tiles">
+    <div class="tile"><div class="k">S&amp;P 500, Friday close</div><div class="v num">7,297.07</div><div class="s r">−1.47% · 6.67% below Oct 6 record</div></div>
+    <div class="tile"><div class="k">S&amp;P 500, week</div><div class="v num">−0.01%</div><div class="s">Nasdaq +0.2% · Russell +0.8%</div></div>
+  </div>
+  <div class="tx stk">
+    <div class="day">US · Friday close</div>
+    <div class="row"><div class="av" style="background:#3d7bff">N</div><div class="mid"><div class="n">Nasdaq Composite</div><div class="px num">24,186.78 (−586.24)</div></div><span class="pct dn num">−2.37%</span></div>
+    <div class="row"><div class="av" style="background:#3d7bff">S</div><div class="mid"><div class="n">S&amp;P 500</div><div class="px num">7,297.07 · VIX 21.7 (+3.2)</div></div><span class="pct dn num">−1.47%</span></div>
+    <div class="row"><div class="av" style="background:#3d7bff">D</div><div class="mid"><div class="n">Dow</div><div class="px num">50,760.79 (−396.08)</div></div><span class="pct dn num">−0.77%</span></div>
+    <div class="row"><div class="av" style="background:#3d7bff">R</div><div class="mid"><div class="n">Russell 2000</div><div class="px num">2,772.91</div></div><span class="pct dn num">−0.21%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">N</div><div class="mid"><div class="n">Nvidia</div><div class="px num">33 S&amp;P points alone · first late 10-Q since 2006</div></div><span class="pct dn num">−7.81%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">B</div><div class="mid"><div class="n">Broadcom</div><div class="px num">AMD −8.01%, Microsoft −3.66%</div></div><span class="pct dn num">−7.82%</span></div>
+    <div class="row"><div class="av" style="background:#2fa36b">H</div><div class="mid"><div class="n">S&amp;P health care</div><div class="px num">Eli Lilly +2.38% · tech sector −3.76%</div></div><span class="pct up num">+1.57%</span></div>
+    <div class="day">Europe and Asia · Friday close</div>
+    <div class="row"><div class="av" style="background:#1f1f25">E</div><div class="mid"><div class="n">Euro Stoxx 50</div><div class="px num">6,202 · week +1.8%</div></div><span class="pct dn num">−0.31%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25">F</div><div class="mid"><div class="n">FTSE 100</div><div class="px num">10,976 · DAX +0.40%</div></div><span class="pct up num">+0.46%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">N</div><div class="mid"><div class="n">Nikkei 225</div><div class="px num">59,945 · week +2.1%</div></div><span class="pct dn num">−2.70%</span></div>
+    <div class="day">Rates, commodities, FX, crypto</div>
+    <div class="row"><div class="av" style="background:#1f1f25">T</div><div class="mid"><div class="n">US 10-year yield</div><div class="px num">5.016% · 2-year 4.804% · week +9 bp</div></div><span class="pct dn num">−6 bp</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25">B</div><div class="mid"><div class="n">Brent</div><div class="px num">$91.63 settle · WTI ~$83.1</div></div><span class="pct dn num">−1.4%</span></div>
+    <div class="row"><div class="av" style="background:#c9a227">G</div><div class="mid"><div class="n">Gold</div><div class="px num">~$3,820/oz · week +5.0% (Globicus)</div></div><span class="pct up num">+1.3%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">$</div><div class="mid"><div class="n">Dollar index</div><div class="px num">104.94 · euro $1.0830 · ¥160.71</div></div><span class="pct dn num">−0.09%</span></div>
+    <div class="row"><div class="av" style="background:#f7931a">₿</div><div class="mid"><div class="n">Bitcoin</div><div class="px num">~$44,600 late Fri, low ~$41,700 · CoinDesk</div></div><span class="pct dn num">~−16.5% 24h</span></div>
+  </div>
+  <article class="story">
+    <div class="k">CoinDesk · Dec 4 · on-chain readings are from Arkham and Lookonchain; Metaplanet sale not confirmed</div>
+    <h3>Bitcoin briefly drops below $42,000 in a futures-driven liquidation; Trump Media gets a margin call and Metaplanet may sell 15% of its coins</h3>
+    <div class="meta"><span class="stat">Low ~$41,700</span><span class="stat">Fear &amp; Greed: 8</span><span class="stat">Futures net selling ~$8.3B</span></div>
+    <p>Bitcoin slid from about $47,500 to under $42,000 in roughly half an hour on Friday evening, its lowest since early 2024, before steadying near $44,600. CoinGlass data show about $8.3 billion of net futures selling since Thursday against $349 million in spot, which points to forced closing of leveraged bets rather than holders exiting. Reuters reported that Trump Media got a margin call on a $200 million Blockchain.com loan. Tokyo-listed Metaplanet said it may sell about 6,600 BTC and dropped its 100,000-BTC target. A Martin Shkreli post claiming that OpenAI had made a cryptography-breaking breakthrough was denied by OpenAI scientist Dan Roberts: "can confirm we do not have this result" (CoinDesk).</p>
+    <p><strong>Why it matters:</strong> the encryption scare started the slide, but leverage made it worse. Companies that hold bitcoin on their balance sheets and borrowed against it are now under strain. Traders are watching $40,000, where options bets cluster.</p>
+    <a class="cta" href="https://www.coindesk.com/business/2026/12/04/bitcoin-falls-below-usd42-000-leaving-leveraged-traders-and-bitcoin-backed-borrowers-exposed">CoinDesk →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-bitcoin-briefly-drops-below" data-term="story-2026-12-05-bitcoin-briefly-drops-below"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">OECD · CNBC · Dec 4</div>
+    <h3>OECD raises world growth to 3.2% for 2026 but says "buffers are wearing thin," naming an AI market correction as a key risk</h3>
+    <div class="meta"><span class="stat">World 2026: 3.2%</span><span class="stat">US 2026: 2.5%</span><span class="stat">G20 inflation 3.9%</span></div>
+    <p>The OECD lifted its 2026 and 2027 world forecasts by 0.3 points, to 3.2% and 3.3%, saying fiscal support, alternative energy supply and AI investment helped the economy absorb the Middle East energy shock. It sees US growth at 2.5% and US inflation at 3.4% this year, India growing 7.5%, and France just 0.2%. Its risk list includes a repricing "if the strong future returns on AI investments do not materialize," amplified by AI-related debt and complex financing. In a combined scenario of high energy prices, a further equity correction and higher risk premiums, global growth would be about 0.7 points lower in 2027 (CNBC). "The buffers available to absorb the next shock are wearing thin," said Secretary-General Mathias Cormann.</p>
+    <p><strong>Why it matters:</strong> an official forecaster now lists the AI trade as a macro risk alongside energy and sovereign debt, on the same day chip stocks fell 6%.</p>
+    <a class="cta" href="https://www.oecd.org/en/about/news/press-releases/2026/12/oecd-economic-outlook-growth-holds-but-buffers-are-wearing-thin.html">OECD →</a><a class="cta" href="https://www.cnbc.com/2026/12/04/oecd-growth-forecast-ai-sell-off.html">CNBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-oecd-raises-world-growth" data-term="story-2026-12-05-oecd-raises-world-growth"></div></details>
+  </article>
+  <!-- ARGENTINA -->
+  <div class="sec" id="argentina"><h2>Argentina</h2><span class="ct">2</span></div>
+
+  <article class="story">
+    <div class="k">La Nación · Infobae · Dec 4 · quotes translated from La Nación's Spanish reporting</div>
+    <h3>Milei takes over the Mercosur presidency vowing no "vetoes" on Argentina's US deal; Lula says Brazil will negotiate alone and may tighten customs</h3>
+    <div class="meta"><span class="stat">Pro tempore presidency: Argentina</span><span class="stat">No Milei–Lula greeting</span></div>
+    <p>In Montevideo, Milei promised to review the common external tariff and to give "more freedom for each country to negotiate with the world," saying Argentina "does not accept in any way" that a partner's choice to wait gives it the right to veto deals Argentina negotiates. Lula said individual deals with the US, the UAE and others "violate the letter and the spirit of Mercosur." He said Brazil would pursue talks alone with countries including Canada, Japan, South Korea and Vietnam, and that if partners continue unilaterally Brazil would propose revising the bloc's rules of origin, increase customs checks at its borders and review whether tariff lines covered by individual deals should stay in the common tariff. The two did not greet each other at the family photo. Milei broke the ceremonial gavel in two when he took office (La Nación).</p>
+    <p>The leaders still signed consensus documents, including one backing Argentina's Malvinas position. Uruguay's Orsi said Uruguay believes in a Mercosur that is "more dynamic, modern and open to the world."</p>
+    <p><strong>Why it matters:</strong> both sides now openly say the bloc's external tariff may not hold. Tighter Brazilian customs or rules of origin would directly affect exporters and supply chains between the two largest members.</p>
+    <a class="cta" href="https://www.lanacion.com.ar/politica/el-presidente-javier-milei-llego-a-uruguay-para-participar-de-una-cumbre-del-mercosur-cruzada-por-nid04122026/">La Nación →</a><a class="cta" href="https://www.infobae.com/politica/2026/12/04/tension-en-el-mercosur-milei-advirtio-que-no-tolerara-vetos-a-los-acuerdos-individuales-y-lula-anuncio-que-brasil-negociara-por-su-cuenta-con-otros-paises/">Infobae →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-milei-takes-mercosur-presidency" data-term="story-2026-12-05-milei-takes-mercosur-presidency"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">La Nación · Perfil · Dec 4</div>
+    <h3>OECD cuts Argentina's 2026 growth forecast to 0.8% from 2.6%, as country risk falls back to 923 ahead of a long weekend</h3>
+    <div class="meta"><span class="stat">GDP 2026: 0.8%</span><span class="stat">Inflation 2026: 33%</span><span class="stat">Riesgo país 923 (−6.2%)</span></div>
+    <p>It is the OECD's third straight cut. It blames "persistent weakness in domestic demand" and projects private consumption down 0.9% and investment down 9.2% this year, with mining, energy and farm exports up 9.3% carrying growth. It raised its average 2026 inflation forecast to 33% and cut 2027 growth to 2.1% (La Nación). In markets, JP Morgan's country-risk index fell 6.2% to 923, the wholesale dollar closed at $1,621 and the official retail rate at $1,645. The central bank bought $30 million, bringing gross reserves to $49.251 billion. Perfil, citing Max Capital, says the IMF board may review the program in mid-December, unlocking about $900 million.</p>
+    <p><strong>Calendar:</strong> Monday Dec 7 has trading but no settlement and banks are closed. Tuesday Dec 8 is a holiday. November CPI comes Dec 15 (Perfil).</p>
+    <a class="cta" href="https://www.lanacion.com.ar/economia/pronostico-para-la-argentina-la-ocde-bajo-a-08-la-proyeccion-de-crecimiento-para-2026-nid04122026/">La Nación →</a><a class="cta" href="https://www.perfil.com/economia/el-riesgo-pais-baja-a-969-puntos-y-el-dolar-vuelve-a-1645-mientras-el-mercado-se-prepara-para-los-feriados-aeXHT8I7ljiE">Perfil →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-oecd-cuts-argentina-2026" data-term="story-2026-12-05-oecd-cuts-argentina-2026"></div></details>
+  </article>
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">5</span></div>
+
+  <article class="story">
+    <div class="k">Al Jazeera (with AFP, Reuters) · Reuters · Dec 4–5 · casualty and hostage figures from Balochistan's chief minister; still developing</div>
+    <h3>Separatists storm Barrick's Reko Diq mine camp in Pakistan and take hostages, including Australians; at least five killed</h3>
+    <div class="meta"><span class="stat">950+ rescued</span><span class="stat">~2 dozen still held</span><span class="stat">Claimed by BLF</span></div>
+    <p>Balochistan chief minister Sarfraz Bugti said security forces had rescued more than 950 people, including foreigners, and were working to free about two dozen hostages. Four civilians and one member of the security forces were killed, and three attackers died. Australia confirmed at least two of its citizens among about 30 people reportedly taken; video released by the Balochistan Liberation Front appeared to show hostages with South African accents. Pakistan blamed an "Indian proxy"; India denies backing Baloch separatists. Barrick operates and owns 50% of the project, one of the world's largest undeveloped copper-gold deposits, and had already slowed development there over security concerns (Al Jazeera).</p>
+    <p>Context: Islamabad is counting on Reko Diq for future export earnings, and Barrick has extended its review of the project to mid-2027.</p>
+    <a class="cta" href="https://www.aljazeera.com/news/2026/12/5/armed-fighters-take-foreign-hostages-at-pakistans-barrick-copper-gold-mine">Al Jazeera →</a><a class="cta" href="https://www.reuters.com/world/asia-pacific/militants-attack-barricks-reko-diq-project-pakistan-take-hostages-2026-12-04/">Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-separatists-storm-barrick-reko" data-term="story-2026-12-05-separatists-storm-barrick-reko"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">AP · Reuters · The Guardian · Dec 4–5 · Russian officials' account of Sarov; cause attributed by Russian media</div>
+    <h3>Russia strikes Kyiv with ballistic missiles, killing two; separately, a blast at Russia's main nuclear-weapons research centre kills five</h3>
+    <div class="meta"><span class="stat">Kyiv: 2 dead, 11–17 hurt</span><span class="stat">Sarov: 5 dead</span></div>
+    <p>Kyiv's military administration said a Friday-evening ballistic missile attack killed two people. Reuters reported at least 11 wounded and AP 17. In Sarov, about 400 km east of Moscow, authorities said five staff died at the nuclear-weapons research centre. Reuters reports the explosion was at a non-nuclear industrial site where no nuclear materials were stored, and that radiation was normal. CBS cites Russian media blaming an accidental gunpowder detonation. Trump said he does not expect Putin at the Dec 14–15 G20 in Florida; Lavrov will lead Russia's delegation (Reuters).</p>
+    <a class="cta" href="https://www.inquirer.com/wires/ap/ap-top-international-news-407-am-est-20261205.html">AP →</a><a class="cta" href="https://www.reuters.com/world/russian-nuclear-research-centre-reports-serious-incident-says-there-is-no-risk-2026-12-04/">Reuters (Sarov) →</a><a class="cta" href="https://www.theguardian.com/world/2026/dec/04/russian-nuclear-research-centre-serious-incident">The Guardian →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-russia-strikes-kyiv-ballistic" data-term="story-2026-12-05-russia-strikes-kyiv-ballistic"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">CNN · Reuters · Dec 4</div>
+    <h3>Supreme Court declines to halt Fort Hood shooter Nidal Hasan's firing-squad execution, the US military's first since 1961, set for today</h3>
+    <div class="meta"><span class="stat">Sat 1 p.m. CST / 16:00 ART</span></div>
+    <p>Hasan, a former Army major, killed 13 people at Fort Hood in 2009. The execution is scheduled at the Texas base. Hasan filed a further last-minute effort to stop it, and the ACLU called the court's action "a blow to the rule of law" (Reuters).</p>
+    <p>Also in US courts: John Bolton, Trump's former national security adviser and later critic, was sentenced to six months in prison for keeping classified information while preparing a memoir (Reuters).</p>
+    <a class="cta" href="https://www.cnn.com/2026/12/04/politics/supreme-court-fort-hood-hasan">CNN →</a><a class="cta" href="https://www.reuters.com/world/us-supreme-court-wont-halt-fort-hood-shooters-execution-2026-12-04/">Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-supreme-court-declines-halt" data-term="story-2026-12-05-supreme-court-declines-halt"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">Reuters · Dec 4–5 · Berri account from four unnamed people; sanctions threat from two</div>
+    <h3>Iran's president says Tehran is ready for talks with the US as Houthi missiles keep targeting Riyadh; in Lebanon, Berri distances himself from Hezbollah</h3>
+    <div class="meta"><span class="stat">US–Iran war since Feb</span></div>
+    <p>Masoud Pezeshkian said Iran is ready for dialogue and wants a peaceful resolution, while asserting a right to self-defence. Mediation has been largely stalled. The Saudi-led coalition said early Saturday it destroyed a Houthi ballistic missile aimed at the Riyadh region, and Qatar's emir discussed maritime security and Gaza with Trump. In Beirut, Speaker Nabih Berri has distanced himself from ally Hezbollah as the government toughens its disarmament stance; sources told Reuters that Riyadh and Washington stepped up pressure, including a threat of US sanctions.</p>
+    <a class="cta" href="https://www.devdiscourse.com/article/international/4016890-reuters-world-news-summary">Reuters summary →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-iran-president-says-tehran" data-term="story-2026-12-05-iran-president-says-tehran"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">Reuters · Dec 4</div>
+    <h3>UN secretary-general race: Latin America presses its claim as Emirati candidate Lana Nusseibeh gains on Costa Rica's Rebeca Grynspan in the 10th Security Council straw poll</h3>
+
+    <p>The Latin American and Caribbean group said it has three strong candidates and that tradition says the next secretary-general should come from the region. António Guterres leaves office at year-end. Also: at least 23 migrants died when a boat sank off Tunisia, and Madagascar issued an arrest warrant for former President Andry Rajoelina on terrorism-financing charges (Reuters).</p>
+    <a class="cta" href="https://www.devdiscourse.com/article/international/4016890-reuters-world-news-summary">Reuters summary →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-un-secretary-general-race" data-term="story-2026-12-05-un-secretary-general-race"></div></details>
+  </article>
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">ART dates</span></div>
+  <div class="tx ahead">
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">7</div></div><div class="mid"><div class="n">Argentina long weekend</div><div class="s" style="white-space:normal">Dec 7 trading without settlement, banks closed; Dec 8 national holiday. Wall Street open.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">9</div></div><div class="mid"><div class="n">Fed decision, 16:00 ART</div><div class="s" style="white-space:normal">~94% priced for a 25 bp hike from 3.75%–4%. Nvidia 10-Q expected by Wednesday (CNBC).</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">10</div></div><div class="mid"><div class="n">Huang at House Intelligence</div><div class="s" style="white-space:normal">Classified hearing, his third appearance on Capitol Hill.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">14</div></div><div class="mid"><div class="n">G20 in Florida (Dec 14–15)</div><div class="s" style="white-space:normal">Putin not expected; Warren/Wyden deadline for Nvidia answers.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">15</div></div><div class="mid"><div class="n">Argentina November CPI</div><div class="s" style="white-space:normal">IMF board review of Argentina reportedly mid-December.</div></div></div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-12-05"></div>
+  </section>
+
+  <footer>Prepared for Matias Ricci · Saturday edition, Dec 5, 2026 · as of 07:00 ART (UTC−3)<br>Nvidia from Reuters, Semafor, the FT, CNBC and The Information. Jobs and rates from the BLS, Reuters and CNBC. Markets from AP, CNBC, Portfolio Terminal, Investopedia, Globicus and The Nation (Brent). Crypto from CoinDesk. OECD from the OECD and CNBC. AI from Bloomberg via Business Standard, Reuters, The Verge (citing The New York Times), GeekWire, F5 and OpenAI. Commerce and logistics from the BLS, Reuters, FreightWaves, the Financial Post and Dealroom. Startups from Tech Funding News, Business Wire and Ctech. Argentina from La Nación, Infobae and Perfil. Global from Al Jazeera, Reuters, AP, The Guardian and CNN. Items marked reported or unconfirmed rest on anonymous sources, party claims or single outlets. Figures are as published at the time of reading; they are not investment advice.</footer>
+</main>
+
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
