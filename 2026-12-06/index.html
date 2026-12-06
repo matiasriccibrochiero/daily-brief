@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Sunday · December 6, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .search{flex:1;margin:0 10px;height:36px;border-radius:18px;background:var(--s1);color:var(--t2);font-size:14px;display:flex;align-items:center;padding:0 14px;gap:8px}
+  .search svg{width:15px;height:15px;stroke:var(--t2)}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 28px;text-align:center}
+  .actions a{color:var(--tx);font-size:12px;font-weight:500;text-decoration:none}
+  .actions .ic{width:52px;height:52px;border-radius:50%;background:var(--s2);display:grid;place-items:center;margin:0 auto 8px}
+  .actions svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .scen .cap{font-size:12px;color:var(--t2);padding:10px 0 4px}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+
+  
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Sunday · Sun 6 Dec</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Sunday edition · AI labs confirm the encryption weaknesses behind this week's warnings</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">December 6, 2026 · Sat 07:00 → Sun 07:00 ART</div>
+    <span class="pillbtn">10 min read</span>
+  </section>
+
+  <div class="card lead">
+    <p>OpenAI and Anthropic said on Saturday that researchers at both companies, testing unreleased models, separately found weaknesses “in the underlying mathematics” of some of the cryptography that protects the internet, and that these are the findings behind Wednesday's NSA call to move to post-quantum encryption. They named no algorithm and said there is no immediate threat to the public and no effect on NIST's post-quantum standards. Both are pulling their own migrations forward to the first half of 2027. The statement was coordinated with the US government to calm a week of speculation (Axios). Separately, Google has already said Chrome will stop trusting certificate authorities that use ECDSA P-256 keys from March 15, 2027.</p>
+    <p>Also: Gadi Eisenkot absorbed all six lawmakers who broke from Naftali Bennett and is expected to announce an Israeli government before his mandate expires tonight. OpenAI posted a claimed disproof of the smooth 4D Poincaré conjecture, which mathematicians have only begun to check. Bitcoin touched about $41,400 before recovering to near $44,000. Kyodo reports the Bank of Japan will raise rates to 1.5% this month. Pakistan said eight civilians died at Barrick's Reko Diq mine. The US Army executed Fort Hood shooter Nidal Hasan, its first execution since 1961. Milei opened his 2027 re-election push in Rosario.</p>
+  </div>
+
+  <div class="chips">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#argentina">Argentina</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 stories</span></div>
+
+  <article class="feat">
+    <span class="lbl">Security · AI · Internet infrastructure</span>
+    <h3>OpenAI and Anthropic confirm their unreleased models found weaknesses in widely used cryptography, the findings behind the NSA's post-quantum warning</h3>
+    <div class="by">OpenAI/Anthropic joint statement · BleepingComputer · Axios · FT · Google · Ars Technica · Dec 3–5 · the affected algorithms have not been officially named; the link to P-256 is inferred by reporters, not confirmed by the labs</div>
+    <div class="meta"><span class="stat">Algorithms not named</span><span class="stat">Labs' migration: H1 2027</span><span class="stat num">Chrome P-256 cutoff Mar 15, 2027</span><span class="stat num">~27.5% of new TLS certs</span></div>
+    <p><strong>What the labs said.</strong> In a joint statement published Saturday, the two companies said that “in recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed.” They said the findings “do not affect NIST's post-quantum standards” and “aren't an immediate threat to the public,” that they reported them promptly to the US government, and that the government referred to them in its Dec 2 announcement. They are “not publishing our methods or exact discovery timelines,” have restricted access to the findings, and are adding safeguards so their models can't help build new attacks on widely used cryptography. They also said the findings are unrelated to Anthropic's recent papers on lattice cryptography.</p>
+    <p><strong>The government side.</strong> Axios reports the statement was coordinated with the administration after what it called a “chaotic rollout” of warnings earlier in the week. “Bank accounts are not being drained. People don't need to hoard food. The world is not ending,” a US official told Axios. The sequence so far: on Wednesday the NSA urged operators of national-security systems to speed up post-quantum migration, citing private disclosures from AI companies, and the NSA, CISA and the White House cyber office said separately that there is no “immediate and widespread threat.”</p>
+    <p><strong>The Chrome move.</strong> Google said on Dec 3 that from March 15, 2027 Chrome “intends to stop trusting Certification Authority (CA) keys using ECDSA P-256,” after which sites chaining to such a CA get a full-page warning. Ars Technica cites an estimate that 27.5% of new TLS certificates in November were signed by CAs using P-256 keys. Google also urged sites to move their own server keys off P-256 and adopt hybrid ML-KEM key exchange. Security writer Bruce Schneier wrote that a reliable source told him P-256 “is broken”; that is unconfirmed, and Ars notes the practical meaning is unclear.</p>
+    <div class="scen">
+      <div class="r"><div><div class="n">Managed-migration view</div><div class="d">Labs and officials: no immediate threat, post-quantum standards unaffected, and the fix (new keys and certificates) is known and already being scheduled.</div></div><div class="a">Months</div></div>
+      <div class="r"><div><div class="n">Urgent-risk view</div><div class="d">Unnamed algorithms, a three-month Chrome deadline and labs' own warning that “American labs are not the only research labs” imply others could find the same weaknesses.</div></div><div class="a">Weeks</div></div>
+      <div class="cap">What would settle it: an official naming of the affected schemes and an independent estimate of how practical an attack is.</div>
+    </div>
+    <div class="take"><b>Analysis</b>This is the clearest public confirmation yet that AI models have found flaws in mathematics much of the web relies on, and the response is being run like a coordinated vulnerability disclosure at internet scale. The practical consequence is a forced, compressed upgrade cycle: certificate authorities, browsers, banks and device makers now have dated deadlines rather than multi-year roadmaps. The market consequence was visible this week in crypto sell-offs and cybersecurity rallies. The open question is how long the details can stay restricted.</div>
+    <a class="cta" href="https://openai.com/index/joint-statement-recent-advances-cryptography/">Joint statement →</a><a class="cta" href="https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/">BleepingComputer →</a><a class="cta" href="https://www.axios.com/2026/12/05/openai-anthropic-odni-ai-encryption-fears">Axios →</a><a class="cta" href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Google →</a><a class="cta" href="https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/">Ars Technica →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-openai-anthropic-confirm-their" data-term="story-2026-12-06-openai-anthropic-confirm-their"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">Israel · Politics</span>
+    <h3>Eisenkot absorbs all six Bennett defectors, tying Likud at 27 seats, and is expected to announce a government before his mandate expires tonight</h3>
+    <div class="by">The Media Line · Ynet · Times Now · Dec 5–6 · cabinet posts are from Hebrew-media reports, not yet official</div>
+    <div class="meta"><span class="stat num">Yashar: 27 seats</span><span class="stat num">Likud: 27</span><span class="stat">Deadline: Sun 23:59 Israel (18:59 ART)</span></div>
+    <p><strong>What happened.</strong> On Saturday night all six lawmakers who broke from Naftali Bennett's B'Yachad party announced they were merging into Gadi Eisenkot's Yashar party, bringing it to 27 seats, level with caretaker Prime Minister Benjamin Netanyahu's Likud (The Media Line). The split followed Bennett's refusal to back a minority government that relies on the Arab-led Joint List. B'Yachad is effectively dissolved; Bennett says he will stay in the Knesset as its only member.</p>
+    <p><strong>The reported deal.</strong> According to Ynet, Liran Avishar Ben Horin would become finance minister (Israel's first woman in the job), Keren Terner transportation minister and Eitan Ginzburg health minister, with Ben Horin and Terner in the security cabinet. Ynet said Eisenkot's team was preparing an announcement around noon Sunday Israel time, pending the answer from rabbis of the ultra-Orthodox United Torah Judaism factions. Eisenkot intends to put the government to a Knesset vote this week.</p>
+    <p><strong>The friction.</strong> A draft framework presented to Yashar on Thursday would exempt Torah students from military service without meaningful enforcement, according to The Media Line, and several Yashar lawmakers accused negotiators of abandoning commitments to soldiers and reservists. Eisenkot's representatives replied: “To change the government, you have to pay a price.”</p>
+    <div class="take"><b>Analysis</b>If the announcement and Knesset vote succeed, Israel would get its first government not led by Netanyahu since 2022, while the Iran conflict, Lebanon and Gaza remain unresolved. The coalition's dependence on both ultra-Orthodox parties and lawmakers who campaigned on reservists' interests makes the draft exemption its earliest stress point. Until the vote, this remains a reported, not completed, change of government.</div>
+    <a class="cta" href="https://themedialine.org/headlines/eisenkot-secures-all-6-byachad-defectors-expected-to-announce-new-government-sunday/">The Media Line →</a><a class="cta" href="https://www.ynetnews.com/article/syizscme7e">Ynet →</a><a class="cta" href="https://www.timesnownews.com/world/middle-east/israel-government-formation-latest-updates-gadi-eisenkot-naftali-bennett-byachad-party-rebes-netanyahu-article-156620386">Times Now →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-eisenkot-absorbs-all-six" data-term="story-2026-12-06-eisenkot-absorbs-all-six"></div></details>
+  </article>
+
+  <!-- AI -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">2</span></div>
+
+  <article class="story">
+    <div class="k">Nature · MLQ.ai · OpenAI preprint · Dec 4–5 · not peer reviewed; verification has just begun</div>
+    <h3>OpenAI posts a claimed disproof of the smooth 4D Poincaré conjecture, one of topology's best-known open problems, and mathematicians start checking it</h3>
+    <div class="meta"><span class="stat">6 manuscripts</span><span class="stat">Lead paper: 177 pages</span><span class="stat">Unverified</span></div>
+    <p>OpenAI added six manuscripts dated Dec 4 to its public math repository, saying an internal model constructed “exotic” four-spheres: spaces that are topologically a 4D sphere but not smoothly equivalent to it. If correct, that disproves the smooth four-dimensional Poincaré conjecture, the last open case of a question first posed for 3D spheres more than a century ago. “We disprove the smooth four-dimensional Poincaré conjecture,” the lead paper begins. Its argument uses Khovanov homology, an invariant from the 1990s, to tell the new spaces apart from the standard sphere.</p>
+    <p>“We've just started to look at the details,” Paul Wedrich of the University of Hamburg, a co-author of the techniques the paper relies on, told Nature. Stanford's Ciprian Manolescu said he is “excited,” partly because the proof contains new ideas. Nature reported Wedrich's understanding that one construction appeared to have been checked in the Lean proof language, but MLQ.ai notes that OpenAI's own pull request says Lean checks were not run while it was prepared, and the formal target covers only the negation of the conjecture.</p>
+    <p><strong>Why it matters:</strong> unlike benchmark scores, a result like this is checkable by outside experts, so it is a direct test of claims that AI can do frontier research. It also arrives in the same week the labs said their models found weaknesses in cryptographic mathematics. Until topologists confirm it, it should be treated as a claim.</p>
+    <a class="cta" href="https://www.nature.com/articles/d41586-026-03994-0">Nature →</a><a class="cta" href="https://mlq.ai/news/openai-posts-a-claimed-disproof-of-the-smooth-4d-poincare-conjecture/">MLQ.ai →</a><a class="cta" href="https://raw.githubusercontent.com/openai/math/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf">Lead paper →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-openai-posts-claimed-disproof" data-term="story-2026-12-06-openai-posts-claimed-disproof"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">BBC · Dec 5 · attribution is unconfirmed</div>
+    <h3>Greece takes its tax portal offline for nearly three hours as it responds to an attack on core government systems</h3>
+    <div class="meta"><span class="stat">Offline ~3 hours</span><span class="stat">Attribution: unconfirmed</span></div>
+    <p>Greece's tax site was taken down on Saturday afternoon for an upgrade, a day after the digital-governance ministry said its systems had been targeted. The intrusion was detected on Thursday or Friday, but attackers reportedly got in a few days earlier. Greek media reported that investigators were looking at a possible North Korean link, though several outlets said officials dismissed it for lack of evidence. No exposure of sensitive personal data has been found so far. Officials have not said whether AI tools were used.</p>
+    <p><strong>Why it matters:</strong> it is one of several recent attacks on government systems, after Canada's export-control system and the UK's Department for Work and Pensions this week, and days after a separate attack on Greece's foreign and justice ministry websites that a Reuters source linked to Chinese hackers.</p>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/c615ex72kw9ko">BBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-greece-takes-tax-portal" data-term="story-2026-12-06-greece-takes-tax-portal"></div></details>
+  </article>
+  <!-- OPS -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">Salesforce · Digital Commerce 360 · Dec 2–3 · Salesforce figures come from its own platform data</div>
+    <h3>Salesforce says AI-assisted shoppers drove $77.5B of a record $352B in global Cyber Week sales; US Cyber 5 online sales beat forecasts at $48.6B</h3>
+    <div class="meta"><span class="stat">Global Cyber Week $352.4B</span><span class="stat">US $83.5B, +4.8%</span><span class="stat">US Cyber 5 $48.6B</span></div>
+    <p>Salesforce reports that one in five shoppers started their Cyber Week shopping inside an AI tool and 31% tried a personal agent such as Meta Muse or OpenAI Dots. It says AI-assisted shoppers spent 27% more at checkout, one in three retailers now run AI shopping agents on their sites, and those retailers grew sales 69% faster than others. Digital Commerce 360 separately puts US Cyber 5 online sales at $48.6 billion, up 9.9% year on year and above forecasts.</p>
+    <p><strong>Why it matters:</strong> this is the first holiday peak with mainstream consumer shopping agents, and the first large data set on them. The caveat is that the headline agent numbers come from a vendor that sells the agents; independent figures on agent-driven checkout are not yet available.</p>
+    <a class="cta" href="https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/">Salesforce →</a><a class="cta" href="https://www.digitalcommerce360.com/article/cyber-5-highlights/">Digital Commerce 360 →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-salesforce-says-ai-assisted" data-term="story-2026-12-06-salesforce-says-ai-assisted"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">Kesco Logistics · BTX Global · Dec 4 · port data as compiled by the brokers</div>
+    <h3>One in three rail-bound import containers at Los Angeles and Long Beach has waited nine days or more, as USTR's proposed tariffs on 14 partners head to comment</h3>
+    <div class="meta"><span class="stat">~47,500 boxes waiting for rail</span><span class="stat">Long Beach 9+ days: 35.9%</span><span class="stat">Tariffs proposed: 15%–35%</span></div>
+    <p>About 47,500 import containers were waiting for a train at the two ports on Nov 25, nearly 15,700 of them for nine days or more; at Long Beach the share rose from 19.2% on Nov 17 to 35.9% on Dec 1. The ports expect roughly 776,000 TEUs of imports over the next three weeks. On the policy side, USTR has proposed Section 301 tariffs of up to 15% for the EU, 20% for China, 25% for India and 35% for Vietnam; comments are due Jan 5, 2027, the same day CBP's foreign importer-of-record rule starts. BTX describes the week across modes as “constrained capacity rather than surging demand,” with air-cargo load factors at a 12-month high.</p>
+    <p><strong>Why it matters:</strong> inland rail dwell is now the main delay for West Coast imports going into the final holiday weeks, and the tariff proposals add uncertainty to 2027 sourcing decisions.</p>
+    <a class="cta" href="https://kescologistics.com/news/weekly-freight-report-december-4-2026/">Kesco →</a><a class="cta" href="https://blog.btxglobal.com/market-intelligence-report-december-4">BTX Global →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-one-three-rail-bound" data-term="story-2026-12-06-one-three-rail-bound"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">New York Post (unnamed sources) · GeekWire · Nov 19–Dec 3 · Amazon's warehouse plans are reported, not announced</div>
+    <h3>Amazon reportedly plans to drop two new NYC delivery warehouses if the city passes a bill forcing last-mile operators to employ drivers directly</h3>
+    <div class="meta"><span class="stat">Queens + Bronx sites</span><span class="stat">Bill: Intro 518</span></div>
+    <p>The Delivery Protection Act, backed by Mayor Zohran Mamdani, would require companies running last-mile facilities in New York City to directly employ their drivers and hold a city license. Amazon, whose model relies on contracted Delivery Service Partners, has warned customers that it “could add up to $5 per order” and says it may move operations out of the city. The Post reports Amazon could scrap two planned warehouses in Queens and the Bronx. Supporters say direct employment improves safety and accountability. FedEx and regional couriers would also be covered.</p>
+    <p><strong>Why it matters:</strong> New York is the largest US test of whether cities can regulate the contracted-driver model behind most US parcel delivery; a vote has been expected around this month.</p>
+    <a class="cta" href="https://nypost.com/2026/12/03/business/amazon-plans-to-scrap-nyc-warehouse-expansion-over-mamdanis-delivery-bill-sources/">NY Post →</a><a class="cta" href="https://www.geekwire.com/2026/amazon-threatens-to-leave-nyc-again-this-time-over-delivery-bill-as-it-rallies-customers-to-fight-it/">GeekWire →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-amazon-reportedly-plans-drop" data-term="story-2026-12-06-amazon-reportedly-plans-drop"></div></details>
+  </article>
+  <!-- STARTUPS -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">2</span></div>
+
+  <article class="story">
+    <div class="k">Bloomberg via The Korea Herald · Dec 4–6 · talks unconfirmed by Samsung</div>
+    <h3>Samsung is reported near a $15B all-cash deal for data-centre cooling maker Modexus, which would be the largest overseas acquisition by a South Korean company</h3>
+    <div class="meta"><span class="stat">~$15B, all cash</span><span class="stat">Data-centre cooling sales +95%</span></div>
+    <p>Bloomberg reported that Samsung Electronics is working to finalise a deal for Racine, Wisconsin-based Modexus Solutions, the former Modine Manufacturing, which could be announced as early as this week; no final decision has been made. A Samsung official said the company could not confirm the talks. The price would be nearly twice the $8 billion Samsung paid for Harman in 2017. Modexus's data-centre cooling sales rose 95% year on year to $439.7 million in the July–September quarter.</p>
+    <p><strong>Why it matters:</strong> cooling has become a bottleneck for AI data centres, and a chipmaker buying into the physical infrastructure layer would be a notable strategic shift.</p>
+    <a class="cta" href="https://www.koreaherald.com/article/10960428">Korea Herald →</a><a class="cta" href="https://www.bloomberg.com/news/articles/2026-12-04/samsung-is-said-to-near-15-billion-deal-for-modexus-solutions">Bloomberg →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-samsung-reported-near-15b" data-term="story-2026-12-06-samsung-reported-near-15b"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">Pangram · Capital Brief · Dec 3 · valuation as reported by Capital Brief</div>
+    <h3>AI-text detector Pangram raises a $50M Series A led by a16z, at about $250M, amid criticism over false positives</h3>
+    <div class="meta"><span class="stat">$50M Series A</span><span class="stat">~$250M val.</span></div>
+    <p>Pangram says the round was led by Andreessen Horowitz with FirstMark, Menlo Ventures and others, to expand its enterprise work identifying AI-generated content. Capital Brief puts the valuation around $250 million. Critics on X, including writers and academics, have pointed to cases of human writing being flagged as AI.</p>
+    <p><strong>Why it matters:</strong> as publishers, schools and platforms tighten rules on AI-written text, detection is becoming a funded category of its own, and its error rates carry real consequences for the people flagged.</p>
+    <a class="cta" href="https://www.pangram.com/blog/series-a">Pangram →</a><a class="cta" href="https://www.capitalbrief.com/briefing/ai-detector-valued-at-usd250m-in-a16z-series-a-1cc72ff2-3579-469c-b099-07d2be283adb/">Capital Brief →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ai-text-detector-pangram" data-term="story-2026-12-06-ai-text-detector-pangram"></div></details>
+  </article>
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">Rounds, M&amp;A</span></div>
+  <div class="tx">
+    <div class="day">M&amp;A · reported</div>
+    <a class="row" href="https://www.koreaherald.com/article/10960428"><div class="av" style="background:#3d7bff">M</div><div class="mid"><div class="n">Samsung → Modexus</div><div class="s">Data-centre cooling, Wisconsin; talks unconfirmed · Bloomberg</div></div><div class="amt"><div class="a num">~$15B</div><div class="s">all cash</div></div></a>
+    <div class="day">Rounds</div>
+    <a class="row" href="https://www.capitalbrief.com/briefing/ai-detector-valued-at-usd250m-in-a16z-series-a-1cc72ff2-3579-469c-b099-07d2be283adb/"><div class="av" style="background:#2a2a31">P</div><div class="mid"><div class="n">Pangram</div><div class="s">AI-text detection; a16z lead · Capital Brief</div></div><div class="amt"><div class="a num">$50M</div><div class="s">~$250M val.</div></div></a>
+    <a class="row" href="https://techpoint.africa/news/chowdeck-raises-21m-series-b/"><div class="av" style="background:#2fa36b">C</div><div class="mid"><div class="n">Chowdeck</div><div class="s">Quick commerce, Nigeria/Ghana; Series B · Techpoint</div></div><div class="amt"><div class="a num">$21M</div><div class="s">Series B</div></div></a>
+  </div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Weekend · crypto</span></div>
+  <div class="tiles">
+    <div class="tile"><div class="k">Bitcoin, Sun morning</div><div class="v num">~$43,900</div><div class="s r">~−26% over 7 days · CoinGecko</div></div>
+    <div class="tile"><div class="k">Fed, Wed Dec 9</div><div class="v num">~94%</div><div class="s">priced for a 25 bp hike · CME FedWatch (Fri)</div></div>
+  </div>
+  <div class="tx stk">
+    <div class="day">Crypto · Saturday</div>
+    <div class="row"><div class="av" style="background:#f7931a">₿</div><div class="mid"><div class="n">Bitcoin</div><div class="px num">Sat low ~$41,400 (Reuters) · ~$43,900 Sun</div></div><span class="pct dn num">~−26% 7d</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">E</div><div class="mid"><div class="n">Ether</div><div class="px num">$1,322.90 at 21:11 UTC Sat · EconoTimes</div></div><span class="pct dn num">−13.2% 24h</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">S</div><div class="mid"><div class="n">Solana</div><div class="px num">$56.52 at 21:11 UTC Sat</div></div><span class="pct dn num">−8.5% 24h</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25">$</div><div class="mid"><div class="n">US spot bitcoin ETFs</div><div class="px num">Thu −$715.6M, Fri −$535.7M · Farside via crypto.news</div></div><span class="pct dn num">−$1.25B</span></div>
+    <div class="day">Last close · Friday (see Saturday edition)</div>
+    <div class="row"><div class="av" style="background:#3d7bff">S</div><div class="mid"><div class="n">S&amp;P 500</div><div class="px num">7,297.07 · Nasdaq 24,186.78 (−2.37%)</div></div><span class="pct dn num">−1.47%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25">T</div><div class="mid"><div class="n">US 10-year yield</div><div class="px num">5.016%</div></div><span class="pct dn num">−6 bp</span></div>
+  </div>
+  <article class="story">
+    <div class="k">Reuters · crypto.news · EconoTimes · Dec 5–6 · prices are snapshots from different times</div>
+    <h3>Bitcoin extends its slide to about $41,400 before recovering near $44,000, after two straight double-digit down days and $1.25B of ETF outflows</h3>
+    <div class="meta"><span class="stat">24h liquidations ~$2.2B</span><span class="stat">Longs: 83%</span></div>
+    <p>Reuters put bitcoin down 13.8% at $41,399 at one point on Saturday. CoinGlass data cited by crypto.news show about $2.2 billion of bitcoin liquidations in 24 hours, 83% of them long positions, and US spot bitcoin ETFs lost $715.6 million on Thursday and $535.7 million on Friday, three-quarters of it from BlackRock's IBIT. By Sunday morning CoinGecko readings put bitcoin near $43,700–$44,000. Ether fell more than 13% on Saturday to about $1,323.</p>
+    <p><strong>Why it matters:</strong> the trigger was the encryption scare; the labs' Saturday statement said the weaknesses are no immediate threat but did not name the algorithms. Bitcoin uses a different elliptic curve (secp256k1) from P-256, and no break of bitcoin's cryptography has been reported. Monday's trading will be the first test of whether the joint statement calms markets.</p>
+    <a class="cta" href="https://www.reuters.com/business/bitcoin-down-138-41399-2026-12-05/">Reuters →</a><a class="cta" href="https://crypto.news/bitcoin-breaks-42000-rebound-levels/">crypto.news →</a><a class="cta" href="https://econotimes.com/Bitcoin-and-Major-Crypto-Assets-Extend-Dec-5-Market-Sell-Off-1783800">EconoTimes →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-bitcoin-extends-slide-about" data-term="story-2026-12-06-bitcoin-extends-slide-about"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">Kyodo via The Mainichi · Reuters · Dec 6 · based on unnamed sources</div>
+    <h3>Bank of Japan reportedly plans to raise rates to 1.5% on Dec 17–18, its third hike this year and the highest level since 1995</h3>
+    <div class="meta"><span class="stat">1.25% → 1.5%</span><span class="stat">First 3 hikes in a year in 37 years</span></div>
+    <p>Kyodo, citing sources, says the BOJ has told the government it intends to raise its short-term rate by 25 basis points, reflecting concern that higher oil prices and a weaker yen could push inflation above forecasts. The final decision will depend on market conditions, including recent stock volatility. Some policymakers remain cautious about weak consumption.</p>
+    <p><strong>Why it matters:</strong> combined with an expected Fed hike on Wednesday and India's surprise 50 bp hike on Thursday, it points to a synchronized tightening turn among major central banks, which matters for global borrowing costs and the yen carry trade.</p>
+    <a class="cta" href="https://mainichi.jp/english/articles/20261206/p2g/00m/0bu/024000c">Mainichi →</a><a class="cta" href="https://www.reuters.com/world/boj-has-told-japan-government-it-plans-raise-rate-15-next-week-kyodo-reports-2026-12-06/">Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-bank-japan-reportedly-plans" data-term="story-2026-12-06-bank-japan-reportedly-plans"></div></details>
+  </article>
+  <!-- ARGENTINA -->
+  <div class="sec" id="argentina"><h2>Argentina</h2><span class="ct">1</span></div>
+
+  <article class="story">
+    <div class="k">La Nación · TN · Dec 5 · attendance figure is from the party; quotes translated from Spanish</div>
+    <h3>Milei opens his 2027 re-election campaign at a youth rally in Rosario, saying he will win “in the first round” and acknowledging growth is below expectations</h3>
+    <div class="meta"><span class="stat">9,000–10,000 per LLA</span><span class="stat">Election: 2027</span></div>
+    <p>At the closing of La Libertad Avanza's national youth congress in Rosario's Parque España, Milei, alongside his sister and party secretary-general Karina Milei, framed the race as “us or the past” and promised to be the first non-Peronist president re-elected, in a first round. La Nación reports he acknowledged growth has been lower than expected while defending his record. Party sources put attendance at 9,000 to 10,000; La Nación noted most attendees arrived on chartered buses and compared the format to past Peronist mobilisations.</p>
+    <p><strong>Why it matters:</strong> it effectively starts the 2027 campaign during a weak patch for the economy: the OECD this week cut its 2026 growth forecast for Argentina to 0.8%. Markets are closed Monday and Tuesday for the long weekend.</p>
+    <a class="cta" href="https://www.lanacion.com.ar/politica/javier-milei-arranco-la-campana-para-la-reeleccion-con-un-acto-de-la-juventud-de-la-libertad-avanza-nid05122026/">La Nación →</a><a class="cta" href="https://tn.com.ar/politica/2026/12/05/milei-anticipa-la-campana-2027-con-un-acto-para-resaltar-el-triunfo-de-karina-en-la-interna-y-condicionar-a-los-gobernadores/">TN →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-milei-opens-his-2027" data-term="story-2026-12-06-milei-opens-his-2027"></div></details>
+  </article>
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">4</span></div>
+
+  <article class="story">
+    <div class="k">Al Jazeera (with AFP and Reuters) · CBS News · Dec 5 · group's claims not independently verified</div>
+    <h3>Pakistan ends the Reko Diq siege: eight civilian hostages, including an Australian and two South Africans, and one soldier are dead; all seven attackers killed</h3>
+    <div class="meta"><span class="stat">8 civilians + 1 soldier killed</span><span class="stat">1,000+ evacuated</span></div>
+    <p>Pakistan's government said its forces ended the operation at Barrick's copper-gold project in Balochistan on Saturday night. The dead include three foreign employees and five Pakistanis held hostage. Prime Minister Shehbaz Sharif said more than 1,000 local and foreign workers were evacuated. The separatist Balochistan Liberation Front claimed the attack. The provincial chief minister called the attackers an “Indian proxy,” an accusation India routinely denies.</p>
+    <p><strong>Why it matters:</strong> Reko Diq is one of the world's largest undeveloped copper-gold deposits and Pakistan's biggest foreign-investment bet. The attack raises security costs and questions for the project's financing.</p>
+    <a class="cta" href="https://www.aljazeera.com/news/2026/12/5/armed-fighters-take-foreign-hostages-at-pakistans-barrick-copper-gold-mine">Al Jazeera →</a><a class="cta" href="https://www.cbsnews.com/news/pakistan-balochistan-mine-attack-hostages/">CBS News →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-pakistan-ends-reko-diq" data-term="story-2026-12-06-pakistan-ends-reko-diq"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">Euronews (with AP) · Kyiv Post · Dec 5–6</div>
+    <h3>Russian strikes kill five and injure 40 in Zaporizhzhia region after an overnight barrage of 123 drones, 25 cruise missiles and ballistic missiles</h3>
+    <div class="meta"><span class="stat">724 strikes in 24h (regional figure)</span><span class="stat">All 25 cruise missiles downed (Kyiv)</span></div>
+    <p>Regional official Ivan Fedorov reported 724 Russian strikes on 57 settlements in Zaporizhzhia region in a day; 24 people, including four children, were hurt in overnight strikes on the city. Zelenskyy called the attacks “deliberate, vile, brutal” and said Patriot interceptors were needed against ballistic missiles. US envoys Jared Kushner and Steve Witkoff held a weekly coordination meeting on Friday with Ukraine and the E5 European countries on security guarantees (Kyiv Post). At the Doha Forum, Russian Foreign Minister Sergei Lavrov repeated that Ukraine must stay out of NATO.</p>
+    <p><strong>Why it matters:</strong> heavy strikes are continuing in parallel with the US-led diplomatic track, and air-defence supply remains Ukraine's central request.</p>
+    <a class="cta" href="https://www.euronews.com/2026/12/06/five-killed-and-40-injured-in-russian-strikes-on-southeastern-ukraine">Euronews →</a><a class="cta" href="https://www.kyivpost.com/post/92137">Kyiv Post →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-russian-strikes-kill-five" data-term="story-2026-12-06-russian-strikes-kill-five"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">Reuters via Geo · Euronews · Dec 5–6</div>
+    <h3>Iran's foreign minister says Tehran is ready for talks with the US on its terms, warning the alternative is “another war”</h3>
+    <div class="meta"><span class="stat">7 Iranian demands</span><span class="stat">Islamabad MoU (June) lapsed</span></div>
+    <p>Speaking at the Doha Forum, Abbas Araghchi said Washington must choose between negotiations and a new conflict, citing seven Iranian demands as the basis for talks and for reopening the Strait of Hormuz. He linked reopening to US commitments under the Pakistan-brokered Islamabad memorandum of June, which envisaged ending military operations including in Lebanon and lifting the US naval blockade of Iranian ports; its 60-day deadline for a final deal passed. Pakistan renewed its offer to host talks. Euronews reported Araghchi also claimed the war had made Iran “stronger.” There was no immediate US response reported.</p>
+    <p><strong>Why it matters:</strong> Hormuz disruptions are a main driver of the oil prices behind this week's central-bank tightening, so any talks track has global economic weight.</p>
+    <a class="cta" href="https://www.geo.tv/latest/694022-tehran-lays-down-conditions-for-us-diplomacy-as-araghchi-warns-of-renewed-conflict">Geo / Reuters →</a><a class="cta" href="https://www.euronews.com/2026/12/05/war-has-made-iran-stronger-foreign-minister-claims-in-defiant-speech-at-doha-forum">Euronews →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-iran-foreign-minister-says" data-term="story-2026-12-06-iran-foreign-minister-says"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">AP via PBS · Military Times · Dec 5</div>
+    <h3>The US Army executes Fort Hood shooter Nidal Hasan by firing squad, the first US military execution since 1961</h3>
+    <div class="meta"><span class="stat">Pronounced dead 1:17 pm CT</span><span class="stat">~55 witnesses</span></div>
+    <p>Hasan, who killed 13 people at Fort Hood in 2009, was executed by a 13-member volunteer firing squad at the same base; four rifles had live rounds. About 55 people watched, including victims' relatives and survivors. “Justice finally came today,” said Kimberly Munley, who was shot during the attack. President Trump called Hasan a “vicious murderer.” A Pentagon plan to livestream the execution was dropped after bipartisan criticism. Some victims' families are pressing for the attack to be reclassified as terrorism rather than workplace violence.</p>
+    <p><strong>Why it matters:</strong> it is the first use of the military death penalty in 65 years and the first by firing squad since 1945, which may revive debate over other pending military death sentences.</p>
+    <a class="cta" href="https://www.pbs.org/newshour/nation/army-firing-squad-is-set-to-execute-nidal-hasan-for-fatally-shooting-13-at-fort-hood">PBS / AP →</a><a class="cta" href="https://www.militarytimes.com/news/2026/12/05/nidal-hasan-executed-by-firing-squad-at-fort-hood/">Military Times →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-us-army-executes-fort" data-term="story-2026-12-06-us-army-executes-fort"></div></details>
+  </article>
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">ART dates</span></div>
+  <div class="tx ahead">
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">6</div></div><div class="mid"><div class="n">Eisenkot mandate expires 18:59 ART</div><div class="s" style="white-space:normal">Announcement expected earlier in the day (Ynet); Knesset vote this week.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">7</div></div><div class="mid"><div class="n">Argentina long weekend</div><div class="s" style="white-space:normal">Dec 7 trading without settlement, banks closed; Dec 8 holiday. Wall Street open Monday.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">9</div></div><div class="mid"><div class="n">Fed decision, 16:00 ART</div><div class="s" style="white-space:normal">~94% priced for a 25 bp hike. Nvidia 10-Q expected by Wednesday (CNBC).</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">10</div></div><div class="mid"><div class="n">Huang at House Intelligence</div><div class="s" style="white-space:normal">Classified hearing, his third appearance on Capitol Hill.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">17</div></div><div class="mid"><div class="n">BOJ decision (Dec 17–18)</div><div class="s" style="white-space:normal">Kyodo: hike to 1.5% planned. Lutnick Senate hearing on chip export controls reported for around Dec 17.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Mar</div><div class="d">15</div></div><div class="mid"><div class="n">Chrome stops trusting P-256 CAs</div><div class="s" style="white-space:normal">Full-page warnings for sites chaining to ECDSA P-256 CA keys.</div></div></div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-12-06"></div>
+  </section>
+
+  <footer>Prepared for Matias Ricci · Sunday edition, Dec 6, 2026 · as of 07:00 ART (UTC−3)<br>Cryptography from the OpenAI/Anthropic joint statement, BleepingComputer, Axios, the FT, Google and Ars Technica. Israel from The Media Line, Ynet and Times Now. AI from Nature, MLQ.ai, OpenAI's preprint and the BBC. Commerce and logistics from Salesforce, Digital Commerce 360, Kesco Logistics, BTX Global, the New York Post and GeekWire. Startups and deals from Bloomberg via The Korea Herald, Pangram, Capital Brief and Techpoint Africa. Markets from Reuters, crypto.news, EconoTimes, CoinGecko readings, Kyodo via The Mainichi and Friday's closes as reported in the Saturday edition. Argentina from La Nación and TN. Global from Al Jazeera, CBS News, Euronews, the Kyiv Post, Reuters via Geo, AP via PBS and Military Times. Items marked reported or unconfirmed rest on anonymous sources, party claims or single outlets. Weekend edition: no regular-session market data. Figures are as published at the time of reading; they are not investment advice.</footer>
+</main>
+
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
