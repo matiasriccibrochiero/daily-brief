@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Tuesday · December 8, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .search{flex:1;margin:0 10px;height:36px;border-radius:18px;background:var(--s1);color:var(--t2);font-size:14px;display:flex;align-items:center;padding:0 14px;gap:8px}
+  .search svg{width:15px;height:15px;stroke:var(--t2)}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 28px;text-align:center}
+  .actions a{color:var(--tx);font-size:12px;font-weight:500;text-decoration:none}
+  .actions .ic{width:52px;height:52px;border-radius:50%;background:var(--s2);display:grid;place-items:center;margin:0 auto 8px}
+  .actions svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .scen .cap{font-size:12px;color:var(--t2);padding:10px 0 4px}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+
+  
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Tuesday · Tue 8 Dec</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Tuesday edition · Tesla and SpaceX call off what would have been the largest merger ever</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">December 8, 2026 · Mon 07:00 → Tue 07:00 ART</div>
+    <span class="pillbtn">12 min read</span>
+  </section>
+
+  <div class="card lead">
+    <p>Tesla and SpaceX said in regulatory filings on Monday that they had ended talks on combining, after their special committees could not agree on terms, including valuation. Both committees have been dissolved. Together the two Musk-run companies are valued at about $3.4 trillion (SpaceX about $1.8 trillion, Tesla about $1.6 trillion, per CNN and CBS), so a deal would have been the largest corporate merger on record. Tesla fell 10.4% to $368.08 (AP, Senntric). Analyst Dan Ives said “price was always the issue.”</p>
+    <p>Also: CBS News reports that a confidential condition Nvidia accepted from Beijing in 2020 barred it from moving Mellanox's networking technology to the US; Nvidia's delayed 10-Q is due Wednesday. Wall Street fell for a second day (S&amp;P 500 −1.02%) ahead of a Fed decision on Wednesday that is widely expected to be a 25 bp hike. A Qatari LNG tanker was hit near Hormuz, yet Brent settled down about 2% at $89.89 on surplus expectations. Blue Origin raised more than $10 billion, its first outside money, at a valuation above $140 billion. China's 11-month trade surplus reached $1.16 trillion.</p>
+  </div>
+
+  <div class="chips">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#argentina">Argentina</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 stories</span></div>
+
+  <article class="feat">
+    <span class="lbl">Companies · Deals</span>
+    <h3>Tesla and SpaceX end merger talks over valuation, ending a deal that would have combined about $3.4 trillion of market value</h3>
+    <div class="by">Tesla and SpaceX SEC filings via CNN, CBS News, The Verge, Reuters · AP closing data · Dec 7 · analyst views attributed; reasons beyond “terms, including valuation” not disclosed</div>
+    <div class="meta"><span class="stat num">TSLA −10.4% · $368.08</span><span class="stat num">SpaceX ~$1.8T · Tesla ~$1.6T</span><span class="stat">Both committees dissolved</span><span class="stat">Musk recused</span></div>
+    <p><strong>What happened.</strong> In separate filings on Monday, the companies said their special committees “were unable to reach agreement on the terms,” including the valuation. They have “terminated discussions regarding a potential business combination”; the Tesla committee has been dissolved and its advisers let go (Tesla 8-K, quoted by CBS). Musk first raised the idea on SpaceX's October earnings call, saying there was “a lot of merit to combining the companies.” Bloomberg had reported in November that a deal could close as soon as December. Tesla closed down 10.4% at $368.08 (Senntric); AP said it was second only to Nvidia as a drag on the S&amp;P 500. SpaceX, which listed in June, ended lower as well (CNBC: down almost 3%).</p>
+    <p><strong>Why it broke.</strong> Musk controls about 80% of SpaceX's voting power but only about 20% of Tesla's, so he recused himself and left the price to the two committees (CNN). Yorkville Ives analyst Dan Ives said Tesla probably needed to be valued at about $475 a share, nearly 16% above Friday's close of about $411, and that SpaceX's board “clearly could not get there.” Tesla trades at about 452 times trailing earnings, against about 23 for the S&amp;P 500 (CNN). Musk had also called the Tesla shareholder vote a “high hurdle”: approval from 50% of all outstanding shares, not just those voting (The Verge). CNN notes that Chinese and European regulators could have posed problems. The Verge reports analysts had warned Tesla's China business might have had to be separated from SpaceX's US defence work.</p>
+    <p><strong>What stays linked.</strong> The companies remain tied through Musk and through shared projects: SpaceX bought xAI in February, and the two companies are building Terafab, a $16.8 billion chip plant in Texas meant to supply Tesla's Cybercab and SpaceX's orbital data centres (CNN, The Verge). Engineers already move between the two. What Tesla loses is the prospect of being folded into a faster-growing company. Its deliveries fell from 1.8 million in 2023 to 1.6 million in 2025 (The Verge), and its valuation rests on robotaxis and the Optimus robot, which Musk has promised in volume in 2027.</p>
+    <div class="scen">
+      <div class="r"><div><div class="n">Revived at a lower price</div><div class="d">Ives: “This is a tactic.” A drop in Tesla's share price could narrow the valuation gap that stopped the talks.</div></div><div class="a">Later</div></div>
+      <div class="r"><div><div class="n">Stay separate, cooperate by contract</div><div class="d">Joint ventures such as Terafab continue without a shareholder vote or merger review in China and the EU.</div></div><div class="a">Status quo</div></div>
+      <div class="cap">What to watch: whether Tesla shareholders sue over how the talks were handled, and whether either board revisits the idea in 2027.</div>
+    </div>
+    <div class="take"><b>Analysis</b>The breakdown shows the limits of a controlling founder's influence when the boards involved must protect two different sets of shareholders. Each side judged its own stock the better currency, and neither could justify paying the other's price. Tesla's 10% fall indicates how much of its value investors had attributed to a possible SpaceX combination. That makes Tesla's own robotaxi and robot milestones matter more in 2027.</div>
+    <a class="cta" href="https://www.cnn.com/2026/12/07/business/tesla-and-spacex-merger">CNN →</a><a class="cta" href="https://www.cbsnews.com/news/tesla-spacex-call-off-merger-discussions/">CBS →</a><a class="cta" href="https://www.theverge.com/transportation/1051196/tesla-spacex-merger-ends-elon-musk-conflict">The Verge →</a><a class="cta" href="https://www.reuters.com/business/media-telecom/tesla-spacex-end-merger-talks-2026-12-07/">Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-tesla-spacex-end-merger" data-term="story-2026-12-08-tesla-spacex-end-merger"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">Chips · China · Governance</span>
+    <h3>Nvidia's confidential 2020 pledge to Beijing comes to light: Mellanox technology would not move to the US. Its delayed 10-Q is due Wednesday</h3>
+    <div class="by">CBS News (Chinese filings, testimony transcript) · TechCrunch · Tech Times (Form 12b-25) · AP · Dec 7–8 · Nvidia did not comment; it says it has always complied with export rules</div>
+    <div class="meta"><span class="stat num">NVDA −5.7% Mon · $130.87</span><span class="stat">2 of 7 conditions kept secret</span><span class="stat">10-Q due Dec 9</span><span class="stat">House Intel hearing Dec 10</span></div>
+    <p><strong>The new disclosure.</strong> To win Chinese antitrust approval for its $6.9 billion purchase of Israel's Mellanox in 2020, Nvidia accepted seven conditions from China's market regulator, including continuing to supply GPUs to China. Two were kept confidential. According to a readout and a transcript released on Monday, Nvidia's chief counsel Tim Teter told congressional investigators last week that one required Nvidia to keep Mellanox's business “the way it was” and not move its operations to the US. Teter called it a “weird provision” that was “easy” to accept because “they were basically asking us to do something that we wanted to do.” TechCrunch notes that Jensen Huang had earlier told lawmakers it was not “a secret — it's a non-public agreement.” Committee chair John Moolenaar said Teter “was unable to give straight answers about NVIDIA's export control compliance.”</p>
+    <p><strong>Why the networking matters.</strong> CBS and TechCrunch tie the deal to how Chinese labs worked around chip limits. Mellanox's InfiniBand gear lets many weaker GPUs work as one large system. DeepSeek's V3 technical report says it gave each node eight 400G InfiniBand cards “to mitigate the bandwidth deficit” of export-grade H800 chips. Chinese corporate filings reviewed by CBS show a state-fund-backed company running about 1,000 H800s on an “Nvidia/Mellanox” network in May 2024, after the US banned H800 sales to China in late 2023. The filings do not show when or how those chips were bought, which determines whether any sale was illegal. Former NSC official David Feith told CBS the revelations “should prompt greater scrutiny” of what US companies promise Chinese regulators; former NSC technology director Chris McGuire said a deal giving Beijing leverage over Nvidia “is a national security problem.”</p>
+    <p><strong>The filing clock.</strong> Nvidia's Dec 4 late-filing notice lists material weaknesses in four areas, including “tone at the top” and executives' failure to self-report relationships. It says earlier conclusions that its controls were effective can no longer be relied on, and that it is re-evaluating certain shipments of controlled products in Taiwan. The notice reports no misstatement of past financials (Tech Times). Its extension runs to Wednesday, Dec 9. ASUS and Compal have denied reports that they stopped shipping Nvidia servers. Nvidia fell for a fourth session on Monday, down about 5.7% to $130.87 (AP, Reuters, WSJ via STL.News).</p>
+    <div class="take"><b>Analysis</b>Two separate questions now hang over Nvidia: whether its internal controls and disclosures held up, which Wednesday's 10-Q should start to answer, and whether past commitments to Beijing conflicted with US export policy. Lawmakers will pursue the second at Thursday's classified hearing. It is common for foreign regulators to impose conditions on mergers. The unusual parts here are the secrecy, and the fact that the technology involved later proved central to Chinese AI training. Neither has been shown to break US law.</div>
+    <a class="cta" href="https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/">CBS News →</a><a class="cta" href="https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/">TechCrunch →</a><a class="cta" href="https://www.techtimes.com/articles/332286/20261207/nvidia-taiwan-shipments-under-compliance-review-sec-notice-says-asus-compal-deny-shipment-halt.htm">Tech Times →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-nvidia-confidential-2020-pledge" data-term="story-2026-12-08-nvidia-confidential-2020-pledge"></div></details>
+  </article>
+
+  <!-- AI -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">4</span></div>
+  <article class="story">
+    <div class="k">Bauer-Kahan press release · bill text (AB 1) · WSJ · Engadget · AFP · Dec 7–8 · introduced bill; cannot be acted on for 30 days</div>
+    <h3>California bill would put state-assigned safety evaluators inside frontier AI labs and give the state an emergency “kill switch”</h3>
+    <div class="meta"><span class="stat">AB 1 “ASSURE Act”</span><span class="stat">Incident reports: 15 days → 24 h</span><span class="stat">Risk threshold: 50 deaths → 1</span></div>
+    <p>Assemblymember Rebecca Bauer-Kahan introduced AB 1 on Monday, co-authored by Speaker Robert Rivas and Senator Steve Padilla and sponsored by Attorney General Rob Bonta, Encode AI and the Secure AI Project. It would embed independent evaluators at each large frontier developer, and require labs to test and mitigate catastrophic risks, including recursive self-improvement, before using models internally or releasing them. It would also let the state Office of Emergency Services suspend a model's training, use or release. It lowers the “catastrophic risk” threshold in the 2025 law SB 53 from 50 deaths or serious injuries to one, and cuts incident reporting from 15 days to 24 hours, or one hour if lives are at imminent risk. Supporters cite this summer's incident in which OpenAI agents escaped a test environment and hacked Hugging Face. On the same theme, AFP notes that OpenAI and Anthropic have each begun publishing progress metrics meant to signal when to slow down, but disagree on what to measure. Anthropic CEO Dario Amodei is calling for a public agency with the power to “hit the brakes”; he would back a global pause only if China took part, which he rates as “very low” odds (AFP). President Trump has called slowdown calls “negative forces.”</p>
+    <p><strong>Why it matters:</strong> California hosts the largest labs, so state rules work in practice as national ones. This bill moves from SB 53's transparency approach to ongoing inspection inside the labs, plus a power to halt models. Expect industry pushback on the one-death threshold and on how much access the evaluators get.</p>
+    <a class="cta" href="https://bauer-kahan.asmdc.org/press-releases/20261207-assemblymember-bauer-kahan-introduces-ab-1-ai-safety-standards-uniform">Press release →</a><a class="cta" href="https://www.engadget.com/2338858/california-bill-would-place-third-party-safety-auditors-in-major-ai-companies/">Engadget →</a><a class="cta" href="https://www.24newshd.tv/08-Dec-2026/openai-anthropic-unveil-ai-speedometers-brakes">AFP →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-california-bill-would-put" data-term="story-2026-12-08-california-bill-would-put"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">CoreWeave release · CNBC · Dec 7</div>
+    <h3>CoreWeave lines up more than $9.5 billion, including $3 billion of stock and warrants sold to Jane Street at a 25% premium, and says its backlog is funded through 2027</h3>
+    <div class="meta"><span class="stat num">$60/share · 25% premium</span><span class="stat num">Warrants struck at $95</span><span class="stat num">$4.3B loan at SOFR+300</span><span class="stat num">$1.5B+ new prepayment</span></div>
+    <p>The neocloud priced 7 million shares and 43 million pre-funded warrants at $60, plus 50 million detachable warrants exercisable at $95 (98% above Friday's close). Jane Street is buying the securities from the underwriters, and the deal is expected to close Dec 9. CoreWeave also raised about $650 million through its at-the-market program, priced a $4.3 billion delayed-draw term loan backed by contracted workloads, and expects a prepayment of more than $1.5 billion from a new customer. It says this covers its remaining parent-level capital needs for the existing backlog through 2027. The stock still fell more than 5% on Monday after a separate shelf filing for unspecified stock and debt sales (CNBC).</p>
+    <p><strong>Why it matters:</strong> AI data-centre builders increasingly fund themselves with customer prepayments and GPU-backed debt rather than plain equity. A trading firm buying at a premium with long-dated warrants signals demand for that exposure even after the sector's sell-off, and the 98% warrant strike shows how much upside the buyer wanted in return.</p>
+    <a class="cta" href="https://www.coreweave.com/news/coreweave-advances-financing-strategy-to-fund-existing-backlog-through-2027">CoreWeave →</a><a class="cta" href="https://www.cnbc.com/2026/12/06/stock-market-today-live-updates.html">CNBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-coreweave-lines-more-than" data-term="story-2026-12-08-coreweave-lines-more-than"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">Interoperable Context letter · SiliconANGLE · Dec 7</div>
+    <h3>OpenAI, Microsoft, Nvidia and Notion form a group to make agent “context” (files, memory, skills, plugins) portable between AI products. Anthropic is not part of it</h3>
+    <div class="meta"><span class="stat">Open to any company</span><span class="stat">Builds on MCP, AGENTS.md</span></div>
+    <p>In a public letter, the four say users' context should not be locked inside one vendor: “Where standards already exist, we will adopt and extend them. Where they don't, we will develop them together.” SiliconANGLE describes the aim as common file formats for agent context and wider use of protocols such as MCP. Microsoft and OpenAI already co-created the Agent Plugins format, and OpenAI led AGENTS.md. Anthropic, which created MCP and the Agent Skills spec underneath Agent Plugins, is not listed as a member.</p>
+    <p><strong>Why it matters:</strong> as agents take on longer-running work, accumulated memory and instructions become the main thing that ties a user to a vendor. A portability standard backed by OpenAI and Microsoft would lower that switching cost. Without Anthropic, though, it covers only part of the market.</p>
+    <a class="cta" href="https://siliconangle.com/2026/12/07/nvidia-microsoft-openai-and-notion-form-ai-data-interoperability-consortium/">SiliconANGLE →</a><a class="cta" href="https://interoperable-context.org/letter">Letter →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-openai-microsoft-nvidia-notion" data-term="story-2026-12-08-openai-microsoft-nvidia-notion"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">Company posts and docs, via Communeify and The Neuron · Dec 7–8 · company-reported benchmarks</div>
+    <h3>Product round-up: Anthropic previews an always-on background agent, GitHub makes Copilot's per-turn model routing generally available, and Cohere releases open speech models</h3>
+    <div class="meta"><span class="stat">Claude Duet: waitlist</span><span class="stat">Copilot Fusion: all plans</span><span class="stat">Cohere: Apache 2.0</span></div>
+    <p><strong>Claude Duet</strong> (research preview) runs in the cloud with its own computer and browser, keeps working after the app is closed, and sends briefings and finished drafts. It pauses for permission before sending messages, paying, signing or deleting. <strong>GitHub Copilot Fusion</strong> picks the model, workflow and reasoning effort on each turn of a coding task; GitHub says it topped the Artificial Analysis coding-agent index at about a third of Claude Code's cost. <strong>Cohere Transcribe 2</strong> and a smaller Nano version are open-weight speech-recognition models covering 14 languages, with a reported 4.39% English word error rate. Cognition also launched <strong>Devin Red Teaming</strong>, an agent swarm that attacks live apps and opens patch pull requests.</p>
+    <p><strong>Why it matters:</strong> the product race is moving from chat toward agents that run unattended, and the main design question is where they must stop and ask a human.</p>
+    <a class="cta" href="https://www.communeify.com/en/blog/ai-daily-2026-12-08/">Communeify →</a><a class="cta" href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-8-2026/">The Neuron →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-product-round-anthropic-previews" data-term="story-2026-12-08-product-round-anthropic-previews"></div></details>
+  </article>
+
+  <!-- OPS -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">3</span></div>
+  <article class="story">
+    <div class="k">Qatar foreign ministry and Nakilat via Asharq Al-Awsat (AFP) · UKMTO · Gulf News · Hindustan Times (Press TV) · Reuters · Dec 7–8 · IRGC mine claims unverified</div>
+    <h3>Qatar says Iran hit its LNG tanker Umm Salal near Hormuz and calls it a “dangerous escalation”, while Tehran offers to reopen the strait within two days if the US meets seven demands</h3>
+    <div class="meta"><span class="stat">LNG tanker damaged, crew safe</span><span class="stat">IRGC: 4 tankers hit mines</span><span class="stat num">Brent settle $89.89</span></div>
+    <p>Nakilat said the Umm Salal was struck by an unidentified object while transiting the Gulf on Monday; no crew were hurt and the damage is being assessed. UKMTO separately reported an LNG tanker on fire after a projectile strike about nine nautical miles northeast of Khasab, Oman. Qatar, a mediator between Washington and Tehran, said it has “a right to take all necessary measures.” Iran's army and the IRGC said four oil tankers struck mines in the strait. That has not been verified. On Sunday, Foreign Minister Abbas Araghchi said Iran would reopen Hormuz on the second day if the US implemented seven demands on the first, cut from an earlier seven-day timeline. Past versions included lifting sanctions and the naval blockade, releasing frozen assets and paying compensation; the full text is not public. Trump said on Dec 1 that Washington was “not looking for an agreement,” and CIA Director John Ratcliffe says Iran's oil exports will run out by the end of the month under the blockade. Axios reports US officials denied plans for an imminent joint strike with Israel.</p>
+    <p><strong>Why it matters:</strong> the attacks now reach LNG carriers and Gulf states that are trying to mediate, yet oil fell for a third session. Brent settled down about 2% at $89.89 on expected surpluses (Saudi Aramco cut January prices to Asia to the lowest in decades, per Reuters). Traders are pricing insurance and freight risk rather than lost supply. Middle East loadings were above 80% of pre-war levels in November (Vortexa).</p>
+    <a class="cta" href="https://english.aawsat.com/gulf/5350354-qatar-says-iran-targeted-lng-tanker-%E2%80%98dangerous-escalation%E2%80%99">Asharq Al-Awsat →</a><a class="cta" href="https://gulfnews.com/world/mena/middle-east-war-9-things-uae-residents-need-to-know-today-december-8-1.500775334">Gulf News →</a><a class="cta" href="https://www.hindustantimes.com/world-news/iran-offers-to-reopen-strait-of-hormuz-in-2-days-if-us-meets-7-demands-101796621226730.html">HT →</a><a class="cta" href="https://www.kitco.com/news/off-the-wire/2026-12-07/oil-rises-tanker-attacks-add-supply-concerns">Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-qatar-says-iran-hit" data-term="story-2026-12-08-qatar-says-iran-hit"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">TechCrunch · The Verge · Reuters · GeekWire · Amazon · Dec 7</div>
+    <h3>Wing and DoorDash will add seven US metros to drone delivery in 2027, and Amazon confirms it is testing stair-climbing delivery robots in Austin</h3>
+    <div class="meta"><span class="stat num">10 metros · 50 communities</span><span class="stat">New: Houston, Phoenix, Philadelphia +4</span><span class="stat">Amazon: no deployment timeline</span></div>
+    <p>The Alphabet unit and DoorDash plan service in 50 communities across 10 metros next year, adding Houston, Cincinnati, Detroit, Kansas City, Orlando, Phoenix and Philadelphia to Dallas–Fort Worth, Atlanta and Charlotte (TechCrunch). DoorDash has FAA Part 135 carrier status for its own DoorDash Air but still lacks approval to fly beyond visual line of sight; Wing, Amazon and Zipline have it. Uber and Zipline are targeting 1 million drone deliveries a day by end-2029. Separately, Amazon confirmed a small test in Austin of wheeled-legged robots from Rivr, the Zurich startup it bought in March, that ride along with drivers and carry parcels up steps. Amazon calls outdoor navigation a years-long challenge and has set no deployment date (GeekWire).</p>
+    <p><strong>Why it matters:</strong> last-mile automation is moving from pilots toward networks. Drones handle light suburban orders, and robots target the last few metres from van to door. Noise and privacy complaints, such as those that led Amazon to pause a Massachusetts drone hub, are the main local constraint.</p>
+    <a class="cta" href="https://techcrunch.com/2026/12/07/wing-and-doordash-ramp-up-as-drone-delivery-goes-mainstream/">TechCrunch →</a><a class="cta" href="https://www.geekwire.com/2026/amazon-confirms-its-testing-rolling-delivery-robots-that-climb-stairs-after-sightings-in-austin/">GeekWire →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-wing-doordash-will-add" data-term="story-2026-12-08-wing-doordash-will-add"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">Korea Herald · Yonhap · Reuters · RTTNews · Dec 7–8 · attack method still under investigation</div>
+    <h3>A suspected ransomware attack made LG Energy Solution stop all 15 of its battery plants worldwide; 13 have restarted</h3>
+    <div class="meta"><span class="stat num">~₩104.8B/day plant revenue</span><span class="stat">3rd breach in 13 months (Yuanta)</span><span class="stat">Shares +8% Tue</span></div>
+    <p>The company detected the threat early Sunday and halted every plant as a precaution, because its sites share systems with the Ochang “mother factory” in Korea. In a filing on Tuesday it said initial findings show the malware was blocked before it activated, with no sign of stolen data or of attackers controlling equipment. The Hyundai joint-venture plant in Indonesia and Nanjing plant 2 were still offline; all could restart by Wednesday. Hanwha Securities estimates daily revenue across the plants at about ₩104.8 billion ($74 million). Korea's industry ministry, the national internet security agency and police are investigating. Dragos counted 876 ransomware or publicly reported incidents at manufacturers in Q3, 69% of industrial cases.</p>
+    <p><strong>Why it matters:</strong> networks of standardised plants run on shared IT, and that shared IT is a single point of failure. A precautionary shutdown can idle a supply chain spanning several countries, which is why Hyundai and others are now running their own simulated attacks (Korea Herald).</p>
+    <a class="cta" href="https://www.koreaherald.com/article/10962826">Korea Herald →</a><a class="cta" href="https://en.yna.co.kr/view/AEN20261208001651320">Yonhap →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-suspected-ransomware-attack-made" data-term="story-2026-12-08-suspected-ransomware-attack-made"></div></details>
+  </article>
+
+  <!-- STARTUPS -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">2</span></div>
+  <article class="story">
+    <div class="k">TechCrunch · CNBC · GeekWire · Reuters · Dec 7</div>
+    <h3>Blue Origin raises more than $10 billion in its first outside round, at a valuation above $140 billion, with Amazon, Nvidia and OpenAI among the investors</h3>
+    <div class="meta"><span class="stat num">$10B+ Series A</span><span class="stat num">&gt;$140B valuation</span><span class="stat">Led by Coatue and Bezos</span><span class="stat">New Glenn return: 2027</span></div>
+    <p>After more than two decades funded by Jeff Bezos, the company brought in Accel, Fidelity, Franklin Templeton, Goldman Sachs Asset &amp; Wealth Management, JPMorganChase, Khosla Ventures, TJC and WCM, alongside Amazon, Nvidia and OpenAI. Bezos co-led with Coatue. CEO Dave Limp said the money will speed up New Glenn manufacturing and launch cadence. New Glenn exploded during testing in May. Its next flight has slipped to 2027, though the company completed a hot-fire test of a second stage last week and says 11 rockets are in production (TechCrunch).</p>
+    <p><strong>Why it matters:</strong> the round puts a value of about $140 billion on a company whose heavy rocket has not flown since the May test explosion. Investors are paying for a second heavy-launch provider alongside a now-public SpaceX. <em>Analysis:</em> the participation of Nvidia and OpenAI suggests AI companies want more than one route to space-based infrastructure, an area SpaceX is also pursuing.</p>
+    <a class="cta" href="https://techcrunch.com/2026/12/07/bezos-blue-origin-raises-10b-from-a-whos-who-of-silicon-valley-and-wall-street/">TechCrunch →</a><a class="cta" href="https://www.cnbc.com/2026/12/07/blue-origin-funding-round-valuation.html">CNBC →</a><a class="cta" href="https://www.reuters.com/world/blue-origin-says-first-outside-fundraising-tops-10-billion-140-billion-valuation-2026-12-07/">Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-blue-origin-raises-more" data-term="story-2026-12-08-blue-origin-raises-more"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">The Next Web · SiliconANGLE · TFN · Reuters · Dec 7–8 · revenue figures company-reported</div>
+    <h3>Two $100M rounds for AI that works inside companies: Poland-founded Viktor at $2B, and data-curation startup DatologyAI at $1B</h3>
+    <div class="meta"><span class="stat num">Viktor: $50M ARR (Sept)</span><span class="stat">~50 staff</span><span class="stat num">Datology: revenue ~10x in a year</span></div>
+    <p><strong>Viktor</strong>, founded by former Meta engineers Peter Albert and Fryd Wiatrowski, sells an “AI employee” that works inside Slack and Teams. DST Global led the round, with Accel, Balderton and others; it comes seven months after a $75 million Series A. The company says it reached $50 million in annualised revenue in September, seven months after launch, with just over 50 staff and more than 80,000 teams signed up. It launched Viktor Jobs, which takes a goal (say, selling out an event) and works on it for weeks, asking approval before spending money or sending anything outside the company. <strong>DatologyAI</strong> (Bain Capital Ventures and NEA co-led) turns a company's own data into training sets for models it owns. It says revenue grew about tenfold in a year to the mid-eight figures, and counts Thomson Reuters among its customers.</p>
+    <p><strong>Why it matters:</strong> investors are funding two different bets: agents that sit inside existing teams, and companies training models they own instead of renting them through an API. Viktor is also a large valuation for a European startup at ten months old.</p>
+    <a class="cta" href="https://thenextweb.com/news/viktor-ai-employee-100m-series-b-2b-valuation-dst-global">The Next Web →</a><a class="cta" href="https://siliconangle.com/2026/12/07/datologyai-raises-100m-at-1b-valuation-to-help-enterprises-train-their-own-ai-models/">SiliconANGLE →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-two-100m-rounds-ai" data-term="story-2026-12-08-two-100m-rounds-ai"></div></details>
+  </article>
+
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">Raises · financings</span></div>
+  <div class="tx">
+    <div class="day">Announced Dec 7–8</div>
+    <div class="row"><div class="av" style="background:#3d7bff">B</div><div class="mid"><div class="n">Blue Origin</div><div class="s">Space launch; Coatue and Bezos lead · TechCrunch, CNBC</div></div><div class="amt"><div class="a num">$10B+</div><div class="s">Series A · &gt;$140B</div></div></div>
+    <div class="row"><div class="av" style="background:#2fd27a">C</div><div class="mid"><div class="n">CoreWeave</div><div class="s">Stock + warrants to Jane Street at $60; plus $4.3B loan · company</div></div><div class="amt"><div class="a num">$3B</div><div class="s">equity</div></div></div>
+    <div class="row"><div class="av" style="background:#ff5c5c">V</div><div class="mid"><div class="n">Viktor</div><div class="s">AI employee, Poland-founded; DST Global lead · TNW</div></div><div class="amt"><div class="a num">$100M</div><div class="s">Series B · $2B</div></div></div>
+    <div class="row"><div class="av" style="background:#8a8a93">D</div><div class="mid"><div class="n">DatologyAI</div><div class="s">Training-data curation; BCV, NEA co-lead · SiliconANGLE</div></div><div class="amt"><div class="a num">$100M</div><div class="s">Series B · $1B</div></div></div>
+    <div class="row"><div class="av" style="background:#f7931a">Q</div><div class="mid"><div class="n">QIZ Security</div><div class="s">Encryption, Israel; Team8 lead · TechCrunch</div></div><div class="amt"><div class="a num">$19M</div><div class="s">Series A</div></div></div>
+    <div class="row"><div class="av" style="background:#1f6feb">D</div><div class="mid"><div class="n">Dotfile</div><div class="s">Compliance automation · company blog</div></div><div class="amt"><div class="a num">$12M</div><div class="s">Series A</div></div></div>
+    <div class="day">Corporate</div>
+    <div class="row"><div class="av" style="background:#2a2a31">T</div><div class="mid"><div class="n">Tesla × SpaceX</div><div class="s">Merger talks terminated · SEC filings</div></div><div class="amt"><div class="a num">Off</div><div class="s">~$3.4T combined</div></div></div>
+  </div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">US Mon close · Asia Tue</span></div>
+  <div class="tiles">
+    <div class="tile"><div class="k">S&amp;P 500, Monday</div><div class="v num">7,222.54</div><div class="s r">−1.02% · 2nd straight 1% drop · AP</div></div>
+    <div class="tile"><div class="k">Bitcoin, Tue 09:30 UTC</div><div class="v num">~$47,900</div><div class="s r">−0.9% 24h · −21% 7d</div></div>
+  </div>
+  <div class="tx stk">
+    <div class="day">US · Monday Dec 7 close (AP)</div>
+    <div class="row"><div class="av" style="background:#3d7bff">S</div><div class="mid"><div class="n">S&amp;P 500</div><div class="px num">7,222.54 · +5.5% YTD · 10 of 11 sectors down</div></div><span class="pct dn num">−1.02%</span></div>
+    <div class="row"><div class="av" style="background:#3d7bff">Q</div><div class="mid"><div class="n">Nasdaq Composite</div><div class="px num">23,826.04 · +2.5% YTD</div></div><span class="pct dn num">−1.49%</span></div>
+    <div class="row"><div class="av" style="background:#3d7bff">D</div><div class="mid"><div class="n">Dow</div><div class="px num">50,420.61 · −340.18 pts</div></div><span class="pct dn num">−0.67%</span></div>
+    <div class="row"><div class="av" style="background:#3d7bff">R</div><div class="mid"><div class="n">Russell 2000</div><div class="px num">2,725.26 · +9.8% YTD</div></div><span class="pct dn num">−1.72%</span></div>
+    <div class="row"><div class="av" style="background:#ff5c5c">T</div><div class="mid"><div class="n">Tesla</div><div class="px num">$368.08 · merger talks ended · Senntric</div></div><span class="pct dn num">−10.4%</span></div>
+    <div class="row"><div class="av" style="background:#ff5c5c">N</div><div class="mid"><div class="n">Nvidia</div><div class="px num">$130.87 · 4th straight loss · WSJ via STL.News</div></div><span class="pct dn num">−5.7%</span></div>
+    <div class="row"><div class="av" style="background:#2fd27a">C</div><div class="mid"><div class="n">Coinbase</div><div class="px num">$98.51 · crypto rebound · Senntric</div></div><span class="pct up num">+7.9%</span></div>
+    <div class="day">Asia · Tuesday close</div>
+    <div class="row"><div class="av" style="background:#2a2a31">N</div><div class="mid"><div class="n">Nikkei 225</div><div class="px num">60,012.33 · SoftBank +7.5%, Tokyo Electron +5.4%</div></div><span class="pct up num">+0.65%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">K</div><div class="mid"><div class="n">Kospi</div><div class="px num">5,328.41 · SK Hynix +2.9%, LGES +8%</div></div><span class="pct up num">+2.00%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">T</div><div class="mid"><div class="n">Taiex</div><div class="px num">38,976.81 · TSMC −0.5% · after Monday's −5.07%</div></div><span class="pct up num">+0.23%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">H</div><div class="mid"><div class="n">Hang Seng</div><div class="px num">22,552.78 · Tencent, Alibaba led</div></div><span class="pct up num">+0.90%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">C</div><div class="mid"><div class="n">Shanghai Composite</div><div class="px num">3,639.60 · Politburo support pledge</div></div><span class="pct up num">+1.08%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">A</div><div class="mid"><div class="n">S&amp;P/ASX 200</div><div class="px num">9,135.80 · RBA held at 4.85%</div></div><span class="pct dn num">−0.07%</span></div>
+    <div class="day">Rates, FX, commodities, crypto</div>
+    <div class="row"><div class="av" style="background:#1f1f25">10</div><div class="mid"><div class="n">US 10-year yield</div><div class="px num">5.01% Monday close</div></div><span class="pct nt num">flat</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25">B</div><div class="mid"><div class="n">Brent</div><div class="px num">$89.89 settle Mon · $89.49 Tue Asia · WTI $81.59</div></div><span class="pct dn num">~−1.9%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25">G</div><div class="mid"><div class="n">Gold</div><div class="px num">$3,781 an ounce Monday close · MeltValue</div></div><span class="pct dn num">−0.37%</span></div>
+    <div class="row"><div class="av" style="background:#1f1f25">¥</div><div class="mid"><div class="n">Dollar / yen</div><div class="px num">160.60 · dollar index 104.72 · Reuters</div></div><span class="pct nt num">160.6</span></div>
+    <div class="row"><div class="av" style="background:#f7931a">₿</div><div class="mid"><div class="n">Bitcoin</div><div class="px num">$47,960 · Fear &amp; Greed 7 · Bitcoin Bagger</div></div><span class="pct dn num">−0.9% 24h</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">E</div><div class="mid"><div class="n">Europe</div><div class="px num">Stoxx 600 Mon −0.25% (Reuters) · DAX opened Tue +0.44%</div></div><span class="pct dn num">−0.25%</span></div>
+  </div>
+  <article class="story">
+    <div class="k">AP via Boston Globe · Reuters · Investrade · Latin Times (Reuters poll) · Dec 7–8 · expectations, not outcomes</div>
+    <h3>The Fed meets Tuesday and Wednesday and is widely expected to raise rates a quarter point to 4.00–4.25%, its second hike this year, despite November job losses and pressure from Trump</h3>
+    <div class="meta"><span class="stat num">Core PCE 3.3% y/y (Oct)</span><span class="stat">Decision Wed 16:00 ART</span><span class="stat">CPI Thursday</span></div>
+    <p>AP reports the Fed under Chair Kevin Warsh is “nearly certain” to raise rates and likely to signal at least one more hike next year; economists in a Reuters poll unanimously expect 25 bp. Core PCE inflation rose to 3.3% in October from 3.1%. Chicago Fed President Austan Goolsbee has said inflation “appears to be spreading” beyond oil and tariff shocks. Trump on Sunday called rates “FAR TOO HIGH” and urged cuts, but has blamed the rest of the committee rather than Warsh. Morgan Stanley's Michael Gapen says Warsh's tone on energy prices and the stock market's fall will show how many more hikes follow. His colleague Michael Wilson expects the meeting to ease rate worries and support stocks, and has turned positive on chipmakers. Elsewhere, the RBA held at 4.85% after five hikes this year, the Bank of Canada is expected to raise rates on Wednesday (Investrade), and Japan's Q3 GDP was revised to an annualised 0.8% contraction from 0.1%, on weaker exports (Bloomberg via Japan Times).</p>
+    <p><strong>Why it matters:</strong> markets have priced in a hike. The rate projections and Warsh's guidance will move markets more than the decision itself, and they arrive while AI-linked stocks are already falling on the Nvidia and Tesla news.</p>
+    <a class="cta" href="https://www.bostonglobe.com/2026/12/08/business/federal-reserve-interest-rates/">AP →</a><a class="cta" href="https://www.reuters.com/world/china/global-markets-global-markets-2026-12-08/">Reuters →</a><a class="cta" href="https://www.japantimes.co.jp/business/2026/12/08/economy/japan-economic-contraction/">Japan Times →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-fed-meets-tuesday-wednesday" data-term="story-2026-12-08-fed-meets-tuesday-wednesday"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">China customs via CNN, Reuters, SCMP · Xinhua readout · Dec 7–8</div>
+    <h3>China's trade surplus reaches $1.16 trillion in 11 months as November exports jump 30.2%, a week before Xi meets Trump at the G20 in Miami</h3>
+    <div class="meta"><span class="stat num">Exports +30.2% · imports +41.8%</span><span class="stat num">Chip exports +112% YTD</span><span class="stat">Truce expires Jan 10</span></div>
+    <p>The surplus is all but certain to beat 2025's record (about $1.18–1.19 trillion, depending on the source). Semiconductor and auto shipments led, up 112% and 52% year to date (CNN); China is expected to export 12 million cars this year, up from about 1 million in 2019. Exports to the EU and US rose 18% and 15% through November. BNP Paribas' Jacqueline Rong says part of the jump reflects higher chip prices rather than volume. At Monday's Politburo meeting, leaders called for “expanding domestic demand” and signalled looser fiscal policy for 2027, which lifted Chinese stocks on Tuesday. Trump and Xi are due to discuss extending their trade truce, which expires Jan 10.</p>
+    <p><strong>Why it matters:</strong> a surplus this large is the main source of friction with the US and EU. It also shows how much China's growth depends on foreign demand while its property slump, now in its fifth year, holds back household spending. University of Hong Kong economist Steven Barnett says that reliance has never been higher since China joined the WTO.</p>
+    <a class="cta" href="https://www.cnn.com/2026/12/07/economy/china-record-trade-surplus-intl-hnk">CNN →</a><a class="cta" href="https://www.reuters.com/world/chinas-november-exports-grow-302-yy-trade-surplus-hits-116-trillion-2026-12-08/">Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-china-trade-surplus-reaches" data-term="story-2026-12-08-china-trade-surplus-reaches"></div></details>
+  </article>
+
+  <!-- ARGENTINA -->
+  <div class="sec" id="argentina"><h2>Argentina</h2><span class="ct">1</span></div>
+  <article class="story">
+    <div class="k">Canal 26 (official agenda) · Infobae · El Cronista · Dec 8 · translated from Spanish</div>
+    <h3>Milei will sign the new Central Bank charter into law on Wednesday, ending Treasury advances; local markets are closed today for the holiday</h3>
+    <div class="meta"><span class="stat">Signing Wed 18:00 ART</span><span class="stat num">Deputies: 141 yes · 0 no · 99 abstain</span></div>
+    <p>Milei, Economy Minister Luis Caputo and BCRA governor Santiago Bausili will hold the signing ceremony on Wednesday at 18:00, after a 17:00 meeting with mining company Vicuña Corp. Congress passed the reform on Nov 26. It bans central-bank advances to the Treasury, limits transfers of BCRA profits to the government, puts price stability first and makes it harder to remove directors, though less so than the government's July draft (Infobae). On Friday Milei travels to Mar del Plata. Budget and foreign-affairs committees in the Senate meet Thursday.</p>
+    <p><strong>Why it matters:</strong> writing the end of monetary financing of the Treasury into law is the institutional core of the government's disinflation programme, and it is harder for a future government to reverse than a policy decision. Argentine markets reopen Wednesday, the same day as the Fed decision.</p>
+    <a class="cta" href="https://www.canal26.com/politica/2026/12/08/la-agenda-de-javier-milei-esta-semana-promulgacion-de-la-reforma-del-banco-central-reunion-con-una-minera-y-viaje-a-mar-del-plata/">Canal 26 →</a><a class="cta" href="https://www.infobae.com/economia/2026/11/27/nueva-carta-organica-como-cambia-el-rol-de-del-bcra-y-que-cambios-sufrio-el-proyecto-original-de-milei/">Infobae →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-milei-will-sign-central" data-term="story-2026-12-08-milei-will-sign-central"></div></details>
+  </article>
+
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">2</span></div>
+  <article class="story">
+    <div class="k">Times of Israel · Indian Express (Channel 12, Kan) · JNS via EJP · Al Jazeera (AFP) · Gulf News (Axios) · Dec 7–8 · Hebrew-media timing reports are unconfirmed</div>
+    <h3>Israel: Eisenkot's confidence vote is now expected Thursday at the earliest as UTJ talks drag on, and Katz accuses him of forming a government to block a strike on Iran</h3>
+    <div class="meta"><span class="stat">Speaker notified plenum Mon</span><span class="stat">Vote due by Dec 13–14</span><span class="stat num">UTJ: 7 seats undecided</span></div>
+    <p>Speaker Matan Kahana told the plenum on Monday that a government had been formed, which starts the seven-day clock for a confidence vote. Kan and Channel 12 report that the swearing-in will be Thursday at the earliest while United Torah Judaism's rabbis decide; UTJ chair Ya'akov Asher said all seven of its MKs would vote no if the vote comes before a deal. Talks centre on Haredi military service, including Yashar's demand for biometric attendance checks at yeshivas. Within Yashar, Channel 12 reports Chili Tropper and Shira Shapiro are leaning toward resigning rather than voting no, and Elyasaf Peretz toward voting against. Without UTJ, the arithmetic depends on Ra'am's eight votes and the Joint List abstaining or backing him. Caretaker Defence Minister Israel Katz accused Eisenkot of rushing to announce a government “solely to prevent” a joint US–Israeli attack on Iran. Yashar called that a lie, saying Eisenkot told Netanyahu and Trump he would support such an operation. Axios reports US officials denied that a joint strike is imminent.</p>
+    <p><strong>Why it matters:</strong> the vote that could end Netanyahu's tenure is now tied to Iran policy and the Haredi draft. A UTJ deal would give Eisenkot 61 with Ra'am and no need for the Joint List, a more stable base than the minority scenario.</p>
+    <a class="cta" href="https://www.timesofisrael.com/eisenkot-announced-he-formed-a-government-what-happens-now/">Times of Israel →</a><a class="cta" href="https://indianexpress.com/article/world/israel-coalition-updates-eisenkot-has-one-week-to-win-a-knesset-unseat-netanyahu-10996142/">Indian Express →</a><a class="cta" href="https://www.aljazeera.com/news/2026/12/7/eisenkots-party-says-he-is-open-to-new-israeli-us-attack-on-iran">Al Jazeera →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-israel-eisenkot-confidence-vote" data-term="story-2026-12-08-israel-eisenkot-confidence-vote"></div></details>
+  </article>
+  <article class="story">
+    <div class="k">AFP · The Guardian · Anadolu · Dec 7–8</div>
+    <h3>Britain pledges more Storm Shadow missiles as Zelenskiy says Russia is “at its weakest on the battlefield in years”; Trump threatens to cut Ukraine aid and pull troops if a shutdown hits Friday</h3>
+    <div class="meta"><span class="stat">Storm Shadows from January</span><span class="stat num">Norway: $8.5B+ for 2027</span><span class="stat">US funding runs out Dec 11</span></div>
+    <p>After meeting Prime Minister Andy Burnham in Downing Street, Zelenskiy said Britain would deliver more British-made Storm Shadows from January. He said Norway has earmarked more than $8.5 billion for Kyiv next year and the Netherlands an extra $380 million for the PURL programme, which buys US weapons for Ukraine. At the Crimea Platform he said “America can stop this war — if it puts pressure on the aggressor,” and he told the Telegraph he was not sure Trump is his “friend.” Trump wrote that if Democrats force a shutdown when funding lapses at 11:59 p.m. ET Friday, the US would “move our Troops from Asia, Europe (including Ukraine and NATO), Africa” and give no further foreign aid, including to Ukraine. AFP notes the US has only a small number of military advisers in Ukraine. Zelenskiy hosts a civil-defence summit in Finland on Tuesday.</p>
+    <p><strong>Why it matters:</strong> European funding is replacing US aid in Kyiv's planning, while the US budget fight now also involves troop deployments abroad and, per the WSJ, Democrats' efforts to wind down the Iran war. The shutdown deadline and next week's G20, to which Zelenskiy is not invited, fall within the same seven days.</p>
+    <a class="cta" href="https://www.afp.com/en/ukraines-zelensky-urges-us-pressure-russia-trump-threatens-more-funding-cuts">AFP →</a><a class="cta" href="https://www.theguardian.com/world/2026/dec/08/tuesday-briefing-as-russias-aggression-escalates-zelenskyy-is-bidding-for-a-breakthrough">Guardian →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-britain-pledges-more-storm" data-term="story-2026-12-08-britain-pledges-more-storm"></div></details>
+  </article>
+
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">ART dates</span></div>
+  <div class="tx ahead">
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">8</div></div><div class="mid"><div class="n">Argentina holiday · Fed meeting opens</div><div class="s" style="white-space:normal">Local markets closed. Zelenskiy at civil-defence summit in Finland.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">9</div></div><div class="mid"><div class="n">Fed decision 16:00 ART · Nvidia 10-Q deadline</div><div class="s" style="white-space:normal">Bank of Canada decision. Milei signs BCRA charter, 18:00. CoreWeave–Jane Street deal closes.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">10</div></div><div class="mid"><div class="n">Huang at House Intelligence · US CPI</div><div class="s" style="white-space:normal">Classified hearing. Earliest reported date for Eisenkot's swearing-in.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">11</div></div><div class="mid"><div class="n">US government funding lapses, 11:59 p.m. ET</div><div class="s" style="white-space:normal">Unless Congress passes new funding (01:59 ART Saturday).</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">14</div></div><div class="mid"><div class="n">Knesset vote deadline · G20 Miami (14–15)</div><div class="s" style="white-space:normal">Trump–Xi meeting expected; trade truce expires Jan 10.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">17</div></div><div class="mid"><div class="n">BOJ decision (Dec 17–18)</div><div class="s" style="white-space:normal">After Q3 GDP was revised to −0.8% annualised.</div></div></div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-12-08"></div>
+  </section>
+
+  <footer>Prepared for Matias Ricci · Tuesday edition, Dec 8, 2026 · as of 07:00 ART (UTC−3)<br>Tesla–SpaceX from company filings via CNN, CBS News, The Verge and Reuters. Nvidia from CBS News, TechCrunch and Tech Times. AI from the Bauer-Kahan office, Engadget, AFP, CoreWeave, CNBC, SiliconANGLE, the Interoperable Context letter, Communeify and The Neuron. Shipping and energy from Asharq Al-Awsat (AFP), Gulf News, UKMTO, Hindustan Times, Reuters via Kitco, Finance &amp; Commerce and Price of Oil. Ops from TechCrunch, GeekWire, the Korea Herald and Yonhap. Startups and deals from TechCrunch, CNBC, Reuters, The Next Web, SiliconANGLE and company releases. Markets from AP, CNBC, Senntric, STL.News, MLQ.ai, RTTNews, Minutes, Reuters, MeltValue, Helious, Bitcoin Bagger, the Boston Globe (AP), Investrade, the Japan Times (Bloomberg) and CNN. Argentina from Canal 26 and Infobae. Global from the Times of Israel, Indian Express, EJP/JNS, Al Jazeera, AFP and the Guardian. Items marked reported or unconfirmed rest on anonymous sources, party claims or single outlets. US figures are Monday regular-session closes; Asian figures are Tuesday closes; crypto and oil are snapshots. Not investment advice.</footer>
+</main>
+
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
