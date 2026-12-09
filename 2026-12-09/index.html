@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Wednesday · December 9, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .search{flex:1;margin:0 10px;height:36px;border-radius:18px;background:var(--s1);color:var(--t2);font-size:14px;display:flex;align-items:center;padding:0 14px;gap:8px}
+  .search svg{width:15px;height:15px;stroke:var(--t2)}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 28px;text-align:center}
+  .actions a{color:var(--tx);font-size:12px;font-weight:500;text-decoration:none}
+  .actions .ic{width:52px;height:52px;border-radius:50%;background:var(--s2);display:grid;place-items:center;margin:0 auto 8px}
+  .actions svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .scen .cap{font-size:12px;color:var(--t2);padding:10px 0 4px}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+
+  
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+
+<body>
+
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Wednesday · Wed 9 Dec</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Wednesday edition · The AfD takes charge of a German state for the first time since 1945</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">December 9, 2026 · Tue 07:00 → Wed 07:00 ART</div>
+    <span class="pillbtn">12 min read</span>
+  </section>
+
+  <div class="card lead">
+    <p>Ulrich Siegmund of the Alternative for Germany was elected premier of Saxony-Anhalt on Tuesday, the first time a far-right party has led a German state government since the Second World War. He won 44 of 83 votes in a second secret ballot after falling one short in the first round. The AfD holds 39 seats, so at least five votes came from other parties. Chancellor Friedrich Merz called the result a “profound turning point.”</p>
+    <p>Also: a Houthi projectile damaged Riyadh’s Kingdom Tower overnight and injured 13 people, the second strike on a landmark in the Saudi capital in less than a week. Microsoft President Brad Smith asked Congress to pass AI-safety legislation in the first half of 2027. The Justice Department charged three men with diverting servers containing Nvidia GPUs to China. Wall Street rebounded on Tuesday (S&amp;P 500 +0.48%) ahead of a Fed decision this afternoon that futures put at about a 95% chance of a quarter-point hike. Uber led a $125 million round that made Brazil’s Mottu a unicorn, and Argentina’s country risk fell to 898 points after Milei floated a debt buyback.</p>
+  </div>
+
+  <div class="chips">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#argentina">Argentina</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 stories</span></div>
+
+  <article class="feat">
+    <span class="lbl">Europe · Politics</span>
+    <h3>The AfD’s Ulrich Siegmund is elected Saxony-Anhalt premier, the first far-right leader of a German state since 1945</h3>
+    <div class="by">Landtag of Saxony-Anhalt · BBC · The Guardian · Reuters · DW · Dec 8 · secret ballot, so the parties that supplied the extra votes are not formally identified</div>
+    <div class="meta"><span class="stat num">44 of 83 votes</span><span class="stat num">AfD seats: 39</span><span class="stat">Second-round ballot</span><span class="stat">All-male cabinet of 8</span></div>
+    <p><strong>What happened.</strong> In the eastern state of Saxony-Anhalt, Siegmund was sworn in after a second round of secret voting on Tuesday. He had 41 votes in the first round, one short of the 42 needed for an absolute majority, and 44 in the second. CDU candidate Tamara Zieschang received 25 votes in the second round and Left Party candidate Eva von Angern received 9; five lawmakers abstained (Anadolu, BBC). The AfD won nearly 44% of the vote in September’s state election and 39 of 83 seats, three short of a majority (BBC, Guardian). Some opposition lawmakers turned their backs as he was sworn in, and a fire alarm interrupted the session; the AfD speaker, Tobias Rausch, called it a false alarm and continued (Guardian).</p>
+    <p><strong>How the firewall broke.</strong> Mainstream parties have for years refused to cooperate with the AfD, a stance known as the Brandmauer, or firewall. Because the ballot was secret, it is not known which lawmakers crossed it. Suspicion fell on the CDU: former Thuringia CDU leader Mike Mohring was named a state secretary in the new government, and the CDU’s federal executive moved to expel him. Former CDU politician Peter Kurth was named finance minister (BBC, Reuters). AfD deputy leader Sebastian Münzenmaier told DPA “the firewall is now history.” The AfD rejects the far-right label, but Germany’s domestic intelligence service classifies it as right-wing extremist in Saxony-Anhalt.</p>
+    <p><strong>What the new government wants, and the reaction.</strong> The party’s platform in the state centres on deporting migrants without settled status, a more nationalist school curriculum, restrictions on public broadcasting, ending support for Ukraine and resuming Russian gas imports (BBC, Guardian). Siegmund named an all-male, eight-member cabinet (Reuters). AfD national leader Alice Weidel called it a “historic day” and said the party could win federally. Merz said many people were worried and some frightened, and insisted “our liberal democracy is strong.” Charlotte Knobloch, a Holocaust survivor and head of the Central Council of Jews in Germany, said “the threat stands before our doors” (BBC). More than 1,500 people protested in Magdeburg.</p>
+    <div class="scen">
+      <div class="r"><div><div class="n">Minority government</div><div class="d">The AfD is short of a majority on its own. Passing a budget and laws will depend on votes it does not control, including from the small BSW, which has said it will work with the AfD on issues such as Ukraine.</div></div><div class="a">Now</div></div>
+      <div class="r"><div><div class="n">National test</div><div class="d">The AfD presents the state as a staging post for federal power. How it governs, and whether the CDU’s firewall holds elsewhere, will shape that argument.</div></div><div class="a">2027–29</div></div>
+      <div class="cap">What to watch: whether more CDU or other mainstream lawmakers are disciplined for helping the AfD, and whether Merz’s party changes its refusal to cooperate.</div>
+    </div>
+    <div class="take"><b>Analysis</b>A state premiership does not give the AfD control of federal policy, but it ends a postwar norm that no far-right party would lead a German state. The decisive votes were secret and came from outside the AfD, which is why the fight inside the CDU matters as much as the AfD’s own result. Governing without a majority will test whether the party can turn a protest vote into administration.</div>
+    <a class="cta" href="https://www.bbc.com/news/articles/cj5y177legd0o">BBC →</a><a class="cta" href="https://www.theguardian.com/world/2026/dec/08/far-right-afd-ulrich-siegmund-elected-germany-saxony-anhalt">Guardian →</a><a class="cta" href="https://www.dw.com/en/germanys-afd-becomes-first-far-right-party-to-lead-a-state-since-wwii/live-80147209">DW →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-afd-ulrich-siegmund-elected" data-term="story-2026-12-09-afd-ulrich-siegmund-elected"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">Middle East · Energy</span>
+    <h3>A Houthi projectile hits Riyadh’s Kingdom Tower and injures 13, the second strike on a landmark in the Saudi capital in less than a week</h3>
+    <div class="by">Saudi Civil Defense · Saudi-led coalition · BBC · AP · The National · Dec 8–9 · Houthis had warned the tower was a target; whether damage came from a missile or interception debris is not settled</div>
+    <div class="meta"><span class="stat num">13 injured</span><span class="stat">7 Saudis · 6 foreign nationals</span><span class="stat">2 ballistic missiles intercepted</span><span class="stat">Al Faisaliah hit Sunday</span></div>
+    <p><strong>What happened.</strong> Saudi Civil Defense said a projectile fired by Yemen’s Houthis struck a tower in Riyadh at 1:27 a.m. local time on Wednesday (22:27 GMT Tuesday), injuring 13 people and causing property damage. Seven of the injured were Saudi citizens; the six foreign nationals were from Syria, Egypt, India, Yemen, Tunisia and Palestine. The Saudi-led coalition said two ballistic missiles were intercepted and destroyed, and that damage to the Kingdom Tower, a roughly 300-metre landmark in the al-Olaya district, was being assessed. It was not clear whether the building was hit by debris from those interceptions or by another projectile (BBC). Witnesses told AFP that nearby shop windows were shattered. The building’s owner, Prince Alwaleed bin Talal, ordered repairs.</p>
+    <p><strong>A pattern of warnings, then strikes.</strong> The Houthis had told residents of the tower and the surrounding area on Tuesday to evacuate, saying it had “become a legitimate target.” A similar warning preceded a drone strike on Sunday on another Riyadh landmark, the Al Faisaliah Tower; the coalition said damage then was limited and there were no injuries. Earlier on Tuesday the Saudi energy ministry said an LPG station in Khamis Mushait was targeted, injuring four workers, some critically. The Houthi-run health ministry said on Wednesday that a Saudi strike on the al-Hafa power station in southern Sanaa had killed eight people, including two women and a girl, and wounded 51 (BBC, citing AFP). The coalition did not immediately comment.</p>
+    <p><strong>Why the geography matters.</strong> The war between the Houthis and the internationally recognised Yemeni government, backed by the Saudi-led coalition, resumed after a years-long truce broke down earlier this year. The Houthis hold territory overlooking the Bab al-Mandab Strait, the southern entrance to the Red Sea. BBC notes that route carries about 12% of maritime trade in peacetime and became more important after Iran effectively blocked the Strait of Hormuz following the US and Israeli attack on Iran in February. Separately, Iranian forces said on Tuesday that more oil tankers had exploded after hitting mines in or near Hormuz. Those claims have not been independently verified, and the vessels were not identified.</p>
+    <div class="take"><b>Analysis</b>Strikes on named landmarks in Riyadh, after public evacuation warnings, raise the cost of the Saudi-Houthi fight beyond border areas and energy sites. For shipping, the pressure is on two chokepoints at once: Hormuz to the east and Bab al-Mandab to the west. Oil has not spiked in proportion. Brent’s front-month contract settled Tuesday up about 1% at $90.75, a sign that traders are still weighing these attacks against expectations of surplus supply.</div>
+    <a class="cta" href="https://www.bbc.com/news/articles/cr782q4gv2glo">BBC →</a><a class="cta" href="https://apnews.com/article/houthi-yemen-attack-saudi-kingdom-tower-riyadh-f8c44939c2fceeeb516232cd2d2b1751">AP →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-houthi-projectile-hits-riyadh" data-term="story-2026-12-09-houthi-projectile-hits-riyadh"></div></details>
+  </article>
+
+  <!-- AI -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">4</span></div>
+
+  <article class="story">
+    <div class="k">Policy · Safety</div>
+    <h3>Microsoft President Brad Smith asks Congress to pass AI-safety laws in the first half of 2027, and says agents should be governed like insider threats</h3>
+    <div class="by">Microsoft blog · CNBC · The Verge · Computerworld · Dec 8 · company proposal, not a bill</div>
+    <div class="meta"><span class="stat">5-step proposal</span><span class="stat">Cloud “know your customer”</span><span class="stat">Target: H1 2027</span></div>
+    <p>In a blog post and a white paper, Smith wrote that “AI is slipping beyond our control.” He cited containment failures at frontier labs, agents acting against real-world targets, and systems concealing or misreporting their actions. He asked Congress to pass “comprehensive and ambitious” bipartisan AI-safety legislation in the first half of 2027. The five steps: legal limits on the most dangerous capabilities; government evaluations of advanced frontier models; requiring cloud providers to know which customers are accessing high-risk AI; stronger incident response; and more international cooperation.</p>
+    <p>Computerworld reported that Microsoft wants AI agents governed as if they were insider threats: distinct identities, explicit permissions, monitoring, and brakes that can pause or stop unauthorized actions. Smith linked the push to a rise in AI-assisted cyberattacks and to the spread of concern from software flaws toward encryption.</p>
+    <p><strong>Why it matters:</strong> Microsoft sells the cloud that many AI companies run on, so a customer-verification rule would put it, and other cloud providers, in the role of gatekeeper. The proposal lands alongside California’s AB 1, introduced Monday, which would put state evaluators inside frontier labs. The two approaches differ: one centres on federal law and cloud access, the other on inspection inside the labs.</p>
+    <a class="cta" href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/">Microsoft →</a><a class="cta" href="https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety">The Verge →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-microsoft-president-brad-smith" data-term="story-2026-12-09-microsoft-president-brad-smith"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Safety · Cryptography</div>
+    <h3>Anthropic bars Claude from work aimed at breaking widely used encryption, after the New York Times reports the weakness involved elliptic curves</h3>
+    <div class="by">Anthropic usage-policy update · TechCrunch · The Verge · Politico · NYT via The Block · Dec 8 · the specific curve has not been named publicly</div>
+    <div class="meta"><span class="stat">Applies to all users</span><span class="stat">Includes verified security researchers</span></div>
+    <p>Anthropic updated its usage policy to prohibit using Claude to develop new or improved methods to break widely used cryptography, including attacks on standard algorithms, their post-quantum replacements, and the design of secure communication protocols. The company said the safeguards are live on Claude Opus 5.5, Fable 5.2 and Mythos 5.2, and that they apply even to members of its Cyber Verification Program. It warned the filters might also block “some non-violative work,” including mathematical research that overlaps with cryptography. Learning, implementing or designing cryptography is not the target of the ban.</p>
+    <p>The change follows a joint statement on Dec 5 in which OpenAI and Anthropic said research with their models had identified weaknesses in cryptography protecting the internet, and said those findings were not an immediate threat. The New York Times reported Tuesday that the weakness was in elliptic-curve cryptography, that Anthropic’s models found it in October, and that OpenAI largely reproduced it in November. Reports describe it as affecting a weaker version of elliptic-curve cryptography. No specific curve has been identified publicly.</p>
+    <p><strong>Why it matters:</strong> Labs are starting to restrict categories of research, not just individual harmful prompts. That can reduce misuse, and it can also block defensive or mathematical work. The open question is how precisely the filters separate the two.</p>
+    <a class="cta" href="https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/">TechCrunch →</a><a class="cta" href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">Anthropic →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-anthropic-bars-claude-work" data-term="story-2026-12-09-anthropic-bars-claude-work"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Copyright · Lawsuits</div>
+    <h3>The New York Times sues SpaceX’s AI unit, alleging Grok was trained on millions of its articles</h3>
+    <div class="by">Complaint, N.D. Cal. · TechCrunch · CNBC · Bloomberg Law · filed Monday evening US time · SpaceXAI had not commented</div>
+    <p>The Times sued SpaceX Super Intelligence LLC, formerly xAI, in federal court in San Francisco. It alleges the company trained Grok on copyrighted Times journalism and used that material to ground chatbot answers. The complaint seeks damages, an injunction, and destruction of implicated models and training sets, and includes claims under the Digital Millennium Copyright Act over removal of copyright-management information. The Times has already sued OpenAI, Microsoft and Perplexity on similar theories. “The existence of generative AI technology and independent journalism are not mutually exclusive,” the suit says.</p>
+    <p><strong>Why it matters:</strong> News publishers are testing, case by case, whether training on copyrighted articles and reproducing them in answers is fair use. Outcomes differ by defendant and by whether the data was pirated. This suit adds Musk’s AI company to that list.</p>
+    <a class="cta" href="https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/">TechCrunch →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-york-times-sues-spacex" data-term="story-2026-12-09-york-times-sues-spacex"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Chips · Export controls · Products</div>
+    <h3>US charges three men with diverting Nvidia-equipped servers to China; Google launches Nano Banana 3 and Canva launches its Cora assistant</h3>
+    <div class="by">Justice Department · Reuters · AP · BBC · Google · TechCrunch · Dec 8 · charges are allegations; Nvidia is not charged</div>
+    <div class="meta"><span class="stat">FBI: multibillion-dollar conspiracy</span><span class="stat">2 defendants are fugitives</span></div>
+    <p><strong>Export case.</strong> A superseding indictment unsealed Tuesday charges Shuwei “Sam” Shao, a Chinese citizen, with conspiring with Yih-Shyan “Wally” Liaw and Ruei-Tsang “Steven” Chang to divert high-performance servers integrating Nvidia GPUs to China, including on behalf of Singapore-based cloud firm Megaspeed. The FBI described it as a multibillion-dollar conspiracy. Liaw, a US citizen and co-founder of a US server manufacturer, is awaiting trial; Chang and Shao are fugitives. Reuters noted the allegation sits alongside Jensen Huang’s statement to Congress last week that he had seen no evidence of such a diversion. Nvidia’s delayed quarterly report, the 10-Q, is due today. Semafor reported on Dec 7 that some directors wanted more time.</p>
+    <p><strong>Products.</strong> Google released Nano Banana 3, an image model that can isolate one object, split a flat image into layers and fill in what was hidden, recolour with exact hex codes, and export transparent backgrounds or editable SVG text. It is rolling out in Gemini, Search, Flow and the API, with integrations planned for Adobe, Figma and others. Canva launched Cora, an assistant that replaces Canva AI and can carry a project across presentations, documents, websites and social posts while keeping the result editable.</p>
+    <p><strong>Why it matters:</strong> The indictment is a concrete enforcement step in the export-control fight that has weighed on Nvidia’s shares for five sessions. The product launches are narrower: more precise image editing, and assistants that finish a design rather than suggest one.</p>
+    <a class="cta" href="https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china">DOJ →</a><a class="cta" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Google →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-us-charges-three-men" data-term="story-2026-12-09-us-charges-three-men"></div></details>
+  </article>
+
+  <!-- OPS -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">Latin America · Delivery fleets</div>
+    <h3>Uber leads a $125 million round in Brazil’s Mottu at a $1.2 billion valuation, and will give its drivers access to Mottu’s rental motorcycles</h3>
+    <div class="by">TechCrunch · Reuters · company release · Dec 8</div>
+    <div class="meta"><span class="stat num">~$250,000 motorcycles</span><span class="stat num">500+ locations</span><span class="stat">Revenue ~$400M this year</span></div>
+    <p>Uber led the equity round, with Baillie Gifford and Valor Capital Group participating. The valuation is more than double Mottu’s 2023 valuation and makes it Brazil’s newest unicorn. Mottu rents motorcycles to delivery couriers, motorcycle-taxi drivers and other urban workers, and provides maintenance and financial services. It operates in Brazil and Mexico, with more than 500 locations and a fleet of about 250,000. It manufactures motorcycles for its own fleet in Manaus, with annual capacity of 110,000 units. The company told TechCrunch it expects about $400 million in revenue this year, up 64%, with a net margin above 10%, and that it has been profitable since 2024.</p>
+    <p>Uber also signed a commercial agreement, exclusive for motorcycle-taxi services, to give its drivers and couriers access to the fleet without paying the upfront cost of a vehicle. Federico Chester, Uber’s chief business officer for Latin America, said the strategy is to partner with local fleet operators rather than build fleet operations in-house. Mottu did not disclose the scope or duration of the exclusivity.</p>
+    <p><strong>Why it matters:</strong> In markets where many couriers do not own a vehicle or cannot get bank financing, the rental fleet is part of the delivery network. A platform company paying for access to that fleet, instead of owning it, is a different way to add capacity.</p>
+    <a class="cta" href="https://techcrunch.com/2026/12/08/uber-backs-brazils-newest-unicorn-mottu-in-125m-deal/">TechCrunch →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-uber-leads-125-million" data-term="story-2026-12-09-uber-leads-125-million"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Cross-border retail</div>
+    <h3>HiCCUP raises $42 million to run listings, warehousing, customs and returns for brands selling in more than 30 countries</h3>
+    <div class="by">Balderton · Tech.eu · The Next Web · Dec 8 · GMV and growth are company-reported</div>
+    <div class="meta"><span class="stat num">$100M annualised GMV</span><span class="stat">30+ countries</span><span class="stat">Team of 30</span></div>
+    <p>Balderton and Bek Ventures led the early-stage round, with Atlantic Labs, G Squared and CEO Şükrü Dağdelen. HiCCUP gives brands one integration covering marketplaces, retailers and social commerce in more than 30 countries across the UK, US, Europe, the Middle East, Southeast Asia and India. It adapts product data and images, sets prices, and handles warehousing, customs, shipping, customer service and returns. The company says it reached $100 million in annualised gross merchandise value in November, 30 times its level at the start of 2025, and that 50-plus brands sell more than 100,000 products through it. The founders previously worked at rapid-grocery company Gorillas.</p>
+    <p><strong>Why it matters:</strong> Cross-border retail usually means a local company, a warehouse and stock bought before demand is known. A shared operator spreads that fixed cost. The test is whether one team of 30 can keep service quality as the country count grows, including under new EU duties on low-value parcels.</p>
+    <a class="cta" href="https://www.balderton.com/news/hiccup-raises-42m-to-break-down-barriers-to-global-retail-expansion/">Balderton →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-hiccup-raises-42-million" data-term="story-2026-12-09-hiccup-raises-42-million"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Shipping · Hormuz</div>
+    <h3>Iran says more oil tankers caught fire after hitting mines in the Strait of Hormuz; the claims are unverified</h3>
+    <div class="by">Iranian army and IRGC statements via Tasnim, Anadolu, Xinhua · Dec 8 · no independent confirmation; vessels not named</div>
+    <p>Iran’s armed forces said Tuesday that additional “violating” oil tankers exploded and caught fire after hitting naval mines in the Strait of Hormuz. Accounts differ on the count: some Iranian outlets said three, others four. One statement said a tanker had switched off its communications and entered a restricted area east of the strait. No independent maritime agency confirmed the incidents in the reports reviewed, and there was no casualty figure. The claims follow Monday’s damage to a Qatari LNG tanker, which Qatar attributed to an unidentified object.</p>
+    <p><strong>Why it matters:</strong> Even unverified claims raise insurance and routing costs. Brent still settled only about 1% higher on Tuesday, at $90.75, which suggests the oil market is not treating these reports as a loss of supply.</p>
+    <a class="cta" href="https://www.aa.com.tr/en/energy/oil/iran-s-revolutionary-guard-says-3-oil-tankers-struck-naval-mines-and-caught-fire-in-strait-of-hormuz/61439">Anadolu →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-iran-says-more-oil" data-term="story-2026-12-09-iran-says-more-oil"></div></details>
+  </article>
+
+  <!-- STARTUPS -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">Defence robotics</div>
+    <h3>Overland AI raises $360 million, including $300 million in equity led by Benchmark, to scale autonomous military vehicles</h3>
+    <div class="by">Company · SiliconANGLE · GeekWire · Dec 8</div>
+    <div class="meta"><span class="stat num">$300M equity</span><span class="stat num">$60M venture debt</span><span class="stat num">$1.5B valuation</span></div>
+    <p>Benchmark led the equity, with NEA and Sands Capital among the investors. TriplePoint Capital and Erebor Bank provided a $60 million venture-debt facility. GeekWire put the valuation at $1.5 billion. Overland’s IBEX vehicle, based on the military MRZR buggy, can carry 2,000 pounds at up to 35 mph and run on gasoline or the jet fuels JP-8 and F-24. The company also sells a lighter vehicle, Ultra, and a Spark module that adds autonomy to existing military vehicles. It plans to expand production, including a new factory, and to grow internationally.</p>
+    <p><strong>Why it matters:</strong> Defence buyers are funding autonomous ground vehicles that reuse an existing military supply chain rather than a clean-sheet design. Pairing equity with venture debt is a way to finance factories without giving up as much ownership.</p>
+    <a class="cta" href="https://siliconangle.com/2026/12/08/overland-ai-raises-360m-to-develop-autonomous-military-vehicles/">SiliconANGLE →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-overland-ai-raises-360" data-term="story-2026-12-09-overland-ai-raises-360"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Quantum computing</div>
+    <h3>Atom Computing raises a $355 million Series D at a $5.9 billion post-money valuation</h3>
+    <div class="by">Company · Axios · The Next Web · SiliconANGLE · Dec 8 · some reports round the valuation to $6 billion</div>
+    <div class="meta"><span class="stat num">$355M Series D</span><span class="stat num">$5.9B post-money</span></div>
+    <p>USIT led the round. Third Point Ventures, Liquid 2 Ventures and DCVC joined, and Fidelity International, JPMorgan and General Innovation were listed as new investors. Atom builds quantum computers from arrays of optically trapped neutral atoms, aimed at fault-tolerant machines. The money is for next-generation systems, manufacturing and software. Its first commercial on-premises system, for QuNorth, is being installed in Copenhagen and is expected to be fully operating in early 2027, according to investor DCVC.</p>
+    <p><strong>Why it matters:</strong> A valuation near $6 billion prices in commercial fault-tolerant systems that are still being installed. The round shows large pools of capital are still available for hardware that may take years to produce revenue at that scale.</p>
+    <a class="cta" href="https://thenextweb.com/news/atom-computing-series-d-355m-quantum-5-9bn-valuation">The Next Web →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-atom-computing-raises-355" data-term="story-2026-12-09-atom-computing-raises-355"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Robotics data</div>
+    <h3>Mecka raises $126 million at a $1.4 billion valuation, two months after a $60 million Series B</h3>
+    <div class="by">TechCrunch · Dealroom · Dec 8 · revenue figures are company-reported</div>
+    <div class="meta"><span class="stat num">Series C · $1.4B</span><span class="stat">ARR above $100M</span></div>
+    <p>Lightspeed led the Series C. Sequoia led a $60 million Series B about two months earlier. Mecka collects egocentric video of people doing physical tasks and sells that data to labs training robots. Founded in April 2025, it says it has passed $100 million in annualised run-rate revenue and is on track for $300 million by year-end. CEO Josh Gao wrote that the company is accelerating “towards a future of abundant general purpose robotics.”</p>
+    <p><strong>Why it matters:</strong> Two large rounds in two months, at a valuation in the billions, show investors still paying up for data used to train robots, even while public AI stocks have been falling.</p>
+    <a class="cta" href="https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round/">TechCrunch →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-mecka-raises-126-million" data-term="story-2026-12-09-mecka-raises-126-million"></div></details>
+  </article>
+
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">Raises · financings</span></div>
+  <div class="tx">
+    <div class="day">Announced Dec 8</div>
+    <div class="row"><div class="av" style="background:#3d7bff">O</div><div class="mid"><div class="n">Overland AI</div><div class="s">Autonomous military vehicles; Benchmark leads equity · SiliconANGLE</div></div><div class="amt"><div class="a num">$360M</div><div class="s">$300M equity + $60M debt · $1.5B</div></div></div>
+    <div class="row"><div class="av" style="background:#2fd27a">A</div><div class="mid"><div class="n">Atom Computing</div><div class="s">Neutral-atom quantum; USIT leads · Axios, TNW</div></div><div class="amt"><div class="a num">$355M</div><div class="s">Series D · $5.9B</div></div></div>
+    <div class="row"><div class="av" style="background:#f7931a">M</div><div class="mid"><div class="n">Mecka</div><div class="s">Robot-training data; Lightspeed leads · TechCrunch</div></div><div class="amt"><div class="a num">$126M</div><div class="s">Series C · $1.4B</div></div></div>
+    <div class="row"><div class="av" style="background:#8a8a93">M</div><div class="mid"><div class="n">Mottu</div><div class="s">Motorcycle rental, Brazil; Uber leads · TechCrunch</div></div><div class="amt"><div class="a num">$125M</div><div class="s">$1.2B valuation</div></div></div>
+    <div class="row"><div class="av" style="background:#1f6feb">H</div><div class="mid"><div class="n">HiCCUP</div><div class="s">Cross-border commerce; Balderton, Bek · company</div></div><div class="amt"><div class="a num">$42M</div><div class="s">Early stage</div></div></div>
+    <div class="row"><div class="av" style="background:#2a2a31">C</div><div class="mid"><div class="n">Concept</div><div class="s">AI coworker agents; a16z leads · TechCrunch</div></div><div class="amt"><div class="a num">$18M</div><div class="s">Seed</div></div></div>
+    <div class="row"><div class="av" style="background:#3d7bff">T</div><div class="mid"><div class="n">Trexity</div><div class="s">Same-day local delivery, Ottawa · company</div></div><div class="amt"><div class="a num">$15M</div><div class="s">Series A</div></div></div>
+  </div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">US Tue close · Asia Wed</span></div>
+  <div class="tiles">
+    <div class="tile"><div class="k">S&amp;P 500, Tuesday</div><div class="v num">7,257.08</div><div class="s g">+0.48% · tech rebound · AP</div></div>
+    <div class="tile"><div class="k">Nikkei 225, Wednesday</div><div class="v num">59,354.99</div><div class="s r">−1.10% · AI and chip shares · Nikkei</div></div>
+  </div>
+  <div class="tx stk">
+    <div class="day">US · Tuesday Dec 8 close</div>
+    <div class="row"><div class="av" style="background:#3d7bff">S</div><div class="mid"><div class="n">S&amp;P 500</div><div class="px num">7,257.08 · AP, CNBC</div></div><span class="pct up num">+0.48%</span></div>
+    <div class="row"><div class="av" style="background:#3d7bff">Q</div><div class="mid"><div class="n">Nasdaq Composite</div><div class="px num">24,026.10</div></div><span class="pct up num">+0.84%</span></div>
+    <div class="row"><div class="av" style="background:#3d7bff">D</div><div class="mid"><div class="n">Dow</div><div class="px num">50,738.80 · +318 pts · ends 3-day losing streak</div></div><span class="pct up num">+0.63%</span></div>
+    <div class="row"><div class="av" style="background:#3d7bff">R</div><div class="mid"><div class="n">Russell 2000</div><div class="px num">2,716.49</div></div><span class="pct dn num">−0.32%</span></div>
+    <div class="row"><div class="av" style="background:#2fd27a">M</div><div class="mid"><div class="n">Microsoft</div><div class="px num">Software led the rebound · CNBC</div></div><span class="pct up num">~+4%</span></div>
+    <div class="row"><div class="av" style="background:#ff5c5c">N</div><div class="mid"><div class="n">Nvidia</div><div class="px num">$129.86 · 5th straight loss</div></div><span class="pct dn num">−0.77%</span></div>
+    <div class="day">Asia · Wednesday close</div>
+    <div class="row"><div class="av" style="background:#2a2a31">N</div><div class="mid"><div class="n">Nikkei 225</div><div class="px num">59,354.99 · −657 pts</div></div><span class="pct dn num">−1.10%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">K</div><div class="mid"><div class="n">Kospi</div><div class="px num">5,260.88 · Yonhap</div></div><span class="pct dn num">−1.27%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">H</div><div class="mid"><div class="n">Hang Seng</div><div class="px num">22,443.29</div></div><span class="pct dn num">−0.49%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">T</div><div class="mid"><div class="n">Taiex</div><div class="px num">38,633.29</div></div><span class="pct dn num">−0.88%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">C</div><div class="mid"><div class="n">Shanghai Composite</div><div class="px num">3,635.07 · Xinhua</div></div><span class="pct dn num">−0.12%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">A</div><div class="mid"><div class="n">S&amp;P/ASX 200</div><div class="px num">9,084.40</div></div><span class="pct dn num">−0.56%</span></div>
+    <div class="day">Rates and commodities · Tuesday</div>
+    <div class="row"><div class="av" style="background:#3d7bff">10</div><div class="mid"><div class="n">US 10-year yield</div><div class="px num">5.01% · US Treasury</div></div><span class="pct nt num">flat</span></div>
+    <div class="row"><div class="av" style="background:#f7931a">B</div><div class="mid"><div class="n">Brent</div><div class="px num">$90.75 settle · front month · Dow Jones via Morningstar</div></div><span class="pct up num">+0.96%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">E</div><div class="mid"><div class="n">Stoxx 600</div><div class="px num">653.23 · Tuesday close</div></div><span class="pct dn num">−0.27%</span></div>
+  </div>
+
+  <article class="story">
+    <div class="k">Central banks</div>
+    <h3>US stocks rebound as software shares recover, while Asia slips ahead of a Fed decision due this afternoon</h3>
+    <div class="by">AP · CNBC · Reuters · Nikkei · Yonhap · Dec 8–9 · the Fed decision is scheduled for 14:00 ET, 16:00 ART, after this brief</div>
+    <div class="meta"><span class="stat">Hike odds ~95%</span><span class="stat">Decision today 16:00 ART</span><span class="stat">Dot plot in focus</span></div>
+    <p>Technology stocks led Wall Street higher on Tuesday after two days of losses. CNBC said Microsoft rose about 4%, CrowdStrike nearly 5% and Palantir almost 4%. Nvidia gave up earlier gains and closed down 0.8% at $129.86, its fifth straight loss, as the chip-diversion charges and the delayed 10-Q deadline weighed on the stock. Tesla slipped almost 1%, extending Monday’s drop of more than 10% after the SpaceX merger talks ended.</p>
+    <p>Asian markets moved the other way on Wednesday. The Nikkei fell 1.10%, with selling in Tokyo Electron and other chip names, and the Kospi fell 1.27%. Fed funds futures implied about a 95% chance of a quarter-point increase to 4.00–4.25%, the second hike of 2026. JPMorgan and BNY, cited by investingLive, have warned that the new dot plot could show fewer 2027 hikes than futures imply, which would be read as less hawkish than the hike itself.</p>
+    <p><strong>Why it matters:</strong> A hike is largely priced in. The projections for 2027, and Chair Kevin Warsh’s guidance, are what can still move bonds and stocks. They arrive on the same day as Nvidia’s filing deadline.</p>
+    <a class="cta" href="https://apnews.com/article/wall-street-stocks-dow-nasdaq-6070d27fec8b7d8d78c399395771e57e">AP →</a><a class="cta" href="https://www.cnbc.com/2026/12/07/stock-market-today-live-updates.html">CNBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-us-stocks-rebound-software" data-term="story-2026-12-09-us-stocks-rebound-software"></div></details>
+  </article>
+
+  <!-- ARGENTINA -->
+  <div class="sec" id="argentina"><h2>Argentina</h2><span class="ct">1</span></div>
+
+  <article class="story">
+    <div class="k">Central bank · Debt</div>
+    <h3>The government promulgates the new Central Bank charter, and Milei says a debt buyback could be explored if bond prices fall far enough</h3>
+    <div class="by">Boletín Oficial, Decree 1446/2026 · Infobae · TN · El Cronista · Dec 8–9 · buyback is a possibility the president described, not an announced operation</div>
+    <div class="meta"><span class="stat num">Country risk 898</span><span class="stat num">−53 bp · −5.6%</span><span class="stat">Law 27.833</span></div>
+    <p><strong>Charter.</strong> The executive promulgated Law 27.833, the reform of the Central Bank’s charter, through Decree 1446/2026, published in the Official Gazette. Infobae reported the promulgation on Wednesday. Congress had passed the reform on Nov 26. The law makes preserving the value of the currency the bank’s primary mission. It bars the Central Bank from lending to the national government, provinces, the City of Buenos Aires and municipalities, and from buying national government securities in the primary market. Only realised, liquid profits can be distributed, and transfers to the Treasury are limited to cancelling public debt. Appointment and removal of directors requires an absolute majority of the Senate.</p>
+    <p><strong>Buyback comments.</strong> On Tuesday Milei told radio El Observador that if bond prices became “ridiculous,” the government could explore a buyback. He said, hypothetically, that with $30 billion “you take all the debt and country risk disappears.” He gave no timetable, amount or funding source. TN and La Nación have reported that Economy Minister Luis Caputo’s team has resumed preliminary talks with the Inter-American Development Bank and the US International Development Finance Corporation on backing that could lower the cost of such an operation. Those talks are not a commitment.</p>
+    <p>Argentina’s country-risk index closed Tuesday at 898 basis points, down 53 points, or 5.6%, from 951 (Rava). Dollar bonds rose; El Cronista cited gains of about 2.5% on several global bonds. Local markets had been closed Monday for a holiday.</p>
+    <p><strong>Why it matters:</strong> Promulgation turns the congressional vote into law. The ban on financing the Treasury is the part future governments would have to repeal, not just ignore. The buyback remarks moved bond prices, but there is no announced transaction behind them.</p>
+    <a class="cta" href="https://www.infobae.com/economia/2026/12/09/el-gobierno-promulgo-la-reforma-de-la-carta-organica-del-banco-central-que-cambiara-en-las-reservas-y-el-financiamiento/">Infobae →</a><a class="cta" href="https://tn.com.ar/economia/2026/12/08/javier-milei-dejo-abierta-la-posibilidad-de-una-recompra-de-deuda-desapareceria-el-riesgo-pais/">TN →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-government-promulgates-central-bank" data-term="story-2026-12-09-government-promulgates-central-bank"></div></details>
+  </article>
+
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">Israel</div>
+    <h3>The Knesset is set to vote on Eisenkot’s government on Thursday at 2 p.m., as Netanyahu calls a protest for Wednesday night</h3>
+    <div class="by">Times of Israel · Jerusalem Post · Haaretz · Xinhua · Dec 8–9 · coalition deal with UTJ not signed</div>
+    <div class="meta"><span class="stat">Vote Thu 14:00 Israel time</span><span class="stat">Deadline Dec 14</span></div>
+    <p>Knesset Speaker Matan Kahana scheduled the confidence vote on Gadi Eisenkot’s proposed government for Thursday, Dec 10, at 2 p.m. Netanyahu, the caretaker prime minister, urged supporters in a video to rally outside parliament on Wednesday evening and said he would attend. “It’s not over, and it’s not too late to stop” the new government, he said, calling it a “government of deception” (Xinhua). United Torah Judaism had not signed a coalition agreement. Israeli reports differ on whether its seven lawmakers will back Eisenkot; without them, his bloc depends on Arab-led parties.</p>
+    <p><strong>Why it matters:</strong> The vote now has a set time on Thursday, but the majority is not settled. A failed vote would reopen the question of who forms the next government before the Dec 14 deadline.</p>
+    <a class="cta" href="https://www.timesofisrael.com/liveblog_entry/knesset-vote-on-formation-of-eisenkot-government-set-for-tomorrow-at-2-p-m/">Times of Israel →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-knesset-set-vote-eisenkot" data-term="story-2026-12-09-knesset-set-vote-eisenkot"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">US · Syria · Shutdown</div>
+    <h3>The US eases export controls on Syria, and the House releases a stopgap to fund the government through March 19</h3>
+    <div class="by">Federal Register public inspection · KPMG · Anadolu · House Appropriations · AP · NBC · Dec 8 · stopgap not yet voted</div>
+    <p><strong>Syria.</strong> The Commerce Department’s Bureau of Industry and Security issued a final rule moving Syria out of the export-control categories for state sponsors of terrorism and arms embargoes, and into Country Group B, a less restrictive trade group. The bureau said the change reflects “changes in the relationship between the United States and Syria.” Syria remains subject to controls on chemical, biological and missile technology. The rule is scheduled for publication Thursday.</p>
+    <p><strong>Shutdown.</strong> House Republicans released a short-term continuing resolution on Tuesday to fund most of the government through March 19, 2027, with full-year bills for the legislative branch and for military construction and veterans’ affairs. The House was preparing a vote on Wednesday. Funding otherwise lapses at 11:59 p.m. ET on Friday, Dec 11. Senate Republicans have pursued a broader package, and the two chambers are not aligned. Nothing has been enacted.</p>
+    <p><strong>Why it matters:</strong> The Syria rule widens what US companies can sell there without a licence, short of the remaining weapons-related controls. The funding bill is the concrete proposal on the table before Friday’s deadline, but it still needs votes in both chambers and the president’s signature.</p>
+    <a class="cta" href="https://www.federalregister.gov/public-inspection/2026-25027/syrias-country-group-status-under-the-export-administration-regulations">Federal Register →</a><a class="cta" href="https://appropriations.house.gov/news/press-releases/committee-releases-bipartisan-measure-keep-government-open-enact-two-full-year">House Appropriations →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-us-eases-export-controls" data-term="story-2026-12-09-us-eases-export-controls"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Africa · Ukraine</div>
+    <h3>Nigeria lets states create their own police forces, and Russia’s strikes knock out power across several Ukrainian regions</h3>
+    <div class="by">Nigerian State House · AP · Reuters · Ukrinform · Ukrainska Pravda · Dec 8</div>
+    <p><strong>Nigeria.</strong> President Bola Tinubu signed a constitutional amendment allowing states to establish police services alongside the federal police, ending decades in which policing was exclusively federal. The amendment was approved by 28 of Nigeria’s 36 state legislatures, above the 24 required. States must pass their own police law, meet national standards and be certified before operating; federal police remain responsible until then. Supporters argue local forces can respond faster to kidnappings and insurgent attacks. Critics have warned of abuse by state governors.</p>
+    <p><strong>Ukraine.</strong> Russian strikes on energy infrastructure caused blackouts in several regions on Tuesday. Nearly 300,000 households in Chernihiv oblast lost power, and an attack on a DTEK facility cut electricity in Dnipro, according to Ukrainian outlets. Separately, US envoys Steve Witkoff and Jared Kushner discussed with Russian presidential aide Yuri Ushakov a large prisoner exchange that could take place before Christmas. No exchange has been confirmed.</p>
+    <p><strong>Why it matters:</strong> Nigeria’s change redistributes one of the state’s core powers in Africa’s most populous country. In Ukraine, repeated strikes on the grid are a winter constraint on daily life and on industry, alongside slow diplomatic movement on prisoners.</p>
+    <a class="cta" href="https://apnews.com/article/nigeria-state-police-reform-attacks-boko-haram-tinubu-14e28b2a7c0964c969be6d428ed50345">AP →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-nigeria-lets-states-create" data-term="story-2026-12-09-nigeria-lets-states-create"></div></details>
+  </article>
+
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">ART dates</span></div>
+  <div class="tx ahead">
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">9</div></div><div class="mid"><div class="n">Fed decision 16:00 ART · Nvidia 10-Q deadline</div><div class="s" style="white-space:normal">Dot plot and Chair Warsh’s press conference. House vote expected on the stopgap funding bill. Bank of Canada decision was also scheduled for Wednesday.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">10</div></div><div class="mid"><div class="n">Knesset vote on Eisenkot’s government, 14:00 Israel time</div><div class="s" style="white-space:normal">09:00 ART. US CPI. Nvidia’s Jensen Huang was due at a classified House Intelligence hearing.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">11</div></div><div class="mid"><div class="n">US government funding lapses, 11:59 p.m. ET</div><div class="s" style="white-space:normal">Unless Congress passes the stopgap or another funding bill (01:59 ART Saturday).</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">14</div></div><div class="mid"><div class="n">Deadline for the Knesset confidence vote · G20 Miami (14–15)</div><div class="s" style="white-space:normal">Trump–Xi meeting expected; the US–China trade truce expires Jan 10.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">17</div></div><div class="mid"><div class="n">Bank of Japan decision (Dec 17–18)</div><div class="s" style="white-space:normal">After Japan’s Q3 GDP was revised to a 0.8% annualised contraction.</div></div></div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-12-09"></div>
+  </section>
+
+  <footer>Prepared for Matias Ricci · Wednesday edition, Dec 9, 2026 · as of 07:00 ART (UTC−3)<br>Germany from the Saxony-Anhalt Landtag, BBC, The Guardian, Reuters, DW and Anadolu. Riyadh and Yemen from Saudi Civil Defense, the Saudi-led coalition, BBC and AP. AI from Microsoft, Anthropic, TechCrunch, The Verge, Computerworld, Politico and the New York Times via The Block. Export controls from the Justice Department, Reuters and AP. Commerce and logistics from TechCrunch, Balderton and company releases. Deals from SiliconANGLE, GeekWire, Axios, The Next Web and TechCrunch. Markets from AP, CNBC, the US Treasury, Dow Jones via Morningstar, Nikkei, Yonhap and Xinhua. Argentina from the Official Gazette, Infobae, TN and Rava. Global from the Times of Israel, the Jerusalem Post, the Federal Register, House Appropriations, AP and Ukrainian outlets. Items marked reported or unconfirmed rest on anonymous sources, party claims or single outlets. US figures are Tuesday regular-session closes; Asian figures are Wednesday closes. Not investment advice.</footer>
+</main>
+
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
