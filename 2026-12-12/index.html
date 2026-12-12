@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Saturday · December 12, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .search{flex:1;margin:0 10px;height:36px;border-radius:18px;background:var(--s1);color:var(--t2);font-size:14px;display:flex;align-items:center;padding:0 14px;gap:8px}
+  .search svg{width:15px;height:15px;stroke:var(--t2)}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 28px;text-align:center}
+  .actions a{color:var(--tx);font-size:12px;font-weight:500;text-decoration:none}
+  .actions .ic{width:52px;height:52px;border-radius:50%;background:var(--s2);display:grid;place-items:center;margin:0 auto 8px}
+  .actions svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .scen .cap{font-size:12px;color:var(--t2);padding:10px 0 4px}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+
+
+<body>
+
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Saturday · Sat 12 Dec</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Saturday edition · Putin agrees to holiday ceasefires in Ukraine, Kremlin confirms</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">December 12, 2026 · Fri 07:00 → Sat 07:00 ART</div>
+    <span class="pillbtn">12 min read</span>
+  </section>
+
+  <div class="card lead">
+    <p>President Trump said on Friday that Vladimir Putin had agreed to pause the war in Ukraine from December 31 to January 2 and from January 6 to January 8, covering New Year and Orthodox Christmas. The Kremlin confirmed the agreement and said the idea was Putin’s. Volodymyr Zelenskyy said Ukraine supports it. Trump also said the two sides had finalized a 3,404-person prisoner exchange, which US envoy Steve Witkoff called the largest of the war. The announcement came on a day when a car bomb in central Kyiv killed a Ukrainian general and Russian strikes on two buses in Zaporizhzhia killed at least 25 people, according to Ukrainian officials.</p>
+    <p>Also: the Senate voted 82–14 to fund most of the US government through March 19, hours before a midnight shutdown deadline. OpenAI released GPT-6.3 Astra with native audio and video understanding and a “persistent mode” that can work on one task for up to 24 hours. US stocks steadied after Thursday’s sell-off: the Nasdaq rose 1.09% and the S&amp;P 500 0.28%, while the Dow slipped 0.31%. Brent settled down 6% at $84.77. A gunman killed one person outside a Milwaukee mosque in what police called a targeted attack on Muslims.</p>
+  </div>
+
+  <div class="chips">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#argentina">Argentina</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 stories</span></div>
+
+  <article class="feat">
+    <span class="lbl">Ukraine · Russia · Diplomacy</span>
+    <h3>Putin agrees to New Year and Orthodox Christmas ceasefires in Ukraine, and the sides finalize a 3,404-person prisoner exchange</h3>
+    <div class="by">Reuters via Investing.com · The Guardian · Reuters World News summary · Dec 11 · ceasefire details still to be worked out</div>
+    <div class="meta"><span class="stat num">Dec 31 – Jan 2</span><span class="stat num">Jan 6 – 8</span><span class="stat num">3,404 prisoners</span><span class="stat">Dec 24–26 under discussion</span></div>
+    <p><strong>What was agreed.</strong> Trump said on social media after what he called a “very productive” call with Putin that Russia agreed to stop fighting from December 31 to January 2 and from January 6 to January 8. He said both sides are also weighing a pause from December 24 to December 26. Kremlin foreign-policy adviser Yuri Ushakov confirmed the agreement and said Putin had proposed it and Trump had backed it, describing the call as “constructive and, as always, frank” (Reuters). Zelenskyy said after speaking with Trump and his envoys that Ukraine supports the holiday truce and that details would be worked out quickly. “We would really like to avoid having to return to war after this truce,” he wrote.</p>
+    <p><strong>The prisoner exchange.</strong> Trump said he and Putin finalized an exchange that had been agreed in earlier talks, under which 3,404 prisoners would return home. Witkoff said the swap “next week” will be the largest of the war. Separately, Interfax quoted Putin as saying Trump had agreed to release Mikhail Akinchenko, a US-based correspondent for Russia’s Channel One who was detained by immigration authorities near Washington this month. The Department of Homeland Security said he “has been released from detention pending removal” (Reuters).</p>
+    <p><strong>The same day on the ground.</strong> A booby-trapped car exploded in central Kyiv on Friday morning near Sophia Square, killing Brigadier General Serhii Sirchenko, deputy commander of ground forces in the north and a Hero of Ukraine, and three other people (The Guardian, Reuters). The SBU security service called it a terrorist act and blamed Russia. Hours later, Russian strikes on a city bus and a minibus in Zaporizhzhia killed at least 25 people, officials said. Zelenskyy called the attack “insane and savage” and said it was deliberate, including “double-tap strikes” while help was arriving. Overnight, Russia hit Kyiv and 12 regions with missiles and drones, he said. The US embassy in Kyiv said it would work remotely until December 14.</p>
+    <div class="scen">
+      <div class="r"><div><div class="n">Holiday windows</div><div class="d">Two confirmed pauses of three days each. A third, over Western Christmas, is only under discussion. No monitoring mechanism has been announced.</div></div><div class="a">6 days</div></div>
+      <div class="r"><div><div class="n">Broader talks</div><div class="d">Envoys Witkoff and Jared Kushner have shuttled between Russian, Ukrainian and European officials but have not bridged the core differences, Reuters reported. Witkoff said talks continue in the new year.</div></div><div class="a">2027</div></div>
+      <div class="cap">What to watch: whether the prisoner exchange happens next week as described, whether a December 24–26 pause is added, and how each side defines and verifies a halt in fighting.</div>
+    </div>
+    <div class="take"><b>Analysis</b>Short holiday truces have been proposed before in this war, and a timed pause is not a ceasefire agreement. What is new is that both governments and Washington have publicly endorsed specific dates, paired with the largest prisoner swap so far. The violence on the same day, a car bomb in the capital and the bus strikes, shows how far the front-line reality is from the diplomacy. Trump framed the call as momentum toward peace; Ukrainian officials framed Friday’s attacks as evidence of Russian intent. Both can be true at once, and the first test is whether the swap goes ahead.</div>
+    <a class="cta" href="https://www.investing.com/news/world-news/russias-putin-agrees-to-a-holiday-ceasefire-in-ukraine-5082538">Reuters →</a><a class="cta" href="https://www.theguardian.com/world/2026/dec/11/suspected-car-bomb-kyiv-russia-airstrikes-ukraine">The Guardian →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-putin-agrees-year-orthodox" data-term="story-2026-12-12-putin-agrees-year-orthodox"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">AI · Models</span>
+    <h3>OpenAI releases GPT-6.3 Astra, with native audio and video understanding and a persistent mode that can work on one task for up to 24 hours</h3>
+    <div class="by">OpenAI · VentureBeat · The New Stack · Dec 11 · benchmark results are OpenAI’s unless noted</div>
+    <div class="meta"><span class="stat">Up to 24h per request</span><span class="stat num">$8 / $40 per M tokens</span><span class="stat">Prices unchanged</span><span class="stat">~3 weeks after 6.2</span></div>
+    <p><strong>What launched.</strong> GPT-6.3 Astra is rolling out in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise users, and in the API as <code>gpt-6.3-astra</code>. OpenAI calls it its most capable model for coding, visual design and analysis. It is the first Astra model to take audio and video directly rather than through separate tools. API prices are unchanged from GPT-6.2 Astra: $8 per million input tokens, $0.40 cached and $40 output (OpenAI). VentureBeat reported a 25% speed increase and three times more included Astra usage for Plus, Pro and Business subscribers.</p>
+    <p><strong>Persistent mode.</strong> The bigger change is how long the model can work unattended. In Codex and, in beta, the Responses API, persistent mode lets the model spend hours, and in OpenAI’s words “sometimes more than a day,” on a single request, testing approaches and revising without a new prompt. OpenAI said that with up to 24 hours per problem the model scored 78.5% on a set of hard mathematical research problems, up from 67.3% at its maximum standard effort. On its KernelGen benchmark for writing high-performance code for custom AI chips, it scored 76.5%, up from 60.8%. VentureBeat reported average run times of roughly 13 and 19 hours on those two tests. OpenAI warns persistent mode “can use substantially more tokens.”</p>
+    <p><strong>Context.</strong> The release comes about three weeks after GPT-6.2 Astra, which drew criticism from developers. Asked whether that reception sped up 6.3, CEO Sam Altman told VentureBeat, “We listened to our users,” saying people wanted a model that was easier to work with and wrote more clearly. The New Stack said OpenAI reports beating Anthropic’s and Google’s current models on seven of nine benchmarks it published, generally at lower cost per task than the Claude models. The launch follows public statements from both OpenAI and Anthropic about pacing frontier development; Anthropic said on Thursday it has delayed pretraining its next frontier model until January.</p>
+    <div class="scen">
+      <div class="r"><div><div class="n">Longer autonomy</div><div class="d">A model that runs for a day on its own changes how work is supervised: fewer prompts, more need for checkpoints, spending limits and review of what it did overnight.</div></div><div class="a">24h</div></div>
+      <div class="r"><div><div class="n">Cost per task</div><div class="d">Token prices did not move, but long runs consume many more tokens. The real cost depends on how long the model is allowed to work.</div></div><div class="a">Varies</div></div>
+      <div class="cap">What to watch: independent evaluations of persistent mode, and whether rivals ship comparable long-running modes.</div>
+    </div>
+    <div class="take"><b>Analysis</b>The labs’ recent pacing commitments concern next-generation pretraining, not product updates built on existing models. GPT-6.3 shows the distinction in practice: the frontier labs can say they are slowing the biggest training runs while still shipping meaningfully more capable agents. Most of the headline numbers are OpenAI’s own; outside testing will matter more than launch-day benchmarks.</div>
+    <a class="cta" href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI →</a><a class="cta" href="https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode">VentureBeat →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-openai-releases-gpt-6" data-term="story-2026-12-12-openai-releases-gpt-6"></div></details>
+  </article>
+
+  <!-- AI -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">Law · Copyright</div>
+    <h3>UK Court of Appeal rejects Getty’s copyright appeal against Stability AI, ruling that model weights are not an “infringing copy”</h3>
+    <div class="by">World IP Review · Bird &amp; Bird · Dec 10 · ruling does not decide whether training itself is lawful</div>
+    <p>Three judges, led by Lord Justice Arnold, unanimously dismissed Getty Images’ appeal over its secondary copyright infringement claim. The court held that something is an infringing copy only if it consists of or contains a copy of the whole or a substantial part of a work, and Getty accepted that Stable Diffusion contains no such copy (World IP Review). The court went further than the High Court on one point: it ruled that “article” in the relevant sections of the UK’s 1988 copyright act means a tangible object, so downloaded model weights are not “articles” at all.</p>
+    <p><strong>Why it matters:</strong> For now, UK law does not treat an image model as a copy of the photos it was trained on, and the ruling narrows one route rights holders have used against AI developers. The broader question of whether training on copyrighted material is lawful was not before the court, and pressure for legislative change is likely to move to Parliament.</p>
+    <a class="cta" href="https://www.worldipreview.com/copyright/breaking-court-of-appeal-dismisses-gettys-bid-to-revive-copyright-fight">World IP Review →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-uk-court-appeal-rejects" data-term="story-2026-12-12-uk-court-appeal-rejects"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Policy · Open-weight models</div>
+    <h3>Bipartisan TRACE Act would require identity checks to upload or download some AI models from platforms such as Hugging Face and GitHub</h3>
+    <div class="by">Semafor · Office of Rep. Gottheimer · The New Stack · Dec 9–11 · introduced bill, not law</div>
+    <p>Representatives Josh Gottheimer, a Democrat, and John Moolenaar, a Republican, introduced H.R. 11301, which would require platforms to collect names and other identifying details from people uploading or downloading covered AI models, agents and hacking tools tied to foreign adversaries such as China. The Commerce Department would set the size threshold and enforce the rules, with fines for violations (Semafor). Supporters frame it as a way to stop criminals and hostile states from using open-source AI hacking tools. Critics, including a New Stack column, argue it would mainly burden developers who rely on cheap open-weight models. The bill has been referred to the House Energy and Commerce Committee.</p>
+    <p><strong>Why it matters:</strong> It is an early attempt to regulate the distribution of model weights rather than their use. Its chances this session are limited, with a new Congress arriving on January 3, but it signals where open-weight policy debates are heading.</p>
+    <a class="cta" href="https://www.semafor.com/article/12/09/2026/bipartisan-duo-wants-to-trace-ai-model-use">Semafor →</a><a class="cta" href="https://thenewstack.io/trace-act-chinese-open-weight/">The New Stack →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-bipartisan-trace-act-would" data-term="story-2026-12-12-bipartisan-trace-act-would"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">People · Recognition</div>
+    <h3>TIME names Anthropic chief executive Dario Amodei its 2026 Person of the Year</h3>
+    <div class="by">TIME · BBC · Dec 10</div>
+    <p>TIME said it chose Amodei for his role in building a new form of intelligence, for articulating both its promise and its risks, and for leading in what it called a defining AI race. The choice follows Amodei’s November 30 essay announcing that Anthropic would delay pretraining of its next frontier model and adopt an experimental 14-day waiting period before using new frontier models for capabilities research. Anthropic’s shares rose about 4% on Friday, according to CNBC.</p>
+    <p><strong>Why it matters:</strong> The designation is symbolic, but it reflects how far the AI-safety debate has moved into the mainstream, and it lands in a week when Anthropic raised its own risk ratings and OpenAI shipped a more autonomous model.</p>
+    <a class="cta" href="https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei-choice/">TIME →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-time-names-anthropic-chief" data-term="story-2026-12-12-time-names-anthropic-chief"></div></details>
+  </article>
+
+  <!-- OPS -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">Trucking · Peak season</div>
+    <h3>Load-to-truck ratios jump to as high as 7-to-1 as FedEx, UPS and Amazon pull contract trucks into peak fleets</h3>
+    <div class="by">FreightWaves · Dec 10 · estimates from two brokerage executives, not market-wide data</div>
+    <div class="meta"><span class="stat num">~20% capacity off market</span><span class="stat num">6–7 : 1</span><span class="stat">Spot volume +20–30%</span></div>
+    <p>Ken Adamo, chief strategy officer at Ease Logistics, told FreightWaves that load-to-truck ratios reached 6-to-1 to 7-to-1 in recent weeks, from about 2-to-1 or 3-to-1 a few months ago. He and John Ferguson of Pivot Supply Chain Solutions estimated that FedEx, UPS and Amazon removed about 20% of daily trucking capacity from the open market over two weeks by hiring contract truckers into surge and pop-up dedicated fleets. Post-Thanksgiving spot volumes ran 20% to 30% above October and November. Adamo said brokerages are down 19% since 2022, carrier authorities are off 4% this year and revocations ran 2.6 times normal. He called this “one of the lower demand peaks I’ve ever experienced,” meaning rates are being pushed by scarce trucks rather than strong freight demand. Both expect tender rejections to rise around December 15.</p>
+    <p><strong>Why it matters:</strong> A supply-driven squeeze can lift spot rates even when consumer freight is soft. Peak fleets disband after the holidays, so the key question is whether tightness persists into January or was a seasonal effect on a thinned-out carrier base.</p>
+    <a class="cta" href="https://www.freightwaves.com/news/shippers-are-screaming-freight-capacity-crunch-is-here">FreightWaves →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-load-truck-ratios-jump" data-term="story-2026-12-12-load-truck-ratios-jump"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">E-commerce · Last mile</div>
+    <h3>Retailers spread parcels across more last-mile carriers, with more than 30% saying they have shifted volume away from FedEx and UPS</h3>
+    <div class="by">CNBC · Dec 11 · survey data from AlixPartners</div>
+    <p>CNBC reported that 90% of retailers use a mix of last-mile carriers and more than 30% have actively moved volume away from FedEx and UPS, citing AlixPartners. Newer players are growing underneath the incumbents. Veho, which uses gig drivers for brands such as Lululemon, Macy’s and Sephora, covers more than half the US and is nearing ten-figure revenue, CEO Itamar Zur said. GOFO says it reaches about 75% of the US population, with customers including Walmart, eBay and TikTok. OneRail said parcel deliveries on its orchestration platform rose more than 4,000% this year. UPS CEO Carol Tomé has said lightweight, short-zone parcels are “not really a business that we want to be in,” and FedEx said it focuses on high-value business-to-business shipments.</p>
+    <p><strong>Why it matters:</strong> The last mile is fragmenting as the two big carriers move upmarket. Executives quoted by CNBC expect consolidation next, because delivery economics depend on route density, which favours whoever reaches scale first.</p>
+    <a class="cta" href="https://www.cnbc.com/2026/12/11/why-retailers-are-turning-to-more-last-mile-delivery-companies.html">CNBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-retailers-spread-parcels-across" data-term="story-2026-12-12-retailers-spread-parcels-across"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Autonomous trucking · Japan</div>
+    <h3>RoboTruck brings its Series A to ¥5.9 billion, adding an insurer to cover driverless heavy trucks on Japanese highways</h3>
+    <div class="by">RoboTruck · Coverager · Dec 10</div>
+    <p>Tokyo-based RoboTruck said a second close added about ¥700 million in equity from Tokio Marine &amp; Nichido, NTT Docomo Ventures, Dentsu Ventures and DBJ Capital, bringing its Series A, led by JIC Venture Growth Investments, to ¥5.9 billion (about $36.6 million), plus about ¥1.5 billion in bank loans. Tokio Marine will work on risk assessment, accident and breakdown response procedures, and insurance for driverless trucks.</p>
+    <p><strong>Why it matters:</strong> Japan faces a severe shortage of truck drivers. Bringing an insurer in at this stage targets one of the practical barriers to driverless freight: who carries the liability when no one is in the cab.</p>
+    <a class="cta" href="https://robotruck.jp/en/news/2026-12-10-series-a-second-close">RoboTruck →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-robotruck-brings-series-5" data-term="story-2026-12-12-robotruck-brings-series-5"></div></details>
+  </article>
+
+  <!-- STARTUPS -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">3</span></div>
+
+  <article class="feat">
+    <span class="lbl">AI infrastructure · Hardware</span>
+    <h3 style="font-size:21px">Karman Industries raises $320 million to make water-free cooling units for data centers, as investors split on the AI build-out</h3>
+    <div class="by">TechCrunch · Reuters · Dec 11 · demand figure is the company’s</div>
+    <p>Karman, a two-year-old Los Angeles company that started out building industrial heat pumps with rocket-style turbomachinery, raised a $320 million Series B at a $1.6 billion post-money valuation. Interlagos and Riot Ventures led, with Google, Microsoft and Jane Street participating (TechCrunch). Its heat processing unit moves 10 megawatts of heat using carbon dioxide instead of water and, the company says, replaces five conventional chillers while using 10% less power and 80% less space. Karman says it has demand for more than 3 gigawatts of units and plans first commercial production at a Los Angeles factory in summer 2027.</p>
+    <p>The round landed the day after Nscale paused its West Virginia data-center campus while it seeks financing. On Friday, neocloud stocks kept falling, with IREN down 12%, CoreWeave 7% and Nebius 6.6%, even as chip stocks rebounded (Reuters). Crunchbase counted an above-average number of rounds of several hundred million dollars this week, led by Blue Origin’s $10 billion raise announced on Monday.</p>
+    <div class="take"><b>Analysis</b>Capital is still flowing to the physical bottlenecks of AI, such as cooling and power, while investors are marking down companies that depend on borrowing to build and lease compute. Those two trends are not contradictory: the first sells equipment to whoever builds; the second carries the financing risk.</div>
+    <a class="cta" href="https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/">TechCrunch →</a><a class="cta" href="https://news.crunchbase.com/business/biggest-funding-rounds-ai-space-defense-blue-origin-amca/">Crunchbase →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-story" data-term="story-2026-12-12-story"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Security · Government systems</div>
+    <h3>Flaws in six countries’ immigration portals exposed passport and visa data of millions, including heads of state, a researcher says</h3>
+    <div class="by">TechCrunch · Wired · Reuters · Dec 10–11 · all flaws now fixed, per the researcher</div>
+    <p>Security researcher Eaton Zveare presented findings at Black Hat Europe showing that web code on immigration-system login pages in Nigeria, Ethiopia, Fiji, Ghana, Sri Lanka and Zambia let anyone reach back-end systems without a valid account (TechCrunch). In some cases that allowed viewing passports and visa applications, reading watchlists, and approving or denying visas. Those exposed included diplomats, royals and heads of state; OpenAI’s Sam Altman, whose redacted passport appears in the research, has since replaced it, OpenAI told Wired. Zveare said one system had already been broken into and defaced, and that one exposure followed the launch of a “newly vibe-coded” website. Britain said it is urgently investigating the potential breach of its nationals’ data (Reuters).</p>
+    <p><strong>Why it matters:</strong> These were basic authorization errors, not sophisticated attacks. Zveare warned that AI tools make such flaws easier to find and exploit, and easier to introduce when code is generated quickly.</p>
+    <a class="cta" href="https://techcrunch.com/2026/12/10/government-immigration-systems-around-the-world-exposed-millions-of-peoples-passports-and-travel-data/">TechCrunch →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-flaws-six-countries-immigration" data-term="story-2026-12-12-flaws-six-countries-immigration"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Defense tech</div>
+    <h3>Auterion raises $150 million to sell one software layer for drones from many manufacturers</h3>
+    <div class="by">Auterion · Axios · Tech Funding News · Dec 10 · valuation is reported</div>
+    <p>Arlington, Virginia-based Auterion raised an oversubscribed, all-equity $150 million Series C led by Valor Equity Partners, with 137 Ventures and existing investors, at a reported $1.75 billion post-money valuation. It makes vendor-neutral software and avionics that let forces operate drones from different makers as one system. Defense and autonomy rounds featured heavily this week, including Overland AI’s $300 million for autonomous military ground vehicles (Crunchbase).</p>
+    <p><strong>Why it matters:</strong> Drones have become central in Ukraine and elsewhere, and militaries buying from many suppliers need them to work together. Investors are betting the software layer that coordinates them becomes a standard.</p>
+    <a class="cta" href="https://auterion.com/auterion-raises-150-million-series-c-led-by-valor-equity-partners/">Auterion →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-auterion-raises-150-million" data-term="story-2026-12-12-auterion-raises-150-million"></div></details>
+  </article>
+
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">Raises · financings</span></div>
+  <div class="tx">
+    <div class="day">Announced Dec 10–11</div>
+    <div class="row"><div class="av" style="background:#3d7bff">K</div><div class="mid"><div class="n">Karman Industries</div><div class="s">Water-free data-center cooling; Interlagos, Riot · TechCrunch</div></div><div class="amt"><div class="a num">$320M</div><div class="s">Series B · $1.6B</div></div></div>
+    <div class="row"><div class="av" style="background:#2fd27a">N</div><div class="mid"><div class="n">Niroda Therapeutics</div><div class="s">Non-opioid pain drugs · Fierce Biotech</div></div><div class="amt"><div class="a num">$195M</div><div class="s">Series A + B</div></div></div>
+    <div class="row"><div class="av" style="background:#f7931a">A</div><div class="mid"><div class="n">Auterion</div><div class="s">Drone software; Valor leads · company</div></div><div class="amt"><div class="a num">$150M</div><div class="s">Series C · ~$1.75B rep.</div></div></div>
+    <div class="row"><div class="av" style="background:#1f6feb">S</div><div class="mid"><div class="n">SonoMotion</div><div class="s">Kidney-stone treatment device; MVM leads</div></div><div class="amt"><div class="a num">$76M</div><div class="s">Series D</div></div></div>
+    <div class="row"><div class="av" style="background:#8a8a93">N</div><div class="mid"><div class="n">New Lantern</div><div class="s">Radiology workspace; Bessemer leads · Axios</div></div><div class="amt"><div class="a num">$55M</div><div class="s">Series B</div></div></div>
+    <div class="row"><div class="av" style="background:#2a2a31">T</div><div class="mid"><div class="n">Tacit Labs</div><div class="s">Reliability tests for drug-discovery agents; Sequoia, a16z · Fortune</div></div><div class="amt"><div class="a num">$48M</div><div class="s">Series A</div></div></div>
+    <div class="row"><div class="av" style="background:#3d7bff">R</div><div class="mid"><div class="n">RoboTruck</div><div class="s">Driverless trucks, Japan; JIC VGI leads · company</div></div><div class="amt"><div class="a num">¥5.9B</div><div class="s">Series A total · ~$36.6M</div></div></div>
+    <div class="row"><div class="av" style="background:#2fd27a">O</div><div class="mid"><div class="n">Outmarket AI</div><div class="s">Commercial-insurance paperwork; SignalFire · TechCrunch</div></div><div class="amt"><div class="a num">$34.5M</div><div class="s">Series B · $335M rep.</div></div></div>
+    <div class="row"><div class="av" style="background:#f7931a">T</div><div class="mid"><div class="n">TBX</div><div class="s">Corporate banking infrastructure, India; Unbound</div></div><div class="amt"><div class="a num">$30M</div><div class="s">Series C</div></div></div>
+    <div class="row"><div class="av" style="background:#1f6feb">Z</div><div class="mid"><div class="n">Zo Computer</div><div class="s">Shared cloud for people and agents; Decibel · AlleyWatch</div></div><div class="amt"><div class="a num">$20M</div><div class="s">Series A</div></div></div>
+  </div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">US Fri close</span></div>
+  <div class="tiles">
+    <div class="tile"><div class="k">Nasdaq, Friday</div><div class="v num">23,587.96</div><div class="s g">+1.09% · chips rebound · Reuters</div></div>
+    <div class="tile"><div class="k">Brent, Friday settle</div><div class="v num">$84.77</div><div class="s r">−6% · risk premium fades · Reuters</div></div>
+  </div>
+  <div class="tx stk">
+    <div class="day">US · Friday Dec 11 close</div>
+    <div class="row"><div class="av" style="background:#3d7bff">S</div><div class="mid"><div class="n">S&amp;P 500</div><div class="px num">7,066.17 · +19.60 pts · week about −3.2%</div></div><span class="pct up num">+0.28%</span></div>
+    <div class="row"><div class="av" style="background:#3d7bff">Q</div><div class="mid"><div class="n">Nasdaq Composite</div><div class="px num">23,587.96 · +253.62 pts · week −2.5%</div></div><span class="pct up num">+1.09%</span></div>
+    <div class="row"><div class="av" style="background:#3d7bff">D</div><div class="mid"><div class="n">Dow</div><div class="px num">48,993.88 · −154.71 pts · week −3.5%</div></div><span class="pct dn num">−0.31%</span></div>
+    <div class="row"><div class="av" style="background:#2fd27a">C</div><div class="mid"><div class="n">Semiconductor index</div><div class="px num">After −4.7% Thursday · Reuters</div></div><span class="pct up num">+4.2%</span></div>
+    <div class="row"><div class="av" style="background:#2fd27a">N</div><div class="mid"><div class="n">Nvidia</div><div class="px num">Down more than 8% on the week · Reuters</div></div><span class="pct up num">+1.4%</span></div>
+    <div class="row"><div class="av" style="background:#2fd27a">M</div><div class="mid"><div class="n">Micron</div><div class="px num">CNBC</div></div><span class="pct up num">~+6%</span></div>
+    <div class="row"><div class="av" style="background:#ff5c5c">I</div><div class="mid"><div class="n">IREN · CoreWeave · Nebius</div><div class="px num">Neoclouds lag · −12% / −7% / −6.6%</div></div><span class="pct dn num">−12%</span></div>
+    <div class="row"><div class="av" style="background:#ff5c5c">B</div><div class="mid"><div class="n">S&amp;P 500 banks</div><div class="px num">20.6% below August record · bear market</div></div><span class="pct dn num">−0.8%</span></div>
+    <div class="day">Europe and world</div>
+    <div class="row"><div class="av" style="background:#2a2a31">E</div><div class="mid"><div class="n">STOXX 600</div><div class="px num">Reuters</div></div><span class="pct dn num">−0.64%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">W</div><div class="mid"><div class="n">MSCI world</div><div class="px num">1,042.77 · −4.52 pts</div></div><span class="pct dn num">−0.43%</span></div>
+    <div class="day">Rates, currencies and commodities</div>
+    <div class="row"><div class="av" style="background:#3d7bff">10</div><div class="mid"><div class="n">US 10-year yield</div><div class="px num">4.881% · lowest since Nov 25 intraday · ~−14 bp week</div></div><span class="pct nt num">−4.8 bp</span></div>
+    <div class="row"><div class="av" style="background:#f7931a">B</div><div class="mid"><div class="n">Brent</div><div class="px num">$84.77 settle · −$5.41</div></div><span class="pct dn num">−6.0%</span></div>
+    <div class="row"><div class="av" style="background:#f7931a">W</div><div class="mid"><div class="n">WTI</div><div class="px num">$77.20 settle · −$4.71</div></div><span class="pct dn num">−5.75%</span></div>
+    <div class="row"><div class="av" style="background:#f7931a">G</div><div class="mid"><div class="n">Gold, spot</div><div class="px num">$3,729.54 an ounce</div></div><span class="pct up num">+1.31%</span></div>
+    <div class="row"><div class="av" style="background:#3d7bff">$</div><div class="mid"><div class="n">Dollar index</div><div class="px num">105.49 · euro $1.0782 · ¥161.38</div></div><span class="pct dn num">−0.19%</span></div>
+    <div class="row"><div class="av" style="background:#f7931a">₿</div><div class="mid"><div class="n">Bitcoin</div><div class="px num">~$46,930 · Dec 11 UTC close · CoinMarketCap</div></div><span class="pct nt num">~+0.1%</span></div>
+  </div>
+
+  <article class="story">
+    <div class="k">US stocks · Fed</div>
+    <h3>Stocks steady after Thursday’s rout, but all three indexes post weekly losses as Fed officials talk up more hikes</h3>
+    <div class="by">Reuters via Euronext · CNBC · AP · Dec 11</div>
+    <p>Chipmakers led a partial rebound on Friday: the semiconductor index rose 4.2% after losing 4.7% on Thursday, and Micron gained about 6% (Reuters, CNBC). Lower oil prices helped. Gains faded late in the session after Fed governors Lisa Cook and Christopher Waller spoke about the prospect of more rate increases in 2027. CME FedWatch put the chance of at least a quarter-point hike in January at 80.4%, up from 75.8% the day before, and markets priced about 45 basis points of hikes by November 2027, according to LSEG data cited by Reuters. Treasuries rallied on safe-haven demand. Reuters also noted lawmakers are probing Nvidia’s compliance with export controls following revelations about CEO Jensen Huang’s relationships.</p>
+    <p>“Going into the weekend, people just aren’t willing to take bets on this being the bottom,” Peter Tuz of Chase Investment Counsel told Reuters. The S&amp;P 500 bank index closed 20.6% below its mid-August record, confirming a bear market for the group.</p>
+    <p><strong>Why it matters:</strong> One day of buying did not undo the week. Concerns about how the AI build-out is financed and a Fed that is still tightening both remain in place, and the lowest-rated parts of the AI trade, the leveraged neoclouds, kept falling even as chips rose.</p>
+    <a class="cta" href="https://live.euronext.com/en/financial-news/us-stocks-end-mostly-higher-and-bonds-gain-oil-drops">Reuters →</a><a class="cta" href="https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html">CNBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-stocks-steady-thursday-rout" data-term="story-2026-12-12-stocks-steady-thursday-rout"></div></details>
+  </article>
+
+  <!-- ARGENTINA -->
+  <div class="sec" id="argentina"><h2>Argentina</h2><span class="ct">Friday close</span></div>
+
+  <article class="story">
+    <div class="k">Markets · Currency · Debt</div>
+    <h3>Country risk climbs to 940 points as the peso weakens again, while the Treasury rolls over 91% of maturing peso debt</h3>
+    <div class="by">Infobae · Dec 11</div>
+    <div class="meta"><span class="stat num">Riesgo país 940</span><span class="stat num">+17 bp</span><span class="stat">Merval +0.8% in pesos</span><span class="stat num">Rollover 91.28%</span></div>
+    <p>JP Morgan’s country-risk index rose 17 basis points to 940, up 1.84% on the day and on the week (Infobae). The MSCI Merval rose 0.8% in pesos to 85,534 and 1.4% in dollars, led by Metrogas (+14.6%), Edenor (+5.2%) and Ternium (+4.5%); YPF fell 1% as crude dropped. The index is down 20.2% in pesos and 30.5% in dollars this year. In New York, Edenor’s ADR rose 5.6% and Mercado Libre 2.6%; Tenaris fell 4.3%.</p>
+    <p>The wholesale dollar rose one peso to 1,629, up 11.8% this year, below the 26.3% inflation recorded from January to October. The blue dollar rose 10 pesos to 1,680, the MEP rate was 1,661.41 and the CCL 1,763.76. The central bank did not intervene and bought only $65 million in the holiday-shortened week; gross reserves rose $86 million to $49.682 billion. At its debt auction, the Treasury rolled over 91.28% of maturities, leaving about 1.3 trillion pesos in the market ahead of December’s seasonal demand for cash. Analysts quoted by Infobae said it extended maturities into 2028 and 2029 but paid yields above the secondary market.</p>
+    <p><strong>Why it matters:</strong> Bonds have given back the gains that followed talk of a debt buyback, and the official exchange rate keeps hitting nominal records, while equities held up. The partial rollover adds peso liquidity at a time of year when demand for cash peaks.</p>
+    <a class="cta" href="https://www.infobae.com/economia/2026/12/11/jornada-financiera-el-riesgo-pais-volvio-a-subir-las-acciones-argentinas-repuntaron-y-el-dolar-extendio-su-avance/">Infobae →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-country-risk-climbs-940" data-term="story-2026-12-12-country-risk-climbs-940"></div></details>
+  </article>
+
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">4</span></div>
+
+  <article class="story">
+    <div class="k">United States · Congress</div>
+    <h3>Senate passes stopgap funding through March 19, averting a shutdown hours before the deadline</h3>
+    <div class="by">Roll Call · AP · NPR · BBC · Dec 11 · Trump expected to sign; signing not confirmed at publication</div>
+    <div class="meta"><span class="stat num">82–14 Senate</span><span class="stat num">344–74 House</span><span class="stat">Funds to Mar 19</span></div>
+    <p>The Senate voted 82–14 on Friday night (about 23:00 ART) to send the House-passed continuing resolution to President Trump, who said he wanted the Senate to “keep focus” on keeping the government open (AP, Roll Call). It funds most agencies at current levels through March 19 and gives full-year funding to Veterans Affairs, military construction and the legislative branch. NPR said it avoids what would have been the third shutdown of 2026. The bill contains no restrictions on the Iran war, which Democrats sought, and no extra Pentagon money, which the administration sought. Senator Rick Scott lifted a hold he had used to push for permanent daylight saving time after Trump intervened. Majority Leader John Thune said he was disappointed a broader package with the defense bill, farm bill and a FISA Section 702 extension fell apart. Minority Leader Chuck Schumer said Democrats will use their new majority after January 3 to try to stop what he called “Trump’s blunder in Iran.”</p>
+    <p><strong>Why it matters:</strong> The deadline moves to March 19, when Democrats will control both chambers. The defense bill, farm bill and spy-law extension remain unfinished.</p>
+    <a class="cta" href="https://rollcall.com/2026/12/11/funding-extension-clears-senate-avoiding-risk-of-shutdown/">Roll Call →</a><a class="cta" href="https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote">NPR →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-senate-passes-stopgap-funding" data-term="story-2026-12-12-senate-passes-stopgap-funding"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">United States · Violence</div>
+    <h3>Gunman kills one outside a Milwaukee mosque in what police call a targeted attack on Muslims, and is shot dead by an armed bystander</h3>
+    <div class="by">ABC News · AP · Reuters · Dec 11 · suspect named by sources</div>
+    <p>A gunman opened fire outside the Islamic Dawah Center in Milwaukee at about 1:15 p.m. local time on Friday, killing 21-year-old David Alston, who his family said was providing security for the center, and wounding another person (ABC News). Police Chief Jeffrey Norman said an armed person affiliated with the mosque shot the attacker, “stopping the threat,” and called the act heroic. Sources identified the suspect as 19-year-old Kaiden Fitterer. Police recovered rifles and body armour bearing a swastika, and investigators believe he wrote an online document referencing neo-Nazi ideology and hatred of Muslims. The attack was streamed on Kick, which said it removed the video and is working with the FBI. New York police increased resources at mosques as a precaution.</p>
+    <a class="cta" href="https://abcnews.com/US/1-dead-1-injured-shooting-islamic-center-milwaukee/story?id=138857329">ABC News →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-gunman-kills-one-outside" data-term="story-2026-12-12-gunman-kills-one-outside"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Middle East</div>
+    <h3>Eisenkot moves toward an October 7 inquiry on his first full day, as the Houthis threaten Saudi targets</h3>
+    <div class="by">Reuters World News summary · Dec 11 · Houthi claims are the group’s own</div>
+    <p><strong>Israel.</strong> Prime Minister Gadi Eisenkot spent his first full day in office at a memorial for his son, who was killed in Gaza, and meeting his predecessor Benjamin Netanyahu, now opposition leader. He vowed to strengthen the military’s ranks. Reuters reported that he is moving to set up a state commission of inquiry into the failures before the October 7, 2023 Hamas attack, which Netanyahu had sought to avoid. Palestinian health officials said Israeli strikes killed at least 10 people in Gaza on Friday, including a national basketball player.</p>
+    <p><strong>Yemen and Saudi Arabia.</strong> A military spokesman for the Iran-backed Houthis called for the immediate evacuation of towers in Riyadh’s financial district and of Jeddah’s Red Sea port ahead of threatened attacks, calling the port a “legitimate target” after Saudi strikes on Yemen’s Hodeidah port. In Iran, the government ordered public institutions and schools closed on Saturday to cut energy use by 20% amid gas shortages it linked to war damage and US sanctions.</p>
+    <p><strong>Why it matters:</strong> A state inquiry could keep October 7 at the centre of Israeli politics. A Houthi threat against Saudi economic hubs, if acted on, would widen the conflict to Gulf infrastructure just as oil’s risk premium was falling.</p>
+    <a class="cta" href="https://www.devdiscourse.com/article/international/4020307-reuters-world-news-summary">Reuters summary →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-eisenkot-moves-toward-october" data-term="story-2026-12-12-eisenkot-moves-toward-october"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Europe · Americas</div>
+    <h3>France’s government survives after another budget concession; Germany’s SPD leader steps aside; Modi visits Canada</h3>
+    <div class="by">Reuters World News summary · Dec 11</div>
+    <p><strong>France.</strong> Prime Minister Sébastien Lecornu survived two confidence votes after giving up €4 billion in planned savings by keeping pensions rising with inflation. The far-right National Rally then dropped its threat to topple him after he also watered down a cut to a pensioner tax break, his second big concession in days.</p>
+    <p><strong>Germany.</strong> Finance Minister Lars Klingbeil said he will not seek re-election as co-leader of the Social Democrats in January, clearing the way for a leadership overhaul in Chancellor Friedrich Merz’s junior coalition partner.</p>
+    <p><strong>Canada and India.</strong> Narendra Modi arrived in Toronto for his first official visit to Canada in more than a decade, as he and Mark Carney aim to finalize a trade deal and repair ties damaged in 2023 by allegations, which India denies, of a link to the killing of a Sikh separatist. Protesters gathered outside his rally.</p>
+    <p><strong>US courts.</strong> The Supreme Court agreed to hear the administration’s bid to keep allies as acting US attorneys, and Justice Elena Kagan temporarily kept in place the end of deportation protections for 600,000 Venezuelans.</p>
+    <a class="cta" href="https://www.devdiscourse.com/article/international/4020307-reuters-world-news-summary">Reuters summary →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-france-government-survives-another" data-term="story-2026-12-12-france-government-survives-another"></div></details>
+  </article>
+
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">ART dates</span></div>
+  <div class="tx ahead">
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">14</div></div><div class="mid"><div class="n">G20 in Miami (Dec 14–15)</div><div class="s" style="white-space:normal">US embassy in Kyiv reopens to the public on Monday after working remotely.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">15</div></div><div class="mid"><div class="n">Trucking tender rejections expected to rise</div><div class="s" style="white-space:normal">Flagged by brokerage executives as a peak-season inflection point.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Wk</div><div class="d">51</div></div><div class="mid"><div class="n">Russia–Ukraine prisoner exchange of 3,404</div><div class="s" style="white-space:normal">Witkoff said it will take place next week.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">17</div></div><div class="mid"><div class="n">Bank of Japan decision (Dec 17–18)</div><div class="s" style="white-space:normal">The yen is near 161 per dollar; Japan’s currency diplomat warned on Friday that excessive moves tend to correct.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">31</div></div><div class="mid"><div class="n">Ukraine holiday pause begins (to Jan 2)</div><div class="s" style="white-space:normal">A second window runs Jan 6–8. A Dec 24–26 pause is under discussion.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Jan</div><div class="d">3</div></div><div class="mid"><div class="n">New US Congress, Democratic majorities</div><div class="s" style="white-space:normal">Government funding next expires March 19.</div></div></div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-12-12"></div>
+  </section>
+
+  <footer>Prepared for Matias Ricci · Saturday edition, Dec 12, 2026 · as of 07:00 ART (UTC−3) · covers news since the Friday, Dec 11 edition<br>Ukraine from Reuters, The Guardian and the Reuters World News summary. AI from OpenAI, VentureBeat, The New Stack, World IP Review, Semafor, TIME and CNBC. Logistics from FreightWaves, CNBC and RoboTruck. Startups and deals from TechCrunch, Crunchbase, Auterion, Axios, crosswalk.to and company releases. Markets from Reuters via Euronext, CNBC, AP and CoinMarketCap. Argentina from Infobae. Global from Roll Call, AP, NPR, BBC, ABC News and Reuters. Items marked reported or unconfirmed rest on anonymous sources or party claims. US figures are Friday regular-session closes; oil is Friday settlement. Not investment advice.</footer>
+</main>
+
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
