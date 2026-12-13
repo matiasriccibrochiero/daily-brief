@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Sunday · December 13, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .search{flex:1;margin:0 10px;height:36px;border-radius:18px;background:var(--s1);color:var(--t2);font-size:14px;display:flex;align-items:center;padding:0 14px;gap:8px}
+  .search svg{width:15px;height:15px;stroke:var(--t2)}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 28px;text-align:center}
+  .actions a{color:var(--tx);font-size:12px;font-weight:500;text-decoration:none}
+  .actions .ic{width:52px;height:52px;border-radius:50%;background:var(--s2);display:grid;place-items:center;margin:0 auto 8px}
+  .actions svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .scen .cap{font-size:12px;color:var(--t2);padding:10px 0 4px}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+
+
+<body>
+
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Sunday · Sun 13 Dec</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Sunday edition · AI-driven cyberattacks prompt a state emergency and a White House order</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">December 13, 2026 · Sat 07:00 → Sun 07:00 ART</div>
+    <span class="pillbtn">14 min read</span>
+  </section>
+
+  <div class="card lead">
+    <p>Maryland Governor Wes Moore declared a state of emergency on Friday over what he called “coordinated AI-driven” cyberattacks, after the state’s unemployment benefits portal went offline. AP described Maryland as the first US state to do so. A government official told AP that AI-backed attacks had hit the unemployment systems of at least 17 states in six days, and at least seven had taken their portals offline. The same day, President Trump signed a national security memorandum, NSPM-19. It gives federal civilian agencies 30 days to list the systems they expose to the internet and 90 days to assess the risk to each one. In the private sector, Huntress counted at least 3,395 servers compromised through a single Windows web-server flaw, and said it saw ransomware on Saturday.</p>
+    <p>Also: blasts at a state-owned explosives plant near Belgrade killed 11 people and injured more than 1,700. Belgium’s prime minister, Bart De Wever, resigned after budget talks failed. OpenAI posted AI-written papers claiming proofs of the abc conjecture and the extended Riemann hypothesis; early machine checks passed, but mathematicians have not yet reviewed the papers. Canada and India concluded talks on a trade deal. The G20 opens Monday in Miami, and Putin will join by video. Markets were closed for the weekend. On Friday the S&amp;P 500 rose 0.28% and the Nasdaq 1.09%, but both ended the week lower.</p>
+  </div>
+
+  <div class="chips">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#argentina">Argentina</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 stories</span></div>
+
+  <article class="feat">
+    <span class="lbl">Security · Government · AI</span>
+    <h3>AI-driven cyberattacks lead Maryland to declare the first state cyber emergency, and Trump orders agencies to find and assess their exposed systems</h3>
+    <div class="by">Office of Gov. Moore · AP · The Record · Nextgov/FCW · Huntress · Dec 9–12 · the AI attribution comes from officials and security firms; no perpetrator has been named</div>
+    <div class="meta"><span class="stat num">17+ states hit</span><span class="stat num">7+ portals offline</span><span class="stat">NSPM-19: 30 / 90 days</span><span class="stat num">3,395 servers (Huntress)</span></div>
+    <p><strong>Maryland.</strong> BEACON, the state’s unemployment insurance system, remains offline while agencies investigate. People cannot file new claims or certify weekly claims online, and there is no estimated restoration date. The emergency order activates the state’s emergency operations plan and brings in Maryland National Guard cyber units. “As states across the country, including Maryland, face coordinated AI-driven cybersecurity incidents, we are taking a decisive whole-of-government action,” Moore said. His office said attackers “use advanced AI tools to find and exploit system weaknesses faster than defenders can respond.” It also said vendor backlogs caused by the same global threat limit how much outside technical help the state can bring in.</p>
+    <p><strong>Across the states.</strong> As of Friday, unemployment sites in Connecticut, Pennsylvania and Tennessee showed banners about current problems. Louisiana’s site was down. Utah said payments would be delayed and New Jersey said its online application portal was unavailable. Texas was running “emergency maintenance” on several systems, and Kansas said its site was down because of cyberattacks (The Record). Missouri’s site came back on Thursday. In Illinois, the state’s central payment system was taken offline after the contractor that maintains it, CGI, reported “suspicious activity.” The Record said CGI’s problems also affected Iowa, Colorado and Arizona. New York said its system remains secure. The Labor Department’s inspector general said the office is coordinating with federal and state partners. The Record reported that newer tools such as Artex and Cairn let an attacker give an AI agent an IP address and a goal, and the agent then spends days testing ways in. Former FBI official Cynthia Kaiser said the attacks resemble 2021–22 campaigns by the Chinese state-backed group APT41. She also said attacks on unemployment funds are not new and that investigators are still collecting technical evidence.</p>
+    <p><strong>The federal order.</strong> NSPM-19 covers both conventional IT and operational technology, the systems that control physical equipment. It tells agencies to use AI, which the administration calls “super intelligence,” in their reviews where that is “authorized, appropriate, and effective” (Nextgov/FCW). Agencies have one year to remove or replace outdated systems, subject to funding. Regulators have 60 days to offer relief from civil penalties to companies that promptly disclose eligible security flaws and fix them by a deadline. A 30-day interagency review will update PPD-41, the federal plan for responding to major cyberattacks, to cover AI-enabled attacks that hit several agencies at once. Rep. James Walkinshaw, a Virginia Democrat, said DOGE pushed more than 1,000 cyber defenders out of CISA in 2025 and that Trump is proposing further cuts (The Record).</p>
+    <p><strong>Beyond government.</strong> Huntress reported that attackers have exploited NemesIIS (CVE-2026-142748), a critical flaw in ASP.NET running on Microsoft’s IIS web server, on at least 3,395 servers in about 3,066 organizations since December 8. Microsoft released a fix that day. On Saturday Huntress said it had seen ransomware in a limited number of cases, on Windows Server 2012 R2 machines that no longer receive patches. Microsoft has published guidance on defending against “AI-enabled attacks like ARTEX.” In Britain, the Atomic Energy Authority said it contained a cyber incident on December 10.</p>
+    <div class="scen">
+      <div class="r"><div><div class="n">States affected</div><div class="d">At least 17 unemployment systems hit in six days, per an official quoted by AP. The full list has not been published.</div></div><div class="a">17+</div></div>
+      <div class="r"><div><div class="n">Federal deadline</div><div class="d">Agencies must finish risk assessments of internet-facing systems within 90 days, by around March 11.</div></div><div class="a">90 days</div></div>
+      <div class="cap">What to watch: when Maryland’s and other portals come back, whether benefit payments are delayed further, and whether investigators attribute the attacks.</div>
+    </div>
+    <div class="take"><b>Analysis</b>No single breach here is new. What stands out is how fast and how widely the attacks spread. Officials describe tools that largely automate finding and exploiting weaknesses, while patching, vendor support and replacing old systems still move at human speed. The administration presents NSPM-19 as using AI to speed up defense. Democratic critics say earlier cuts to CISA reduced the capacity to respond. The coming weeks will offer evidence on both claims. The link to AI so far rests on statements by officials and vendors; little independent forensic detail has been published.</div>
+    <a class="cta" href="https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident">The Record →</a><a class="cta" href="https://www.nextgov.com/cybersecurity/2026/12/trump-gives-civilian-agencies-90-days-assess-cyber-risks-internet-facing-systems/417749/">Nextgov →</a><a class="cta" href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet">Huntress →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ai-driven-cyberattacks-lead" data-term="story-2026-12-13-ai-driven-cyberattacks-lead"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">Serbia · Disaster</span>
+    <h3>A chain of explosions at a state-owned explosives plant near Belgrade kills 11 and injures more than 1,700; sabotage has not been ruled out</h3>
+    <div class="by">Reuters · BBC · IntelliNews · Anadolu · Dec 12–13 · injury counts differ by agency and time</div>
+    <div class="meta"><span class="stat num">11 dead</span><span class="stat num">1,772 sought care</span><span class="stat num">240+ admitted</span><span class="stat">Mourning Dec 13–15</span></div>
+    <p><strong>What happened.</strong> The first explosion came at about 3 a.m. local time on Saturday at a plant in Barič, about 29 km from Belgrade, run by Prva Iskra-Namenska Proizvodnja, a state-owned defence and chemical manufacturer. Several more blasts followed (Reuters). Serbia’s seismological institute recorded more than 10 detonations in five minutes, which registered as a magnitude 2.8 tremor, according to state broadcaster RTS (BBC). A firefighter was among the dead, and the interior minister, Ivica Dačić, said a member of the Gendarmerie was also killed. Caretaker Prime Minister Đuro Macut said 1,772 people had sought medical help by 3 p.m. The health ministry said more than 1,500 had been treated and more than 240 admitted, including 41 children in Belgrade hospitals (IntelliNews). Anadolu, citing RTS, reported 1,642 injured, a different count. Almost all houses in the area were damaged.</p>
+    <p><strong>Cause unknown.</strong> The plant’s director, Stanoje Biočanin, told RTS that the first explosion happened in a building where explosives were dried by an automated process “that should have been absolutely safe.” He said flying equipment may then have set off blasts elsewhere on the site. Defence Minister Bratislav Gašić said sabotage could not be ruled out. However, the head of the Military Security Agency, Brig. Gen. Nenad Nešović, told the same parliamentary session that his agency had no information pointing to sabotage. Aleksandar Vučić, the former president who now leads the SNS group in parliament, called it “suspicious” that everything at the plant was destroyed at once. The plant had fatal explosions in 1996 and 2006 and was bombed by NATO in 1999 (BBC). The National Security Council meets on Sunday.</p>
+    <div class="take"><b>Analysis</b>Officials already disagree about sabotage, so early theories should be treated with caution until prosecutors report. The number of injuries reflects how close the plant was to homes. The question of how a major explosives site came to operate next to a residential area is likely to follow Serbia’s caretaker government whatever the cause turns out to be.</div>
+    <a class="cta" href="https://www.reuters.com/3fec1b0a85a0/world/powerful-explosions-rip-through-industrial-area-serbia-2026-12-12/">Reuters →</a><a class="cta" href="https://www.bbc.com/news/articles/c6jrevxpgnrgo">BBC →</a><a class="cta" href="https://www.intellinews.com/death-toll-from-blasts-at-serbias-prva-iskra-explosives-plant-rises-to-11-more-than-1700-seek-treatment/">IntelliNews →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-chain-explosions-state-owned" data-term="story-2026-12-13-chain-explosions-state-owned"></div></details>
+  </article>
+
+  <!-- AI -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">4</span></div>
+
+  <article class="feat">
+    <span class="lbl">AI · Mathematics</span>
+    <h3>OpenAI posts AI-written papers claiming proofs of the abc conjecture, Schanuel’s conjecture and the extended Riemann hypothesis; machine checks pass, but human review has barely begun</h3>
+    <div class="by">Scientific American · OpenAI math repository via CellCog · MIT verification pages via TSN · Dec 12–13 · not peer reviewed</div>
+    <div class="meta"><span class="stat num">12 manuscripts</span><span class="stat">Unnamed internal model</span><span class="stat num">~42% formalized (OpenAI)</span><span class="stat">No priority claimed</span></div>
+    <p><strong>What was released.</strong> On Saturday OpenAI added 12 manuscripts, dated December 11, to its public <code>openai/math</code> repository. The README says they were “produced by an unnamed internal OpenAI model” and asks readers to treat them as “a form of raw research data, rather than polished academic papers.” It also warns that “some of the unformalized results could have issues.” The headline claims are a proof of the abc conjecture with an explicit constant, which is astronomically large; a proof of Schanuel’s conjecture, which would mean, in OpenAI’s words, that “e and π are algebraically independent”; and a proof of the extended Riemann hypothesis for Dedekind zeta functions, which includes the classical Riemann hypothesis (CellCog’s summary of the repository).</p>
+    <p><strong>What has been checked.</strong> The claims come with formal proofs in Lean, software that verifies each logical step mechanically. MIT’s Andrew Sutherland published independent checks. For the extended Riemann hypothesis he reported “Current state: all pass,” across 1,081 modules and 199,784 lines of Lean. For abc, three of four challenge files passed. The fourth failed a comparison check, which he attributed to a difference in an auxiliary proof step, not in any statement (TSN). Michael Rubinstein of the University of Waterloo separately reported that the Riemann files passed every check. Scientific American reported that Schanuel’s proof has also been verified, and that mathematicians found bugs in some of the other proofs, “although they may be easily fixable.” Both checkers note the same limit: they confirm the formal statements in OpenAI’s files, not that those statements say what the papers claim. Both checkers said they ran their checks with Claude Code.</p>
+    <p><strong>The race and the reaction.</strong> Levent Alpöge, a mathematician at Anthropic, posted a Lean proof of the Riemann hypothesis made with Claude on November 20. On December 7 he claimed further results but shared only the statements. OpenAI says its work “makes no claims of priority” and used a different approach. “Schanuel’s conjecture is particularly interesting,” Hector Pasten of the Pontifical Catholic University of Chile told Scientific American. “We had no idea how to approach it, the proof by OpenAI is very short, and Anthropic has not claimed it.” David Loeffler said the work “really doesn’t seem to use any of the methods of contemporary number theory at all.” NYU’s Nestor Guillen criticized companies “trying to play this game of scoring points.” Columbia’s Michael Harris said: “Time will undoubtedly tell whether or not this is the kind of theory anyone will want to study.”</p>
+    <div class="scen">
+      <div class="r"><div><div class="n">Formal checks</div><div class="d">Independent Lean checks passed for the Riemann and Schanuel files and for three of four abc files.</div></div><div class="a">Passing</div></div>
+      <div class="r"><div><div class="n">Human review</div><div class="d">No published referee-style reviews of the papers yet. OpenAI says it defers to mathematicians on credit.</div></div><div class="a">Pending</div></div>
+      <div class="cap">What to watch: number theorists’ readings of the papers, fixes for the reported bugs, and whether OpenAI names the model.</div>
+    </div>
+    <div class="take"><b>Analysis</b>Machine-checked proofs change how claims like these are judged. Shinichi Mochizuki’s claimed proof of abc has been disputed for more than a decade. Here, anyone can rerun the checker within hours. That moves the open questions elsewhere: does each formal statement capture what mathematicians mean, and will humans understand and use the new theory? The rivalry between labs is also shaping when and how results appear, and some mathematicians quoted above see that as a cost.</div>
+    <a class="cta" href="https://www.scientificamerican.com/article/math-war-erupts-as-openai-undercuts-anthropic-proof-claims/">Scientific American →</a><a class="cta" href="https://cellcog.ai/blog/openai-abc-riemann-proofs/">CellCog →</a><a class="cta" href="https://tsnmedia.org/sutherland-openai-lean-checks/">TSN →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-openai-posts-ai-written" data-term="story-2026-12-13-openai-posts-ai-written"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">AI infrastructure · Power</div>
+    <h3>Texas grid audit: two-thirds of 429 proposed data centers have no customer under contract, and together they want 177 GW, nearly double the state’s record peak</h3>
+    <div class="by">ERCOT reports via Utility Dive · Fortune · Dec 10–11 · developer-reported data</div>
+    <div class="meta"><span class="stat num">429 sites</span><span class="stat num">~177 GW requested</span><span class="stat num">91 GW record peak</span><span class="stat num">~$4T planned capex</span></div>
+    <p>Texas’s grid operator, ERCOT, surveyed developers of 429 data centers and crypto-mining sites after outgoing Gov. Greg Abbott ordered an audit of the queue. “Two-thirds have no end-use customer under contract,” the report said. Large projects were three times as likely as medium ones to have one (35% versus 11%). Developers reported about $4 trillion of planned investment, or about $22.5 million per megawatt, which the report called “roughly double typical benchmarks.” They expect about $214 billion in public assistance. On-site generation is mostly for backup: about 185 GW of nameplate capacity, of which only about 60 GW is meant for normal operations. Only 14 sites expect to draw no net power from the grid in 2032. A separate review found 234 projects totaling 155,555 MW eligible to connect, and 18 not. Texas regulators will discuss the reports on December 17.</p>
+    <p><strong>Why it matters:</strong> Texas is the largest single destination for speculative AI construction, and this is the first official look at how much of it has paying tenants. It arrives in a week when investors sold off leveraged “neocloud” operators and one developer paused a campus to seek financing. The report did not assess grid reliability or make recommendations.</p>
+    <a class="cta" href="https://www.utilitydive.com/news/most-data-centers-planned-texas-no-end-use-customer-under-contract-ercot/877057/">Utility Dive →</a><a class="cta" href="https://fortune.com/2026/12/11/texas-greg-abbott-data-center-audit-ercot-no-customers-hinojosa/">Fortune →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-texas-grid-audit-two" data-term="story-2026-12-13-texas-grid-audit-two"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">AI · Security research</div>
+    <h3>More than 100 cryptographers ask OpenAI and Anthropic to restore researchers’ access to frontier models for code-breaking work</h3>
+    <div class="by">The Register · cryptography-letter.ai · OpenAI–Anthropic joint statement · Dec 11</div>
+    <p>The letter’s signatories include Turing Award winner Martin Hellman, AES designers Vincent Rijmen and Joan Daemen, and post-quantum researcher Vadim Lyubashevsky. It responds to restrictions the two labs adopted after a joint statement saying they had “separately found weaknesses in some of the cryptography that protects the internet.” The labs said they reported the findings to the US government, restricted access to them and tightened safeguards so their models would not help develop new attacks on widely used encryption. Anthropic then changed its usage policy to prohibit using Claude to develop new ways of breaking such cryptography. “Looking for vulnerabilities is essential both to designing secure cryptography and to protecting the systems that rely on it,” the letter says. It asks for access “under narrow safeguards against misuse.” In their own statement, the labs called repeated attempts to break cryptographic systems a best practice. Neither company responded to The Register.</p>
+    <p><strong>Why it matters:</strong> This is the same dilemma raised by this week’s attacks, from the other side. Restricting a capability may slow attackers, but it can also slow defenders, while attackers may turn to other models.</p>
+    <a class="cta" href="https://www.theregister.com/ai-and-ml/2026/12/11/crypto-wizards-beg-openai-and-anthropic-for-access-to-latest-super-models/5316228">The Register →</a><a class="cta" href="https://cryptography-letter.ai/">The letter →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-more-than-100-cryptographers" data-term="story-2026-12-13-more-than-100-cryptographers"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">AI · Public attitudes</div>
+    <h3>Anthropic’s 490,074 interviews with Claude users: people in richer countries mostly want safer AI, those in poorer countries cheaper access</h3>
+    <div class="by">The Anthropic Institute · Dec 10 · participants were Claude users who opted in, not a representative sample</div>
+    <p>From September 29 to October 7, Anthropic invited Claude users to take part in roughly 15-minute interviews run by Claude, with nine questions. Responses came from 180 countries, and 187,098 transcripts are public with participants’ consent. Safer AI was the most common request in North America, Europe, East Asia and Oceania. In Africa, Latin America, the Middle East and much of Asia, more people asked for better access through lower prices, features or usage limits. Most people who said AI had changed their economic situation said it had left them better off. People in creative industries were more likely to report losing jobs or clients. Asked what AI should leave alone, people most often named jobs, friendships and the arts. Education was the top priority for change in Africa, South Asia and Latin America; government in Western Europe; and work in North America, East Asia and Oceania.</p>
+    <p><strong>Why it matters:</strong> Anthropic calls it the largest qualitative study of its kind. Because participants are users of one company’s product, the results describe engaged users, not the general public, a limitation the study itself acknowledges.</p>
+    <a class="cta" href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/">Anthropic Institute →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-anthropic-490-074-interviews" data-term="story-2026-12-13-anthropic-490-074-interviews"></div></details>
+  </article>
+
+  <!-- OPS -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">Warehousing · Inventory</div>
+    <h3>Warehouse prices rise at the fastest pace since early 2022 as capacity shrinks, squeezed by data-center construction and tariff uncertainty</h3>
+    <div class="by">FreightWaves Chart of the Week · Logistics Managers’ Index · Flexe · Dec 12</div>
+    <div class="meta"><span class="stat num">LMI prices 82.2</span><span class="stat num">Capacity 41.1</span><span class="stat num">Spot pallets ~+32% y/y</span><span class="stat num">Import bookings +13.2%</span></div>
+    <p>November’s warehousing price index reading of 82.2 was the highest since early 2022, while warehouse capacity came in at a strongly contractionary 41.1. Readings above 50 mean expansion. LMI co-author Zac Rogers said many construction projects, including new warehouses, “can’t compete with data center budgets.” He also said erratic tariff policy has done little to encourage nearshoring. Import container bookings rose 13.2% from a year earlier in early December, right after new tariffs were proposed. Los Angeles and Long Beach are seeing significant delays after a record September, and Savannah had a record October. The Flexe Spot Warehousing Index, the average price per pallet, is up about 32% from last November and is rising when it normally falls at this time of year.</p>
+    <p><strong>Why it matters:</strong> Rising storage costs make it more expensive to build buffer inventory just as tariff threats push importers to stock up. Many shippers are renting short-term space rather than committing to long leases at high prices, so FreightWaves expects a volatile winter for logistics planning.</p>
+    <a class="cta" href="https://www.freightwaves.com/news/warehousing-prices-hit-covid-era-highs-as-capacity-shrinks">FreightWaves →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-warehouse-prices-rise-fastest" data-term="story-2026-12-13-warehouse-prices-rise-fastest"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Trucking · 2027 outlook</div>
+    <h3>Analysts expect the supply-driven truckload upturn to last through 2027, with contract rates up by high single to low double digits</h3>
+    <div class="by">FreightWaves · Dec 11 · equity-analyst forecasts</div>
+    <p>Morgan Stanley’s Ravi Shanker expects contract rates to rise by a high-single to low-double-digit percentage next year, and spot rates by the mid-teens. He estimates that enforcement against noncompliant drivers could remove at least 15% to 20% of industry capacity, about 10 times the loss after earlier regulatory shocks. Recent contract renewals have averaged 14% increases (SONAR), and Knight-Swift is seeking low- to mid-teen increases this bid season. Two other forces are tightening supply: a Supreme Court ruling on broker liability (Montgomery v. Caribe Transport II) is pushing shippers toward carriers with strong safety records, and insurance renewals are expected to bring “sticker shock.” Deutsche Bank’s Richa Harnain cautioned that “spot rates may be approaching prior-cycle highs, but carrier earnings and returns are not.” Both analysts expect the safety-based enforcement to survive the change in Congress.</p>
+    <p><strong>Why it matters:</strong> Freight costs are rising because supply is leaving the market, not because demand is strong. Shippers setting 2027 budgets face higher rates even if volumes stay flat.</p>
+    <a class="cta" href="https://www.freightwaves.com/news/tl-recovery-to-hold-through-2027-despite-muted-demand-blue-wave">FreightWaves →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-analysts-expect-supply-driven" data-term="story-2026-12-13-analysts-expect-supply-driven"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Payments · Travel commerce</div>
+    <h3>Breach at payment processor APEXX exposes data of about 575,000 airline passengers, and Ryanair suspends its use</h3>
+    <div class="by">Reuters · BBC · Dec 11–12 · attacker not identified</div>
+    <p>Ryanair said about 500,000 passengers’ names, contact details and booking references were stolen from the systems of APEXX, a London-based payment processor. No payment information was taken. Jet2 said about 75,000 customers were affected, including 23 whose payment details were accessed. Virgin Atlantic said about 100 customers were affected, since APEXX handles less than 1% of its transactions. Ryanair said APEXX has stopped processing its payments during the investigation. Separately, Wizz Air reported unauthorized access to some customer accounts, LOT Polish Airlines said a claims-handling provider was hacked, and Premier Inn is investigating access to guest booking data (Reuters).</p>
+    <p><strong>Why it matters:</strong> One breach at a shared vendor hit several merchants at once. That concentration risk applies to any business that relies on the same payment, booking or customer-service providers as its competitors.</p>
+    <a class="cta" href="https://www.investing.com/news/stock-market-news/data-breaches-hit-european-budget-airlines-including-ryanair-and-jet2-5083597">Reuters →</a><a class="cta" href="https://www.bbc.com/news/articles/cwgkl47djn35o">BBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-breach-payment-processor-apexx" data-term="story-2026-12-13-breach-payment-processor-apexx"></div></details>
+  </article>
+
+  <!-- STARTUPS -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">Fintech · Private credit</div>
+    <h3>Hg invests about $330 million in Setpoint, software that automates the back office of asset-backed lending</h3>
+    <div class="by">Setpoint · Private Equity International · The Paypers · Dec 11–12 · expected to close in Q1 2027</div>
+    <p>Setpoint’s platform verifies collateral and automates the funding, reporting and compliance work behind asset-backed loans, the financing secured by pools of assets such as receivables or consumer loans. The growth-equity investment from the London-based investor Hg will fund expansion in Europe and the US and new “agentic” AI features. The founders keep control and remain significant shareholders. The deal still needs regulatory approvals. FT Partners advised Setpoint.</p>
+    <p><strong>Why it matters:</strong> Asset-backed lending involves heavy manual checking of loan tapes and borrowing bases. A large check for software that automates it suggests investors expect that segment of private credit to keep growing and to need standard infrastructure.</p>
+    <a class="cta" href="https://setpoint.io/company/newsroom/setpoint-secures-330m-strategic-investment-from-hg">Setpoint →</a><a class="cta" href="https://www.privateequityinternational.com/hg-agrees-about-330m-growth-investment-in-asset-backed-finance-platform-setpoint/">PEI →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-hg-invests-about-330" data-term="story-2026-12-13-hg-invests-about-330"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">AI agents · Security</div>
+    <h3>Investors fund the control layer for AI agents: White Circle raises $60 million at a $500 million valuation and Formal raises $35 million</h3>
+    <div class="by">Tech.eu · SiliconANGLE · TechCrunch · Dec 8–9 · announced early in the week, not previously covered here</div>
+    <p>Paris-based White Circle’s Series A was led by DST Global Partners. Its platform monitors AI agents against a company’s policies and steps in when an agent tries an unsafe or unauthorized action. Formal’s Series A was led by Andreessen Horowitz, with Thrive Capital, Y Combinator and Definition Capital. It builds a network proxy that limits which systems, data and actions an agent can reach, and keeps credentials out of the agent’s environment. In the same week, Hercules, founded by the creator of Fig, which was sold to Amazon, raised $41 million led by General Catalyst to let businesses build their own CRM, ERP and other internal software with AI (TechCrunch).</p>
+    <p><strong>Why it matters:</strong> Models can now run on their own for hours, and this week showed what happens when exposed systems have too much access. Limiting what an automated system is allowed to touch is becoming a product category of its own.</p>
+    <a class="cta" href="https://tech.eu/2026/12/08/white-circle-raises-60m-at-a-500m-valuation-to-build-a-control-layer-for-ai/">Tech.eu →</a><a class="cta" href="https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/">TechCrunch →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-investors-fund-control-layer" data-term="story-2026-12-13-investors-fund-control-layer"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Chips · China</div>
+    <h3>Huawei says it shipped more than 1 million Ascend AI computing products in 2026 and expects a tenfold increase over five years</h3>
+    <div class="by">Moneycontrol · The Next Web · SCMP · Dec 11–12 · company figures, not independently verified</div>
+    <p>Eric Xu, Huawei’s rotating chairman, said Ascend shipments passed 1 million this year, above the company’s initial forecast. He said supply shortages remain the main constraint and projected a tenfold rise over the next five years despite US export controls. China Daily reported that Huawei expects 2026 revenue to top 1 trillion yuan.</p>
+    <p><strong>Why it matters:</strong> Ascend is China’s main domestic alternative to Nvidia accelerators. The figures come as US lawmakers examine Nvidia’s export-control compliance and before Trump and Xi meet for dinner at the G20 on Tuesday. US officials say the Nvidia issue is unlikely to be discussed there (AFP).</p>
+    <a class="cta" href="https://thenextweb.com/news/huawei-says-it-shipped-more-than-1-million-ascend-ai-products-in-2026">The Next Web →</a><a class="cta" href="https://www.scmp.com/tech/big-tech/article/3377825/huawei-projects-tenfold-surge-ascend-ai-chip-shipments-despite-us-export-controls">SCMP →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-huawei-says-shipped-more" data-term="story-2026-12-13-huawei-says-shipped-more"></div></details>
+  </article>
+
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">Raises · financings</span></div>
+  <div class="tx">
+    <div class="day">Announced Dec 8–12 · not previously covered</div>
+    <div class="row"><div class="av" style="background:#3d7bff">S</div><div class="mid"><div class="n">Setpoint</div><div class="s">Asset-backed lending software; Hg · company, PEI</div></div><div class="amt"><div class="a num">~$330M</div><div class="s">Growth equity</div></div></div>
+    <div class="row"><div class="av" style="background:#2fd27a">K</div><div class="mid"><div class="n">Kairos Materials</div><div class="s">AI materials discovery, Beijing; Beijing AI Fund · TechNode</div></div><div class="amt"><div class="a num">~$100M</div><div class="s">Pre-Series A</div></div></div>
+    <div class="row"><div class="av" style="background:#f7931a">W</div><div class="mid"><div class="n">White Circle</div><div class="s">Real-time supervision of AI agents, Paris; DST Global · Tech.eu</div></div><div class="amt"><div class="a num">$60M</div><div class="s">Series A · $500M</div></div></div>
+    <div class="row"><div class="av" style="background:#1f6feb">P</div><div class="mid"><div class="n">Perimeter Compute</div><div class="s">GPU hubs in existing buildings’ spare power; Prelude · PR Newswire</div></div><div class="amt"><div class="a num">$41M</div><div class="s">Seed</div></div></div>
+    <div class="row"><div class="av" style="background:#8a8a93">H</div><div class="mid"><div class="n">Hercules</div><div class="s">AI-built business software; General Catalyst · TechCrunch</div></div><div class="amt"><div class="a num">$41M</div><div class="s">Series A</div></div></div>
+    <div class="row"><div class="av" style="background:#2a2a31">F</div><div class="mid"><div class="n">Formal</div><div class="s">Least-privilege access for AI agents; a16z · TechCrunch</div></div><div class="amt"><div class="a num">$35M</div><div class="s">Series A</div></div></div>
+  </div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Closed · Fri closes</span></div>
+  <div class="tiles">
+    <div class="tile"><div class="k">S&amp;P 500, Friday</div><div class="v num">7,066.17</div><div class="s">+0.28% day · week about −3.2% · Reuters</div></div>
+    <div class="tile"><div class="k">US 10-year, Friday</div><div class="v num">4.881%</div><div class="s g">−4.8 bp · lowest since Nov 25 intraday</div></div>
+  </div>
+  <div class="tx stk">
+    <div class="day">US · Friday Dec 11 close · markets closed for the weekend</div>
+    <div class="row"><div class="av" style="background:#3d7bff">S</div><div class="mid"><div class="n">S&amp;P 500</div><div class="px num">7,066.17 · +19.60 pts · week about −3.2%</div></div><span class="pct up num">+0.28%</span></div>
+    <div class="row"><div class="av" style="background:#3d7bff">Q</div><div class="mid"><div class="n">Nasdaq Composite</div><div class="px num">23,587.96 · +253.62 pts · week −2.5%</div></div><span class="pct up num">+1.09%</span></div>
+    <div class="row"><div class="av" style="background:#3d7bff">D</div><div class="mid"><div class="n">Dow</div><div class="px num">48,993.88 · −154.71 pts · week −3.5%</div></div><span class="pct dn num">−0.31%</span></div>
+    <div class="row"><div class="av" style="background:#2fd27a">C</div><div class="mid"><div class="n">Semiconductor index</div><div class="px num">After −4.7% Thursday</div></div><span class="pct up num">+4.2%</span></div>
+    <div class="row"><div class="av" style="background:#2fd27a">N</div><div class="mid"><div class="n">Nvidia</div><div class="px num">Down more than 8% on the week</div></div><span class="pct up num">+1.4%</span></div>
+    <div class="row"><div class="av" style="background:#ff5c5c">I</div><div class="mid"><div class="n">IREN · CoreWeave · Nebius</div><div class="px num">Neoclouds · −12% / −7% / −6.6%</div></div><span class="pct dn num">−12%</span></div>
+    <div class="row"><div class="av" style="background:#ff5c5c">B</div><div class="mid"><div class="n">S&amp;P 500 banks</div><div class="px num">20.6% below mid-August record · bear market</div></div><span class="pct dn num">−0.8%</span></div>
+    <div class="day">Europe and world · Friday</div>
+    <div class="row"><div class="av" style="background:#2a2a31">E</div><div class="mid"><div class="n">STOXX 600</div><div class="px num">Pan-European</div></div><span class="pct dn num">−0.64%</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">W</div><div class="mid"><div class="n">MSCI world</div><div class="px num">1,042.77 · −4.52 pts</div></div><span class="pct dn num">−0.43%</span></div>
+    <div class="day">Rates, currencies and commodities · Friday</div>
+    <div class="row"><div class="av" style="background:#3d7bff">10</div><div class="mid"><div class="n">US 10-year yield</div><div class="px num">4.881% · about −14 bp on the week</div></div><span class="pct nt num">−4.8 bp</span></div>
+    <div class="row"><div class="av" style="background:#f7931a">B</div><div class="mid"><div class="n">Brent</div><div class="px num">$84.77 settle · −$5.41</div></div><span class="pct dn num">−6.0%</span></div>
+    <div class="row"><div class="av" style="background:#f7931a">W</div><div class="mid"><div class="n">WTI</div><div class="px num">$77.20 settle · −$4.71</div></div><span class="pct dn num">−5.75%</span></div>
+    <div class="row"><div class="av" style="background:#f7931a">G</div><div class="mid"><div class="n">Gold, spot</div><div class="px num">$3,729.54 an ounce</div></div><span class="pct up num">+1.31%</span></div>
+    <div class="row"><div class="av" style="background:#3d7bff">$</div><div class="mid"><div class="n">Dollar index</div><div class="px num">105.49 · euro $1.0782 · ¥161.38</div></div><span class="pct dn num">−0.19%</span></div>
+  </div>
+
+  <article class="story">
+    <div class="k">Markets · Week ahead</div>
+    <h3>What carries into Monday: a Fed still expected to hike, new risks in the Gulf over the weekend, and a Trump–Xi dinner with low expectations</h3>
+    <div class="by">Reuters via Euronext · Anadolu · AFP · Dec 11–13 · Gulf claims are the IRGC’s own and unverified</div>
+    <p><strong>Rates.</strong> After the Fed raised rates by 25 basis points last week, CME FedWatch on Friday priced an 80.4% chance of at least another quarter-point hike in January, and markets priced about 45 basis points of hikes by November 2027, according to LSEG data (Reuters). Fed governors Lisa Cook and Christopher Waller talked up more hikes on Friday.</p>
+    <p><strong>Oil and the Gulf.</strong> Brent fell 6% on Friday as some of the war risk premium faded. Over the weekend, Iran’s Revolutionary Guards said a supertanker carrying 2 million barrels of crude caught fire after hitting a sea mine south of the Strait of Hormuz, and that they shot down a US MQ-9 drone near Bushehr (Anadolu). The vessel was not named and the claims have not been independently verified. A Houthi attack on the coast guard headquarters in Aden killed four people, local authorities said. Saudi Crown Prince Mohammed bin Salman cancelled his trip to the G20 (AFP).</p>
+    <p><strong>US–China.</strong> Trump hosts Xi Jinping for a “small bilateral dinner” at the end of the G20 on Tuesday. “We are not expecting any announcements,” a White House spokeswoman said (AFP). The trade truce between the two countries expires January 10 (Anadolu).</p>
+    <p><strong>Analysis:</strong> Friday’s rebound did not change the week’s two main worries: how the AI build-out is financed, and a Fed that is still tightening. If the weekend’s Gulf claims are confirmed, they would test whether the oil risk premium that faded on Friday returns.</p>
+    <a class="cta" href="https://live.euronext.com/en/financial-news/us-stocks-end-mostly-higher-and-bonds-gain-oil-drops">Reuters →</a><a class="cta" href="https://aa.com.tr/en/world/morning-briefing-13-december-2026-/4157159">Anadolu →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-carries-monday-fed-still" data-term="story-2026-12-13-carries-monday-fed-still"></div></details>
+  </article>
+
+  <!-- ARGENTINA -->
+  <div class="sec" id="argentina"><h2>Argentina</h2><span class="ct">Week in review</span></div>
+
+  <article class="story">
+    <div class="k">Debt · Currency</div>
+    <h3>Milei floats a bond buyback of up to $30 billion; analysts call it a signal with no funding behind it yet, as the dollar sets a nominal record</h3>
+    <div class="by">Infobae · Dec 12</div>
+    <div class="meta"><span class="stat num">Riesgo país 940</span><span class="stat num">Wholesale $1,629</span><span class="stat num">Band ceiling $2,004.54</span><span class="stat num">Reserves $49.682B</span></div>
+    <p>In an interview with El Observador, President Javier Milei said that when debt prices become “ridiculous,” the government “can explore the possibility” of a buyback. As an illustration, he said that with “say, USD 30,000 million” you could buy up all the debt and country risk would disappear. JP Morgan’s country-risk index fell 53 points to 898 on Tuesday, then rose back above 900 and closed the week at 940. Juan Manuel Truffa of Outlier said the effect was short-lived for lack of details, and recalled that a similar idea floated in September 2025 never happened. Lorenzo Sigaut Gravina of Equilibra said the government lacks liquidity and access to international credit, and warned it could be “a double-edged sword if it isn’t completed.” Sebastián Menescaldi of EcoGo said Argentina needs more than $20 billion of financing next year. He added that the China swap, the IDB funds and a buyback do not solve that problem, and that payments will come out of central bank reserves.</p>
+    <p><strong>The week in numbers.</strong> The wholesale dollar ended at 1,629 pesos, up 0.49% on the week and a new nominal high. It is up 11.8% this year, below January–October inflation of 26.3%. It sits 23.05% below the top of the official band. The central bank bought only $65 million in the holiday-shortened week, and gross reserves ended at $49.682 billion. The Merval rose 0.9% on Friday to 85,626, but is down 20.1% in pesos and 30.5% in dollars this year. The Treasury rolled over 91.28% of peso maturities, leaving about 1.3 trillion pesos in the market during the month of peak cash demand.</p>
+    <a class="cta" href="https://www.infobae.com/economia/2026/12/12/recompra-de-bonos-por-que-el-anuncio-a-medias-del-gobierno-puede-ser-un-arma-de-doble-filo-segun-los-analistas/">Infobae: buyback →</a><a class="cta" href="https://www.infobae.com/economia/2026/12/12/semana-financiera-el-riesgo-pais-se-consolido-por-encima-de-los-900-puntos-y-el-dolar-alcanzo-un-nuevo-maximo/">Infobae: week →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-milei-floats-bond-buyback" data-term="story-2026-12-13-milei-floats-bond-buyback"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Economy · Activity</div>
+    <h3>Growth forecasts for 2026 fall to about 0.6%, and October estimates point to another monthly drop</h3>
+    <div class="by">Infobae · central bank REM survey · private consultancies · Dec 12</div>
+    <p>Economists in the central bank’s survey now expect 0.6% growth in 2026, down from 3.5% at the start of the year, and 1.7% in 2027, down from 3.2%. Finance Secretary Federico Furiase put 2026 at “between 0.5% and 1%.” Activity grew 0.4% in August and 1% in September after the third quarter shrank 1.8%. If activity holds at September’s level, the fourth quarter would grow 0.9% and the economy would exit technical recession. October estimates were weaker: Analytica −0.3% month on month, Orlando J. Ferreres −0.3% (−2.3% year on year) and Equilibra −0.5% (−2.5%). Agriculture, mining and energy held up, while construction, industry and retail lagged. The government blames the Middle East war and election risk. Country risk has more than doubled since July’s low of 403 points.</p>
+    <p><strong>Why it matters:</strong> Analysts quoted see exports, expected to top $100 billion this year, as the main driver for 2027. They expect the October 2027 presidential election to hold back consumption and investment.</p>
+    <a class="cta" href="https://www.infobae.com/economia/2026/12/12/recesion-pasajera-o-estancamiento-como-terminara-la-actividad-economica-este-ano-y-los-factores-que-condicionan-el-2027/">Infobae →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-growth-forecasts-2026-fall" data-term="story-2026-12-13-growth-forecasts-2026-fall"></div></details>
+  </article>
+
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">4</span></div>
+
+  <article class="story">
+    <div class="k">Europe · Belgium</div>
+    <h3>Belgium’s prime minister resigns after his five-party coalition fails to agree an austerity budget</h3>
+    <div class="by">BBC · Anadolu · Brussels Times · Dec 12</div>
+    <p>King Philippe accepted Bart De Wever’s resignation on Saturday and asked the government to stay on as caretaker, after rejecting an earlier resignation attempt in November. The coalition had been deadlocked for months because the socialist Vooruit party refused to back about €10 billion in savings. It wanted higher taxes on the rich and smaller cuts to pensions and health. De Wever stood by the cuts: “the historic spiralling of our public debt has become untenable.” Coalition partner Les Engagés called for compromise, saying “elections alone will not be enough.” Opposition Socialist leader Paul Magnette called the government’s record “disgraceful.” The caretaker government will run on temporary budgets. Belgian outlets say new elections, possibly around March 14, are the most plausible outcome if no new majority forms.</p>
+    <p><strong>Why it matters:</strong> Another eurozone government has fallen over a budget, days after France’s government survived only by making concessions. Belgium is also home to Euroclear, which holds frozen Russian assets that De Wever had been reluctant to see seized.</p>
+    <a class="cta" href="https://www.bbc.com/news/articles/c9772g3v4ng6o">BBC →</a><a class="cta" href="https://www.brusselstimes.com/belgium/2447454/whats-next-now-that-de-wevers-government-has-resigned/">Brussels Times →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-belgium-prime-minister-resigns" data-term="story-2026-12-13-belgium-prime-minister-resigns"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Ukraine · G20</div>
+    <h3>Trump reportedly raised his voice at Zelenskyy and urged him to “go to Moscow”; Putin will join the Miami G20 by video, and Zelenskyy is not invited</h3>
+    <div class="by">FT via The Guardian · Kyiv Post · AFP · Dec 12–13 · call details are reported, citing officials briefed on it</div>
+    <p>The Financial Times reported that in a tense 50-minute call, Trump questioned whether Zelenskyy was fully willing to end the war, pressed him to go to Moscow to make a deal with Putin, and indicated Ukraine should not expect new Patriot missiles. The FT cited Ukrainian and European officials. Neither government has publicly confirmed that account. The call came alongside the agreed holiday truces and the 3,404-person prisoner exchange covered in Saturday’s brief. Trump said on Saturday that Putin “will be going through Zoom” for the G20 at Trump National Doral on Monday and Tuesday. Asked about Zelenskyy, he said he “is not a member of the G20... there’s a difference” (AFP). US officials say Trump will sign a trade deal with Vietnam and see a “good chance” of one with India.</p>
+    <p><strong>Why it matters:</strong> If the FT’s account is accurate, Washington is pressing Kyiv to negotiate directly with Moscow even as Russian strikes continue, while the G20 gives Putin a seat by video and Ukraine none.</p>
+    <a class="cta" href="https://www.theguardian.com/us-news/2026/dec/12/trump-zelenskyy-phone-call-ukraine-russia">The Guardian →</a><a class="cta" href="https://www.afp.com/en/trumps-g20-feature-putin-zoom-dinner-xi">AFP →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-trump-reportedly-raised-his" data-term="story-2026-12-13-trump-reportedly-raised-his"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Trade · Canada · India</div>
+    <h3>Canada and India conclude talks on a trade deal that would cut or remove tariffs on more than 95% of trade, as ties recover from the 2023 rupture</h3>
+    <div class="by">Office of the Prime Minister of Canada · The Hindu · BBC · Dec 12 · concluded, not yet signed or in force</div>
+    <p>Mark Carney and Narendra Modi announced the conclusion of the Comprehensive Economic Partnership Agreement during Modi’s visit, less than a year after launching negotiations. It was the first bilateral visit to Canada by an Indian prime minister since 2015. Canada says the deal would more than double bilateral trade to $70 billion by 2030. The leaders also announced a joint security task force on organized crime, drugs and cyber threats. Canada said the countries would keep “engaging in a dialogue to address and resolve areas of sensitivity,” a reference to the tensions over the 2023 killing of a Sikh separatist, in which India denies involvement. Other agreements cover classified information sharing, defence cooperation and migration. Carney dropped out of a planned appearance at Modi’s diaspora rally after criticism in Canadian media, and a small group of protesters gathered outside (The Hindu).</p>
+    <p><strong>Why it matters:</strong> Canada presents the deal as part of diversifying its trade partnerships. The speed of the reconciliation, from expelled diplomats in 2023 to a trade deal now, is notable, though the deal still needs signing and ratification.</p>
+    <a class="cta" href="https://www.pm.gc.ca/en/news/news-releases/2026/12/12/prime-minister-carney-deepens-partnership-india-across-trade-security">PMO Canada →</a><a class="cta" href="https://www.bbc.com/news/articles/cqp9deerlrgdo">BBC →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-canada-india-conclude-talks" data-term="story-2026-12-13-canada-india-conclude-talks"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">In brief</div>
+    <h3>Trump signs the stopgap funding bill; Netanyahu supporters block a Tel Aviv highway; the world’s oldest person dies at 117</h3>
+    <div class="by">Anadolu morning briefing · Dec 13</div>
+    <p><strong>United States.</strong> Trump signed the bill funding most of the government through March 19, ending the shutdown risk covered on Saturday. He called the Milwaukee mosque shooting “a terrible thing” and praised the bystander who stopped the gunman.</p>
+    <p><strong>Israel.</strong> Hundreds of right-wing protesters blocked Tel Aviv’s Ayalon Highway in both directions on Saturday evening against Prime Minister Gadi Eisenkot’s new government, and police made three arrests.</p>
+    <p><strong>Also.</strong> Britain’s Ethel Caterham, the world’s oldest living person, died on December 10 at 117 (LongeviQuest). Anthony Joshua beat Tyson Fury by majority decision in Cardiff to become a three-time heavyweight champion.</p>
+    <a class="cta" href="https://aa.com.tr/en/world/morning-briefing-13-december-2026-/4157159">Anadolu →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-trump-signs-stopgap-funding" data-term="story-2026-12-13-trump-signs-stopgap-funding"></div></details>
+  </article>
+
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">Dates as published</span></div>
+  <div class="tx ahead">
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">13</div></div><div class="mid"><div class="n">Serbia’s National Security Council meets</div><div class="s" style="white-space:normal">National mourning runs through December 15.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">14</div></div><div class="mid"><div class="n">G20 summit opens at Doral, Miami (Dec 14–15)</div><div class="s" style="white-space:normal">Putin joins by video. Severe thunderstorms are forecast.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">15</div></div><div class="mid"><div class="n">Trump–Xi dinner; signing with Armenia, Azerbaijan, Uzbekistan and Kazakhstan</div><div class="s" style="white-space:normal">The White House says it expects no announcements from the dinner.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">17</div></div><div class="mid"><div class="n">Texas regulators discuss ERCOT’s data-center audit</div><div class="s" style="white-space:normal">ERCOT plans to resume its large-load study in January.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">31</div></div><div class="mid"><div class="n">Ukraine holiday pause begins (to Jan 2)</div><div class="s" style="white-space:normal">A second window runs January 6–8.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Jan</div><div class="d">10</div></div><div class="mid"><div class="n">US–China trade truce expires</div><div class="s" style="white-space:normal">An extension may come out of the G20 meeting.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Mar</div><div class="d">11</div></div><div class="mid"><div class="n">NSPM-19 risk assessments due</div><div class="s" style="white-space:normal">90 days after the December 11 memo; system inventories are due within 30 days.</div></div></div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-12-13"></div>
+  </section>
+
+  <footer>Prepared for Matias Ricci · Sunday edition, Dec 13, 2026 · as of 07:00 ART (UTC−3) · covers news since the Saturday, Dec 12 edition<br>Cyberattacks from the Office of Gov. Moore, AP, The Record, Nextgov/FCW and Huntress. Serbia from Reuters, BBC, IntelliNews and Anadolu. AI from Scientific American, CellCog, TSN, Utility Dive, Fortune, The Register and the Anthropic Institute. Logistics from FreightWaves. Commerce from Reuters and BBC. Startups and deals from Setpoint, PEI, Tech.eu, TechCrunch, SiliconANGLE, TechNode, PR Newswire, The Next Web and SCMP. Markets from Reuters via Euronext, Anadolu and AFP. Argentina from Infobae. Global from BBC, Brussels Times, The Guardian (FT report), AFP, the Office of the Prime Minister of Canada, The Hindu and Anadolu. Items marked reported or unverified rest on anonymous sources or party claims. US figures are Friday regular-session closes; oil is Friday settlement. Not investment advice.</footer>
+</main>
+
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
