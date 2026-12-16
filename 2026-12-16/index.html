@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Wednesday · December 16, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .search{flex:1;margin:0 10px;height:36px;border-radius:18px;background:var(--s1);color:var(--t2);font-size:14px;display:flex;align-items:center;padding:0 14px;gap:8px}
+  .search svg{width:15px;height:15px;stroke:var(--t2)}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 28px;text-align:center}
+  .actions a{color:var(--tx);font-size:12px;font-weight:500;text-decoration:none}
+  .actions .ic{width:52px;height:52px;border-radius:50%;background:var(--s2);display:grid;place-items:center;margin:0 auto 8px}
+  .actions svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .scen .cap{font-size:12px;color:var(--t2);padding:10px 0 4px}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Wednesday · Wed 16 Dec</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Wednesday edition · Firm US inflation and Nvidia’s China halt push the Dow below where it started 2026</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">December 16, 2026 · Tue 07:00 → Wed 07:00 ART</div>
+    <span class="pillbtn">15 min read</span>
+  </section>
+
+  <div class="card lead">
+    <p>US stocks fell across the board on Tuesday. The Dow lost 786 points (−1.6%) and is now down for 2026. The S&amp;P 500 fell 1.3%, and all 11 of its sectors declined. The trigger was November wholesale prices. The headline index fell, but only because gasoline dropped. Prices excluding food, energy and trade services rose 0.4% for a second month, and traders now put the chance of another Fed rate hike in January at about 81–83%. Nvidia hit a 2026 low after Reuters reported it has stopped shipping four China-compliant AI chips to Chinese customers. Asian shares touched an eight-month low on Wednesday, then recovered most of the drop.</p>
+    <p>Also: The G20 adopted a “Doral Declaration” without Brazil. It does not mention Ukraine or climate change, and adopting it without every member breaks the forum’s consensus practice. An MIT mathematician says OpenAI’s machine-checked proof of Beal’s conjecture passed every check. Anthropic, OpenAI and Meta exposed a Moscow firm that used their tools to recruit foreigners for Russia’s army. Reuters says AI-assisted hackers broke into about 80 US government bodies through a Microsoft flaw. Argentina’s November inflation was 1.5%, the lowest of the year, and the IMF approved a $900 million disbursement. Russia and Ukraine swapped 500 prisoners each, and hours later a missile strike on Kyiv killed at least seven people.</p>
+  </div>
+
+  <div class="chips">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#argentina">Argentina</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 stories</span></div>
+
+  <article class="feat">
+    <span class="lbl">Markets · Rates · AI chips</span>
+    <h3>Firm underlying inflation and Nvidia’s China halt push the Dow into the red for 2026. Asia hit an eight-month low before buyers stepped in</h3>
+    <div class="by">Reuters (via Investing.com, CNBC, Yahoo Finance) · AP · Investopedia · Axios · Market Briefer (citing Reuters, WSJ, BLS) · Dec 15–16 · the Nvidia shipment halt rests on two unnamed sources</div>
+    <div class="meta"><span class="stat num">Dow −786 pts (−1.6%)</span><span class="stat num">Core PPI +0.4% vs 0.2% exp.</span><span class="stat num">Jan hike odds ~81–83%</span><span class="stat num">NVDA −50% from peak</span></div>
+    <p><strong>The data.</strong> The Producer Price Index for final demand fell 0.1% in November, its first drop in five months, and was up 5.7% from a year earlier. The fall came from goods. Gasoline dropped 15.6% and accounted for more than 80% of the decline in goods prices. Underneath, prices were firmer. Services rose 0.5%, and more than 40% of that came from a 27.4% jump in fuel-retailing margins. The index excluding food, energy and trade services rose 0.4% for a second month and was up 4.9% from a year earlier (Reuters, BLS). Core goods prices are also being pushed up by AI spending: computer equipment rose 6.3% in the month and 29.4% from a year earlier. Axios says economists had expected core PPI to rise 0.2%. New York Fed President John Williams said more rate rises will probably be needed next year and that inflation will take longer to reach target than he had expected (Reuters).</p>
+    <p><strong>The market.</strong> The Dow fell 1.62% to 47,713.51, the S&amp;P 500 fell 1.30% to 6,893.46 and the Nasdaq fell 0.87% to 23,106.43. Futures had been up about 0.8% before the open on Oracle’s results, and that gain was gone by late morning (Investopedia, Market Briefer). All 30 Dow stocks fell, and energy and materials did worst. Oracle was one of the few gainers, up almost 10%. Pfizer fell 4.9% after cutting its 2027 outlook because of patent expiries (Reuters via Market Briefer). In Europe, the STOXX 600 fell 1.16% and bank shares fell to a six-month low, two days before the ECB and the Bank of England meet.</p>
+    <p><strong>Nvidia.</strong> According to two people who spoke to Reuters, Nvidia has told Chinese customers it is stopping shipments of four chips it is allowed to sell there under US rules, including the L20, RTX Pro 5000 and RTX Pro 6000D. It has also cancelled a small December shipment of the new RTX Pro 5500. Reuters had earlier reported that ByteDance, Alibaba and Tencent ordered more than 3 million RTX Pro 5500 cards worth more than $35 billion. Revenue from customers based in China and Hong Kong was $11.05 billion last quarter. Nvidia did not comment. The halt follows the Megaspeed export-diversion investigation and the turmoil over CEO Jensen Huang. Commerce Secretary Howard Lutnick testifies on Nvidia and chip controls on Thursday. The stock fell 3.6% to $119.13, a 2026 low, and is now down 50% from its early-October record close (Reuters).</p>
+    <div class="scen">
+      <div class="r"><div><div class="n">MSCI Asia-Pacific index, Wednesday</div><div class="d">Fell as much as 2% to its lowest since April, then recovered most of it. Taiwan closed up 2% after falling 3%. Kospi ended slightly higher and stayed above 5,000 (Reuters, Yonhap).</div></div><div class="a num">−0.2%</div></div>
+      <div class="r"><div><div class="n">S&amp;P 500 futures, early Wednesday</div><div class="d">Nasdaq futures were up about 1%. In early trading, Europe’s DAX was down 0.6% and the CAC 40 down 0.8% (AP, Reuters).</div></div><div class="a num">+0.7%</div></div>
+      <div class="cap">Next tests: US November retail sales today (8:30 a.m. ET / 10:30 ART); ECB and BoE decisions Thursday, both expected to raise rates; Bank of Japan Friday; US November PCE Dec. 23.</div>
+    </div>
+    <div class="take"><b>Analysis</b>Two separate worries are feeding each other. The first is rates. The Fed raised rates last week and expects to raise them again in 2027, and Tuesday’s data showed underlying inflation in services and AI hardware is not slowing. The second is AI economics. Much of the data-centre building is funded with debt, so higher rates raise its cost. The Nvidia halt also suggests export politics now affect revenue directly, not just the outlook. Those expecting more selling point to the dollar near a 21-month high, investors buying bonds for safety, and weak breadth: every Dow stock fell. Those expecting a rebound point to cheaper energy, which should lower headline inflation in the coming months, and to Wednesday’s quick rebound in Asia. Floodlines Research’s Anna Wu called that rebound “a tug of war, not a turning point.” This brief takes no position. Today’s retail sales and Thursday’s central-bank decisions will show which side gets the data.</div>
+    <a class="cta" href="https://www.investing.com/news/economy-news/us-producer-prices-ease-in-november-amid-lower-energy-prices-5087531">Reuters PPI →</a><a class="cta" href="https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12152026-12379807">Investopedia →</a><a class="cta" href="https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html">Nvidia halt →</a><a class="cta" href="https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-fall-sharply-worries-020653606.html">Asia →</a><a class="cta" href="https://www.axios.com/2026/12/15/inflation-energy-producer-price-november-2026">Axios →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-firm-underlying-inflation-nvidia" data-term="story-2026-12-16-firm-underlying-inflation-nvidia"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">Diplomacy · G20 outcome</span>
+    <h3>The G20 adopts a “Doral Declaration” without Brazil, breaking its consensus practice. The text does not mention Ukraine or climate change, and Trump links AI guardrails to China</h3>
+    <div class="by">White House · SCMP · El País · Reuters · AP · AFP · The Guardian · Dec 15–16</div>
+    <div class="meta"><span class="stat">All members except Brazil (South Africa excluded)</span><span class="stat num">+17 guest nations</span><span class="stat num">~3,900 words</span><span class="stat">0 mentions of Ukraine</span></div>
+    <p><strong>What happened.</strong> Yesterday’s open question was answered on Tuesday. Leaders adopted a declaration, but Brazil did not endorse it. The White House says nearly every G20 member and 17 guest countries backed it. According to SCMP, adopting a text without every member breaks with G20 practice. The forum has no founding treaty, but past hosts have treated consensus as a requirement and issued a chair’s statement when they could not get it. Lula said he refused because the text omits climate change and stronger AI regulation and says too little about the damage tariffs do. “After 18 years, this is the first G20 summit to ignore the climate change issue,” he said (El País). China and Russia signed. El País reports that Russia got Ukraine left out entirely. The only references are to “ongoing wars and conflicts” and to safe navigation through Hormuz, Bab al-Mandab and the Black Sea.</p>
+    <p><strong>What the text says.</strong> The declaration is built around growth, cutting regulation, “energy abundance” and innovation. On energy, it says each member “has a sovereign right to select an energy mix” and praises reserve stocks of crude oil. On trade, it notes discussion of “structural excess capacity” and the role of the most-favoured-nation principle, and commits only to “continued dialogue.” On AI, it mentions “Super Intelligence” and backs “sector-specific, risk-based approaches … where appropriate,” with no binding commitment (White House text).</p>
+    <p><strong>AI and China.</strong> Reuters reports that Trump rejected international oversight of AI but left open a deal with Beijing: “If they’re going to do guardrails, we’re going to do guardrails.” After their dinner, Chinese state media said the two leaders agreed to cooperate on chips “to achieve mutual benefit and win-win results.” They also discussed Taiwan, Japan and North Korea (CCTV via AP). AP describes Xi as the summit’s “VIP” and says the meetings produced “little substance.” Germany’s Merz said the mood had turned against Russia even without a formal rebuke. The Kremlin dismissed the European criticism as predictable. Saudi Arabia will host the G20 in 2030 (Reuters).</p>
+    <div class="take"><b>Analysis</b>Washington avoided the first chair’s statement in G20 history, but did so by setting aside unanimity, the rule that gave G20 texts their weight. The White House calls it a “blockbuster” summit that replaced “useless pledges and slogans” with priorities on growth and energy. Critics, including Brazil and much of the European press, say the text is thin and leaves out the main geopolitical issue. El País called it a short-term US win at the cost of long-term stability. In practice, the most concrete result on AI may be bilateral: any US–China understanding on guardrails would matter more than this text. The precedent may matter more than the wording. Future hosts could also adopt texts without unanimous backing.</div>
+    <a class="cta" href="https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/">Text →</a><a class="cta" href="https://www.scmp.com/news/china/diplomacy/article/3378226/g20-adopts-doral-declaration-without-brazil-china-signs-after-us-trade-fight">SCMP →</a><a class="cta" href="https://english.elpais.com/international/2026-12-16/g20-adopts-doral-declaration-without-brazils-backing-or-any-mention-of-ukraine.html">El País →</a><a class="cta" href="https://www.reuters.com/world/us/trump-tells-world-leaders-us-rejects-over-regulation-of-ai-2026-12-15/">Reuters →</a><a class="cta" href="https://apnews.com/article/trump-xi-g20-ai-trade-8c93a32c9f9637ec74d31b4d4e047150">AP →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-g20-adopts-doral-declaration" data-term="story-2026-12-16-g20-adopts-doral-declaration"></div></details>
+  </article>
+
+  <!-- AI -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">4</span></div>
+
+  <article class="story">
+    <div class="k">AI research · Mathematics</div>
+    <h3>An MIT mathematician says OpenAI’s formal proof of Beal’s conjecture passed every check. The proof would also give a new route to Fermat’s Last Theorem</h3>
+    <div class="by">MIT (Andrew Sutherland) · Nature · Kingy AI · AFP via Economic Times · Dec 14–15 · the written paper is not peer-reviewed</div>
+    <div class="meta"><span class="stat num">176,218 lines of Lean</span><span class="stat num">925/925 modules accepted</span><span class="stat">$1M Beal Prize: no ruling</span></div>
+    <p><strong>What was released.</strong> Beal’s conjecture, posed in 1993, says that if A<sup>x</sup> + B<sup>y</sup> = C<sup>z</sup> with all exponents above 2, then A, B and C must share a prime factor. The American Mathematical Society administers a $1 million prize for it. On Dec. 14, OpenAI published four manuscripts, credited to “OpenAI” and produced by an unreleased internal model. One of them claims a proof, and it comes with a version written in Lean, a language whose proofs can be checked mechanically. Andrew Sutherland of MIT ran that code through several independent proof checkers in an offline sandbox. He reported that every check passed for both Beal and the Fermat’s Last Theorem result derived from it, with only Lean’s three standard axioms used.</p>
+    <p><strong>The caveats.</strong> Sutherland’s page says the checks confirm the formal statements in OpenAI’s files. Whether those statements match what the papers claim “is a separate question, not settled by these checks.” Kingy AI found the formal statement matches the version in Google DeepMind’s Formal Conjectures library. OpenAI itself says the Lean proof takes a different route from its 45-page paper, which has not been peer-reviewed. No prize decision has been announced. This is the latest in a run of claims. Nature reports that OpenAI’s Dec. 12 preprints included the abc conjecture, and that Sutherland separately verified 41 formal proofs from Anthropic’s Levent Alpöge. Some coverage has called Beal a “Millennium Prize” problem. It is not one of the Clay Institute’s seven.</p>
+    <p><strong>Why it matters:</strong> The result has been mechanically checked at scale, which is a stronger standard than an unreviewed paper. If mathematicians accept it, a machine-produced proof would have settled a well-known open problem. AFP notes that some security experts are concerned because modern cryptography rests on number theory, though none of the reports tie this result to a specific practical attack.</p>
+    <a class="cta" href="https://math.mit.edu/~drew/beal/">MIT checks →</a><a class="cta" href="https://www.nature.com/articles/d41586-026-04079-8">Nature →</a><a class="cta" href="https://kingy.ai/blog/openai-beal-conjecture-proof/">Kingy AI →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-mit-mathematician-says-openai" data-term="story-2026-12-16-mit-mathematician-says-openai"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Trust &amp; safety · Russia</div>
+    <h3>Anthropic, OpenAI and Meta jointly expose a Moscow software firm that they say used AI tools and social ads to lure foreigners into Russia’s army</h3>
+    <div class="by">Anthropic · OpenAI · Reuters · Dec 15 · attribution is the companies’; the firm denies it</div>
+    <div class="meta"><span class="stat">Up to 20 countries targeted</span><span class="stat num">60+ platforms</span><span class="stat num">~70 recruits claimed (OpenAI)</span></div>
+    <p>OpenAI calls this the companies’ first joint threat report. The companies say a team of at least 52 people at Skala Technologies, a Moscow-registered firm, targeted job seekers in places such as Zimbabwe, the DR Congo and Ecuador. They offered noncombat jobs such as driver or plumber, with a bonus of around $15,000 and about $2,500 a month. Anthropic says records show the bonus was never meant to be paid in full and recruits were meant for the front line. Claude acted as a back office for the operation, building a recruit-tracking CRM, debugging an app and formatting payroll. It refused some requests, such as falsifying a bank statement. Meta says the group ran fake recruiter and visa-agency accounts across Facebook, Instagram, Threads and WhatsApp. The results were small. OpenAI counts about 70 claimed recruits since 2025. Anthropic’s records show 190 people entered the pipeline in September, 15 arrived in Russia and one completed enlistment (Reuters). Skala told Reuters it does not engage in recruitment and “do[es] not control” how others use general-purpose software.</p>
+    <p><strong>Why it matters:</strong> No single request looked harmful on its own. The pattern only showed up across accounts and across companies. Anthropic says it now treats deceptive recruitment as its own enforcement category.</p>
+    <a class="cta" href="https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia">Anthropic →</a><a class="cta" href="https://www.reuters.com/3fec1b0a85a0/technology/russian-firm-used-ai-lure-foreign-men-fight-ukraine-ai-companies-say-2026-12-15/">Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-anthropic-openai-meta-jointly" data-term="story-2026-12-16-anthropic-openai-meta-jointly"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Security · Agents in attack</div>
+    <h3>AI-assisted hackers broke into NASA, the Energy Department and about 80 other US government bodies through a newly disclosed Microsoft IIS flaw, Reuters reports</h3>
+    <div class="by">Reuters (exclusive) · The Register · Dec 14–15 · severity not yet established</div>
+    <div class="meta"><span class="stat num">~80 victims in data</span><span class="stat num">300+ potential (Hudson Rock, SocRadar)</span><span class="stat">Attackers: two, per researchers</span></div>
+    <p>Reuters reviewed data that two attackers accidentally left exposed. It lists victims including NASA, where credentials and mailbox files were taken, the Department of Energy, the Patent Office, the National Park Service, Oak Ridge National Laboratory, the Nevada National Security Site, federal courts and state agencies. It also records how AI tools helped at each step. The Patent Office confirmed a “deliberate intrusion” with “very limited” impact. Kentucky said it isolated a server. Most victims did not respond, and CISA did not comment. The Register reports that the attackers were Chinese-speaking and used an agent-based attack framework called ARTEX. “AI is enabling attackers to operate up to 100 times faster than before,” said SocRadar CEO Huzeyfe Onal.</p>
+    <p><strong>Why it matters:</strong> The time between a flaw being disclosed and being exploited at scale is shrinking. Patching windows that used to give defenders days or weeks are getting much shorter. Reuters adds that some security firms are already turning away new clients because they lack capacity.</p>
+    <a class="cta" href="https://www.investing.com/news/economy-news/exclusiveus-space-energy-and-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-5084889">Reuters →</a><a class="cta" href="https://www.theregister.com/cyber-crime/2026/12/14/chinese-speaking-cyberattackers-targeted-nasa-doe-other-agencies-using-artex-kit-and-nemesiis-flaw/5316528">The Register →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ai-assisted-hackers-broke" data-term="story-2026-12-16-ai-assisted-hackers-broke"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Agent infrastructure · Compute</div>
+    <h3>Cloudflare signs a seven-year deal worth more than $8.6 billion to supply CPU computing to an unnamed US AI company, arguing that agents need ordinary processors at scale</h3>
+    <div class="by">Cloudflare · Reuters · DCD · Dec 14–15</div>
+    <div class="meta"><span class="stat num">$7.9B CPU contract</span><span class="stat num">+$750M cloud services</span><span class="stat num">~$2.3B capex, from cash</span></div>
+    <p>The deal pairs a $7.9 billion contract for CPU infrastructure with more than $750 million of cloud-services commitments. Cloudflare plans to deliver about 45% of the capacity by the end of the second quarter of 2027 and the rest by the end of 2027. It will spend about $2.3 billion on equipment, paid from cash. It raised its fourth-quarter revenue forecast to $875–876 million and its full-year forecast to about $2.99 billion. The shares rose more than 3% after hours (Reuters).</p>
+    <p><strong>Why it matters:</strong> Most AI-infrastructure spending goes to GPUs. This deal is for the general-purpose processors that agents use for browsing, running tools and running code. If that demand keeps growing, more of the AI build-out will flow to CPU makers and network operators.</p>
+    <a class="cta" href="https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-86-billion-agreement-with-leading-ai-company/">Cloudflare →</a><a class="cta" href="https://www.investing.com/news/stock-market-news/cloudflare-signs-86-billion-ai-deal-raises-revenue-forecasts-5086044">Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-cloudflare-signs-seven-year" data-term="story-2026-12-16-cloudflare-signs-seven-year"></div></details>
+  </article>
+
+  <!-- OPS -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">3</span></div>
+
+  <article class="story">
+    <div class="k">Parcel · Peak season</div>
+    <h3>Big parcel carriers set an on-time record in Cyber Week despite 8.5% more volume, while one fast-growing startup carrier restricts large packages</h3>
+    <div class="by">FreightWaves (ShipMatrix data) · Supply Chain Dive · The Conveyor · Dec 15 · on-time method excludes weather and shipper-caused delays</div>
+    <div class="meta"><span class="stat num">616M+ parcels, Cyber Week</span><span class="stat num">FedEx/UPS 99.4% on time</span><span class="stat num">USPS 99%</span></div>
+    <p>ShipMatrix counted more than 616 million packages from Nov. 29 to Dec. 5 at FedEx, UPS, USPS, Amazon, Walmart and independent fleets, 8.5% more than a year earlier. Alternative carriers now handle about 4.5 million parcels a day, roughly double last year. FedEx and UPS were on time 99.4% of the time, up from 98.3% and 98.9% in 2025. USPS was at 99% and OnTrac at 97.5%. During peak season, ShipMatrix counts ground deliveries as on time if they arrive one day late. Gofo, a last-mile startup founded in 2023, is the exception. It has stopped taking parcels over 7 lb on its Gofo Parcel service in some markets, saying large items take up a disproportionate share of van space after record volumes. It says markets will reopen in phases as it adds routes and larger vehicles.</p>
+    <p><strong>Why it matters:</strong> Extra capacity from new regional carriers has made the peak season run smoothly. But those carriers can hit their limits quickly, so shippers that rely on one of them can lose capacity at the busiest point of the year.</p>
+    <a class="cta" href="https://www.freightwaves.com/news/large-parcel-carriers-hit-cyber-week-record-for-on-time-delivery">FreightWaves →</a><a class="cta" href="https://www.theconveyor.co/p/gofo-heavier-parcel-limits-peak">The Conveyor →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-big-parcel-carriers-set" data-term="story-2026-12-16-big-parcel-carriers-set"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Ocean · Trade policy</div>
+    <h3>Container rates out of Asia hit a two-year high on Europe and Middle East routes while transpacific rates ease. A Panama Canal draft cut and a tariff deadline are coming</h3>
+    <div class="by">The Loadstar (SCFI, Linerlytica) · LogiWorld forwarder update (NRF, Panama Canal Authority, CBP) · Dec 15</div>
+    <div class="meta"><span class="stat num">Shanghai–N. Europe $4,707/FEU (+16%)</span><span class="stat num">Shanghai–USWC $5,899 (−3%)</span><span class="stat">Panama draft 49 ft from Dec 27</span></div>
+    <p><strong>Rates.</strong> The Shanghai Containerised Freight Index reached a two-year high on Friday, driven by port congestion in Asia, Europe and the Middle East. Fewer than 110 container ships now take the Cape of Good Hope route, down from more than 350 at the start of the year, and Suez Canal traffic is at a three-year high. Linerlytica says annual Asia–Europe contracts are being signed at $200–500 per FEU above last year. Transpacific rates fell as capacity was added. <strong>US side.</strong> NRF forecasts the busiest December for imports on record, partly because importers are shipping early ahead of proposed Section 301 tariffs. Rates reported in the proposal include 35% on Vietnam, 25% on India and 20% on China, with a hearing on Jan. 25. The US–China trade truce expires on Jan. 10. More than 40,000 containers were waiting for rail at Los Angeles and Long Beach last week. From Dec. 27, the Panama Canal will cut the maximum draft for Neopanamax ships to 49 feet after the driest November on record. CBP’s rule for foreign importers of record takes effect Jan. 5.</p>
+    <p><strong>Why it matters:</strong> Several deadlines fall in the same weeks: the tariff hearing, the end of the truce, Lunar New Year and lower canal limits. Importers bringing goods into the US face both cost and scheduling risk in January and February.</p>
+    <a class="cta" href="https://theloadstar.com/bottlenecks-fuel-surge-in-freight-rates-across-ex-asia-lanes/">The Loadstar →</a><a class="cta" href="https://www.logiworldllc.com/news/market-updates/12-15-2026-logiworld-logistics-market-update/">LogiWorld →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-container-rates-asia-hit" data-term="story-2026-12-16-container-rates-asia-hit"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">E-commerce fulfilment</div>
+    <h3>Cart.com begins selling multi-carrier parcel shipping at a fixed annual rate, as rising shipping costs make predictable pricing a selling point for fulfilment companies</h3>
+    <div class="by">Retail Brew · Dec 15 · client savings figure is company-reported</div>
+    <p>Cart.com, a third-party logistics provider, says the service routes parcels across national, regional and gig-economy carriers for one fixed annual rate. It says one client, Janie and Jack, cut parcel costs by more than 15% and average transit time from 3.5 to 2.5 days. ePost Global’s Kelly Martinez warned that as shippers spread volume across carriers, some carriers cap smaller customers, and those caps can bite when holiday demand runs high.</p>
+    <p><strong>Why it matters:</strong> Last week’s 2027 price increases and this season’s surcharges make parcel costs hard to predict. Fulfilment companies are starting to compete on taking that risk off merchants, which only works if the provider has enough volume to absorb it.</p>
+    <a class="cta" href="https://www.retailbrew.com/stories/cart-com-launches-parcel-shipping-service-at-a-fixed-annual-rate">Retail Brew →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-cart-com-begins-selling" data-term="story-2026-12-16-cart-com-begins-selling"></div></details>
+  </article>
+
+  <!-- STARTUPS -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">4</span></div>
+
+  <article class="story">
+    <div class="k">AI search · Valuation</div>
+    <h3>Perplexity says its latest round closed at a $35 billion valuation with “substantial” Nvidia backing, and that revenue grew 4.5 times while cash burn fell 47%</h3>
+    <div class="by">Aravind Srinivas on X · The Next Web · Silicon Republic · Dec 14–15 · metrics are company-reported; amount raised not disclosed</div>
+    <div class="meta"><span class="stat num">$35B</span><span class="stat num">Revenue 4.5x y/y</span><span class="stat num">Burn −47%</span><span class="stat num">Gross margin +19 pts</span></div>
+    <p>In a year-end post, CEO Aravind Srinivas said gross margins rose 19 percentage points and more than half of revenue is now usage-based. He gave no dollar figures for revenue or for the round.</p>
+    <p><strong>Why it matters:</strong> The update stresses efficiency as much as growth: lower burn, higher margins and usage-based revenue. That reflects what investors have been asking AI application companies for while public markets question AI spending.</p>
+    <a class="cta" href="https://thenextweb.com/news/perplexity-35bn-valuation-nvidia-srinivas">The Next Web →</a><a class="cta" href="https://www.siliconrepublic.com/start-ups/perplexity-hits-35bn-valuation-in-latest-round-says-ceo-ai">Silicon Republic →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-perplexity-says-latest-round" data-term="story-2026-12-16-perplexity-says-latest-round"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Agtech · New Zealand</div>
+    <h3>Halter, which makes smart collars for cattle, more than doubles its valuation to $5.3 billion in a $255 million round led by Blackbird</h3>
+    <div class="by">Halter · Blackbird · Bloomberg · TechCrunch · Crunchbase News · Dec 15 · collar figures are company-reported</div>
+    <div class="meta"><span class="stat num">$255M Series F</span><span class="stat num">$5.3B (from &lt;half in March)</span><span class="stat num">2.5M collars sold</span></div>
+    <p>Halter’s solar-powered collars let ranchers fence, move and monitor cattle virtually from a phone. ICONIQ and DST Global joined as new investors. The company says it has sold 2.5 million collars, a million of them made last quarter, and is expanding in the US and South America. Crunchbase calls it the year’s largest agtech deal. The Series E in March raised $220 million.</p>
+    <p><strong>Why it matters:</strong> Hardware with a subscription attached is drawing large late-stage rounds outside AI. Halter is an example of a farm-technology company growing quickly because the product pays for itself in reduced labour on the farm.</p>
+    <a class="cta" href="https://www.halterhq.com/news/halter-raises-series-f">Halter →</a><a class="cta" href="https://techcrunch.com/2026/12/15/cash-cow-halters-smart-collars-now-have-it-valued-at-5-3b/">TechCrunch →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-halter-which-makes-smart" data-term="story-2026-12-16-halter-which-makes-smart"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Fusion · Climate tech</div>
+    <h3>Shine raises more than $300 million to use fusion devices for medical isotopes before attempting power plants</h3>
+    <div class="by">TechCrunch · Fundraisebase · Dec 15 · cost claims are the company’s</div>
+    <div class="meta"><span class="stat num">$187M equity + $130M debt</span><span class="stat num">$263M DOE loan</span><span class="stat num">$1.3B+ raised to date</span></div>
+    <p>The Series F included Fidelity, Deerfield, Baillie Gifford, Tees River and Oaktree. Together with a $263 million Department of Energy loan, it will fund Chrysalis, a plant in Wisconsin that will use six fusion devices to make molybdenum-99 for medical imaging. CEO Greg Piefer says it will cost 80% less than current methods. Shine also plans to use fusion neutrons to recycle spent nuclear fuel. Piefer says Shine’s cost per fusion reaction has fallen tenfold every four years.</p>
+    <p><strong>Why it matters:</strong> Most fusion startups are building demonstration power devices. Shine is earning revenue first, a different bet on how long investors will wait for fusion power.</p>
+    <a class="cta" href="https://techcrunch.com/2026/12/15/shine-fusion-raises-over-300m-for-its-unorthodox-path-to-fusion-power/">TechCrunch →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-shine-raises-more-than" data-term="story-2026-12-16-shine-raises-more-than"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">AI safety &amp; security · Funding</div>
+    <h3>AI safety and security startups raise more than $600 million in one day: Goodfire and Irregular each raise $200 million, with Doppel and Aurascape also funded</h3>
+    <div class="by">TechCrunch · CNBC · Goodfire · Fundraisebase · Dec 15</div>
+    <p>Goodfire, which studies how models work internally and is one of OpenAI’s safety auditors, raised a $200 million Series C led by NEA at a $2.1 billion valuation, up from $1.25 billion in February (TechCrunch, The Next Web). Irregular, which tests frontier models for cyber risk in sandboxes, raised $200 million at $1.5 billion, led by Greenoaks. CNBC reports that Irregular hosted the testing environment involved in earlier rogue-agent breaches linked to OpenAI and Anthropic models. Doppel, which takes down impersonation and phishing infrastructure, raised $150 million, and Aurascape, which enforces AI-use policy across apps and cloud agents, raised $55 million. Separately, Mistral got a €229 million (about $245 million) loan for computing capacity at Les Ulis, near Paris, partly guaranteed by the French state through Bpifrance Assurance Export (Reuters).</p>
+    <p><strong>Why it matters:</strong> Fundraisebase counts 33 rounds totalling $1.9 billion on Tuesday, 55% of it in AI. Much of the AI money went to checking, monitoring and securing models, not building them. That fits this week’s news on AI-assisted hacking and AI misuse.</p>
+    <a class="cta" href="https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/">TechCrunch →</a><a class="cta" href="https://www.cnbc.com/2026/12/15/irregular-ai-funding-round.html">CNBC →</a><a class="cta" href="https://fundraisebase.com/daily/2026-12-15">Fundraisebase →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ai-safety-security-startups" data-term="story-2026-12-16-ai-safety-security-startups"></div></details>
+  </article>
+
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">raises · contracts</span></div>
+  <div class="tx">
+    <div class="day">Venture &amp; growth · Dec 15</div>
+    <div class="row"><div class="av" style="background:#f7931a">S</div><div class="mid"><div class="n">Shine Technologies</div><div class="s">Fusion isotopes; Fidelity, Deerfield, Baillie Gifford</div></div><div class="amt"><div class="a num">$300M+</div><div class="s">Series F · incl. $130M debt</div></div></div>
+    <div class="row"><div class="av" style="background:#2fd27a">H</div><div class="mid"><div class="n">Halter</div><div class="s">Cattle smart collars; Blackbird lead, ICONIQ, DST</div></div><div class="amt"><div class="a num">$255M</div><div class="s">Series F · $5.3B</div></div></div>
+    <div class="row"><div class="av" style="background:#3d7bff">M</div><div class="mid"><div class="n">Mistral AI</div><div class="s">Compute at Les Ulis; bank loan, French state guarantee</div></div><div class="amt"><div class="a num">€229M</div><div class="s">Debt · ~$245M</div></div></div>
+    <div class="row"><div class="av" style="background:#1f6feb">I</div><div class="mid"><div class="n">Irregular</div><div class="s">Frontier-model security testing; Greenoaks lead</div></div><div class="amt"><div class="a num">$200M</div><div class="s">$1.5B</div></div></div>
+    <div class="row"><div class="av" style="background:#ff5c5c">G</div><div class="mid"><div class="n">Goodfire</div><div class="s">Interpretability; NEA lead</div></div><div class="amt"><div class="a num">$200M</div><div class="s">Series C · $2.1B</div></div></div>
+    <div class="row"><div class="av" style="background:#8a8a93">A</div><div class="mid"><div class="n">All Purpose</div><div class="s">Teams of AI agents for enterprise and government; NEA lead</div></div><div class="amt"><div class="a num">$180M</div><div class="s">Debut</div></div></div>
+    <div class="row"><div class="av" style="background:#2a2a31">D</div><div class="mid"><div class="n">Doppel</div><div class="s">Anti-impersonation; 9Yards Capital lead</div></div><div class="amt"><div class="a num">$150M</div><div class="s">Series D</div></div></div>
+    <div class="row"><div class="av" style="background:#3d7bff">A</div><div class="mid"><div class="n">Aurascape</div><div class="s">AI-use security; Seligman Ventures, Mayfield</div></div><div class="amt"><div class="a num">$55M</div><div class="s">Series B</div></div></div>
+    <div class="row"><div class="av" style="background:#2fd27a">E</div><div class="mid"><div class="n">Elephas Biosciences</div><div class="s">Live-tumour drug-response profiling; ARCH</div></div><div class="amt"><div class="a num">$40M</div><div class="s">Undisclosed</div></div></div>
+    <div class="row"><div class="av" style="background:#8a8a93">A</div><div class="mid"><div class="n">Axis (Egypt)</div><div class="s">Financial services; EBRD lead, Endeavor Catalyst</div></div><div class="amt"><div class="a num">$34.5M</div><div class="s">Series A</div></div></div>
+    <div class="row"><div class="av" style="background:#1f6feb">S</div><div class="mid"><div class="n">Spectral Labs</div><div class="s">Agents for CAD/engineering; Khosla (A), Pebblebed (seed)</div></div><div class="amt"><div class="a num">$27M</div><div class="s">Seed + Series A</div></div></div>
+    <div class="row"><div class="av" style="background:#ff5c5c">Z</div><div class="mid"><div class="n">Zinco (Spain)</div><div class="s">AI-run tax/accounting for SMEs; Left Lane Capital</div></div><div class="amt"><div class="a num">$25M</div><div class="s">Series A</div></div></div>
+    <div class="row"><div class="av" style="background:#2fd27a">C</div><div class="mid"><div class="n">Country Delight (India)</div><div class="s">Direct-to-home dairy and groceries; Temasek</div></div><div class="amt"><div class="a num">$25M</div><div class="s">Growth</div></div></div>
+    <div class="day">Reported valuations &amp; contracts · Dec 14–15</div>
+    <div class="row"><div class="av" style="background:#3d7bff">P</div><div class="mid"><div class="n">Perplexity</div><div class="s">AI search; Nvidia “substantial” backer · CEO post</div></div><div class="amt"><div class="a num">$35B</div><div class="s">Amount undisclosed</div></div></div>
+    <div class="row"><div class="av" style="background:#f7931a">C</div><div class="mid"><div class="n">Cloudflare ← unnamed US AI company</div><div class="s">7-year CPU compute + cloud services</div></div><div class="amt"><div class="a num">$8.6B+</div><div class="s">Contract</div></div></div>
+  </div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Wednesday morning</span></div>
+  <div class="tiles">
+    <div class="tile"><div class="k">S&amp;P 500, Tue close</div><div class="v num">6,893.46</div><div class="s r">−1.30% · all 11 sectors down</div></div>
+    <div class="tile"><div class="k">S&amp;P 500 futures</div><div class="v num">+0.7%</div><div class="s g">Early Wed · AP</div></div>
+  </div>
+  <div class="tx stk">
+    <div class="day">Tuesday US and Europe close · Asia Wednesday</div>
+    <div class="row"><div class="av" style="background:#ff5c5c">D</div><div class="mid"><div class="n">Dow Jones</div><div class="px num">47,713.51 · negative for 2026</div></div><span class="pct dn num">−1.62%</span></div>
+    <div class="row"><div class="av" style="background:#ff5c5c">Q</div><div class="mid"><div class="n">Nasdaq Composite</div><div class="px num">23,106.43</div></div><span class="pct dn num">−0.87%</span></div>
+    <div class="row"><div class="av" style="background:#ff5c5c">R</div><div class="mid"><div class="n">Russell 2000</div><div class="px num">2,585.55</div></div><span class="pct dn num">−1.34%</span></div>
+    <div class="row"><div class="av" style="background:#ff5c5c">N</div><div class="mid"><div class="n">Nvidia</div><div class="px num">$119.13 · 2026 low; China halt</div></div><span class="pct dn num">−3.6%</span></div>
+    <div class="row"><div class="av" style="background:#2fd27a">O</div><div class="mid"><div class="n">Oracle</div><div class="px num">$108.36 · after earnings</div></div><span class="pct up num">+9.9%</span></div>
+    <div class="row"><div class="av" style="background:#ff5c5c">P</div><div class="mid"><div class="n">Pfizer</div><div class="px num">Cut 2027 outlook (patent expiries)</div></div><span class="pct dn num">−4.9%</span></div>
+    <div class="row"><div class="av" style="background:#ff5c5c">E</div><div class="mid"><div class="n">STOXX 600</div><div class="px num">634.71 · banks at 6-month low</div></div><span class="pct dn num">−1.16%</span></div>
+    <div class="row"><div class="av" style="background:#ff5c5c">J</div><div class="mid"><div class="n">Nikkei 225, Wed</div><div class="px num">58,033.11 · pared losses</div></div><span class="pct dn num">−0.3%</span></div>
+    <div class="row"><div class="av" style="background:#2fd27a">T</div><div class="mid"><div class="n">Taiex, Wed</div><div class="px num">Rebounded after a 3% early drop</div></div><span class="pct up num">+2%</span></div>
+    <div class="row"><div class="av" style="background:#2fd27a">K</div><div class="mid"><div class="n">Kospi, Wed</div><div class="px num">Held 5,000; foreigners net sellers 9 sessions</div></div><span class="pct up num">Slightly up</span></div>
+    <div class="day">Rates, currencies, commodities, crypto</div>
+    <div class="row"><div class="av" style="background:#2a2a31">T</div><div class="mid"><div class="n">US 10-year yield</div><div class="px num">4.838% · 2-year 4.689% (WSJ)</div></div><span class="pct nt num">−2.2 bp</span></div>
+    <div class="row"><div class="av" style="background:#2a2a31">$</div><div class="mid"><div class="n">Dollar index</div><div class="px num">106.02 · ~21-month high</div></div><span class="pct nt num">Steady</span></div>
+    <div class="row"><div class="av" style="background:#2fd27a">O</div><div class="mid"><div class="n">Brent crude, Wed</div><div class="px num">$83.97 · ~13% down this month</div></div><span class="pct up num">Bounced</span></div>
+    <div class="row"><div class="av" style="background:#2fd27a">G</div><div class="mid"><div class="n">Gold</div><div class="px num">$3,716.10 · Tue (WSJ)</div></div><span class="pct up num">+1.33%</span></div>
+    <div class="row"><div class="av" style="background:#ff5c5c">₿</div><div class="mid"><div class="n">Bitcoin</div><div class="px num">~$45,263 · NY close Tue</div></div><span class="pct dn num">−2.45%</span></div>
+  </div>
+  <article class="story">
+    <div class="k">Macro · Central banks</div>
+    <h3>Rate-hike week: markets expect the ECB and the Bank of England to raise rates Thursday and the Bank of Japan Friday, while US traders price a January Fed hike</h3>
+    <div class="by">Reuters · AP · Market Briefer (citing ZEW, ONS) · Dec 15–16</div>
+    <p>UK consumer prices rose 3.6% in the year to November, the last inflation reading before the Bank of England decides (AP). The latest data from Europe were weaker. Germany’s ZEW sentiment index fell to 24.0, against 31.0 expected, and UK pay growth excluding bonuses slowed to 3.4% while unemployment rose to 4.7%. That leaves central banks raising rates into slowing economies, which helps explain the fall in bank shares. China’s November data were also weak: industrial output rose 4.6%, retail sales rose 0.5%, and fixed-asset investment for January–November was 8.9% lower than a year earlier. US November retail sales come out today and are expected to be flat.</p>
+    <a class="cta" href="https://marketbriefer.com/the-global-close-december-15-2026-a-soft-headline-a-firm-core-and-the-dows-2026-gain-gone/">Global close →</a><a class="cta" href="https://apnews.com/article/stock-markets-ai-earnings-oil-d65efabbc76f71cb4bac8486137c0aaf">AP →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-rate-hike-week-markets" data-term="story-2026-12-16-rate-hike-week-markets"></div></details>
+  </article>
+
+  <!-- ARGENTINA -->
+  <div class="sec" id="argentina"><h2>Argentina</h2><span class="ct">CPI · IMF · swap</span></div>
+
+  <article class="story">
+    <div class="k">Inflation · Debt · Markets</div>
+    <h3>November inflation falls to 1.5%, the lowest of the year. The IMF approves a $900 million disbursement, Bessent confirms the swap, and country risk drops to 947</h3>
+    <div class="by">INDEC via Clarín, TN, La Nación · Reuters (El Nuevo Herald) · Infobae · La Prensa (US Treasury, IMF statements) · Dec 15</div>
+    <div class="meta"><span class="stat num">CPI 1.5% m/m</span><span class="stat num">Core 1.4%</span><span class="stat num">31.9% y/y</span><span class="stat num">Country risk 947 bp</span></div>
+    <p><strong>Inflation.</strong> Prices rose 1.5% in November, down from 2.2% in October and below the central bank’s REM survey (1.8%) and Reuters’ poll (1.8%). That matches May 2025 as the lowest monthly figure under Milei. Prices are up 28.3% so far this year and 31.9% over 12 months, down from 33.1%. Core inflation was 1.4%. Seasonal prices fell 0.4%, and food rose only 0.1%, the lowest for food since the series began in 2017 (La Nación). Potato prices fell 16–23% in most regions. Regulated prices rose 2.6%, driven by gas tariffs, and housing and utilities rose 3.5%. Services rose 2.8% against 0.8% for goods (TN). Greater Buenos Aires was at 1.8%, above the national figure. Caputo called it the lowest monthly figure since May 2020, or since November 2017 excluding the pandemic.</p>
+    <p><strong>Financing.</strong> After meeting Caputo in Doral, Bessent confirmed the October renewal of the $20 billion swap line. The two discussed 2027 financing needs and debt-management options given the “inverted” yield curve, according to the US Treasury statement. The statement does not mention a bond buyback or any use of the swap. Bessent said he plans to visit Argentina in early 2027. The IMF board approved the third review, with a waiver on the June primary-balance target, releasing about $900 million ahead of the roughly $4.37 billion payment due in January (La Prensa).</p>
+    <p><strong>Markets.</strong> Country risk fell 26 points to 947. Dollar bonds gained about 1.3% on average, and the Merval rose 2.3% for a fifth straight gain. Supervielle rose 7% in New York. The wholesale dollar fell to ARS 1,625. The central bank bought $101 million, and gross reserves rose above $50 billion ($50.133 billion) for the first time since Nov. 4 (Infobae).</p>
+    <p><strong>Why it matters:</strong> Inflation slowing while the US and the IMF confirm support makes the January payment easier to meet. But the improvement relied on food and seasonal prices, which can reverse. Services inflation and the January payment remain the main tests.</p>
+    <a class="cta" href="https://www.lanacion.com.ar/economia/la-inflacion-se-desacelero-a-15-en-noviembre-y-cerrara-el-ano-en-torno-al-30-nid15122026/">La Nación →</a><a class="cta" href="https://tn.com.ar/economia/2026/12/15/la-inflacion-de-noviembre-fue-del-15-y-es-la-mas-baja-del-ano/">TN →</a><a class="cta" href="https://www.infobae.com/economia/2026/12/15/el-riesgo-pais-cayo-tras-el-encuentro-entre-caputo-con-bessent-y-las-acciones-argentinas-subieron-hasta-7-en-wall-street/">Infobae →</a><a class="cta" href="https://www.laprensa.com.ar/Estados-Unidos-renovo-el-swap-y-el-FMI-desembolsara-us-900-millones-578791.note.aspx">La Prensa →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-november-inflation-falls-1" data-term="story-2026-12-16-november-inflation-falls-1"></div></details>
+  </article>
+
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">4</span></div>
+
+  <article class="story">
+    <div class="k">Ukraine · Russia</div>
+    <h3>Russia and Ukraine swap 500 prisoners each in the first stage of the war’s largest exchange. Hours later a missile strike kills at least seven in Kyiv, and Zelenskiy says he would step down to end the war</h3>
+    <div class="by">BBC · France 24 · Reuters · Ukrainian Defence Ministry · Xinhua · Dec 15–16 · casualty figures from Kyiv officials</div>
+    <div class="meta"><span class="stat num">500 + 500 freed Tuesday</span><span class="stat num">~1,702 each planned (Trump)</span><span class="stat num">Kyiv: 7+ killed</span></div>
+    <p>The first stage took place on the Belarus–Ukraine border, with the US and the UAE mediating. More prisoners are due to be exchanged today. Late Tuesday, ballistic missiles hit Kyiv and killed at least seven people, according to Mayor Vitali Klitschko. Strikes also hit Dnipro and Kharkiv. Zelenskiy said the attack came as US envoys Steve Witkoff and Jared Kushner were travelling to Ukraine’s border for the exchange. In a Reuters interview, he said he would be willing to step down and not seek re-election if that helped end the war. He accused Putin of questioning his legitimacy as an excuse to avoid talks, and said Russia had no successful offensives in 2026. Rubio would not say what he discussed with Lavrov at a G20 reception and called the conversation casual.</p>
+    <p><strong>Why it matters:</strong> The exchange and the planned holiday truces show the two sides can still agree on humanitarian steps. The Kyiv strike and the dispute over legitimacy show how far they remain from a political settlement.</p>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/cm4gn138dl9wo">BBC →</a><a class="cta" href="https://www.france24.com/en/europe/20261215-russia-and-ukraine-begin-largest-prisoner-swap-of-war-russian-state-media-says">France 24 →</a><a class="cta" href="https://www.devdiscourse.com/article/international/4021721-reuters-world-news-summary">Reuters summary →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-russia-ukraine-swap-500" data-term="story-2026-12-16-russia-ukraine-swap-500"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Gulf · Yemen · Iraq</div>
+    <h3>The Houthis claim six attacks across Saudi Arabia, including on a Riyadh skyscraper and Jeddah port. Riyadh says it intercepted a missile and drones</h3>
+    <div class="by">AP · Saudi Press Agency · Xinhua · Khaleej Times (AFP) · Reuters · Dec 15 · Houthi damage claims unverified</div>
+    <p>Houthi military spokesman Yahya Sarea said the group targeted Al Faisaliah Tower, an oil refinery and a power station in Riyadh, along with Jeddah port, a petrochemical complex and a military base. He claimed “direct hits” on the tower and the port. The Saudi-led coalition said it destroyed a ballistic missile aimed at Riyadh and intercepted six drones aimed at the Riyadh region and western Saudi Arabia. AP reports a missile and three drones toward Riyadh. Saudi Arabia has not confirmed any damage. AFP notes that a four-year Saudi–Houthi truce collapsed earlier this year in the regional war that followed US-Israeli strikes on Iran. In Iraq, Prime Minister Ali al-Zaidi ordered three brigades linked to Kataib Hezbollah, Iran’s strongest militia ally there, to disband and hand their weapons and bases to the state (Reuters).</p>
+    <p><strong>Why it matters:</strong> Attacks on Saudi energy sites and Red Sea ports keep risk high on the shipping routes named in the G20 text, even with oil near a four-month low.</p>
+    <a class="cta" href="https://apnews.com/article/saudi-arabia-yemen-houthis-strait-hormuz-december-15-2026-eb82c77adf0e1bda46ce251a1779ed60">AP →</a><a class="cta" href="https://www.khaleejtimes.com/world/gulf/saudi-arabia-houthi-missile-drone-attacks-december-15">Khaleej Times →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-houthis-claim-six-attacks" data-term="story-2026-12-16-houthis-claim-six-attacks"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">India · Disaster</div>
+    <h3>Death toll from a coal-mine explosion in West Bengal rises to 18, with dozens still trapped</h3>
+    <div class="by">AP · The Hindu · DW · Dec 16</div>
+    <p>The blast hit the Chinakuri No. 3 colliery near Asansol on Sunday. Rescuers located 10 more bodies on Wednesday, the mining company said (AP). Reuters had earlier reported that at least 50 miners were trapped, and officials said damaged ventilation and debris have slowed the rescue. Families have demanded a list of the dead and clearer information on the rescue (The Hindu). Reuters says it could become one of India’s deadliest mining accidents in recent years.</p>
+    <a class="cta" href="https://apnews.com/article/india-coal-mine-workers-trapped-west-bengal-d84f7a5dd935c0384e12f6d0768e6b57">AP →</a><a class="cta" href="https://www.thehindu.com/news/national/west-bengal/west-bengal-coal-mine-explosion-asansol-blast-rescue-operations-death-toll-live-updates-december-16-2026/article71820747.ece">The Hindu →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-death-toll-coal-mine" data-term="story-2026-12-16-death-toll-coal-mine"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">In brief</div>
+    <h3>Militants kill 10 civilians in Balochistan; three Salvadoran soldiers die in Haiti; Venezuela passes a 39% larger budget; Romania scrambles jets</h3>
+    <div class="by">Reuters · Dec 15</div>
+    <p><strong>Pakistan:</strong> Separatist militants killed at least 10 civilians and a soldier on a coastal highway in Balochistan, days after an attack on Barrick’s Reko Diq copper-gold project, the army said. <strong>Haiti:</strong> Three soldiers from El Salvador, which sent thousands of troops in October, were killed in a clash with gangs. <strong>Venezuela:</strong> The National Assembly approved a $27.68 billion budget for 2027, up 39%, ahead of a debt restructuring. It assumes $11.35 billion in oil income. <strong>Romania:</strong> F-16s were scrambled after two airborne objects entered its airspace. Pilots said they looked like weather balloons. <strong>Europe:</strong> A maritime anti-drug centre warned of a cocaine “tsunami” despite record seizures, pointing to narco-submarines and new routes.</p>
+    <a class="cta" href="https://www.devdiscourse.com/article/international/4021721-reuters-world-news-summary">Reuters summary →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-militants-kill-10-civilians" data-term="story-2026-12-16-militants-kill-10-civilians"></div></details>
+  </article>
+
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">Dates</span></div>
+  <div class="tx ahead">
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">16</div></div><div class="mid"><div class="n">US retail sales (Nov); flash PMIs; prisoner swap day two</div><div class="s" style="white-space:normal">Retail sales at 8:30 a.m. ET (10:30 ART), expected flat. UK CPI already out at 3.6%.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">17</div></div><div class="mid"><div class="n">ECB and BoE decisions; Lutnick at Senate Banking on Nvidia and chip controls</div><div class="s" style="white-space:normal">Both central banks are expected to raise rates by a quarter point. The NYC delivery bill vote and Argentina’s AySA sale signing are also scheduled.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">18</div></div><div class="mid"><div class="n">Bank of Japan decision</div><div class="s" style="white-space:normal">A hike is widely expected (Reuters).</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">23</div></div><div class="mid"><div class="n">US November PCE inflation</div><div class="s" style="white-space:normal">Economists see core PCE at 3.4% year on year (Reuters).</div></div></div>
+    <div class="row"><div class="when"><div class="m">Dec</div><div class="d">27</div></div><div class="mid"><div class="n">Panama Canal Neopanamax draft cut to 49 ft</div><div class="s" style="white-space:normal">It could fall to 48 ft in February if lake levels keep dropping.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Jan</div><div class="d">9</div></div><div class="mid"><div class="n">Argentina’s ~US$4.4B bond payment</div><div class="s" style="white-space:normal">The IMF’s ~$900M disbursement is earmarked to help cover it.</div></div></div>
+    <div class="row"><div class="when"><div class="m">Jan</div><div class="d">10</div></div><div class="mid"><div class="n">US–China trade truce expires</div><div class="s" style="white-space:normal">Section 301 tariff hearing on Jan. 25; tariffs could apply from February.</div></div></div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-12-16"></div>
+  </section>
+
+  <footer>Prepared for Matias Ricci · Wednesday edition, Dec 16, 2026 · as of 07:00 ART (UTC−3) · covers news since the Tuesday, Dec 15 edition<br>Markets lead from Reuters (via Investing.com, CNBC and Yahoo Finance), AP, Investopedia, Axios, the BLS release, Market Briefer (an AI-assisted recap citing Reuters, WSJ and exchange data) and Yonhap. G20 from the White House, SCMP, El País, Reuters, AP, AFP and The Guardian. AI from MIT (Andrew Sutherland), Nature, Kingy AI, AFP via The Economic Times, Anthropic, OpenAI, Reuters, The Register, Cloudflare and DCD. Logistics from FreightWaves, The Conveyor, The Loadstar, LogiWorld and Retail Brew. Startups from company posts, TechCrunch, CNBC, Bloomberg, Crunchbase News, The Next Web, Silicon Republic and Fundraisebase. Argentina from INDEC via Clarín, TN and La Nación, Reuters, Infobae and La Prensa. Global from BBC, France 24, Reuters, AP, Xinhua, the Saudi Press Agency, Khaleej Times (AFP), The Hindu and DW. Items marked reported or unverified rest on anonymous sources or party claims. US and European figures are Tuesday closes; Asian figures are Wednesday closes or late-session levels; futures are early-Wednesday levels. Not investment advice.</footer>
+</main>
+
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
