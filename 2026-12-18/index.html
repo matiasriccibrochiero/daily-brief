@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Friday, Dec 18, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .search{flex:1;margin:0 10px;height:36px;border-radius:18px;background:var(--s1);color:var(--t2);font-size:14px;display:flex;align-items:center;padding:0 14px;gap:8px}
+  .search svg{width:15px;height:15px;stroke:var(--t2)}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 28px;text-align:center}
+  .actions a{color:var(--tx);font-size:12px;font-weight:500;text-decoration:none}
+  .actions .ic{width:52px;height:52px;border-radius:50%;background:var(--s2);display:grid;place-items:center;margin:0 auto 8px}
+  .actions svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .scen .cap{font-size:12px;color:var(--t2);padding:10px 0 4px}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Friday · Fri 18 Dec</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Friday edition · ECB and BoJ hike into an oil shock as Wall Street stages its second-best rally of 2026</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">December 18, 2026 · Wed 07:00 → Fri 07:00 ART</div>
+    <span class="pillbtn">14 min read</span>
+  </section>
+
+  <div class="card lead">
+    <p>Global monetary policy and equity markets pulled in opposite directions on Thursday. Within 24 hours, the European Central Bank raised its deposit rate 25 basis points to 2.75% (its third hike of 2026) and the Bank of Japan lifted rates 25 basis points to a 31-year high of 1.5%, while the Bank of England surprised traders by holding at 4.0%. Both tightening banks cited persistent energy and services inflation — a pressure reinforced as Brent crude jumped 4% Thursday toward $90 a barrel after maritime security sources reported Iran struck at least eight oil tankers across the Middle East in 24 hours. Yet U.S. equities surged: the S&amp;P 500 rose 3.19% to 7,196.60 for its second-best session of 2026, the Nasdaq jumped 4.14%, the Dow added 1,057 points, and Nvidia gained nearly 12%.</p>
+    <p>Also: Anthropic is reportedly in talks to borrow $17 billion from Blackstone, Apollo, and Goldman Sachs to buy Nvidia chips with a 25% vendor backstop. Micron’s quarterly revenue more than quadrupled to $63.61 billion at an 86.7% gross margin, yet shares fell over 7% after hours; Apple and Micron also announced an $8.5 billion U.S. memory deal. Private capital surged into late-stage AI and enterprise leaders: Databricks ($4B at $236B), Ramp ($3B at $78B), Physical Intelligence ($1.5B at $20.6B), and Cyera ($1B at $20B). In logistics, Ikea launched daily driverless trucking with Kodiak AI in Texas, while last-mile carrier UniUni abruptly halted U.S. pickups during the holiday peak. In Washington, Congress overwhelmingly overrode President Trump’s veto of the Epstein Files Transparency Act II (415–5 House, 98–1 Senate). In Argentina, central bank reserves topped $51.5 billion after an IMF disbursement as wholesale inflation hit 0% and country risk fell to 812 bps.</p>
+  </div>
+
+  <div class="chips">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#argentina">Argentina</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 stories</span></div>
+
+  <article class="feat">
+    <span class="lbl">Macro · Central banks · Markets</span>
+    <h3>Global central banks re-tighten into an energy shock as Wall Street stages a 3.2% rebound</h3>
+    <div class="by">ECB, Bank of Japan, Bank of England, CNBC, Reuters, AP · Dec 17–18</div>
+    <p>Three major central banks set policy within 24 hours, underscoring how uneven — and stubborn — late-2026 inflation has become. On Thursday, the European Central Bank raised its key deposit rate by 25 basis points to 2.75%, its third hike of the year. ECB staff projected inflation will average 3.1% in both 2026 and 2027 and will not return to the 2% target until 2029. Hours earlier, the Bank of England surprised markets by holding its benchmark rate steady at 4.0%, opening a visible policy divergence with both Frankfurt and Washington.</p>
+    <p>Overnight into Friday, the Bank of Japan followed with a 25-basis-point hike to 1.5%, its highest policy rate in 31 years, in a 7–2 split vote (board members Torichiro Asada and Ayano Sato dissented). Japan’s November core CPI rose 2.6% year on year — its highest in a year — driven by a 7.7% jump in energy prices and 4.3% growth in durable goods, while "core-core" inflation (ex-fresh food and energy) held at 2.2%. In its statement, the BoJ explicitly flagged Middle East conflict, rising AI-linked demand, and exchange-rate shifts as upside inflation risks.</p>
+    <div class="scen">
+      <div class="cap">Central bank decisions · Dec 17–18, 2026</div>
+      <div class="r"><div><div class="n">European Central Bank</div><div class="d">3rd hike of 2026; sees 3.1% inflation through 2027, 2% not until 2029</div></div><div class="a num">2.75% (+25bp)</div></div>
+      <div class="r"><div><div class="n">Bank of Japan</div><div class="d">31-year high; 7–2 vote as core CPI hits 2.6% and energy jumps 7.7% YoY</div></div><div class="a num">1.50% (+25bp)</div></div>
+      <div class="r"><div><div class="n">Bank of England</div><div class="d">Surprise hold; opens policy divergence with Fed, ECB and BoJ</div></div><div class="a num">4.00% (Hold)</div></div>
+    </div>
+    <p>Wall Street moved sharply in the opposite direction of the rate news. After steep losses over the prior month had nearly erased the S&amp;P 500’s 2026 gains, buyers stepped in aggressively across technology and semiconductors on Thursday. The S&amp;P 500 rose 3.19% to 7,196.60 — its second-best day of the year and first back-to-back 1%+ gain since August — while the Nasdaq Composite climbed 4.14% to 24,420.17 and the Philadelphia Semiconductor Index (SOX) surged 8.65%. Nvidia rose 11.75% and AMD added 11.60%. Even so, the 10-year U.S. Treasury yield hovered near 4.99%, reflecting persistent rate and oil pressure.</p>
+    <div class="take"><b>Analysis · Why this tension matters</b>Equities and bond markets are pricing two colliding forces. On one side, a renewed Middle East energy shock and sticky services pass-through are pulling global central banks back into tightening cycles, keeping sovereign borrowing costs near multi-decade highs. On the other, AI hardware earnings remain extraordinary in nominal terms — though Micron’s post-earnings drop (below) shows that even quadrupling revenue no longer guarantees multiple expansion when discount rates sit near 5%.</div>
+    <a class="cta" href="https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html" target="_blank" rel="noopener">CNBC ECB &amp; BoE →</a>
+    <a class="cta" href="https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html" target="_blank" rel="noopener">CNBC BoJ →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-global-central-banks-re" data-term="story-2026-12-18-global-central-banks-re"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">AI infrastructure · Private credit · Reported</span>
+    <h3>Anthropic’s reported $17B Wall Street chip loan tests vendor-backstopped AI debt</h3>
+    <div class="by">Bloomberg, Semafor · Dec 17</div>
+    <p>Anthropic is in talks to borrow $17 billion from a Wall Street lender group led by Blackstone, Apollo Global Management, and Goldman Sachs to purchase Nvidia chips, according to Bloomberg and confirmed by Semafor. If completed, the financing would be the first transaction to emerge from a $500 billion lending consortium Nvidia assembled earlier in 2026 to channel institutional debt into AI compute buildouts.</p>
+    <p>A critical structural feature is the collateral backstop: according to a person familiar with the matter cited by Semafor, Nvidia would effectively guarantee 25% of the deal by supporting the future residual value of the chips. That credit enhancement is designed to make private-credit and bank lenders comfortable extending multi-billion-dollar loans to sub-investment-grade AI labs. It mirrors a reported summer arrangement in which Broadcom agreed to help backstop up to $42 billion in financing for Anthropic to acquire Google chips.</p>
+    <div class="take"><b>Analysis · Why it matters</b>The transaction illustrates how AI infrastructure financing is migrating off hyperscaler balance sheets and into structured private credit. Proponents argue vendor-backed debt lets frontier labs scale compute without continuous equity dilution and gives lenders asset-backed yield. Critics note that vendor guarantees create circular exposure: if next-generation chips accelerate depreciation faster than debt amortizes, or if enterprise AI software revenue ramps more slowly than capex, losses flow back onto the chipmakers’ own balance sheets. Note: terms remain under negotiation and have not been formally announced by the parties.</div>
+    <a class="cta" href="https://www.semafor.com/article/12/17/2026/anthropics-17b-chip-deal-takes-shape" target="_blank" rel="noopener">Semafor →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-anthropic-reported-17b-wall" data-term="story-2026-12-18-anthropic-reported-17b-wall"></div></details>
+  </article>
+
+  <!-- AI & AGENTS -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">3 stories</span></div>
+
+  <article class="story">
+    <div class="k">Semiconductors · Earnings &amp; supply chain</div>
+    <h3>Micron revenue quadruples to $63.6B at 86.7% margin — stock still drops 7% after hours; $8.5B Apple U.S. deal</h3>
+    <div class="meta"><span class="stat">$63.61B Q1 rev</span><span class="stat">86.7% gross margin</span><span class="stat">$8.5B Apple deal</span></div>
+    <p>Micron Technology reported fiscal Q1 2027 revenue of $63.61 billion (beating the $62.12 billion LSEG consensus) and adjusted EPS of $39.93 (vs. $38.34 expected), more than quadrupling revenue from $13.64 billion a year earlier as AI data-center memory demand remained acute. Gross margin expanded to 86.7% from 56.0% a year ago, and management guided Q2 revenue above analyst estimates. Despite the beat, shares — already up roughly 200% in 2026 — slid more than 7% in extended trading as investors scrutinized peak-margin sustainability.</p>
+    <p>Separately on Thursday, Apple and Micron announced an $8.5 billion expansion of their U.S. memory partnership to supply domestically manufactured LPDDR5X memory for Apple’s cellular modems starting in 2028, with Micron committing more than $1 billion toward the effort as part of its broader $250 billion-plus U.S. manufacturing and R&amp;D buildout across Idaho, New York, and Virginia.</p>
+    <a class="cta" href="https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html" target="_blank" rel="noopener">CNBC →</a>
+    <a class="cta" href="https://arstechnica.com/gadgets/2026/12/apple-and-micron-announce-8-5-billion-deal-for-american-made-memory/" target="_blank" rel="noopener">Ars Technica →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-micron-revenue-quadruples-63" data-term="story-2026-12-18-micron-revenue-quadruples-63"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Enterprise AI · Data &amp; agents</div>
+    <h3>Databricks crosses $8B run-rate (+70% YoY), raises $4B at $236B valuation, launches Unity Ontology</h3>
+    <div class="meta"><span class="stat">$4B raised</span><span class="stat">$236B valuation</span><span class="stat">&gt;$8B ARR</span></div>
+    <p>Databricks announced $4 billion in strategic funding at a $236 billion valuation, led by TPG and co-led by Clearlake, J.P. Morgan Asset Management, and T. Rowe Price, with Andreessen Horowitz and Baillie Gifford also participating. The company disclosed it crossed an $8 billion annualized revenue run-rate in Q3, growing more than 70% year over year.</p>
+    <p>Alongside the round, Databricks introduced <em>Unity Ontology</em>, an open, governed enterprise context layer designed to feed structured business definitions and permissions to AI agents, and said proceeds will accelerate <em>Genie</em>, its autonomous enterprise agent platform. <em>Analysis:</em> Enterprise software vendors are increasingly competing to own the "context and governance layer" beneath agents, betting that model weights commoditize faster than proprietary operational semantics.</p>
+    <a class="cta" href="https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year" target="_blank" rel="noopener">Databricks →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-databricks-crosses-8b-run" data-term="story-2026-12-18-databricks-crosses-8b-run"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Robotics · Physical AI</div>
+    <h3>Physical Intelligence raises $1.5B at $20.6B valuation and releases π1 foundation model</h3>
+    <div class="meta"><span class="stat">$1.5B round</span><span class="stat">$20.6B valuation</span><span class="stat">$3.5B total raised</span></div>
+    <p>San Francisco robotics AI lab Physical Intelligence raised $1.5 billion at a $20.6 billion valuation in a round led by existing backers Avenir and Lux Capital, bringing total capital raised since its 2024 founding to roughly $3.5 billion (prior investors include Jeff Bezos, Thrive Capital, and CapitalG). Alongside the financing, the company introduced π1, its latest general-purpose robotics foundation model aimed at serving as a hardware-agnostic "brain" across diverse industrial and commercial robots.</p>
+    <p><em>Why it matters:</em> Capital intensity in embodied AI is beginning to resemble frontier language models, as investors bet that generalist control policies trained across large multi-embodiment datasets will unlock warehouse, manufacturing, and service automation without task-by-task hand coding.</p>
+    <a class="cta" href="https://siliconangle.com/2026/12/16/physical-intelligence-a-startup-building-ai-brains-for-real-world-robots-raises-1-5b-in-funding/" target="_blank" rel="noopener">SiliconANGLE →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-physical-intelligence-raises-1" data-term="story-2026-12-18-physical-intelligence-raises-1"></div></details>
+  </article>
+
+  <!-- OPS & COMMERCE -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">3 stories</span></div>
+
+  <article class="story">
+    <div class="k">Autonomous freight · Retail logistics</div>
+    <h3>Ikea begins daily driverless trucking with Kodiak AI on the Dallas–Houston corridor</h3>
+    <div class="meta"><span class="stat">No safety driver</span><span class="stat">Daily route</span><span class="stat">4 yrs of testing</span></div>
+    <p>After four years of supervised trials, Kodiak AI has begun operating daily autonomous freight runs for Inter Ikea Group between Houston and Dallas with no human safety driver in the cab. Kodiak completed its first fully driverless commercial route for Ikea on December 5 and formally confirmed live daily service this week, making Inter Ikea Group its first driverless customer.</p>
+    <p><em>Why it matters:</em> Long-haul middle-mile corridors — predictable interstate runs between distribution centers — have long been viewed as the most viable commercial beachhead for autonomous trucking. Moving a tier-one global retailer from safety-driver pilots to daily uncrewed operations is a concrete operational milestone, though scaling beyond Sunbelt highway lanes remains constrained by weather, state rules, and terminal handoffs.</p>
+    <a class="cta" href="https://www.digitalcommerce360.com/2026/12/17/ikea-driverless-trucks-from-kodiak/" target="_blank" rel="noopener">Digital Commerce 360 →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ikea-begins-daily-driverless" data-term="story-2026-12-18-ikea-begins-daily-driverless"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Last-mile delivery · Peak season</div>
+    <h3>Last-mile carrier UniUni abruptly suspends U.S. package pickups during holiday peak</h3>
+    <div class="meta"><span class="stat">U.S. pickups halted</span><span class="stat">Peak holiday week</span></div>
+    <p>Last-mile parcel carrier UniUni temporarily suspended new U.S. package pickups until further notice, according to a notice sent to retail clients and reported by ABC News and Supply Chain 24/7. The company cited "strained" U.S. driver capacity and delivery backlogs right in the middle of the pre-Christmas shipping peak.</p>
+    <p><em>Why it matters:</em> Alternative gig-model parcel networks grew rapidly by undercutting legacy carriers (UPS, FedEx, USPS) for high-volume e-commerce merchants. An abrupt mid-December suspension exposes the fragility of variable-labor capacity when holiday volumes spike, forcing merchants to scramble for pricier backup capacity or absorb late-delivery refunds.</p>
+    <a class="cta" href="https://abcnews.com/US/major-mile-shipper-abruptly-suspends-us-shipments-amid/story?id=139024627" target="_blank" rel="noopener">ABC News →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-last-mile-carrier-uniuni" data-term="story-2026-12-18-last-mile-carrier-uniuni"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Freight tech &amp; fulfillment · Funding</div>
+    <h3>Freight Company debuts with $20M seed; India’s Prozo raises ₹330 crore (~$35.7M)</h3>
+    <div class="meta"><span class="stat">$20M seed</span><span class="stat">₹330 Cr (~$35.7M)</span></div>
+    <p>San Francisco startup Freight Company launched with $20 million in seed funding led by Eclipse, with Khosla Ventures, Autotech, Avid Ventures, and Play Time Ventures participating. Founded by Bill Driegert (co-founder of Uber Freight and early Coyote Logistics executive), the platform connects shippers directly to trucking carriers without taking a broker’s margin: shippers pay nothing and contract on their own paper, while carriers pay a small per-load fee and undergo automated compliance, insurance, and identity verification.</p>
+    <p>In India, Gurugram-based omnichannel warehousing and fulfillment startup Prozo raised ₹330 crore (about $35.7 million) led by L Catterton with Oister Global participating. Prozo operates more than 70 warehouses across India and will use the capital to expand retail and e-commerce fulfillment capacity.</p>
+    <a class="cta" href="https://www.theconveyor.co/p/freight-company-20m-seed" target="_blank" rel="noopener">The Conveyor →</a>
+    <a class="cta" href="https://economictimes.indiatimes.com/tech/startups/logistics-startup-prozo-raises-rs-330-crore-in-funding-round-led-by-l-catterton/articleshow/136844130.cms" target="_blank" rel="noopener">Economic Times →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-freight-company-debuts-20m" data-term="story-2026-12-18-freight-company-debuts-20m"></div></details>
+  </article>
+
+  <!-- STARTUPS & TECH -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">3 stories</span></div>
+
+  <article class="story">
+    <div class="k">Fintech · Growth equity</div>
+    <h3>Ramp raises $3B primary round at $78B valuation, nearly doubling in six months</h3>
+    <div class="meta"><span class="stat">$3B primary</span><span class="stat">$78B valuation</span><span class="stat">&gt;$2.5B ARR</span></div>
+    <p>Corporate spend and financial automation platform Ramp announced a $3 billion primary financing round at a $78 billion valuation, led by Coatue Management and co-led by Thrive Capital, Founders Fund, and TPG, alongside major institutional crossover funds including Capital Group, Fidelity, BlackRock-managed accounts, GIC, and ICONIQ. Ramp said it expects to close 2026 above $2.5 billion in annualized revenue across 100,000 business customers.</p>
+    <p><em>Why it matters:</em> At roughly 31x forward annualized revenue, the round underscores that public-market crossover investors are willing to pay premium multiples for high-velocity private fintechs that embed AI automation directly into corporate treasury, procurement, and accounting workflows — while keeping them private far longer than prior IPO cycles.</p>
+    <a class="cta" href="https://www.prnewswire.com/news-releases/ramp-raises-3-billion-at-78-billion-valuation-to-help-businesses-save-more-money-and-get-more-done-302968806.html" target="_blank" rel="noopener">PR Newswire →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ramp-raises-3b-primary" data-term="story-2026-12-18-ramp-raises-3b-primary"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Energy &amp; climate finance</div>
+    <h3>Crux raises $100M Series C to finance power infrastructure for the AI buildout</h3>
+    <div class="meta"><span class="stat">$100M Series C</span><span class="stat">G2VP + CalSTRS</span></div>
+    <p>Energy financing marketplace Crux raised $100 million in Series C funding led by G2 Venture Partners and the California State Teachers’ Retirement System (CalSTRS), with Andreessen Horowitz, Lowercarbon Capital, and MassMutual Ventures participating. Started as a platform for transferable clean-energy tax credits, Crux is expanding deeper across debt and project-finance capital stacks as U.S. electricity demand rises sharply to power new data centers and industrial loads.</p>
+    <a class="cta" href="https://techcrunch.com/2026/12/17/crux-raises-100m-series-c-to-help-finance-energy-for-the-ai-buildout/" target="_blank" rel="noopener">TechCrunch →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-crux-raises-100m-series" data-term="story-2026-12-18-crux-raises-100m-series"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Semiconductors · Manufacturing</div>
+    <h3>Samsung reportedly plans to expand Texas chip investment up to $133B</h3>
+    <div class="meta"><span class="stat">Up to $133B</span><span class="stat">2nm &amp; below</span><span class="stat">Taylor, TX</span></div>
+    <p>According to SemiEngineering’s weekly chip roundup, Samsung plans to expand its total Texas semiconductor investment to as much as $133 billion, including roughly $75 billion earmarked for three additional advanced fabs in Taylor producing chips at 2-nanometer and smaller nodes. Alongside Micron’s $250B+ U.S. plan and Apple’s domestic memory deal, the commitment highlights the scale of long-horizon capital flowing into U.S. onshore semiconductor manufacturing.</p>
+    <a class="cta" href="https://semiengineering.com/chip-industry-week-in-review-168/" target="_blank" rel="noopener">SemiEngineering →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-samsung-reportedly-plans-expand" data-term="story-2026-12-18-samsung-reportedly-plans-expand"></div></details>
+  </article>
+
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">12 items</span></div>
+
+  <div class="tx">
+    <div class="day">Venture &amp; growth rounds · Dec 16–17</div>
+    <div class="row"><div class="av" style="background:#3d7bff">D</div><div class="mid"><div class="n">Databricks</div><div class="s">Data &amp; AI agents; TPG lead, Clearlake, JPMAM, T. Rowe Price</div></div><div class="amt"><div class="a num">$4B</div><div class="s">$236B val</div></div></div>
+    <div class="row"><div class="av" style="background:#2fd27a">R</div><div class="mid"><div class="n">Ramp</div><div class="s">Corporate spend &amp; AI finance; Coatue lead, Thrive, Founders Fund, TPG</div></div><div class="amt"><div class="a num">$3B</div><div class="s">$78B val</div></div></div>
+    <div class="row"><div class="av" style="background:#1f6feb">P</div><div class="mid"><div class="n">Physical Intelligence</div><div class="s">Robotics foundation models (π1); Avenir, Lux Capital</div></div><div class="amt"><div class="a num">$1.5B</div><div class="s">$20.6B val</div></div></div>
+    <div class="row"><div class="av" style="background:#ff5c5c">C</div><div class="mid"><div class="n">Cyera</div><div class="s">Enterprise data &amp; AI security; Series H</div></div><div class="amt"><div class="a num">$1B</div><div class="s">$20B val</div></div></div>
+    <div class="row"><div class="av" style="background:#8a8a93">A</div><div class="mid"><div class="n">Airfield Bio</div><div class="s">Biotech; largest named round on Dec 17 (FundingData)</div></div><div class="amt"><div class="a num">$285M</div><div class="s">Series A</div></div></div>
+    <div class="row"><div class="av" style="background:#2fd27a">C</div><div class="mid"><div class="n">Crux</div><div class="s">Energy capital-stack financing; G2 Venture Partners, CalSTRS</div></div><div class="amt"><div class="a num">$100M</div><div class="s">Series C</div></div></div>
+    <div class="row"><div class="av" style="background:#3d7bff">P</div><div class="mid"><div class="n">Prozo (India)</div><div class="s">Omnichannel warehousing &amp; fulfillment; L Catterton lead</div></div><div class="amt"><div class="a num">$35.7M</div><div class="s">₹330 crore</div></div></div>
+    <div class="row"><div class="av" style="background:#2a2a31">F</div><div class="mid"><div class="n">Freight Company</div><div class="s">Direct shipper-to-carrier marketplace; Eclipse lead, Khosla</div></div><div class="amt"><div class="a num">$20M</div><div class="s">Seed</div></div></div>
+    <div class="day">Credit, M&amp;A &amp; capital markets · Dec 17</div>
+    <div class="row"><div class="av" style="background:#ff5c5c">A</div><div class="mid"><div class="n">Anthropic (Reported)</div><div class="s">Nvidia chip debt talks; Blackstone, Apollo, Goldman; 25% vendor backstop</div></div><div class="amt"><div class="a num">$17B</div><div class="s">Debt talks</div></div></div>
+    <div class="row"><div class="av" style="background:#1f6feb">I</div><div class="mid"><div class="n">IFM Investors / Aqualia</div><div class="s">Buying FCC’s 51% stake for full control of Spanish water utility</div></div><div class="amt"><div class="a num">€2.9B</div><div class="s">€5.7B EV</div></div></div>
+    <div class="row"><div class="av" style="background:#8a8a93">L</div><div class="mid"><div class="n">Laris Growth Acquisition</div><div class="s">Cayman SPAC IPO priced at 15M units × $10</div></div><div class="amt"><div class="a num">$150M</div><div class="s">IPO</div></div></div>
+    <div class="row"><div class="av" style="background:#2a2a31">C</div><div class="mid"><div class="n">CGI / Aubay</div><div class="s">Agreed all-cash tender offer to combine IT consulting operations</div></div><div class="amt"><div class="a num">All-cash</div><div class="s">M&amp;A</div></div></div>
+  </div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Thu close &amp; Fri early</span></div>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">S&amp;P 500</div><div class="v num">7,196.60</div><div class="s g">+3.19% Thu</div></div>
+    <div class="tile"><div class="k">Nasdaq</div><div class="v num">24,420.17</div><div class="s g">+4.14% Thu</div></div>
+    <div class="tile"><div class="k">Dow Jones</div><div class="v num">48,978.89</div><div class="s g">+2.21% · +1,057</div></div>
+    <div class="tile"><div class="k">Brent crude</div><div class="v num">$89.54</div><div class="s r">+4% Thu · −0.13% Fri</div></div>
+  </div>
+
+  <article class="story">
+    <div class="k">Cross-asset wrap · Dec 17 close &amp; early Dec 18</div>
+    <h3>Semiconductors lead a broad risk-on snapback while yields stay near 5%</h3>
+    <p>U.S. equities logged their second straight advance on Thursday, recovering ground from a steep month-long selloff. The Philadelphia Semiconductor Index (SOX) surged 8.65% to 10,180.03, the NYSE FANG+ Index gained 5.02%, and the Russell 2000 rose 2.34% to 2,667.86, while the VIX dropped 14.27% to 20.37. Nvidia (+11.75%) and AMD (+11.60%) paced the move.</p>
+    <p>Fixed income and commodities told a more cautious macro story. The U.S. 10-year Treasury yield finished near 4.99% as traders digested the ECB’s hike to 2.75% and the BoJ’s move to 1.50%. Crude benchmarks jumped 4% on Thursday (WTI settled at $80.91/bbl, Brent at $89.66/bbl) on Middle East tanker attacks, putting oil on track for a 5% weekly gain before easing modestly in early Friday Asian trade (Brent $89.54, WTI $81.37).</p>
+    <a class="cta" href="https://apnews.com/article/stocks-markets-ai-oil-rates-6594b5c3c6efd1493441d36fc1199bab" target="_blank" rel="noopener">AP Markets →</a>
+    <a class="cta" href="https://www.cnbc.com/2026/12/18/oil-price-today-wti-brent-hormuz.html" target="_blank" rel="noopener">CNBC Oil →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-semiconductors-lead-broad-risk" data-term="story-2026-12-18-semiconductors-lead-broad-risk"></div></details>
+  </article>
+
+  <!-- ARGENTINA -->
+  <div class="sec" id="argentina"><h2>Argentina</h2><span class="ct">1 story</span></div>
+
+  <article class="story">
+    <div class="k">Macro &amp; sovereign debt</div>
+    <h3>Gross reserves top $51.5B after IMF disbursement; wholesale inflation hits 0% and country risk falls to 812 bps</h3>
+    <div class="meta"><span class="stat">&gt;$51.5B reserves</span><span class="stat">0% wholesale CPI</span><span class="stat">812 bps risk</span></div>
+    <p>Argentina wrapped up the financial week with three notable milestones: gross international reserves surpassed $51.5 billion — a three-year high under President Javier Milei — after the IMF disbursement landed and the central bank (BCRA) met its maximum annual reserve-purchase target. Wholesale inflation printed at 0% for the latest reading, and sovereign dollar bonds held gains of roughly 2.5% alongside Wall Street’s rebound, pushing country risk down more than 7% to 812 basis points after hovering near 1,000 bps in recent weeks.</p>
+    <a class="cta" href="https://www.lanacion.com.ar/economia/el-bcra-cumplio-su-meta-maxima-anual-de-compra-y-sus-reservas-marcan-un-nuevo-record-en-la-era-milei-nid17122026/" target="_blank" rel="noopener">La Nación →</a>
+    <a class="cta" href="https://sonde.ar/article/government-wraps-up-financial-week-with-wholesale-inflation-at-zero-reserves-at-three-year-high-and-country-risk-falling" target="_blank" rel="noopener">SondeAR →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-gross-reserves-top-51" data-term="story-2026-12-18-gross-reserves-top-51"></div></details>
+  </article>
+
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">3 stories</span></div>
+
+  <article class="story">
+    <div class="k">Middle East · Energy security</div>
+    <h3>Iran escalates Strait of Hormuz tanker attacks and releases naval mine footage</h3>
+    <div class="meta"><span class="stat">8+ tankers hit (24h)</span><span class="stat">Brent ~$90/bbl</span></div>
+    <p>Maritime security sources told Reuters that Iran struck at least eight oil tankers across the Middle East within a 24-hour window, sharply escalating maritime risk in the Strait of Hormuz. Iranian officials said vessels struck mines during unauthorized ship-to-ship oil transfers as part of what Tehran called a "new Hormuz management phase," and state-linked media released footage purporting to show naval mine-laying operations. Analysts noted the attacks have so far added a geopolitical risk premium to crude rather than halting overall flows, but insurance and routing costs face immediate upward pressure.</p>
+    <a class="cta" href="https://www.reuters.com/3fec1b0a85a0/world/iran-says-two-tankers-hit-mines-during-oil-transfers-part-new-hormuz-management-2026-12-17/" target="_blank" rel="noopener">Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-iran-escalates-strait-hormuz" data-term="story-2026-12-18-iran-escalates-strait-hormuz"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">United States · Congress</div>
+    <h3>Congress overwhelmingly overrides Trump’s veto of Epstein records bill (415–5 House, 98–1 Senate)</h3>
+    <div class="meta"><span class="stat">415–5 House</span><span class="stat">98–1 Senate</span><span class="stat">Now law</span></div>
+    <p>The Republican-led House and Senate voted Thursday to override President Donald Trump’s late-Wednesday veto of the Epstein Files Transparency Act II, enacting the measure into law less than 24 hours after the veto message arrived. The 415–5 House override was the widest margin since at least 1913, followed swiftly by a 98–1 Senate vote. Trump had argued the bill was "patently unconstitutional" and said the Justice Department had already released permissible records without compromising victim privacy; bipartisan lawmakers countered that statutory enforcement was needed to compel full disclosure. It is the first veto override of Trump’s second term.</p>
+    <a class="cta" href="https://apnews.com/article/epstein-files-trump-veto-congress-override-de06349c70ec020b657821abf48e9105" target="_blank" rel="noopener">AP News →</a>
+    <a class="cta" href="https://www.nbcnews.com/politics/congress/house-votes-override-trumps-veto-epstein-files-enforcement-bill-rcna615136" target="_blank" rel="noopener">NBC News →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-congress-overwhelmingly-overrides-trump" data-term="story-2026-12-18-congress-overwhelmingly-overrides-trump"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Europe · Defense</div>
+    <h3>Nordic nations integrate combined air power to deter Russia</h3>
+    <p>Reuters reports that Nordic states are accelerating the integration of their national air forces into a unified regional air-defense posture aimed at deterring Russia, reflecting a broader structural shift across northern Europe from post-Cold War neutrality and peacekeeping toward collective territorial defense and civil preparedness.</p>
+    <a class="cta" href="https://www.reuters.com/business/aerospace-defense/peacemakers-turned-preppers-nordics-unite-air-power-deter-russia-2026-12-17/" target="_blank" rel="noopener">Reuters →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-nordic-nations-integrate-combined" data-term="story-2026-12-18-nordic-nations-integrate-combined"></div></details>
+  </article>
+
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">Watching Friday</span></div>
+
+  <div class="card">
+    <p><strong>Semiconductor follow-through:</strong> Watch whether Micron’s 7%+ after-hours pullback cools Friday’s AI hardware momentum after Thursday’s 8.65% surge in the SOX, especially into year-end options expiration.</p>
+    <p><strong>Yen &amp; global bond yields:</strong> Currency and sovereign bond desks digest the BoJ’s move to 1.50% alongside the ECB’s 2.75% hike and near-5% U.S. 10-year yields.</p>
+    <p><strong>Hormuz shipping &amp; holiday parcels:</strong> Energy traders watch for maritime insurers’ response to Iranian mine-laying claims; U.S. e-commerce merchants scramble to reroute packages following UniUni’s abrupt pickup halt.</p>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-12-18"></div>
+  </section>
+
+  <footer>Prepared for Matias Ricci · Friday edition, Dec 18, 2026 · as of 07:00 ART (UTC−3) · covers news since the Wednesday, Dec 16 edition<br>Macro &amp; markets from CNBC, Reuters, AP, Newsquawk and Kabutowire. AI &amp; semiconductors from Semafor, Bloomberg (via Yahoo Finance/Semafor), CNBC, Ars Technica, Databricks, SiliconANGLE and SemiEngineering. Ops &amp; commerce from Digital Commerce 360, ABC News, Supply Chain 24/7, The Conveyor and The Economic Times. Startups &amp; deals from PR Newswire, TechCrunch, TechStartups, FundingData, Merger Monday and Reuters. Argentina from La Nación, Infobae, La Voz and SondeAR. Global from Reuters, AP and NBC News. Items marked reported rest on anonymous sources or party claims. U.S. equity closes are Thursday Dec 17; oil &amp; BoJ figures include early Friday Dec 18 moves. Not investment advice.</footer>
+</main>
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
