@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Saturday, Dec 19, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .search{flex:1;margin:0 10px;height:36px;border-radius:18px;background:var(--s1);color:var(--t2);font-size:14px;display:flex;align-items:center;padding:0 14px;gap:8px}
+  .search svg{width:15px;height:15px;stroke:var(--t2)}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 28px;text-align:center}
+  .actions a{color:var(--tx);font-size:12px;font-weight:500;text-decoration:none}
+  .actions .ic{width:52px;height:52px;border-radius:50%;background:var(--s2);display:grid;place-items:center;margin:0 auto 8px}
+  .actions svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .scen .cap{font-size:12px;color:var(--t2);padding:10px 0 4px}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Saturday · Sat 19 Dec</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Saturday edition · NY Fed ties AI capex to higher rates as Wall Street extends a 3-day rally</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">December 19, 2026 · Fri 07:00 → Sat 07:00 ART</div>
+    <span class="pillbtn">13 min read</span>
+  </section>
+
+  <div class="card lead">
+    <p>Two macro narratives collided on Friday. New York Fed President John Williams told CNBC that heavy corporate spending on artificial intelligence is creating demand-driven inflation and will likely push interest rates higher, reinforcing CME FedWatch pricing of roughly 85% odds for another Fed hike in January. Yet U.S. equities climbed for a third straight session: the S&amp;P 500 rose 1.46% to 7,301.33, the Nasdaq Composite gained 1.92% to 24,888.18, and the Dow added 600.84 points (+1.23%) to 49,574.63 — sealing a three-day surge of 5.9% for the S&amp;P and 7.7% for the Nasdaq, even as Micron fell 6.22% and Nike dropped on an 11% revenue decline and a record 29% slump in Greater China.</p>
+    <p>Also: Iran widened drone and missile strikes on commercial tankers beyond the Strait of Hormuz into the Gulf of Oman and off the UAE port of Fujairah, pressuring the ship-to-ship oil workaround as eight foreign ministers met in Berlin to urge diplomatic de-escalation. In AI, Google DeepMind mechanistic interpretability lead Neel Nanda resigned warning of an “AI Chernobyl,” Anthropic launched Claude Conjectures with up to $100M in biology validation grants (nearly half in expiring API credits), and Thinking Machines Lab opened a U.S. preview of its real-time multimodal agent model Inkling Interaction. In infrastructure and ops, Colovore secured up to $600M from Morgan Stanley Infrastructure Partners for liquid-cooled AI data centers, UPS ordered 20 Boeing 777 freighters for the first time, and Turkish e-commerce firm Hepsiburada fell nearly 20% after hours after approving a Nasdaq delisting. In Washington, President Trump met with feuding Cabinet chiefs Howard Lutnick and Scott Bessent after a tense Senate hearing on Nvidia AI chips reaching China.</p>
+  </div>
+
+  <div class="chips">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#argentina">Argentina</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 stories</span></div>
+
+  <article class="feat">
+    <span class="lbl">Macro · Federal Reserve · Markets</span>
+    <h3>NY Fed’s Williams warns the AI capex boom is pushing interest rates higher — Wall Street rallies anyway</h3>
+    <div class="by">Reuters, CNBC, Bloomberg, Yahoo Finance, StockTitan · Dec 18</div>
+    <p>New York Federal Reserve President John Williams — vice chair of the rate-setting FOMC — put an explicit monetary-policy frame around the AI infrastructure buildout on Friday. Speaking on CNBC’s “Squawk Box,” Williams said companies are spending so aggressively on AI that suppliers across the economy cannot keep pace, pushing up both business and consumer prices in a way he expects to persist for the next couple of years. “Given that we’re seeing stronger demand, I think it does imply somewhat higher interest rates,” Williams said, signaling that the Fed may need to keep tightening and hold policy restrictive for longer.</p>
+    <p>The remarks cement a sharp reversal from a year ago, when the median Fed official expected a rate cut in 2026. Instead, the Fed has raised rates twice this year — most recently on December 9, when officials voted unanimously to lift the benchmark range 25 basis points to 4.00%–4.25%. In last week’s Summary of Economic Projections, nine of 18 officials penciled in two more quarter-point hikes in 2027, eight projected three, and only one projected a cut. By Friday afternoon, CME Group’s FedWatch tool priced roughly 85% odds of another hike at the January meeting.</p>
+    <div class="scen">
+      <div class="cap">U.S. rate expectations vs. Friday market reaction · Dec 18</div>
+      <div class="r"><div><div class="n">Fed benchmark range</div><div class="d">Unanimous 25 bp hike on Dec 9; 17 of 18 officials see further 2027 hikes</div></div><div class="a num">4.00%–4.25%</div></div>
+      <div class="r"><div><div class="n">Jan 2027 FOMC odds</div><div class="d">CME FedWatch implied probability of another 25 bp increase</div></div><div class="a num">~85%</div></div>
+      <div class="r"><div><div class="n">S&amp;P 500 / Nasdaq (3-day)</div><div class="d">Biggest 3-session percentage gain since late April despite 4.98% 10Y yield</div></div><div class="a num">+5.9% / +7.7%</div></div>
+      <div class="r"><div><div class="n">Micron vs. SOXX (Fri)</div><div class="d">MU dropped on demand/export concerns; broader chip ETF held flat</div></div><div class="a num">−6.22% / −0.03%</div></div>
+    </div>
+    <p>Equity traders largely looked past Williams’s hawkishness on Friday. The S&amp;P 500 rose 1.46% to 7,301.33, the Nasdaq Composite climbed 1.92% to 24,888.18, and the Dow gained 1.23% to 49,574.63. Consumer discretionary stocks led after strong earnings from Carnival (+6.5%) and Olive Garden parent Darden Restaurants (+5.9%), while slowing year-end tax-loss selling added technical tailwinds. Semiconductor shares paused rather than broke: Micron Technology fell 6.22% after warning of demand headwinds and U.S. export-control friction following its smallest revenue guidance beat in seven quarters, yet the iShares Semiconductor ETF (SOXX) ended virtually unchanged (−0.03%).</p>
+    <p><strong>Why it matters (analysis):</strong> For two years, the consensus debate around AI was whether productivity gains would eventually be disinflationary. Williams is stating the near-term reality central banks actually face: before software productivity shows up in CPI, physical AI capex — power, transformers, data-center labor, memory, and hardware — acts like a massive fiscal stimulus competing for scarce industrial capacity. That creates a structural tension for 2027 markets: the same capital cycle driving corporate earnings growth is simultaneously keeping the U.S. 10-year yield pinned near 5% (4.98% Friday) and pulling the Fed, ECB, and BoJ back into synchronized tightening.</p>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ny-fed-williams-warns" data-term="story-2026-12-19-ny-fed-williams-warns"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">Global · Energy · Maritime Logistics</span>
+    <h3>Iran expands tanker strikes beyond Hormuz into the Gulf of Oman as eight nations meet in Berlin</h3>
+    <div class="by">CNN Business, Reuters, The Guardian, dpa · Dec 18–19</div>
+    <p>Iran is widening the geographic footprint of its drone and missile attacks on commercial shipping beyond the Strait of Hormuz, striking vessels in the crowded waters off Oman and near the Emirati port of Fujairah, according to shipping analysts and maritime intelligence cited by CNN Business. Over the past several months, energy traders and the U.S. Navy had relied on a ship-to-ship (STS) transfer workaround: small shuttle tankers braved the strait and then transferred crude and LPG onto larger ocean-going carriers in the Gulf of Oman, waters previously considered safer.</p>
+    <p>That lifeline is now under direct strain. In October, U.S. Navy-escorted flows had recovered to nearly 85% of pre-war levels. By the first week of December, flows dropped back to roughly 60% — about 8.6 million barrels per day — according to Vortexa data. UK Maritime Trade Operations (UKMTO) logged about 30 attacks on commercial vessels in November, and shipping sources attributed at least 21 recorded attacks to Iran between December 2 and December 17, including repeat hits on shuttle vessels such as the tanker <em>Acers</em>. Risk advisors at Marisks and EOS Risk warned that hours-long STS transfers leave vessels immobile and acutely exposed to fire, spills, and casualties.</p>
+    <p>Diplomatic pressure escalated in parallel on Friday in Berlin, where Germany hosted foreign ministers from eight European and Middle Eastern nations to address maritime security in the Strait of Hormuz and the Bab al-Mandeb. U.K. Foreign Secretary Ed Miliband explicitly warned Washington against renewing broader military hostilities with Iran, saying 2027 must bring a diplomatic resolution while insisting Iran cannot acquire a nuclear weapon and freedom of navigation must be restored. Directly contrasting with President Trump’s recent remarks that the war’s economic shock is largely over, Miliband pointed to higher household energy bills across Britain and Europe.</p>
+    <p><strong>Why it matters (analysis):</strong> Brent crude has so far reacted with restraint — trading near $88.23–$90/bbl on Friday (up ~6% on the week, still well below early November’s $100+ highs) because traders are weighing Middle East supply risk against projected 2027 global oversupply. The physical vulnerability, however, is non-linear. If strikes off Fujairah force maritime insurers to withdraw cover for ship-to-ship transfers outside the Gulf, energy markets lose the only scalable bypass currently keeping 8.6 million bpd flowing.</p>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-iran-expands-tanker-strikes" data-term="story-2026-12-19-iran-expands-tanker-strikes"></div></details>
+  </article>
+
+  <!-- AI & AGENTS -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">3 stories</span></div>
+
+  <article class="story">
+    <div class="k">Safety · Research leadership</div>
+    <h3>Google DeepMind mechanistic interpretability lead Neel Nanda resigns, warning of an “AI Chernobyl”</h3>
+    <div class="meta"><span class="stat">Google DeepMind</span><span class="stat">Interpretability lead</span><span class="stat">Resigned Dec 17–18</span></div>
+    <p>Neel Nanda, a staff research scientist and lead on Google DeepMind’s mechanistic interpretability team since 2023, announced his resignation on Friday in a Guardian exclusive and accompanying op-ed calling for an industry-wide slowdown in frontier AI development. Nanda — widely regarded as one of the central figures in trying to reverse-engineer how neural networks make decisions — argued that model capabilities are advancing faster than researchers’ ability to monitor internal reasoning, creating a risk of misaligned autonomous agents.</p>
+    <p>“What the industry should be more worried about is that they’re going to cause some AI Chernobyl,” Nanda told The Guardian, referring to a high-profile failure that could trigger a sharp public and regulatory backlash. His departure adds to a series of safety-researcher exits across major labs this year. Proponents of continued rapid scaling counter that unilateral slowdowns are impractical amid geopolitical competition with Chinese labs and argue that deployed monitoring, red-teaming, and evals remain the most actionable path to safety.</p>
+    <p><strong>Why it matters:</strong> Mechanistic interpretability was widely viewed inside frontier labs as the technical insurance policy for autonomous agent deployment. When one of its foremost practitioners steps down saying the monitoring tools cannot keep pace with release velocity, it sharpens the divide between labs’ internal assurance claims and what external regulators — including the four U.S. state attorneys general who sued frontier labs earlier this week — are demanding.</p>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-google-deepmind-mechanistic-interpretabi" data-term="story-2026-12-19-google-deepmind-mechanistic-interpretabi"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">AI for science · Agentic workflows</div>
+    <h3>Anthropic launches Claude Conjectures with up to $100M for wet-lab biology tests — with fine print</h3>
+    <div class="meta"><span class="stat">270 hypotheses</span><span class="stat">Up to $100M</span><span class="stat">45.5% in credits</span></div>
+    <p>Anthropic debuted <strong>Claude Conjectures</strong>, an open catalog of 270 computational biology hypotheses generated by thousands of Claude agents scanning public DNA and protein repositories over two months. According to Anthropic, the agents surfaced 2.3 million initial leads, which separate verification agents cross-checked against existing literature and computational reproducibility before human scientists selected 270 candidates — ranging from an overlooked human brain gene to receptor families potentially explaining sharks’ sense of smell and non-standard eight-letter genetic reading frames.</p>
+    <p>Anthropic pledged up to $100 million to fund wet-lab verification, offering initial grants of $120,000 in cash plus $100,000 in Claude API credits, and asked researchers to publish negative results as well as confirmations. Independent audits published Friday (by Delegate and i10X News) noted important caveats in the program terms: 45.5% of each initial $220,000 package consists of expiring compute credits rather than cash, the catalog pages do not currently include downloadable raw datasets, and Anthropic has already filed eight related patents.</p>
+    <p><strong>Why it matters:</strong> This is one of the largest real-world tests of whether multi-agent scientific search produces genuine discoveries or plausible-sounding statistical artifacts. The program’s real signal will not be the 270 published conjectures, but the hit rate once independent wet labs run physical experiments — and how academic institutions navigate AI labs combining open science branding with patent filings.</p>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-anthropic-launches-claude-conjectures" data-term="story-2026-12-19-anthropic-launches-claude-conjectures"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Multimodal agents · Product launch</div>
+    <h3>Thinking Machines Lab opens U.S. preview of Inkling Interaction, a live screen-watching agent model</h3>
+    <div class="meta"><span class="stat">U.S. web demo</span><span class="stat">6 min / 15 daily</span><span class="stat">Background delegation</span></div>
+    <p>Thinking Machines Lab opened a limited free U.S. web preview of <strong>Inkling Interaction</strong>, a real-time multimodal model that processes continuous voice, video, and shared-screen input while delegating heavier sub-tasks to background agents without pausing the live conversation. Consumer preview sessions are capped at six minutes and 15 uses per day; developer API access remains gated behind a waitlist, with broader availability slated for the coming months.</p>
+    <p>In its release materials, Thinking Machines reported a speech-to-speech benchmark score of 86.9 versus 86.6 for Google’s Gemini 4 Live — figures that come from the company’s own internal testing and have not yet been independently verified. Separately on Friday, OpenAI’s newly released <strong>GPT-6.3 Astra</strong> drew privacy scrutiny after a small experiment suggested it could infer phone PINs from video, though independent testing by The Verge found mixed results on passcodes and lip-reading alongside stronger accuracy on handwriting.</p>
+    <p><strong>Why it matters:</strong> The interface layer for agents is shifting from turn-based text chat to continuous ambient audio-and-screen collaboration, where a fast conversational front-end dispatches slower reasoning workers in the background. That architecture solves the latency bottleneck of complex agent loops — while raising immediate consumer privacy questions as models continuously watch live screens and camera feeds.</p>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-thinking-machines-lab-opens" data-term="story-2026-12-19-thinking-machines-lab-opens"></div></details>
+  </article>
+
+  <!-- OPS, LOGISTICS & E-COMMERCE -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">3 stories</span></div>
+
+  <article class="story">
+    <div class="k">Global retail · Supply chain &amp; China</div>
+    <h3>Nike posts record 29% Greater China sales slump as Q2 revenue falls 11% to $11.02B</h3>
+    <div class="meta"><span class="stat">$11.02B Q2 rev</span><span class="stat">−11% YoY</span><span class="stat">China −29%</span></div>
+    <p>Nike missed Wall Street estimates in its fiscal Q2 2027 report, posting revenue of $11.02 billion — down 11% year over year — and a 29% plunge in Greater China, the steepest decline in that region since the company began breaking out China results. Gross margin compressed to 40.8% as management continued clearing older footwear inventory and resetting wholesale channel relationships under its turnaround plan. Shares slid on Friday, making Nike one of the Dow’s heaviest drags during an otherwise strong session.</p>
+    <p><strong>Why it matters:</strong> Nike’s numbers illustrate how painfully slow a global DTC-to-wholesale inventory reset can be when domestic Chinese sportswear rivals and weaker Chinese consumer demand compress pricing power at the same time. For global apparel and footwear brands, China is no longer an automatic growth offset when North American or European demand softens.</p>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-nike-posts-record-29" data-term="story-2026-12-19-nike-posts-record-29"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Air cargo · Fleet infrastructure</div>
+    <h3>UPS orders 20 Boeing 777 and 777-8 Freighters in its first-ever 777 widebody deal</h3>
+    <div class="meta"><span class="stat">20 aircraft</span><span class="stat">First UPS 777 order</span><span class="stat">777-8F &gt;100 backlog</span></div>
+    <p>UPS placed its first order for Boeing 777 cargo aircraft, committing to 20 jets spanning the current 777 Freighter and Boeing’s next-generation 777-8 Freighter. The deal pushes total 777-8F orders past the 100-aircraft milestone for Boeing and expands UPS’s long-haul international capacity across transpacific and Europe–Asia lanes. Separately, Supply Chain Dive reported that rival FedEx has deployed robotic trailer loading and unloading systems during the current holiday peak and plans to scale them further once the December rush subsides.</p>
+    <p><strong>Why it matters:</strong> Even amid volatile maritime routes and uneven retail volumes, global parcel integrators are locking in decade-long widebody airlift and hub automation. Cross-border e-commerce and high-value semiconductor/AI hardware shipments remain structurally dependent on long-range freighters — and with widebody delivery slots tight through the late 2020s, securing fleet capacity early is a durable moat.</p>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ups-orders-20-boeing" data-term="story-2026-12-19-ups-orders-20-boeing"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">E-commerce · Public markets</div>
+    <h3>Turkish e-commerce leader Hepsiburada drops 19.9% after hours on Nasdaq delisting plan</h3>
+    <div class="meta"><span class="stat">−19.92% after hours</span><span class="stat">$1.93 AH</span><span class="stat">Delisting ~Jan 7</span></div>
+    <p>Hepsiburada’s American depositary shares tumbled 19.92% to $1.93 in Friday after-hours trading (down from a $2.41 regular close) after the Turkish e-commerce marketplace announced its board approved voluntarily delisting from Nasdaq and deregistering with the U.S. Securities and Exchange Commission. The company expects the delisting to take effect around January 7, 2027.</p>
+    <p><strong>Why it matters:</strong> Hepsiburada joins a growing list of emerging-market consumer internet companies concluding that U.S. listing compliance costs and thin ADR liquidity outweigh the valuation benefits of staying on Nasdaq — a cautionary data point for non-U.S. e-commerce platforms weighing New York listings in 2027.</p>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-turkish-e-commerce-leader" data-term="story-2026-12-19-turkish-e-commerce-leader"></div></details>
+  </article>
+
+  <!-- STARTUPS & TECH -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">3 stories</span></div>
+
+  <article class="story">
+    <div class="k">AI infrastructure · Data centers</div>
+    <h3>Colovore lands up to $600M from Morgan Stanley Infrastructure Partners for liquid-cooled AI data centers</h3>
+    <div class="meta"><span class="stat">Up to $600M</span><span class="stat">Preferred equity</span><span class="stat">Santa Clara, CA</span></div>
+    <p>Santa Clara-based data center developer <strong>Colovore</strong> secured a preferred equity commitment of up to $600 million led by Morgan Stanley Infrastructure Partners. Colovore specializes in high-density, direct-to-chip liquid-cooled colocation capacity engineered specifically for enterprise AI clusters rather than legacy general-purpose cloud racks.</p>
+    <p><strong>Why it matters:</strong> As next-generation GPU racks exceed 100kW+ thermal envelopes, air-cooled legacy colocation facilities cannot simply be retrofitted cheaply. Institutional infrastructure funds like Morgan Stanley’s are treating liquid-cooled AI colocation as a core utility asset class, pouring structured equity into specialist operators that already hold power allocations in Tier-1 metros.</p>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-colovore-lands-600m-morgan" data-term="story-2026-12-19-colovore-lands-600m-morgan"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Robotics · Industrial automation</div>
+    <h3>Singapore’s LionsBot raises $84.4M Series B2 for autonomous commercial cleaning robots</h3>
+    <div class="meta"><span class="stat">$84.4M Series B2</span><span class="stat">Singapore</span><span class="stat">Commercial robotics</span></div>
+    <p><strong>LionsBot International</strong> raised $84.4 million in a Series B2 round, leading Friday’s announced startup financings. The Singapore-based company designs and manufactures autonomous floor-scrubbing, sweeping, and vacuuming robots deployed across airports, malls, warehouses, and commercial facilities worldwide. Elsewhere in physical-world AI, San Francisco-based <strong>Savitar Enterprises</strong> raised $45 million for an AI-native field execution operating system targeting energy and utility infrastructure, and Cambridge-based <strong>Minoic Intelligence</strong> raised $5.9 million to automate heavy machinery at mines and quarries.</p>
+    <p><strong>Why it matters:</strong> While foundational humanoid labs capture headlines, commercial-grade, single-purpose robotics companies with recurring fleet contracts and measurable labor-cost ROI are steadily raising late-stage expansion capital across Asia and the U.S.</p>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-singapore-lionsbot-raises-84" data-term="story-2026-12-19-singapore-lionsbot-raises-84"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Fintech · Consumer AI</div>
+    <h3>Sterling raises $30M seed at $125M valuation from Lightspeed and Ribbit for AI stock research</h3>
+    <div class="meta"><span class="stat">$30M seed</span><span class="stat">$125M post-money</span><span class="stat">Lightspeed + Ribbit</span></div>
+    <p>One-year-old San Francisco startup <strong>Sterling</strong> raised a $30 million seed round co-led by Lightspeed Venture Partners and Ribbit Capital at a $125 million post-money valuation, Axios reported. Sterling builds AI-powered equity research and portfolio analysis tools aimed at self-directed retail investors. Also closing vertical AI software capital this week: sports operations platform <strong>Teamworks</strong> raised a $390 million growth round led by Hg (with Sixth Street) at a valuation above $2.1 billion alongside its acquisition of Synergy Sports.</p>
+    <p><strong>Why it matters:</strong> A $30M seed at $125M post-money underscores that tier-one fintech investors are willing to pay Series B prices at seed when a team targets high-intent retail investing workflows — betting that AI-native research terminals can unbundle legacy brokerage portals and financial-data subscriptions.</p>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-sterling-raises-30m-seed" data-term="story-2026-12-19-sterling-raises-30m-seed"></div></details>
+  </article>
+
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">8 items</span></div>
+
+  <div class="tx">
+    <div class="day">Venture, growth &amp; infrastructure · Dec 18</div>
+    <div class="row"><div class="av" style="background:#3d7bff">C</div><div class="mid"><div class="n">Colovore</div><div class="s">Liquid-cooled AI data centers; Morgan Stanley Infrastructure Partners (preferred equity)</div></div><div class="amt"><div class="a num">$600M</div><div class="s">Up to · growth</div></div></div>
+    <div class="row"><div class="av" style="background:#2fd27a">T</div><div class="mid"><div class="n">Teamworks</div><div class="s">AI sports ops platform + Synergy Sports acq.; Hg lead, Sixth Street</div></div><div class="amt"><div class="a num">$390M</div><div class="s">$2.1B+ val</div></div></div>
+    <div class="row"><div class="av" style="background:#0ea5e9">L</div><div class="mid"><div class="n">LionsBot International</div><div class="s">Autonomous commercial cleaning robots (Singapore); lead undisclosed</div></div><div class="amt"><div class="a num">$84.4M</div><div class="s">Series B2</div></div></div>
+    <div class="row"><div class="av" style="background:#f59e0b">S</div><div class="mid"><div class="n">Savitar Enterprises</div><div class="s">AI field ops OS for energy &amp; utility infrastructure; lead undisclosed</div></div><div class="amt"><div class="a num">$45M</div><div class="s">Growth</div></div></div>
+    <div class="row"><div class="av" style="background:#14b8a6">Q</div><div class="mid"><div class="n">QurAlis</div><div class="s">Precision neurology biotech (Cambridge, MA); SEC Form D of $86.8M offering</div></div><div class="amt"><div class="a num">$41M</div><div class="s">Equity</div></div></div>
+    <div class="row"><div class="av" style="background:#64748b">E</div><div class="mid"><div class="n">Electroflow Technologies</div><div class="s">San Bruno, CA technology company; SEC Form D filing</div></div><div class="amt"><div class="a num">$34.5M</div><div class="s">Equity</div></div></div>
+    <div class="row"><div class="av" style="background:#22c55e">S</div><div class="mid"><div class="n">Sterling</div><div class="s">AI stock research for retail investors; Lightspeed &amp; Ribbit Capital</div></div><div class="amt"><div class="a num">$30M</div><div class="s">$125M val</div></div></div>
+    <div class="row"><div class="av" style="background:#f97316">B</div><div class="mid"><div class="n">Brave Health</div><div class="s">Virtual Medicaid/Medicare behavioral health (Miami); Arnold Ventures</div></div><div class="amt"><div class="a num">$9M</div><div class="s">Strategic</div></div></div>
+  </div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Fri Dec 18 close</span></div>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">S&amp;P 500</div><div class="v num">7,301.33</div><div class="s g">+1.46% · +5.9% 3d</div></div>
+    <div class="tile"><div class="k">Nasdaq</div><div class="v num">24,888.18</div><div class="s g">+1.92% · +7.7% 3d</div></div>
+    <div class="tile"><div class="k">Dow Jones</div><div class="v num">49,574.63</div><div class="s g">+1.23% · +601</div></div>
+    <div class="tile"><div class="k">U.S. 10Y yield</div><div class="v num">4.98%</div><div class="s r">+0.16% · near 5%</div></div>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">Brent crude</div><div class="v num">$88.23</div><div class="s r">~+6% on week</div></div>
+    <div class="tile"><div class="k">WTI crude</div><div class="v num">$81.25</div><div class="s">CLF27 Fri close</div></div>
+    <div class="tile"><div class="k">Gold</div><div class="v num">$3,657.85</div><div class="s r">−1.00% Fri</div></div>
+    <div class="tile"><div class="k">DXY Dollar</div><div class="v num">106.44</div><div class="s g">+0.14% Fri</div></div>
+  </div>
+
+  <article class="story">
+    <div class="k">Cross-asset wrap · Dec 18 close</div>
+    <h3>Three-day equity surge defies 5% yields and hawkish Fed talk</h3>
+    <p>U.S. stocks closed a turbulent central-bank week with their strongest three-day advance since late April, shrugging off hawkish rate commentary from NY Fed President John Williams and a heavy quarterly options expiration. Consumer discretionary names led Friday’s tape on upbeat travel and dining results from Carnival (+6.5%) and Darden (+5.9%), offsetting Nike’s post-earnings drop and Micron’s 6.22% pullback. In Europe, London’s FTSE 100 rose 0.84% to 10,684.84.</p>
+    <p>Rates and commodities remained far more cautious than equities: the U.S. 10-year Treasury yield finished at 4.98%, the U.S. Dollar Index edged up 0.14% to 106.44, gold slipped 1.00% to $3,657.85/oz, and Brent crude settled at $88.23/bbl after trading near $90 intraday on expanded Iranian tanker strikes.</p>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-three-day-equity-surge" data-term="story-2026-12-19-three-day-equity-surge"></div></details>
+  </article>
+
+  <!-- ARGENTINA -->
+  <div class="sec" id="argentina"><h2>Argentina</h2><span class="ct">1 story</span></div>
+
+  <article class="story">
+    <div class="k">Markets · FX &amp; macro</div>
+    <h3>Argentine ADRs rally in New York as the peso slips to 1,624 per dollar</h3>
+    <div class="meta"><span class="stat">Edenor +9.25%</span><span class="stat">Galicia +3.9%</span><span class="stat">ARS 1,624 / USD</span></div>
+    <p>U.S.-listed Argentine equities rallied alongside Wall Street on Friday, extending a positive week following Argentina’s lower-house vote to suspend 2027 PASO presidential primaries and U.S. Treasury confirmation of a renewed $20 billion currency swap line (designated for peso defense). Buenos Aires power distributor <strong>Edenor</strong> jumped 9.25%, <strong>Grupo Financiero Galicia</strong> climbed 3.9%, <strong>Banco Macro</strong> added 3.6%, and state-controlled energy firm <strong>YPF</strong> edged up 0.28% to $36.12.</p>
+    <p>The currency market painted a more restrained picture: the peso weakened 0.28% to 1,624 per U.S. dollar, sitting just 0.4% off its 12-month low of 1,630 set on December 11. Meanwhile, a fresh Allianz Trade country risk report published Friday flagged that Argentina’s economy slipped into recession in 2026 — with Q3 GDP contracting 1.6% quarter-on-quarter (−1.3% year-on-year) — and projected only a modest recovery in 2027.</p>
+    <p><strong>Why it matters:</strong> Argentine financial assets are benefiting from global risk appetite and institutional backstops (IMF reserves plus the renewed U.S. swap), but the divergence between rallying ADRs and a peso hovering near 12-month lows signals that investors still differentiate sharply between dollar-denominated asset repricing and domestic real-economy recovery.</p>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-argentine-adrs-rally-york" data-term="story-2026-12-19-argentine-adrs-rally-york"></div></details>
+  </article>
+
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">1 story</span></div>
+
+  <article class="story">
+    <div class="k">Washington · Export controls &amp; geopolitics</div>
+    <h3>Trump meets feuding Cabinet chiefs Lutnick and Bessent after Senate clash over Nvidia chips to China</h3>
+    <div class="meta"><span class="stat">Mar-a-Lago meeting</span><span class="stat">Senate Banking hearing</span><span class="stat">AI chip exports</span></div>
+    <p>President Donald Trump met at Mar-a-Lago on Friday with Commerce Secretary Howard Lutnick and Treasury Secretary Scott Bessent to contain a public Cabinet rift over U.S. semiconductor export controls. During a combative Senate Banking Committee hearing on Thursday, lawmakers from both parties grilled Lutnick over advanced U.S. AI chips reaching China and national-security scrutiny surrounding Nvidia. Lutnick deflected responsibility onto Bessent and U.S. Trade Representative Jamieson Greer — drawing sharp rebukes from Senate Republicans and reportedly angering Bessent.</p>
+    <p>Speaking to reporters alongside Lutnick and visiting South Korean President Lee Jae Myung on Friday, Trump described the meeting as “good” and said the dispute was “pretty well straightened out.” Separately on Capitol Hill, the fallout from Thursday’s bipartisan veto override on the Epstein Files Transparency Act II continued to reverberate, underscoring unusual late-year friction between the White House and Senate Republicans.</p>
+    <p><strong>Why it matters:</strong> Export-control enforcement on frontier AI accelerators has become one of the highest-stakes fault lines in U.S. economic and national-security policy. Public turf battles between Commerce, Treasury, and USTR create uncertainty for chipmakers, cloud providers, and Asian supply-chain partners — including South Korea, whose president was at Mar-a-Lago on Friday — trying to plan 2027 capacity around Washington’s licensing rules.</p>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-trump-meets-feuding-cabinet" data-term="story-2026-12-19-trump-meets-feuding-cabinet"></div></details>
+  </article>
+
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">Watching next week</span></div>
+
+  <div class="card">
+    <p><strong>Holiday-shortened trading &amp; 5% yield test:</strong> U.S. equity and bond desks enter Christmas week with thin liquidity, testing whether the S&amp;P 500’s three-day rebound holds above 7,300 while 10-year yields flirt with 5.00% and markets price an 85% chance of a January Fed hike.</p>
+    <p><strong>Hormuz maritime insurance:</strong> Energy traders watch whether insurers restrict coverage for ship-to-ship crude transfers off Oman and Fujairah following Iran’s expanded strikes and the eight-nation Berlin talks.</p>
+    <p><strong>AI governance &amp; science benchmarks:</strong> Watch industry responses to Neel Nanda’s DeepMind departure and early academic lab applications to test Anthropic’s 270 Claude Conjectures.</p>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-12-19"></div>
+  </section>
+
+  <footer>Prepared for Matias Ricci · Saturday edition, Dec 19, 2026 · as of 07:00 ART (UTC−3) · covers news since the Friday, Dec 18 edition<br>Macro &amp; markets from Reuters, CNBC, Bloomberg, Yahoo Finance, Financial Times, StockTitan and Oilprice.net. Global &amp; energy from CNN Business, Reuters, The Guardian, dpa and Politico. AI &amp; agents from The Guardian, The Neuron, Delegate, i10X News and ProdSens. Ops &amp; commerce from Reuters, Nikkei Asia, Nike, Boeing, UPS, Supply Chain Dive and StockTitan. Startups &amp; deals from Crosswalk, StartupHub.ai, Morgan Stanley, Teamworks, Axios and SEC Form D filings. Argentina from Rio Times, Allianz Trade, Cohen Perspectivas and Buenos Aires Herald. Analysis paragraphs are labeled as such; self-reported benchmarks and unverified claims are attributed. U.S. equity and commodity closes are Friday, Dec 18, 2026. Not investment advice.</footer>
+</main>
+
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
