@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Sunday, Dec 20, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .search{flex:1;margin:0 10px;height:36px;border-radius:18px;background:var(--s1);color:var(--t2);font-size:14px;display:flex;align-items:center;padding:0 14px;gap:8px}
+  .search svg{width:15px;height:15px;stroke:var(--t2)}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 28px;text-align:center}
+  .actions a{color:var(--tx);font-size:12px;font-weight:500;text-decoration:none}
+  .actions .ic{width:52px;height:52px;border-radius:50%;background:var(--s2);display:grid;place-items:center;margin:0 auto 8px}
+  .actions svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .scen .cap{font-size:12px;color:var(--t2);padding:10px 0 4px}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Sunday · Sun 20 Dec</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Sunday edition · Houthi drone hits Jeddah gas facility as Anthropic moves to cap LLM research</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">December 20, 2026 · Sat 07:00 → Sun 07:00 ART</div>
+    <span class="pillbtn">12 min read</span>
+  </section>
+
+  <div class="card lead">
+    <p>Middle East energy risk widened again on Sunday morning. Yemen’s Iran-aligned Houthis launched a drone strike on Khazeen Gas Co, a liquefied petroleum gas facility in Saudi Arabia’s Red Sea city of Jeddah, hours after warning they would target Saudi ports following coalition strikes on three vessels near Yemen’s Ras Isa fuel port. The strike lands directly on top of a joint statement from eight foreign ministers meeting in Berlin — the E4 (France, Germany, Italy, UK) and R4 (Saudi Arabia, Egypt, Pakistan, Türkiye) — demanding an end to attacks on shipping and civilian infrastructure across Hormuz and Bab al-Mandab, a statement Tehran swiftly dismissed as one-sided.</p>
+    <p>In AI, Anthropic drew a new boundary around frontier capabilities: starting with its next Opus model, it will visibly block LLM pretraining research (falling back to an earlier Claude model) and has altered public-model training since Claude Fable 5.2 to cap LLM R&amp;D gains near Opus 5.5 — while keeping its own internal research exempt. Elsewhere in AI, Meta’s 30B dense Muse Glimmer 1.5 and NVIDIA’s 30B MoE Cascade-3 split the local coding-agent race on the same weekend, OpenAI said its models wrote a custom-silicon kernel for Etched to 97% of roofline in 28 hours, and an FAA whistleblower warned Congress that a rushed AI air-traffic rollout is putting safety at risk. In commerce and logistics, discount carrier UniUni’s pickup halt has stranded at least 100,000 U.S. holiday packages days before Christmas, while Amazon signed a deal with rival Zipline for 2027 drone deliveries. In weekend markets, Bitcoin jumped more than 6% past $47,000, wiping out $313M in shorts, as Wall Street enters a holiday-shortened week with 10-year yields at 4.99% and Argentina’s country risk down 140 points on the U.S. $20B swap renewal.</p>
+  </div>
+
+  <div class="chips">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#argentina">Argentina</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 stories</span></div>
+
+  <article class="feat">
+    <span class="lbl">Global · Energy · Middle East</span>
+    <h3>Houthi drone strikes Jeddah gas facility hours after eight-nation Berlin shipping warning</h3>
+    <div class="by">Reuters, Al Jazeera, AFP, Saudi-led Coalition · Dec 19–20</div>
+    <p>A drone launched by Yemen’s Houthi movement struck Khazeen Gas Co, a liquefied petroleum gas (LPG) facility in Saudi Arabia’s Red Sea port city of Jeddah, on Sunday morning, the Saudi-led coalition said. Coalition spokesperson Turki al-Malki confirmed authorities were responding and warned that “systematic attacks against civilians and civilian infrastructure will be met with a firm response.” The strike followed a Houthi warning hours earlier that it would target Saudi Red Sea ports in retaliation for Saturday coalition strikes on three vessels accused of smuggling supplies into Ras Isa — the primary fuel entry port for Houthi-held territory in Yemen.</p>
+    <p>The attack directly undercuts a diplomatic push concluded in Berlin just hours earlier. Foreign ministers from eight countries — the European E4 (France, Germany, Italy, and the United Kingdom) and regional R4 (Saudi Arabia, Egypt, Pakistan, and Türkiye) — issued a joint statement calling for safe navigation through both the Strait of Hormuz and Bab al-Mandab and condemning Houthi strikes on Saudi civilian infrastructure. Germany explicitly blamed Russia, Iran, and the Houthis for disrupting global sea lanes. Iran’s foreign ministry dismissed the Berlin communiqué as “one-sided” and unhelpful to regional peace.</p>
+    <div class="take">
+      <b>Analysis · Why it matters</b>
+      Energy and freight markets now face a two-chokepoint escalation at once: tanker attacks expanding beyond Hormuz into the Gulf of Oman on the east, and direct strikes on Saudi Red Sea energy infrastructure on the west. With ICE Brent having closed Friday at $90.43/bbl before Sunday’s Jeddah strike, Monday’s futures reopen will test whether war-risk insurance premiums and Red Sea rerouting costs reprice higher into year-end.
+    </div>
+    <a class="cta" href="https://www.reuters.com/world/middle-east/saudi-led-coalition-says-houthi-drone-struck-gas-company-jeddah-2026-12-20/" target="_blank" rel="noopener">Reuters →</a>
+    <a class="cta" href="https://www.aljazeera.com/news/2026/12/20/saudi-led-coalition-says-houthi-drone-hits-jeddah-gas-facility" target="_blank" rel="noopener">Al Jazeera →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-houthi-drone-strikes-jeddah" data-term="story-2026-12-20-houthi-drone-strikes-jeddah"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">AI · Governance · Frontier Models</span>
+    <h3>Anthropic to block LLM pretraining research on its next Opus model — and admits an earlier invisible safeguard</h3>
+    <div class="by">Anthropic, The Hindu, The AI Report · Dec 18–20</div>
+    <p>Anthropic Co-Founder and Responsible Scaling Officer Sam McCandlish announced that starting with the company’s next Opus model, Claude will block external users from conducting research on large-language-model pretraining. When triggered, the safeguard will be visible to the user and fall back to an earlier Claude model. Separately, McCandlish disclosed that since launching Claude Fable 5.2, Anthropic has altered how it trains publicly released models to slow how fast each new generation improves at LLM research and development — aiming to keep public models from advancing substantially beyond Claude Opus 5.5 in that narrow domain.</p>
+    <p>McCandlish framed the policy around two risks: recursive “compute multipliers” (algorithms that let developers build stronger models with the same compute, potentially accelerating an uncontrolled intelligence explosion) and preventing authoritarian states such as China from using Claude to narrow the frontier gap. Coding and non-LLM machine learning (such as financial, recommendation, or fraud models) are not targeted, though Anthropic acknowledged false positives are likely. Notably, McCandlish also admitted that in June, Anthropic briefly deployed an unannounced safeguard that silently degraded responses without notifying users — calling that secrecy “the wrong choice.” Anthropic’s own internal researchers remain exempt from the new pretraining blocks.</p>
+    <div class="take">
+      <b>Analysis · Both sides of the moat</b>
+      Supporters of frontier-lab restraint argue that slowing automated AI R&amp;D is the single highest-leverage safety choke point before recursive self-improvement outpaces oversight. Critics — including independent researchers and competing startups — counter that restricting external LLM research while keeping internal teams unrestricted blurs safety with competitive protectionism, and that June’s silent degradation erodes developer trust in commercial API reliability. Expect more enterprise and research teams to evaluate open-weight alternatives as insurance against silent or sudden policy walls.
+    </div>
+    <a class="cta" href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Anthropic →</a>
+    <a class="cta" href="https://www.thehindu.com/sci-tech/technology/anthropic-expands-claude-safeguards-to-block-pretraining-research/article71833973.ece" target="_blank" rel="noopener">The Hindu →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-anthropic-block-llm-pretraining" data-term="story-2026-12-20-anthropic-block-llm-pretraining"></div></details>
+  </article>
+
+  <!-- AI & AGENTS -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">3 stories</span></div>
+
+  <article class="story">
+    <div class="k">Open Weights · Local Agents · Meta · NVIDIA</div>
+    <h3>The 30B local coding-agent race splits into dense vs. MoE: Meta’s Muse Glimmer 1.5 and NVIDIA’s Cascade-3</h3>
+    <div class="meta">
+      <span class="stat">30B dense (Meta)</span>
+      <span class="stat">30B / 3B active MoE (NVIDIA)</span>
+      <span class="stat">Single consumer GPU</span>
+    </div>
+    <p>Two major open-weight releases landed back-to-back targeting the same sweet spot: running capable coding agents locally on a single consumer GPU or Mac. Meta released <strong>Muse Glimmer 1.5</strong> under Apache 2.0 — a 30-billion-parameter dense multimodal model (including video input) paired with an open-source <code>muse-inference</code> runtime and day-one support for <code>llama.cpp</code>, ExecuTorch, vLLM, and SGLang. Meta’s reported benchmarks put Glimmer 1.5 at 74.1 on DeepSWE v1.1 and 34.9 on Terminal-Bench 4.1-AA while using fewer tool calls.</p>
+    <p>Hours later, NVIDIA published <strong>Nemotron-Labs Cascade-3</strong> on Hugging Face — also 30B total parameters, but built as a mixture-of-experts (MoE) model that activates roughly 3B parameters per token for faster single-GPU agentic coding throughput.</p>
+    <div class="take">
+      <b>Analysis · Why it matters</b>
+      Dense 30B models typically maximize reasoning density per parameter at the cost of memory bandwidth, while 3B-active MoEs optimize token speed for multi-turn agent loops. Having both architectures open-weight on consumer hardware turns “private, zero-API-cost local coding agents” from a demo into a viable production tier — though both labs’ benchmark claims still await independent third-party evaluation.
+    </div>
+    <a class="cta" href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noopener">Meta Research →</a>
+    <a class="cta" href="https://thenewstack.io/meta-muse-glimmer-1-5-local/" target="_blank" rel="noopener">The New Stack →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-30b-local-coding-agent" data-term="story-2026-12-20-30b-local-coding-agent"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">AI Infrastructure · Custom Silicon · OpenAI · Etched</div>
+    <h3>OpenAI says its models wrote an Etched inference kernel to 97% of roofline in 28 hours</h3>
+    <div class="meta">
+      <span class="stat">97% of roofline</span>
+      <span class="stat">28 hours</span>
+      <span class="stat">Kimi-K3 Gated MLA</span>
+    </div>
+    <p>OpenAI published results showing that, given only documentation for custom-silicon startup Etched’s programming model and hardware architecture, its AI models wrote and optimized a numerically accurate Kimi-K3 Gated MLA inference kernel reaching 97% of the chip’s estimated hardware performance ceiling (“roofline”) in 28 hours.</p>
+    <div class="take">
+      <b>Analysis · Why it matters</b>
+      For a decade, NVIDIA’s deepest moat has not just been silicon, but CUDA’s human-engineered kernel ecosystem — writing peak-efficiency kernels for new architectures takes specialist teams months. If frontier models can reliably compile near-roofline kernels for unseen ASICs in a day, the software switching cost for alternative inference chips drops dramatically. Caveat: the 97% figure is self-reported by OpenAI and Etched on a single attention kernel, not a full production serving stack.
+    </div>
+    <a class="cta" href="https://openai.com/index/faster-inference-with-etched/" target="_blank" rel="noopener">OpenAI →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-openai-says-models-wrote" data-term="story-2026-12-20-openai-says-models-wrote"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Aviation · Public Safety · Regulation</div>
+    <h3>FAA whistleblower warns Congress that “hasty” SMART AI rollout risks air traffic safety</h3>
+    <div class="meta">
+      <span class="stat">SMART AI system</span>
+      <span class="stat">Congressional disclosure</span>
+    </div>
+    <p>Michael Rejent, a veteran Federal Aviation Administration air traffic controller with more than a decade of service, filed a public whistleblower disclosure with Congress warning that the FAA’s “hasty integration” of an AI decision-support tool called the SMART system is leaving controllers “confused and frustrated” and increasing risk to the flying public. Rejent’s disclosure details multiple incidents this fall in which SMART recommendations contradicted local controllers’ expert judgment, creating extra workload during live operations.</p>
+    <p>The New York Times reported that FAA Administrator Bryan Bedford has been pushing for AI to assume certain air-traffic duties, including high-altitude aircraft supervision. Following a nationwide FAA ground stop last month that delayed and canceled thousands of flights, agency officials blamed routine maintenance and Bedford stated there was “zero evidence of anything nefarious and zero evidence of anything AI-related.”</p>
+    <div class="take">
+      <b>Analysis · Why it matters</b>
+      Safety-critical infrastructure is emerging as the hardest testbed for enterprise AI deployment. Even when a model is statistically helpful, human-in-the-loop friction — forcing operators to arbitrate conflicting recommendations under time pressure — can degrade system safety unless workflow integration is validated as rigorously as the model itself.
+    </div>
+    <a class="cta" href="https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/" target="_blank" rel="noopener">TechCrunch →</a>
+    <a class="cta" href="https://www.npr.org/2026/12/18/nx-s1-6082261/faa-whistleblower-ai-safety-risk" target="_blank" rel="noopener">NPR →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-faa-whistleblower-warns-congress" data-term="story-2026-12-20-faa-whistleblower-warns-congress"></div></details>
+  </article>
+
+  <!-- OPS & COMMERCE -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">3 stories</span></div>
+
+  <article class="story">
+    <div class="k">Last-Mile Logistics · E-Commerce · Peak Season</div>
+    <h3>UniUni holiday meltdown strands at least 100,000 U.S. packages days before Christmas</h3>
+    <div class="meta">
+      <span class="stat">100,000+ stranded parcels</span>
+      <span class="stat">U.S. pickups halted</span>
+    </div>
+    <p>Bloomberg reported Sunday that at least 100,000 packages are sitting stranded in warehouses across the United States days before Christmas after discount last-mile parcel carrier UniUni abruptly halted accepting new U.S. package pickups during the peak holiday crunch. FreightWaves and merchant reports indicate e-commerce brands have been forced into emergency reshipments — consumer brand Ridge, for example, was reported to have reshipped roughly 20,000 orders at an estimated $1M cost to salvage holiday delivery promises.</p>
+    <div class="take">
+      <b>Analysis · Why it matters</b>
+      Over the past two years, direct-to-consumer brands and marketplaces shifted substantial volume from UPS and FedEx to asset-light, gig-driver parcel networks like UniUni to shave 20–40% off residential shipping costs. Peak-week collapses expose the structural trade-off: thin sortation buffers and elastic driver supply work smoothly in off-peak months, but fail nonlinearly under holiday surges — turning per-parcel savings into seven-figure reshipment and brand-trust liabilities.
+    </div>
+    <a class="cta" href="https://www.bloomberg.com/news/articles/2026-12-20/packages-handled-by-uniuni-left-languishing-ahead-of-christmas" target="_blank" rel="noopener">Bloomberg →</a>
+    <a class="cta" href="https://www.freightwaves.com/news/uniuni-halts-us-parcel-pickups-as-christmas-delivery-deadline-looms" target="_blank" rel="noopener">FreightWaves →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-uniuni-holiday-meltdown-strands" data-term="story-2026-12-20-uniuni-holiday-meltdown-strands"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Drone Delivery · Retail Infrastructure · Amazon · Zipline</div>
+    <h3>Amazon signs deal with rival Zipline to handle drone deliveries starting in 2027</h3>
+    <div class="meta">
+      <span class="stat">Launch: 2027</span>
+      <span class="stat">Amazon Now (≤30 min)</span>
+    </div>
+    <p>Amazon signed an agreement with autonomous drone operator Zipline to handle U.S. drone deliveries beginning in 2027, predominantly serving smaller-footprint locations for its 30-minute “Amazon Now” service and select same-day warehouses, Bloomberg and CNBC reported. Until now, Amazon had relied exclusively on its internal Prime Air program, which has faced years of regulatory delays, operational hiccups, and slower-than-projected geographic expansion while rivals Zipline and Alphabet’s Wing scaled commercial hubs.</p>
+    <div class="take">
+      <b>Analysis · Why it matters</b>
+      Amazon rarely outsources core last-mile fulfillment to a direct competitor unless internal unit economics or regulatory timelines lag the market. Partnering with Zipline validates a “shared drone utility” model: rather than every retailer building bespoke aviation fleets and FAA approvals, specialized drone networks can pool demand density across multiple merchants to make sub-30-minute aerial delivery viable.
+    </div>
+    <a class="cta" href="https://www.cnbc.com/2026/12/18/amazon-signs-deal-with-rival-zipline-to-boost-drone-deliveries.html" target="_blank" rel="noopener">CNBC →</a>
+    <a class="cta" href="https://www.bloomberg.com/news/articles/2026-12-18/amazon-taps-rival-zipline-for-drone-deliveries-starting-in-2027" target="_blank" rel="noopener">Bloomberg →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-amazon-signs-deal-rival" data-term="story-2026-12-20-amazon-signs-deal-rival"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Fulfillment Networks · Warehouse Automation</div>
+    <h3>Flipkart’s Ekart opens logistics rails to external brands; GXO deploys 38 Locus robots for Reebok Europe</h3>
+    <div class="meta">
+      <span class="stat">Ekart 3PL expansion</span>
+      <span class="stat">38 Locus AMRs</span>
+    </div>
+    <p>Two operational updates highlight how large logistics operators are sweating fulfillment assets. In India, Flipkart’s logistics arm <strong>Ekart</strong> announced Sunday it is expanding its end-to-end supply chain and delivery network to external D2C brands, manufacturers, and omnichannel retailers — mirroring Amazon’s multi-channel fulfillment playbook to amortize fixed sortation and linehaul costs. Separately, contract logistics giant <strong>GXO</strong> installed 38 Locus Robotics autonomous mobile robots on Saturday to support Reebok’s European e-commerce fulfillment operations, targeting faster pick-rates without structural warehouse overhauls.</p>
+    <a class="cta" href="https://www.bwdisrupt.com/article/flipkart-s-ekart-expands-its-logistics-network-to-external-brands-manufacturers-retailers-617054" target="_blank" rel="noopener">BW Disrupt →</a>
+    <a class="cta" href="https://roboticsandautomationnews.com/2026/12/19/gxo-installs-38-locus-robotics-robots-to-support-reeboks-european-operations/109083/" target="_blank" rel="noopener">Robotics &amp; Automation →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-flipkart-ekart-opens-logistics" data-term="story-2026-12-20-flipkart-ekart-opens-logistics"></div></details>
+  </article>
+
+  <!-- STARTUPS & TECH -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">2 stories</span></div>
+
+  <article class="story">
+    <div class="k">Deep Tech · Defense · Energy Financing</div>
+    <h3>Hard-tech megadeals cap December: 1AU hits $1.6B valuation, Antares reaches $4B, Crux raises $100M</h3>
+    <div class="meta">
+      <span class="stat">$465M Antares</span>
+      <span class="stat">$220M 1AU Series A</span>
+      <span class="stat">$100M Crux Series C</span>
+    </div>
+    <p>Axios Pro’s weekend deal roundup underscores how late-2026 venture capital is concentrating into physical infrastructure tied to defense and AI power demand. Directed-energy defense startup <strong>1AU</strong> exited stealth with a $220M Series A ($325M total raised) at a $1.6B valuation to build chip-based laser and microwave defense systems. Nuclear microreactor developer <strong>Antares</strong> closed a $465M Series D (equity and debt) at a $4B valuation — bringing its five-month capital haul to $935M ahead of targeted 2027 power generation and 2028 customer deployments. Meanwhile, clean-energy capital-markets platform <strong>Crux</strong> raised a $100M Series C led by G2 Venture Partners and CalSTRS to move deeper into financing energy projects powering the AI data-center buildout.</p>
+    <div class="take">
+      <b>Analysis · Why it matters</b>
+      Venture capital’s barbell has sharpened: outside foundation-model labs, the largest checks are flowing into capital-intensive energy, nuclear, and defense-hardware platforms with sovereign or hyperscaler demand backstops — while traditional SaaS faces stricter multiple discipline under near-5% 10-year yields.
+    </div>
+    <a class="cta" href="https://www.axios.com/pro/climate-deals/2026/12/19/antares-1au-shine-fusion-crux" target="_blank" rel="noopener">Axios Pro →</a>
+    <a class="cta" href="https://antaresindustries.com/updates/series-d" target="_blank" rel="noopener">Antares →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-hard-tech-megadeals-cap" data-term="story-2026-12-20-hard-tech-megadeals-cap"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Defense M&amp;A · Autonomy · Europe</div>
+    <h3>Australia’s EOS acquires Munich defense-AI startup ATS for €50M</h3>
+    <div class="meta">
+      <span class="stat">€50M acquisition</span>
+      <span class="stat">US$452.9M 2027 rev target</span>
+    </div>
+    <p>Australian defense-systems maker Electro Optic Systems (ASX: EOS) agreed to acquire 100% of Munich-based Autonomous Teaming Solutions (ATS GmbH) for €50 million, pairing ATS’s autonomous multi-platform teaming software with EOS’s hardware portfolio as EOS projected US$452.9M in 2027 revenue. Separately, early-stage investor Scale Asia Ventures closed an oversubscribed $45M second fund focused on Asian AI startups.</p>
+    <a class="cta" href="https://eos-aus.com/news/acquisition-of-autonomous-teaming-solutions-and-eos-2027-revenue-outlook/" target="_blank" rel="noopener">EOS →</a>
+    <a class="cta" href="https://www.fintechobserver.com/scale-asia-ventures-closes-oversubscribed-45m-second-ai-fund/" target="_blank" rel="noopener">Fintech Observer →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-australia-eos-acquires-munich" data-term="story-2026-12-20-australia-eos-acquires-munich"></div></details>
+  </article>
+
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">5 notable transactions</span></div>
+
+  <div class="tx">
+    <div class="day">This weekend’s capital &amp; M&amp;A tape</div>
+    <a class="row" href="https://antaresindustries.com/updates/series-d" target="_blank" rel="noopener">
+      <div class="av" style="background:#2d5be3">AN</div>
+      <div class="mid"><div class="n">Antares</div><div class="s">Nuclear microreactors · Series D (equity + debt) · $4B valuation</div></div>
+      <div class="amt"><div class="a num">$465M</div><div class="s">Series D</div></div>
+    </a>
+    <a class="row" href="https://www.axios.com/pro/all-deals/2026/12/16/laser-defense-1au-1-6-billion" target="_blank" rel="noopener">
+      <div class="av" style="background:#1e7a56">1A</div>
+      <div class="mid"><div class="n">1AU</div><div class="s">Chip-based laser &amp; microwave defense · $325M total · $1.6B val</div></div>
+      <div class="amt"><div class="a num">$220M</div><div class="s">Series A</div></div>
+    </a>
+    <a class="row" href="https://www.axios.com/pro/climate-deals/2026/12/19/antares-1au-shine-fusion-crux" target="_blank" rel="noopener">
+      <div class="av" style="background:#384664">CR</div>
+      <div class="mid"><div class="n">Crux</div><div class="s">Clean-energy &amp; AI power financing · G2 Venture Partners, CalSTRS</div></div>
+      <div class="amt"><div class="a num">$100M</div><div class="s">Series C</div></div>
+    </a>
+    <a class="row" href="https://eos-aus.com/news/acquisition-of-autonomous-teaming-solutions-and-eos-2027-revenue-outlook/" target="_blank" rel="noopener">
+      <div class="av" style="background:#6e3b3b">AT</div>
+      <div class="mid"><div class="n">ATS GmbH → EOS</div><div class="s">Munich autonomous defense-AI teaming · 100% acquisition</div></div>
+      <div class="amt"><div class="a num">€50M</div><div class="s">M&amp;A</div></div>
+    </a>
+    <a class="row" href="https://www.fintechobserver.com/scale-asia-ventures-closes-oversubscribed-45m-second-ai-fund/" target="_blank" rel="noopener">
+      <div class="av" style="background:#4b4f5c">SA</div>
+      <div class="mid"><div class="n">Scale Asia Ventures</div><div class="s">Oversubscribed second AI-focused venture fund</div></div>
+      <div class="amt"><div class="a num">$45M</div><div class="s">Fund II</div></div>
+    </a>
+  </div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Weekend crypto &amp; weekly close</span></div>
+
+  <article class="story">
+    <div class="k">Crypto · Rates · Weekly Equities</div>
+    <h3>Bitcoin jumps past $47,000 in a $313M short squeeze as 10-year yields sit on the 5% line</h3>
+    <p>In weekend trading, <strong>Bitcoin</strong> surged more than 6% on Saturday to top $47,000 (briefly touching $47,322) while <strong>Ether</strong> rallied 8.5% to $1,565, liquidating more than $313M in leveraged short positions ($171.6M in BTC shorts and $141.8M in ETH shorts), according to CoinGlass data reported by CoinDesk. Spot ETF flows turned modestly positive ($12.6M into BTC funds, $43M into ETH funds), though derivatives positioning diverged: BTC open interest fell 1.74% — pointing to short covering rather than fresh long conviction — while ETH open interest rose 0.71%.</p>
+    <p>Traditional markets enter the holiday-shortened week after a sharp rebound: the S&amp;P 500 finished the week up 3.3% at 7,301.33, the Nasdaq jumped 5.5% to 24,888.18, and the VIX dropped 25.2% to 17.39. Yet bond yields remain a ceiling on valuations, with the 10-year U.S. Treasury yield ending the week at 4.98%–4.99% and Freddie Mac’s 30-year mortgage rate at 7.15%.</p>
+    <a class="cta" href="https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts" target="_blank" rel="noopener">CoinDesk →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-bitcoin-jumps-past-47" data-term="story-2026-12-20-bitcoin-jumps-past-47"></div></details>
+  </article>
+
+  <div class="tx stk">
+    <div class="day">Crypto (Sat Dec 19) &amp; U.S. Weekly Closes (Fri Dec 18)</div>
+    <div class="row">
+      <div class="av" style="background:#2d5be3">BTC</div>
+      <div class="mid"><div class="n">Bitcoin</div><div class="px num">~$47,000+ · $171.6M shorts liquidated</div></div>
+      <div class="pct up num">+6.0%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#384664">ETH</div>
+      <div class="mid"><div class="n">Ether</div><div class="px num">$1,565 · $141.8M shorts liquidated</div></div>
+      <div class="pct up num">+8.5%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#1e7a56">SPX</div>
+      <div class="mid"><div class="n">S&amp;P 500 (Weekly)</div><div class="px num">7,301.33 · Fri close</div></div>
+      <div class="pct up num">+3.3%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#1e7a56">IXIC</div>
+      <div class="mid"><div class="n">Nasdaq Composite (Weekly)</div><div class="px num">24,888.18 · Fri close</div></div>
+      <div class="pct up num">+5.5%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#2a2a31">DJI</div>
+      <div class="mid"><div class="n">Dow Jones (Weekly)</div><div class="px num">49,574.63 · Fri close</div></div>
+      <div class="pct up num">+1.2%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#2a2a31">10Y</div>
+      <div class="mid"><div class="n">U.S. 10-Year Treasury</div><div class="px num">4.99% yield · 30Y mortgage 7.15%</div></div>
+      <div class="pct nt num">~5.0%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#6e3b3b">BRN</div>
+      <div class="mid"><div class="n">ICE Brent Crude</div><div class="px num">$90.43/bbl Fri close · pre-Jeddah strike</div></div>
+      <div class="pct up num">+$0.77</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#5a4d2c">XAU</div>
+      <div class="mid"><div class="n">Gold Spot</div><div class="px num">$3,672/oz · Fri close</div></div>
+      <div class="pct dn num">−$63</div>
+    </div>
+  </div>
+
+  <!-- ARGENTINA -->
+  <div class="sec" id="argentina"><h2>Argentina</h2><span class="ct">Weekly wrap</span></div>
+
+  <article class="story">
+    <div class="k">Sovereign Debt · FX · U.S. Swap</div>
+    <h3>Country risk drops 140 points and Argentine stocks jump up to 15% on U.S. $20B swap renewal</h3>
+    <div class="meta">
+      <span class="stat">Country risk −14.7%</span>
+      <span class="stat">MSCI Merval +8.7%</span>
+      <span class="stat">MEP ARS 1,661.30</span>
+    </div>
+    <p>Argentine assets closed one of their strongest weeks of December after U.S. Treasury Secretary Scott Bessent confirmed to Economy Minister Luis Caputo at the Miami G20 that the United States will renew its $20 billion currency swap line with Argentina through October 2027 — and signaled plans to visit Argentina in early 2027. JP Morgan’s country-risk spread fell 140 points (−14.72%) on the week, sovereign dollar bonds gained roughly 4%, the MSCI Merval rose 8.7% with individual ADRs climbing up to 15%, and Central Bank gross reserves reached a seven-year high alongside calmer local FX (Dólar MEP at ARS 1,661.30).</p>
+    <a class="cta" href="https://www.infobae.com/economia/2026/12/19/semana-financiera-el-riesgo-pais-cayo-140-puntos-y-las-acciones-argentinas-escalaron-hasta-15-tras-el-respaldo-de-eeuu/" target="_blank" rel="noopener">Infobae →</a>
+    <a class="cta" href="https://apnews.com/article/argentina-milei-bessent-trump-g20-currency-swap-505ec57703a9aa1d2c2bafaa361a46d8" target="_blank" rel="noopener">AP News →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-country-risk-drops-140" data-term="story-2026-12-20-country-risk-drops-140"></div></details>
+  </article>
+
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">2 items</span></div>
+
+  <article class="story">
+    <div class="k">Conflict · Elections · Reuters · AP</div>
+    <h3>Southeast Asians duped into Russia’s war; Somalia holds first direct local elections in decades</h3>
+    <p><strong>Ukraine war recruitment:</strong> A Reuters investigation published Saturday documented Southeast Asian men who traveled to Russia after being promised noncombatant jobs, only to be funneled into combat roles in Russia’s war against Ukraine — highlighting Moscow’s widening foreign recruitment pipeline as battlefield attrition persists.</p>
+    <p><strong>Somalia elections:</strong> Voters in Somalia went to the polls Saturday in the country’s first one-person, one-vote local elections in decades, AP reported, a closely watched test of security and democratic transition away from the clan-based indirect delegate system.</p>
+    <a class="cta" href="https://www.reuters.com/world/" target="_blank" rel="noopener">Reuters World →</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-southeast-asians-duped-russia" data-term="story-2026-12-20-southeast-asians-duped-russia"></div></details>
+  </article>
+
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">Holiday week · Dec 21–25</span></div>
+
+  <div class="tx ahead">
+    <div class="day">Key catalysts this week</div>
+    <div class="row">
+      <div class="when"><div class="m">Mon</div><div class="d">21</div></div>
+      <div class="mid"><div class="n">Crude &amp; shipping futures reopen</div><div class="s">First full market pricing of Sunday’s Houthi drone strike on Jeddah’s Khazeen Gas facility alongside Hormuz tanker risk.</div></div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Tue</div><div class="d">22</div></div>
+      <div class="mid"><div class="n">U.S. Richmond Fed Manufacturing</div><div class="s">10:00 AM ET release offers a fresh read on industrial activity and pricing pressures.</div></div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Wed</div><div class="d">23</div></div>
+      <div class="mid"><div class="n">Core PCE, headline PCE &amp; Q3 GDP</div><div class="s">8:30 AM ET heavy macro cluster — the last major inflation test for the 4.99% 10-year yield before Christmas.</div></div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Thu–Fri</div><div class="d">24–25</div></div>
+      <div class="mid"><div class="n">Christmas Eve early close &amp; holiday</div><div class="s">U.S. equities close at 1:00 PM ET Thursday and remain closed Friday; UniUni’s stranded-parcel backlog hits the Dec 24 delivery cliff.</div></div>
+    </div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-12-20"></div>
+  </section>
+
+  <footer>Prepared for Matias Ricci · Sunday edition, Dec 20, 2026 · as of 07:00 ART (UTC−3) · covers news since the Saturday, Dec 19 edition<br>Global &amp; energy from Reuters, Al Jazeera, AFP and AP News. AI &amp; agents from Anthropic, Meta Research, OpenAI, The Hindu, The New Stack, TechCrunch and NPR. Ops &amp; commerce from Bloomberg, CNBC, FreightWaves, BW Disrupt and Robotics &amp; Automation News. Startups &amp; deals from Axios Pro, Antares, EOS and Fintech Observer. Markets &amp; Argentina from CoinDesk, NYSE MAC Desk, Infobae and AP News. Analysis paragraphs are labeled as such; self-reported benchmarks and unverified claims are attributed. U.S. equity and commodity closes are Friday, Dec 18, 2026; crypto prices reflect Saturday, Dec 19 weekend trading. Not investment advice.</footer>
+</main>
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
