@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Tuesday, Dec 22, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Tuesday · Tue 22 Dec</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Intel lands $20B+ China AI chip commitments as OpenAI gates frontier models behind paid partner deals</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">December 22, 2026 · Mon 07:00 → Tue 07:00 ART</div>
+    <span class="pillbtn">11 min read</span>
+  </section>
+
+  <div class="card lead">
+    <p>One day after the U.S. Senate passed its toughest AI chip export-control package yet, Reuters reported Tuesday that Intel has secured tentative purchase commitments from ByteDance, Alibaba, and Tencent for more than 2 million of its new Crescent Island AI chips — a potential windfall exceeding $20 billion as rival Nvidia’s China business stalls under regulatory scrutiny. Separately, ASML said it still plans to expand DUV immersion lithography capacity by 30% in 2027 despite Washington’s MATCH Act.</p>
+    <p>In AI distribution, OpenAI rolled out Voyager — a gated partner program granting access to an unreleased internal model, GPT-Ada — alongside GPT-6.2 Cyber, while Axios reported that both OpenAI and Anthropic have floated nine-figure commercial deals for unreleased frontier models. On Wall Street, the S&amp;P 500 rose 0.66% to 7,349.16 for a fourth straight gain even as Anthropic slipped 4.2% in its Nasdaq-100 debut and Bitcoin dropped 3.1% to $44,960. In geopolitics, President Trump hosts Israel’s new prime minister, Gadi Eisenkot, at Mar-a-Lago today following U.S. drone strikes against Iranian targets in Iraq.</p>
+  </div>
+
+  <nav class="chips" aria-label="Sections">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </nav>
+
+  <div class="tiles num">
+    <div class="tile">
+      <div class="k">Intel China AI chips</div>
+      <div class="v">$20B+</div>
+      <div class="s g">2M+ units (reported)</div>
+    </div>
+    <div class="tile">
+      <div class="k">S&amp;P 500 (Mon close)</div>
+      <div class="v">7,349</div>
+      <div class="s g">+0.66% · 4th straight gain</div>
+    </div>
+    <div class="tile">
+      <div class="k">Anthropic N100 debut</div>
+      <div class="v">-4.2%</div>
+      <div class="s r">Slips below $2T cap</div>
+    </div>
+    <div class="tile">
+      <div class="k">Bitcoin (24h)</div>
+      <div class="v">$44,960</div>
+      <div class="s r">-3.09% · Fear index 14</div>
+    </div>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 deep dives</span></div>
+
+  <article class="feat">
+    <span class="lbl">Lead · Semiconductors &amp; Geopolitics</span>
+    <h3>Intel secures tentative commitments for over 2 million Crescent Island AI chips in China as Nvidia stumbles</h3>
+    <div class="by">Reuters Exclusive · Financial Times · Bloomberg</div>
+    <p>Intel has lined up major purchase commitments in China for its upcoming Crescent Island artificial intelligence accelerators, three people familiar with the matter told Reuters on Tuesday. Chinese cloud and internet giants — including ByteDance, Alibaba, and Tencent — have reportedly committed to buy more than 2 million units, representing potential revenue above $20 billion, though formal binding orders have not yet been signed.</p>
+    <p>The reported commitments arrive at an acute inflection point for U.S.–China semiconductor trade. Rival Nvidia has faced deepening commercial and regulatory friction in China following the U.S. chip-diversion investigation and the Senate’s unanimous passage Sunday of a three-bill export-control package. Intel appears to be stepping directly into that supply vacuum with hardware positioned to clear existing thresholds — though analysts caution that any formal shipments remain exposed to how Congress and the Commerce Department implement the pending rules.</p>
+    <div class="scen num">
+      <div class="r">
+        <div>
+          <div class="n">Intel Crescent Island (China)</div>
+          <div class="d">ByteDance, Alibaba, Tencent tentative demand; no formal orders signed yet</div>
+        </div>
+        <div class="a">2M+ units</div>
+      </div>
+      <div class="r">
+        <div>
+          <div class="n">ASML DUV immersion capacity</div>
+          <div class="d">Planned 2027 expansion upheld Tuesday despite U.S. MATCH Act passage</div>
+        </div>
+        <div class="a">+30%</div>
+      </div>
+    </div>
+    <p>Supply-chain pushback is visible on both sides of the Pacific. On Tuesday, Dutch lithography leader ASML said it still intends to raise production capacity for its flagship DUV immersion systems by 30% in 2027 even though the U.S. MATCH Act could further curb China tool sales. Meanwhile, the Financial Times reported that China’s National Development and Reform Commission (NDRC) convened major domestic memory chipmakers last week to assess vulnerabilities to expanded U.S. equipment controls.</p>
+    <div class="take"><b>Why it matters (analysis)</b>For Intel, converting even half of a $20B+ commitment pipeline into shipped silicon would materially alter its data-center trajectory and validate its foundry-and-accelerator turnaround. More broadly, the split between Washington’s tightening export legislation and continued commercial demand from Chinese hyperscalers — plus ASML’s refusal to scale back 2027 DUV capacity — underscores that export controls are reshaping who captures China’s AI buildout rather than halting it outright.</div>
+    <a class="cta" href="https://www.bitget.com/news/detail/12560606265924" target="_blank" rel="noopener">Reuters summary &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-intel-secures-tentative-commitments" data-term="story-2026-12-22-intel-secures-tentative-commitments"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">AI Business Models &amp; Access</span>
+    <h3>OpenAI launches gated Voyager program and GPT-6.2 Cyber as frontier labs pitch nine-figure deals for unreleased models</h3>
+    <div class="by">Axios · Reuters · OpenAI</div>
+    <p>The era of simultaneous, broad public launches for every frontier AI model is starting to fracture. On Monday, OpenAI rolled out <strong>Voyager</strong>, a vetted partner program granting a select group of corporate and research organizations access to <strong>GPT-Ada</strong>, an internal frontier model that is not available to the public or standard subscribers. In some arrangements, OpenAI researchers will run experiments internally on a partner’s behalf across domains such as chip design, AI infrastructure, and engineering.</p>
+    <p>According to Axios, both OpenAI and Anthropic have floated customized, high-value partnerships — in some cases involving discussions of nine-figure deals — for early or exclusive access to unreleased frontier models. While OpenAI says its recently released GPT-6.3 Astra remains its most capable broadly available model, several businesses pitched on the gated offers told Axios they viewed the commercial framing as coercive and worried it signals a permanent shift away from open-access frontier releases.</p>
+    <p>Separately, OpenAI unveiled <strong>GPT-6.2 Cyber</strong>, a specialized model designed to autonomously discover software vulnerabilities, build exploits, and generate patches even without access to underlying source code. That follows Anthropic’s earlier Mythos cybersecurity early-access program and its weekend move to restrict external pretraining research on Claude — pointing to a shared playbook among top labs.</p>
+    <div class="take"><b>Why it matters (analysis)</b>Gating unreleased models behind nine-figure enterprise deals turns frontier capability from a metered API commodity into a scarce, bilaterally negotiated asset. For labs facing steep compute bills, bespoke partner tiers unlock high-margin revenue and proprietary domain feedback (especially in silicon and security). For downstream startups and enterprises, however, a two-tier frontier market raises competitive risk: companies without nine-figure budgets or vetted status may find themselves building on models that are one full generation behind what top incumbents can rent internally.</div>
+    <a class="cta" href="https://www.axios.com/2026/12/21/scoop-openai-anthropic-deals-unreleased-models" target="_blank" rel="noopener">Axios &rarr;</a>
+    <a class="cta" href="https://www.reuters.com/business/retail-consumer/openai-offers-select-firms-access-powerful-internal-ai-models-days-after-agents-2026-12-21/" target="_blank" rel="noopener">Reuters &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-openai-launches-gated-voyager" data-term="story-2026-12-22-openai-launches-gated-voyager"></div></details>
+  </article>
+
+  <!-- AI & AGENTS -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">2 stories</span></div>
+
+  <article class="story">
+    <div class="k">Agent Infrastructure · Google Cloud</div>
+    <h3>Google Cloud launches 1 million concurrent agent sandboxes in 28 seconds on GKE, open-sources env-rl</h3>
+    <div class="meta num">
+      <span class="stat">1M sandboxes / &lt;28s</span>
+      <span class="stat">6.57M RL tasks</span>
+      <span class="stat">0.59s P99 resume</span>
+    </div>
+    <p>Google Cloud disclosed a major expansion of <strong>Agent Substrate</strong> on Google Kubernetes Engine (GKE) alongside a new open-source reinforcement-learning rollout stack called <code>env-rl</code>. In burst benchmarks on a single standard GKE cluster, Agent Substrate spun up 1 million concurrent execution sandboxes in under 28 seconds with zero failures — 1.9x faster than the nearest public benchmark, according to Google. In a durable multi-image run, the system streamed 55 TB across 36,840 SWE-RL container images on demand with sub-second P95 cold starts, 0.59-second P99 same-node resumes, and zero failures across 6.57 million tasks.</p>
+    <p>Alongside the agentic RL benchmarks, Google enabled self-service GKE cluster scaling up to 5,000 nodes without support tickets, using predictive control-plane sizing and fastpath bin packing for spiky ML inference and batch workloads.</p>
+    <div class="take"><b>Why it matters (analysis)</b>As frontier training shifts heavily toward verifiable agentic reinforcement learning — running millions of code, browser, and tool-use rollouts — the bottleneck is no longer just GPU FLOPs but container orchestration, cold-start latency, and storage streaming. Open-sourcing <code>env-rl</code> makes high-throughput sandbox execution a standard cloud primitive rather than a bespoke hyperscaler advantage.</div>
+    <a class="cta" href="https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month" target="_blank" rel="noopener">Google Cloud Blog &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-google-cloud-launches-1" data-term="story-2026-12-22-google-cloud-launches-1"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Consumer &amp; Enterprise Agents · Bloomberg · GEC</div>
+    <h3>Korea’s top AI agent startup Pickle raises $73M as Cloudera debuts Maui for enterprise data agents</h3>
+    <div class="meta num">
+      <span class="stat">$73M round</span>
+      <span class="stat">Altos &amp; HongShan</span>
+    </div>
+    <p><strong>Pickle Inc.</strong>, the startup behind South Korea’s most popular consumer AI assistant, raised $73 million from investors including Altos Ventures and HongShan, Bloomberg reported Tuesday. Building a personal AI agent positioned alongside Meta’s Muse, Pickle plans to use the capital to expand beyond its breakout domestic adoption.</p>
+    <p>On the enterprise side, <strong>Cloudera</strong> launched <strong>Maui</strong>, a platform designed to deploy governed agentic AI workflows across hybrid on-premise and cloud data estates without moving underlying datasets — targeting regulated industries that have resisted sending proprietary tables into third-party agent clouds.</p>
+    <a class="cta" href="https://www.bloomberg.com/news/articles/2026-12-22/ai-agent-pickle-fund-capital-korea-altos-ventures-hongshan" target="_blank" rel="noopener">Bloomberg &rarr;</a>
+    <a class="cta" href="https://gecnewswire.com/cloudera-launches-maui-to-bring-agentic-ai-to-enterprise-data-anywhere/" target="_blank" rel="noopener">Cloudera Maui &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-korea-top-ai-agent" data-term="story-2026-12-22-korea-top-ai-agent"></div></details>
+  </article>
+
+  <!-- OPS & COMMERCE -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">2 stories</span></div>
+
+  <article class="story">
+    <div class="k">Warehouse Robotics · The Robot Report · SEC Filing</div>
+    <h3>MIT spinout Tutor Intelligence raises $75M Series B led by a16z to scale pay-per-pick warehouse robots</h3>
+    <div class="meta num">
+      <span class="stat">$75M Series B ($79M Form D)</span>
+      <span class="stat">a16z lead</span>
+      <span class="stat">No upfront capex</span>
+    </div>
+    <p><strong>Tutor Intelligence</strong>, an MIT CSAIL spinout, raised a $75 million Series B led by Andreessen Horowitz — with an SEC Form D filed Monday showing $79 million in equity sold across eight investors. The company deploys two specialized robots into factories and fulfillment warehouses: <strong>Sonny</strong>, a two-armed system for individual item (“each”) picking, and <strong>Cassie</strong>, a mobile manipulator built for case picking and palletizing.</p>
+    <p>Rather than waiting for fully autonomous manipulation to solve every edge case, Tutor pairs its robots with remote human “tutors” who step in to handle difficult picks while simultaneously generating training data for its robot foundation model. Crucially for distribution operators, customers pay strictly by the hour or by the pick with zero upfront hardware purchase.</p>
+    <div class="take"><b>Why it matters (analysis)</b>Warehouse automation has historically stalled on two hurdles: steep capital expenditure and brittle handling of high-SKU, irregular packaging. A human-in-the-loop, pay-per-pick model converts robotics into a variable labor line item that can be benchmarked directly against hourly fulfillment wages from day one, while turning live warehouse edge cases into a proprietary training flywheel.</div>
+    <a class="cta" href="https://crosswalk.to/crosswalk/deals/today" target="_blank" rel="noopener">Filing summary &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-mit-spinout-tutor-intelligence" data-term="story-2026-12-22-mit-spinout-tutor-intelligence"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Reverse Logistics &amp; Industrial AI · PR Newswire</div>
+    <h3>Apkudo raises $105M for robotics-driven device reverse logistics; QIA joins Tractian’s $130M Series D at $1.4B</h3>
+    <div class="meta num">
+      <span class="stat">Apkudo $105M</span>
+      <span class="stat">80M+ devices</span>
+      <span class="stat">Tractian $1.4B val</span>
+    </div>
+    <p>Two large industrial-operations rounds underscored investor appetite for physical-world data platforms on Monday. Baltimore-based <strong>Apkudo</strong> raised $105 million in a round led by Grotech Ventures and anchored by MUFG. Its “Device Passport” platform unifies robotics-captured grading, condition, and lifecycle data for connected devices across trade-in, refurbishment, insurance, and recycling workflows, backed by AI models trained on more than 80 million devices.</p>
+    <p>Separately, Atlanta-based <strong>Tractian</strong> added sovereign wealth fund <strong>Qatar Investment Authority (QIA)</strong> to its $130 million Series D at a $1.4 billion valuation (led by Sapphire Ventures and co-led by M&amp;G’s Catalyst). Tractian pairs industrial vibration and ultrasound sensors with an agentic “physical AI” platform that diagnoses machine faults and recommends maintenance across more than 2,000 facilities.</p>
+    <div class="take"><b>Why it matters (analysis)</b>Both companies monetize messy operational bottlenecks — device returns grading and unplanned factory downtime — by owning the sensor or robotics capture layer first. In physical commerce and manufacturing, proprietary telemetry remains a far more durable moat than standalone software dashboards.</div>
+    <a class="cta" href="https://crosswalk.to/crosswalk/deals/today" target="_blank" rel="noopener">Deal details &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-apkudo-raises-105m-robotics" data-term="story-2026-12-22-apkudo-raises-105m-robotics"></div></details>
+  </article>
+
+  <!-- STARTUPS & TECH -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">1 story</span></div>
+
+  <article class="story">
+    <div class="k">Public Tech &amp; Index Mechanics · Reuters · Morningstar</div>
+    <h3>Anthropic slips 4.2% in Nasdaq-100 debut after 11.2% intraday plunge, falling back below $2 trillion</h3>
+    <div class="meta num">
+      <span class="stat">-4.2% close</span>
+      <span class="stat">-11.2% intraday low</span>
+      <span class="stat">Prev cap $2.07T</span>
+    </div>
+    <p><strong>Anthropic</strong> shares stumbled on their first trading session inside the Nasdaq-100 on Monday, dropping as much as 11.2% intraday to $137.70 before paring losses to close down 4.2%. The pullback pushed the Claude maker back below the $2 trillion market-capitalization threshold just one session after a six-day pre-inclusion rally lifted its valuation to $2.07 trillion at Friday’s close.</p>
+    <p>Market strategists noted that the pattern mirrors a classic index-reconstitution unwind: active funds bid shares up ahead of mandatory passive ETF buying, then take profits once index funds finish rebalancing. Even with Monday’s dip, Anthropic fared far better than SpaceX’s earlier Nasdaq-100 debut, when SpaceX shares fell 22% on their first index session.</p>
+    <a class="cta" href="https://www.morningstar.com/news/marketwatch/20261221142/anthropic-falls-below-the-2-trillion-market-cap-mark-just-one-session-after-hitting-the-milestone" target="_blank" rel="noopener">Morningstar &rarr;</a>
+    <a class="cta" href="https://www.trefis.com/stock/ant/articles/637284/anthropic-erased-its-index-jump-then-closed-down-4-spacex-fell-22-in-its-first-nasdaq-100/2026-12-22" target="_blank" rel="noopener">Trefis &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-anthropic-slips-4-2" data-term="story-2026-12-22-anthropic-slips-4-2"></div></details>
+  </article>
+
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">8 notable rounds</span></div>
+
+  <div class="tx num">
+    <div class="day">Announced &amp; filed Dec 21–22, 2026</div>
+    <a class="row" href="https://crosswalk.to/crosswalk/deals/today" target="_blank" rel="noopener">
+      <div class="av" style="background:#1e3a3a">TR</div>
+      <div class="mid">
+        <div class="n">Tractian</div>
+        <div class="s">Series D (+QIA) · $1.4B val · Industrial physical-AI sensors · Sapphire, M&amp;G Catalyst, QIA</div>
+      </div>
+      <div class="amt"><div class="a">$130M</div><div class="s">Series D</div></div>
+    </a>
+    <a class="row" href="https://crosswalk.to/crosswalk/deals/today" target="_blank" rel="noopener">
+      <div class="av" style="background:#26362c">AP</div>
+      <div class="mid">
+        <div class="n">Apkudo</div>
+        <div class="s">Growth · Robotics-captured connected device reverse logistics · Grotech Ventures, MUFG</div>
+      </div>
+      <div class="amt"><div class="a">$105M</div><div class="s">Growth</div></div>
+    </a>
+    <a class="row" href="https://crosswalk.to/crosswalk/deals/today" target="_blank" rel="noopener">
+      <div class="av" style="background:#33263a">NM</div>
+      <div class="mid">
+        <div class="n">Nyra Medical</div>
+        <div class="s">Series B · Transcatheter mitral valve implant · Norwest, Arboretum Ventures</div>
+      </div>
+      <div class="amt"><div class="a">$77M</div><div class="s">Series B</div></div>
+    </a>
+    <a class="row" href="https://crosswalk.to/crosswalk/deals/today" target="_blank" rel="noopener">
+      <div class="av" style="background:#1f2e45">TI</div>
+      <div class="mid">
+        <div class="n">Tutor Intelligence</div>
+        <div class="s">Series B ($79M Form D) · Pay-per-pick warehouse robots · Andreessen Horowitz</div>
+      </div>
+      <div class="amt"><div class="a">$75M</div><div class="s">Series B</div></div>
+    </a>
+    <a class="row" href="https://www.bloomberg.com/news/articles/2026-12-22/ai-agent-pickle-fund-capital-korea-altos-ventures-hongshan" target="_blank" rel="noopener">
+      <div class="av" style="background:#3a2d28">PK</div>
+      <div class="mid">
+        <div class="n">Pickle Inc.</div>
+        <div class="s">Venture · South Korea consumer AI agent assistant · Altos Ventures, HongShan</div>
+      </div>
+      <div class="amt"><div class="a">$73M</div><div class="s">Venture</div></div>
+    </a>
+    <a class="row" href="https://crosswalk.to/crosswalk/deals/today" target="_blank" rel="noopener">
+      <div class="av" style="background:#2b2f3a">CM</div>
+      <div class="mid">
+        <div class="n">Code Metal</div>
+        <div class="s">SEC Form D · $64.7M sold of $75M equity offering · Boston-based technology</div>
+      </div>
+      <div class="amt"><div class="a">$64.7M</div><div class="s">Form D</div></div>
+    </a>
+    <a class="row" href="https://crosswalk.to/crosswalk/deals/today" target="_blank" rel="noopener">
+      <div class="av" style="background:#2d3629">SE</div>
+      <div class="mid">
+        <div class="n">Savitar Enterprises</div>
+        <div class="s">Growth equity · AI software &amp; field services for utilities · RMB CapitalWorks</div>
+      </div>
+      <div class="amt"><div class="a">$45M</div><div class="s">Growth</div></div>
+    </a>
+    <a class="row" href="https://dealroom.co/news/183867-robotruck-raises-4-33m-adds-tokio-marine-to-self-driving-truck-round/" target="_blank" rel="noopener">
+      <div class="av" style="background:#2d2d36">RT</div>
+      <div class="mid">
+        <div class="n">RoboTruck</div>
+        <div class="s">Autonomous freight trucking · Adds Tokio Marine to round</div>
+      </div>
+      <div class="amt"><div class="a">$4.33M</div><div class="s">Venture</div></div>
+    </a>
+  </div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Mon Dec 21 close</span></div>
+
+  <div class="tx stk num">
+    <div class="day">Equities, rates, crypto &amp; commodities</div>
+    <div class="row">
+      <div class="av" style="background:#1c2536">SP</div>
+      <div class="mid"><div class="n">S&amp;P 500</div><div class="px">7,349.16 · 4th straight gain · VIX 17.6</div></div>
+      <span class="pct up">+0.66%</span>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#1c2536">IX</div>
+      <div class="mid"><div class="n">Nasdaq Composite</div><div class="px">25,017.28 · Alphabet &amp; Meta led gains</div></div>
+      <span class="pct up">+0.52%</span>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#1c2536">DJ</div>
+      <div class="mid"><div class="n">Dow Jones</div><div class="px">49,799.83 · +225.20 pts · YTD +3.61%</div></div>
+      <span class="pct up">+0.45%</span>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#25252d">10</div>
+      <div class="mid"><div class="n">U.S. 10Y Treasury</div><div class="px">~4.98% · Pressuring 5% post-Fed hike</div></div>
+      <span class="pct nt">4.98%</span>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#3a281c">BT</div>
+      <div class="mid"><div class="n">Bitcoin (BTC)</div><div class="px">$44,960 · ETH $1,477.79 (-3.94%)</div></div>
+      <span class="pct dn">-3.09%</span>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#332b1c">AU</div>
+      <div class="mid"><div class="n">Gold (COMEX)</div><div class="px">$3,617.30 / oz · Ref $3,649.77 (-0.31%)</div></div>
+      <span class="pct dn">-0.31%</span>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#242d26">BR</div>
+      <div class="mid"><div class="n">Brent Crude</div><div class="px">$90.28 / bbl (early Tue GMT)</div></div>
+      <span class="pct dn">-0.36%</span>
+    </div>
+  </div>
+
+  <article class="story">
+    <div class="k">Macro &amp; Central Banks · Reuters · Exchanges.com · RBA</div>
+    <h3>Wall Street posts best four-day run since April 2025 while crypto slides into “Extreme Fear” ahead of PCE and GDP</h3>
+    <p>U.S. equities extended their holiday-week rebound on Monday, with the S&amp;P 500 climbing 0.66% to 7,349.16 — still 6.01% below its October 6 record of 7,818.93 — as Alphabet and Meta led mega-cap tech higher. Risk appetite diverged sharply in digital assets, however: total crypto market cap dropped 4.43% in 24 hours to $1.70 trillion, with Bitcoin falling to $44,960 and the Crypto Fear &amp; Greed Index sinking to 14 (“Extreme Fear”) as U.S. 10-year Treasury yields hover near 5% following the Federal Reserve’s 25 bps hike and hawkish 2027 dot plot.</p>
+    <p>Overseas, minutes from the <strong>Reserve Bank of Australia’s</strong> December meeting released Tuesday showed policymakers believe five rate hikes in 2026 may have made monetary policy restrictive enough to curb inflation, while warning of two-way economic risks heading into 2027.</p>
+    <a class="cta" href="https://exchanges.com/markets/2026-12-21" target="_blank" rel="noopener">Market data &rarr;</a>
+    <a class="cta" href="https://www.moneytimes.com/articles/60819/20261221/wednesdays-pce-report-tests-feds-case-more-rate-hikes-2027.htm" target="_blank" rel="noopener">PCE preview &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-wall-street-posts-best" data-term="story-2026-12-22-wall-street-posts-best"></div></details>
+  </article>
+
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">2 stories</span></div>
+
+  <article class="story">
+    <div class="k">Middle East &amp; U.S. Foreign Policy · Reuters · Axios · AAP</div>
+    <h3>Trump hosts Israel’s new PM Gadi Eisenkot at Mar-a-Lago today after U.S. drone strikes hit Iranian targets in Iraq</h3>
+    <p>President Donald Trump will meet Israel’s new prime minister, <strong>Gadi Eisenkot</strong>, at Mar-a-Lago on Tuesday for their first face-to-face summit since Eisenkot took office on December 10. Talks are expected to center on Iran, Gaza, Syria, and Lebanon, with Trump pressing Congress for defense funding to “finish the job” with Iran after the annual Pentagon bill stalled.</p>
+    <p>The meeting follows a sharp escalation on Monday, when the United States carried out drone strikes in Iraq targeting Iranian elements, Axios reported, as Iraqi authorities investigated four bodies found in a burned vehicle.</p>
+    <a class="cta" href="https://aapnews.aap.com.au/news/four-dead-in-iraq-as-us-targets-iranians-with-drones" target="_blank" rel="noopener">AAP &rarr;</a>
+    <a class="cta" href="https://www.aljazeera.com/news/2026/12/21/trump-says-iran-given-hope-certificate-after-pentagon-funding-bill-fails" target="_blank" rel="noopener">Al Jazeera &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-trump-hosts-israel-pm" data-term="story-2026-12-22-trump-hosts-israel-pm"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Western Hemisphere · Reuters</div>
+    <h3>U.S. Southern Command stages Caribbean amphibious drills near Guantanamo Bay amid rising U.S.–Cuba tensions</h3>
+    <p>U.S. forces conducted maritime and amphibious training exercises across the Caribbean, including near the U.S. Naval Base at Guantanamo Bay, a U.S. Southern Command spokesperson confirmed. The drills coincide with heightened friction between Washington and Havana after Cuba announced last week that it had updated its defense plans and stepped up military readiness to counter potential U.S. airstrikes.</p>
+    <a class="cta" href="https://www.bitget.com/news/detail/12560606265924" target="_blank" rel="noopener">Reuters brief &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-u-southern-command-stages" data-term="story-2026-12-22-u-southern-command-stages"></div></details>
+  </article>
+
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">Rest of the week</span></div>
+
+  <div class="tx ahead">
+    <div class="row">
+      <div class="when"><div class="m">Tue</div><div class="d">22</div></div>
+      <div class="mid">
+        <div class="n">Trump–Eisenkot summit &amp; House chip-bill watch</div>
+        <div class="s">First face-to-face meeting between U.S. and Israeli leaders at Mar-a-Lago; markets watch House action on the Senate’s AI chip export-control package.</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Wed</div><div class="d">23</div></div>
+      <div class="mid">
+        <div class="n">U.S. November PCE inflation &amp; Q3 Final GDP (8:30 AM EST)</div>
+        <div class="s">The week’s marquee macro double-header, testing whether 10-year Treasury yields break above 5% or cool into year-end.</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Thu–Fri</div><div class="d">24–25</div></div>
+      <div class="mid">
+        <div class="n">Christmas market closures</div>
+        <div class="s">Early closes and holiday closures across U.S. and global venues; thin liquidity expected through year-end.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-12-22"></div>
+  </section>
+
+  <footer>
+    Daily Brief · Tuesday, December 22, 2026 · Built for Matias Ricci<br>
+    Sources: Reuters, Axios, Bloomberg, Financial Times, Morningstar, AAP, Al Jazeera, Google Cloud, SEC Form D filings, Exchanges.com, Dealroom.
+  </footer>
+
+</main>
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
