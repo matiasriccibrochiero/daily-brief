@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Thursday, Dec 24, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+<body>
+<main class="app">
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Thursday · Thu 24 Dec</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">U.S. and China extend their trade truce to July as the Dow closes above 50,000 and core PCE inflation hits a three-year high</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">December 24, 2026 · Wed 07:00 → Thu 07:00 ART</div>
+    <span class="pillbtn">12 min read</span>
+  </section>
+
+  <div class="card lead">
+    <p><strong>The United States and China agreed to extend their trade truce by six months, to July 10, 2027</strong>, Treasury Secretary Scott Bessent and Trade Representative Jamieson Greer announced Wednesday evening. The Busan Agreement had been due to expire on January 10. The extension came as President Trump criticized the chip export-control bill Congress passed unanimously this week, and chip stocks rebounded: <strong>Nvidia rose 4.4%</strong> and the <strong>Dow closed back above 50,000</strong>, at 50,106.46.</p>
+    <p>The same morning, <strong>core PCE inflation reached 3.4%</strong>, a three-year high and above forecasts, keeping pressure on the Fed to raise rates again in 2027. Elsewhere, <strong>Ivanti took its cloud IT service desk offline</strong> after an attack it says used AI tooling, <strong>SpaceX acknowledged throttling Starlink in Ukraine</strong>, <strong>Altria and Japan Tobacco moved closer to a ~£30bn takeover of Imperial Brands</strong>, and a <strong>48-hour Christmas ceasefire</strong> began between Russia and Ukraine.</p>
+  </div>
+
+  <nav class="chips" aria-label="Sections">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#startups">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </nav>
+
+  <div class="tiles num">
+    <div class="tile">
+      <div class="k">Trade truce extended to</div>
+      <div class="v">Jul 10</div>
+      <div class="s g">2027 · Six-month extension</div>
+    </div>
+    <div class="tile">
+      <div class="k">Dow Jones (Wed close)</div>
+      <div class="v">50,106</div>
+      <div class="s g">+0.65% · Back above 50,000</div>
+    </div>
+    <div class="tile">
+      <div class="k">Core PCE (Nov, Y/Y)</div>
+      <div class="v">3.4%</div>
+      <div class="s r">3-year high · Above 3.3% forecast</div>
+    </div>
+    <div class="tile">
+      <div class="k">Brent Crude (Wed settle)</div>
+      <div class="v">$90.65</div>
+      <div class="s r">-3.46% · Eased Iran-strike fears</div>
+    </div>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 deep dives</span></div>
+
+  <article class="feat">
+    <span class="lbl">Lead · Trade, Semiconductors &amp; Markets</span>
+    <h3>U.S. and China extend trade truce to July 10 as Trump pushes back on Congress’s chip bill</h3>
+    <div class="by">Reuters · BBC · Politico · CNBC · CNN</div>
+    <p>Treasury Secretary Scott Bessent and U.S. Trade Representative Jamieson Greer announced on Wednesday that Washington and Beijing had agreed to a <strong>six-month extension of the Busan Agreement, to July 10, 2027</strong>. The truce, struck in South Korea in October 2025, lowered tariffs between the two largest economies and lifted some export restrictions; it had been scheduled to expire on <strong>January 10</strong>. Reuters noted the six-month extension is longer than the previous two-month extension.</p>
+    <p>“This avoids unnecessary disruption to the economy, while we intensify our efforts to restore critical industries,” the two officials said in a joint statement. China’s Commerce Ministry confirmed the agreement and said it followed “important consensus” reached by the two heads of state at their meeting in Miami this month. President Trump said the extension would help “avoid further escalation” and would be good for U.S. farmers, whom China had agreed to buy more from under the deal. Under the arrangement, CNBC reported, China paused export controls on rare earth minerals in exchange for reduced U.S. tariffs, while loosened U.S. chip export restrictions and agricultural purchase commitments were preserved.</p>
+    <div class="scen">
+      <div class="r">
+        <div><div class="n">Previous expiry</div><div class="d">Busan Agreement, signed October 2025</div></div>
+        <div class="a">Jan 10</div>
+      </div>
+      <div class="r">
+        <div><div class="n">New expiry</div><div class="d">Six-month extension announced Dec 23</div></div>
+        <div class="a">Jul 10</div>
+      </div>
+      <div class="r">
+        <div><div class="n">Nvidia (Wed)</div><div class="d">Led chip rebound after Tuesday’s selloff</div></div>
+        <div class="a" style="color:var(--green)">+4.4%</div>
+      </div>
+    </div>
+    <p>The truce did not settle the dispute over chips. On Tuesday Trump told the Wall Street Journal the Export Controls Modernization Act “could drive these stocks down very substantially, which isn’t good for us because we’re making chips,” and in a follow-up text on Wednesday he said it would “likely cause a large-scale trade war, and worse,” according to CNN. He said the U.S. “should only be shielding the Blackwell (Nvidia chips), and future elite chips. Sell them everything else,” while adding that he is “studying the bill in great detail.” He has not said whether he will sign or veto it. Because the bill passed both chambers unanimously, Congress would have the votes to override a veto.</p>
+    <p>Reuters, citing people familiar with the matter, reported Wednesday that China is considering broad new rare earth export curbs in response to the chip bill, and that one option floated is curbs on foreign-made chipmaking equipment containing Chinese rare earths. Beijing has publicly called the proposed rules “egregious in nature.” Rare earth mining shares fell in extended trading early Thursday after the truce extension: USA Rare Earth was down about 8.9% and MP Materials about 5.4%, CNBC reported. Rare earth stocks had jumped Wednesday on the Reuters report.</p>
+    <div class="take"><b>Why it matters (analysis)</b>The extension removes the January 10 tariff cliff, but it does not resolve the chip question. Congress has passed a statutory tightening by a veto-proof margin, the president has signaled he dislikes it, and Beijing has threatened retaliation that could reach rare earths, which China dominates in refining. Former Assistant U.S. Trade Representative for China Jeff Moon told the BBC the extra time suits both sides: Trump would need time to work out an arrangement with Beijing, while Beijing may hope weaker enforcement blunts Congress’s measures. The next markers are whether Trump signs, vetoes, or lets the bill become law without his signature, and how China responds.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/cwr55m6j35r9o" target="_blank" rel="noopener">BBC &rarr;</a>
+    <a class="cta" href="https://www.politico.com/news/2026/12/23/us-china-agree-to-six-month-extension-of-trade-truce-01227067" target="_blank" rel="noopener">Politico &rarr;</a>
+    <a class="cta" href="https://www.cnn.com/2026/12/23/politics/trump-chip-export-bill" target="_blank" rel="noopener">CNN &rarr;</a>
+    <a class="cta" href="https://www.reuters.com/world/china/us-china-agree-6-month-extension-busan-trade-pact-2026-12-23/" target="_blank" rel="noopener">Reuters &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-u-china-extend-trade" data-term="story-2026-12-24-u-china-extend-trade"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">Markets &amp; Macro</span>
+    <h3>Core PCE hits a three-year high, yet chip stocks lift the Dow above 50,000</h3>
+    <div class="by">BEA · CNBC · Reuters · AP · U.S. Labor Department</div>
+    <p>The Commerce Department reported Wednesday that the <strong>PCE price index rose 3.8% from a year earlier in November</strong>, above the 3.7% consensus in a Dow Jones poll, with October revised up to 3.9%. <strong>Core PCE, which excludes food and energy, reached 3.4%</strong>, a three-year high and above the 3.3% estimate. Month over month, headline PCE rose 0.1% and core 0.2%, in line with expectations; Reuters said lower gasoline prices tempered the monthly headline figure while underlying pressures persisted.</p>
+    <p>Consumer spending held up: personal consumption expenditures rose 0.4% in November and real spending rose 0.3%, while the saving rate was 4.2%, according to BEA. The final estimate of third-quarter GDP was unchanged at a <strong>4.3% annualized rate</strong>, which the Wall Street Journal said was the strongest growth since the third quarter of 2023. Initial jobless claims were unchanged at <strong>181,000</strong> for the week ended December 19, below the 190,000 Reuters consensus.</p>
+    <div class="scen">
+      <div class="r">
+        <div><div class="n">Headline PCE, Y/Y</div><div class="d">Consensus 3.7% · October revised to 3.9%</div></div>
+        <div class="a">3.8%</div>
+      </div>
+      <div class="r">
+        <div><div class="n">Core PCE, Y/Y</div><div class="d">Consensus 3.3% · Three-year high</div></div>
+        <div class="a">3.4%</div>
+      </div>
+      <div class="r">
+        <div><div class="n">Q3 GDP, final</div><div class="d">Annualized · Unrevised</div></div>
+        <div class="a">4.3%</div>
+      </div>
+    </div>
+    <p>Futures dipped and Treasury yields rose right after the inflation release, with the 10-year moving above 5.02%, CNBC reported. Stocks then reversed: the S&amp;P 500 closed up <strong>0.82% at 7,378.44</strong>, the Nasdaq Composite gained <strong>1.14% to 25,028.96</strong>, and the Dow added 325.23 points, or 0.65%, to <strong>50,106.46</strong>. Chipmakers led, with Broadcom up 2.8% and AMD up 2.5%, a day after the sector sold off on the export-control bill. The VIX fell to 15.68. The 10-year yield ended the day around 5.03%.</p>
+    <p>The Fed raised rates by a quarter point earlier this month, and its projections indicated at least two more hikes in 2027, CNBC noted. Fed Chair Kevin Warsh has said inflation “has been elevated” but that he does not think the situation is “deteriorating.”</p>
+    <div class="take"><b>Why it matters (analysis)</b>The day’s split — hotter core inflation alongside a stock rally — shows investors weighing two forces at once. Inflation near 3.4% on the core measure keeps the case for further Fed hikes alive, while any easing in U.S.–China trade risk supports the chip stocks that dominate the indexes. With markets closing early on Christmas Eve and shut on Friday, thin holiday trading may amplify moves in either direction.</div>
+    <a class="cta" href="https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026" target="_blank" rel="noopener">BEA release &rarr;</a>
+    <a class="cta" href="https://www.cnbc.com/2026/12/23/pce-inflation-november.html" target="_blank" rel="noopener">CNBC &rarr;</a>
+    <a class="cta" href="https://portfolio-terminal.com/markets/stock-market-close/december-23-2026" target="_blank" rel="noopener">Closing data &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-core-pce-hits-three" data-term="story-2026-12-24-core-pce-hits-three"></div></details>
+  </article>
+
+  <!-- AI -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">3 stories</span></div>
+
+  <article class="story">
+    <div class="k">AI Security · The Register · CSO Online · Cloudflare</div>
+    <h3>Ivanti takes its cloud IT service desk offline after an attack it says used AI tooling, as Cloudflare reports a surge in incident calls</h3>
+    <div class="meta num">
+      <span class="stat">All ITSM cloud environments suspended</span>
+      <span class="stat">No restoration timeline</span>
+      <span class="stat">Cloudflare IR calls +3,000%</span>
+    </div>
+    <p>Ivanti has suspended all of its cloud-hosted IT Service Management (ITSM) environments after an attack that it says “originat[ed] from AI tooling, including at least ARTEX.” Ivanti first spotted suspicious activity on December 17 and suspended the service on December 21 after seeing suspicious logins in more environments. Attackers accessed a database of credentials that customers had entrusted to the platform, and Ivanti said it had received reports that some of those credentials were used against a limited number of customer environments. It said it does not believe a zero-day vulnerability was involved.</p>
+    <p>Microsoft, which is tracking the activity as <strong>Storm-3429</strong>, said the attackers used compromised application credentials to access Microsoft Graph, search mailboxes and establish persistence in customers’ Microsoft 365 environments, and assessed that the actor used an “agentic offensive framework” to automate the activity. Ivanti is urging customers to rotate exposed credentials without waiting for the service to return, and has not given an estimated restoration time. The Register reported that customers cannot get a backup or export of outstanding support tickets in the meantime.</p>
+    <p>Separately, Cloudflare said on December 22 that its incident response unit has seen a <strong>3,000% increase in incident response calls since December 1</strong>, as multiple threat actors use agentic offensive frameworks. The figure counts calls to one company, not the number of attacks.</p>
+    <div class="take"><b>Why it matters (analysis)</b>The incident illustrates a supply-chain pattern: compromising one software provider to harvest credentials that unlock customers’ other systems. Automation lets attackers run reconnaissance and abuse legitimate integrations at machine speed, which raises the cost of slow credential rotation and of integrations granted broad permissions.</div>
+    <a class="cta" href="https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108" target="_blank" rel="noopener">The Register &rarr;</a>
+    <a class="cta" href="https://www.csoonline.com/article/4264675/ivanti-takes-itsm-cloud-service-offline-urges-customers-to-rotate-credentials.html" target="_blank" rel="noopener">CSO Online &rarr;</a>
+    <a class="cta" href="https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/" target="_blank" rel="noopener">Cloudflare &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ivanti-takes-cloud-service" data-term="story-2026-12-24-ivanti-takes-cloud-service"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">AI &amp; Physical Infrastructure · Company release · AI infrastructure trade press</div>
+    <h3>New Era Energy &amp; Digital signs a 15-year Texas data center lease it values at about $5.2 billion</h3>
+    <div class="meta num">
+      <span class="stat">180 MW leased</span>
+      <span class="stat">~$5.2B contract value</span>
+      <span class="stat">~$348M avg. annual revenue</span>
+    </div>
+    <p>Midland, Texas-based <strong>New Era Energy &amp; Digital</strong> (Nasdaq: NUAI) said Wednesday that its subsidiary Texas Critical Data Centers signed a 15-year triple-net “powered land” lease with an unnamed “leading AI company.” The lease covers <strong>180 MW</strong> of critical IT capacity for Phase 1 of its campus in Ector County, Texas, which the company says represents approximately <strong>$5.2 billion</strong> in contracted revenue over the initial term, or about $348 million a year on average. Delivery of the powered pad is expected by September 2027.</p>
+    <div class="take"><b>Why it matters (analysis)</b>Long-dated leases with large AI tenants are how smaller developers turn power and land into financeable revenue. The tenant was not named, so the counterparty’s credit strength cannot be assessed from the announcement alone.</div>
+    <a class="cta" href="https://finance.yahoo.com/technology/ai/articles/era-energy-digital-signs-15-130000676.html" target="_blank" rel="noopener">Company release &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-era-energy-digital-signs" data-term="story-2026-12-24-era-energy-digital-signs"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">AI Products &amp; Enterprise · OpenAI · Microsoft</div>
+    <h3>OpenAI upgrades ChatGPT for Financial Services with GPT-6.3 Astra as Microsoft rolls Claude 5.6 into Copilot and Office</h3>
+    <div class="meta num">
+      <span class="stat">Company Screeners added</span>
+      <span class="stat">LSEG &amp; Grata data</span>
+      <span class="stat">Claude 5.6 in Copilot</span>
+    </div>
+    <p>OpenAI updated <strong>ChatGPT for Financial Services</strong> on December 22, adding Company Screeners that build shortlists of companies matching investment criteria, more precise search across filings, consensus estimates from LSEG and private-company data from Grata Intelligence. OpenAI said GPT-6.3 Astra scored 50.9% on average across 56 internal investment banking tasks, versus 46.8% for Claude Fable 5.2, at roughly 70% lower cost per task; those figures are the company’s own evaluation.</p>
+    <p>Microsoft said it began rolling out Anthropic’s <strong>Claude Opus 5.6 and Sonnet 5.6</strong> on December 22 across Copilot, including Word, Excel and PowerPoint for eligible users. Both moves extend the pattern of AI labs and platform owners competing to put frontier models inside professional workflows.</p>
+    <a class="cta" href="https://openai.com/index/chatgpt-financial-services-updates/" target="_blank" rel="noopener">OpenAI &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-openai-upgrades-chatgpt-financial" data-term="story-2026-12-24-openai-upgrades-chatgpt-financial"></div></details>
+  </article>
+
+  <!-- OPS -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">4 stories</span></div>
+
+  <article class="story">
+    <div class="k">Last-Mile Parcel · FreightWaves · Supply Chain Dive</div>
+    <h3>Gofo offers to rescue stranded UniUni parcels — if retailers pay — days before Christmas</h3>
+    <div class="meta num">
+      <span class="stat">1M+ parcels stranded (est.)</span>
+      <span class="stat">Receiver-approved retrieval</span>
+      <span class="stat">No delivery commitment</span>
+    </div>
+    <p>Last-mile carrier <strong>Gofo</strong> is offering e-commerce merchants to retrieve and deliver their parcels stuck in UniUni warehouses after UniUni ended U.S. operations last week and was placed into receivership. The retrieval was approved by UniUni’s Canadian receiver, FTI Consulting Canada, as part of an agreement on liquidating UniUni’s assets; FTI represents Royal Bank of Canada, which is owed $30 million by UniUni, according to court documents cited by FreightWaves.</p>
+    <p>Shippers wanting parcels retrieved had to send Gofo a signed authorization and a spreadsheet of affected orders tendered to UniUni since December 11 by 6 p.m. Eastern on Wednesday. Gofo said it would invoice shippers directly on delivery and that it has “no delivery commitment on these.” An executive at an e-commerce logistics company estimated that about a third of the backlog could reach Gofo facilities Wednesday night or Thursday and be delivered on Christmas Eve, with the rest shortly after.</p>
+    <div class="take"><b>Why it matters (analysis)</b>This is a follow-up to yesterday’s report on UniUni’s collapse. The recovery shifts part of the cost to merchants a second time — they already paid UniUni — and shows how dependent peak-season delivery is on a small number of alternative carriers that can read a failed rival’s labels.</div>
+    <a class="cta" href="https://www.freightwaves.com/news/gofo-steps-in-to-rescue-stranded-uniuni-parcels" target="_blank" rel="noopener">FreightWaves &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-gofo-offers-rescue-stranded" data-term="story-2026-12-24-gofo-offers-rescue-stranded"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">E-Commerce Platforms · Company filing · WTM News</div>
+    <h3>Haveli Investments agrees to take BigCommerce parent Commerce.com private for about $380 million</h3>
+    <div class="meta num">
+      <span class="stat">$4.15 per share cash</span>
+      <span class="stat">~28% premium to Dec 23 close</span>
+      <span class="stat">Q1 2027 close expected</span>
+    </div>
+    <p>Commerce.com (Nasdaq: CMRC), owner of the BigCommerce e-commerce platform, agreed on Wednesday to be acquired by private equity firm <strong>Haveli Investments</strong> for <strong>$4.15 per share in cash</strong>, an enterprise value of about <strong>$380 million</strong>. The price is about 28% above Commerce’s December 23 close. The deal is structured as a tender offer followed by a merger, is expected to close in the first quarter of 2027, and would delist Commerce from Nasdaq.</p>
+    <p>CEO Travis Hess said Haveli would help speed investment in the platform and “agentic commerce.” The trade publication Value Added Resource noted the price is far below the $24 a share at which BigCommerce listed in August 2020, and that revenue fell 2.1% to $84.2 million in the third quarter even as gross merchandise volume rose 14% to $9 billion.</p>
+    <div class="take"><b>Why it matters (analysis)</b>A take-private at a fraction of the IPO price is a marker of how public markets have repriced mid-sized e-commerce software, and of private equity’s willingness to restructure such platforms away from quarterly scrutiny.</div>
+    <a class="cta" href="https://wtm-news.com/haveli-investments-to-take-bigcommerce-parent-commerce-private-for-380-million/" target="_blank" rel="noopener">WTM News &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-haveli-investments-agrees-take" data-term="story-2026-12-24-haveli-investments-agrees-take"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Logistics Finance &amp; FreightTech · FreightWaves · Trucking Dive</div>
+    <h3>Hub Group shares sink 20% as auditor EY declines reappointment; CloudTrucks pivots from carrier to software</h3>
+    <div class="meta num">
+      <span class="stat">HUBG -20% early Wed</span>
+      <span class="stat">-67% since Feb. accounting error</span>
+      <span class="stat">CloudTrucks raised ~$142M</span>
+    </div>
+    <p>Shares of intermodal and logistics provider <strong>Hub Group</strong> fell 20% in early Wednesday trading after a filing showed Ernst &amp; Young will not stand for reappointment as its auditor for 2026. Hub Group has engaged BDO USA instead and has refiled a request for an extension to keep its Nasdaq listing while its financial filings remain delayed; the company said there is no assurance the extension will be granted. The filing stated there were no disagreements with EY on accounting matters.</p>
+    <p>Separately, venture-backed FreightTech firm <strong>CloudTrucks</strong> launched an AI-powered fleet management platform for carriers on Wednesday, after its federal motor carrier registration went inactive on December 11 and some of its owner-operators reported difficulty moving to another carrier. CloudTrucks, which raised nearly $142 million, did not say whether it will permanently end its own carrier operations.</p>
+    <a class="cta" href="https://www.freightwaves.com/news/hub-group-stock-sinks-20-as-auditor-ey-exits-amid-accounting-turmoil" target="_blank" rel="noopener">FreightWaves (Hub Group) &rarr;</a>
+    <a class="cta" href="https://www.freightwaves.com/news/cloudtrucks-shifts-to-software-as-ex-drivers-face-uncertainty" target="_blank" rel="noopener">FreightWaves (CloudTrucks) &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-hub-group-shares-sink" data-term="story-2026-12-24-hub-group-shares-sink"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Ocean Freight &amp; Holiday Retail · Freightos · Mastercard SpendingPulse</div>
+    <h3>Transpacific container spot rates rise 3% on frontloading fears as U.S. holiday sales post their best growth since 2022</h3>
+    <div class="meta num">
+      <span class="stat">Asia–USWC $6,811/FEU</span>
+      <span class="stat">Asia–USEC $8,616/FEU</span>
+      <span class="stat">Holiday sales +5.7% Y/Y</span>
+    </div>
+    <p>Container spot rates rose on all four major transpacific lanes, according to Freightos data reported Wednesday. Asia–U.S. West Coast prices increased 3% to <strong>$6,811 per 40-foot container</strong>, and East Coast prices rose 3% to <strong>$8,616</strong>, as pre-Lunar New Year demand, tariff worries and port congestion pushed prices up after only three weeks of declines. Some carriers have announced increases of $1,000 per container or more for the new year.</p>
+    <p>On the demand side, preliminary Mastercard SpendingPulse data released Tuesday showed U.S. retail sales excluding gas and autos rose <strong>5.7% year over year</strong> from November 1 through December 20, the strongest holiday growth since 2022, with electronics and software spending up 18.4%.</p>
+    <a class="cta" href="https://finance.yahoo.com/economy/policy/articles/demand-tariff-fears-push-asia-143429657.html" target="_blank" rel="noopener">FreightWaves via Yahoo &rarr;</a>
+    <a class="cta" href="https://www.mastercard.com/us/en/news-and-trends/press/2026/december/holiday-retail-2026-spending-pulse.html" target="_blank" rel="noopener">Mastercard &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-transpacific-container-spot-rates" data-term="story-2026-12-24-transpacific-container-spot-rates"></div></details>
+  </article>
+
+  <!-- STARTUPS -->
+  <div class="sec" id="startups"><h2>Startups &amp; tech</h2><span class="ct">2 stories</span></div>
+
+  <article class="story">
+    <div class="k">Robotics &amp; Industrial Automation · Mujin · FinSMEs</div>
+    <h3>Warehouse and factory robotics firm Mujin adds $168 million in a Series D extension, mostly debt</h3>
+    <div class="meta num">
+      <span class="stat">$168M total</span>
+      <span class="stat">$70M equity · $98M debt</span>
+      <span class="stat">Announced Dec 22</span>
+    </div>
+    <p><strong>Mujin</strong>, the Tokyo-based industrial robotics company, announced on December 22 that it raised <strong>$168 million</strong> through an extension of its Series D, made up of about $70 million in equity and $98 million in debt. Participants included DENSO, Mizuho Capital and others. The money is aimed at MujinOS, its software platform that coordinates robots and facility equipment through a digital twin, and at global expansion in factory and warehouse automation.</p>
+    <div class="take"><b>Why it matters (analysis)</b>A round that is majority debt suggests later-stage robotics companies are funding hardware-heavy deployment with lenders as well as equity investors, which typically comes with repayment obligations and covenants.</div>
+    <a class="cta" href="https://mujin-corp.com/resources/news/mujin-secures-168-million-in-series-d-extension-to-accelerate-physical-ai-and-global-industrial-automation" target="_blank" rel="noopener">Mujin &rarr;</a>
+    <a class="cta" href="https://www.finsmes.com/2026/12/mujin-raises-168m-in-series-d-extension-and-debt.html" target="_blank" rel="noopener">FinSMEs &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-warehouse-factory-robotics-firm" data-term="story-2026-12-24-warehouse-factory-robotics-firm"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Platform Regulation &amp; Child Safety · Reuters · Texas Attorney General · FTC</div>
+    <h3>Roblox agrees to pay $75 million to settle Texas child safety lawsuit, days after FTC suit</h3>
+    <div class="meta num">
+      <span class="stat">$75M settlement</span>
+      <span class="stat">Safety reforms required</span>
+      <span class="stat">FTC suit filed Dec 21–22</span>
+    </div>
+    <p>Online game platform <strong>Roblox</strong> agreed to pay <strong>$75 million</strong> and make child safety improvements to settle a lawsuit brought by Texas, Reuters reported Wednesday. Texas Attorney General Ken Paxton said the settlement requires “sweeping child safety reforms.” The settlement follows a separate suit filed by the Federal Trade Commission, joined by Pennsylvania and Utah, alleging Roblox deceived parents about its safety features and violated children’s privacy. Roblox CEO David Baszucki argued in a company post that the FTC’s proposed requirements would not apply to other platforms.</p>
+    <div class="take"><b>Why it matters (analysis)</b>State settlements combined with a federal suit increase the compliance pressure on large platforms with young users, and the terms Texas extracted may become reference points for other regulators.</div>
+    <a class="cta" href="https://www.texasattorneygeneral.gov/news/releases/attorney-general-paxton-secures-75-million-settlement-roblox-protect-children-online-exploitation" target="_blank" rel="noopener">Texas AG &rarr;</a>
+    <a class="cta" href="https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety" target="_blank" rel="noopener">FTC &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-roblox-agrees-pay-75" data-term="story-2026-12-24-roblox-agrees-pay-75"></div></details>
+  </article>
+
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">7 notable moves</span></div>
+
+  <div class="tx num">
+    <div class="day">Announced Dec 22–24, 2026</div>
+    <a class="row" href="https://www.theguardian.com/business/2026/dec/24/imperial-brands-takeover-offer-altria-japanese-tobacco-ftse" target="_blank" rel="noopener">
+      <div class="av" style="background:#3a2d28">IB</div>
+      <div class="mid">
+        <div class="n">Imperial Brands &larr; Altria + Japan Tobacco</div>
+        <div class="s">Fifth, “best and final” offer · £40/share cash · Board “minded to recommend” · Deadline moved to Jan 15</div>
+      </div>
+      <div class="amt"><div class="a">£30.2B</div><div class="s">M&amp;A (proposal)</div></div>
+    </a>
+    <a class="row" href="https://wtm-news.com/haveli-investments-to-take-bigcommerce-parent-commerce-private-for-380-million/" target="_blank" rel="noopener">
+      <div class="av" style="background:#1f2e45">CM</div>
+      <div class="mid">
+        <div class="n">Commerce.com &larr; Haveli Investments</div>
+        <div class="s">Take-private · BigCommerce parent · $4.15/share cash · ~28% premium</div>
+      </div>
+      <div class="amt"><div class="a">~$380M</div><div class="s">M&amp;A (EV)</div></div>
+    </a>
+    <a class="row" href="https://mujin-corp.com/resources/news/mujin-secures-168-million-in-series-d-extension-to-accelerate-physical-ai-and-global-industrial-automation" target="_blank" rel="noopener">
+      <div class="av" style="background:#26362c">MJ</div>
+      <div class="mid">
+        <div class="n">Mujin</div>
+        <div class="s">Series D extension · Factory &amp; warehouse robotics (Tokyo) · ~$70M equity + $98M debt</div>
+      </div>
+      <div class="amt"><div class="a">$168M</div><div class="s">Equity + debt</div></div>
+    </a>
+    <a class="row" href="https://www.bloomberg.com/news/articles/2026-12-22/ai-agent-pickle-fund-capital-korea-altos-ventures-hongshan" target="_blank" rel="noopener">
+      <div class="av" style="background:#2b2f3a">PK</div>
+      <div class="mid">
+        <div class="n">Pickle</div>
+        <div class="s">Series A · Personal AI agent · Korean monthly users passed 1M · Altos Ventures, HongShan</div>
+      </div>
+      <div class="amt"><div class="a">$73M</div><div class="s">Series A</div></div>
+    </a>
+    <a class="row" href="https://dealroom.co/news/184635-elephantech-raises-68m-series-f-extension-for-ai-server-push/" target="_blank" rel="noopener">
+      <div class="av" style="background:#1e3a3a">EL</div>
+      <div class="mid">
+        <div class="n">Elephantech</div>
+        <div class="s">Series F closed at ¥11.1B · Printed circuit boards, pivoting to AI server equipment · Globis-led second close</div>
+      </div>
+      <div class="amt"><div class="a">~$68M</div><div class="s">Series F</div></div>
+    </a>
+    <a class="row" href="https://www.livemint.com/companies/news/hocco-raises-rs-460-crore-from-sofina-how-it-plans-to-expand-manufacturing-distribution-and-cold-chain-network-11798100598604.html" target="_blank" rel="noopener">
+      <div class="av" style="background:#33263a">HO</div>
+      <div class="mid">
+        <div class="n">Hocco</div>
+        <div class="s">₹460 crore from Sofina · India ice cream brand · ₹290 crore primary, rest secondary · Cold chain &amp; manufacturing</div>
+      </div>
+      <div class="amt"><div class="a">~$50M</div><div class="s">Growth</div></div>
+    </a>
+    <a class="row" href="https://prtimes.com/main/html/rd/p/000000337.000054018.html" target="_blank" rel="noopener">
+      <div class="av" style="background:#25252d">JP</div>
+      <div class="mid">
+        <div class="n">JPYC</div>
+        <div class="s">Series B extension · Yen stablecoin issuer · New investor Pegasus Tech Ventures · Round total ~¥6.6B</div>
+      </div>
+      <div class="amt"><div class="a">~$41M</div><div class="s">Round total</div></div>
+    </a>
+  </div>
+
+  <article class="story">
+    <div class="k">Corporate M&amp;A · The Guardian · Reuters · Bloomberg</div>
+    <h3>Imperial Brands says it is “minded to recommend” a £30.2 billion fifth offer from Altria and Japan Tobacco</h3>
+    <div class="meta num">
+      <span class="stat">£40 per share cash</span>
+      <span class="stat">Up from £36.40 initial offer</span>
+      <span class="stat">Firm-offer deadline Jan 15</span>
+    </div>
+    <p>FTSE 100 tobacco group <strong>Imperial Brands</strong> said Thursday it is likely to recommend the fifth takeover offer from rivals <strong>Altria</strong> and <strong>Japan Tobacco</strong>, after rebuffing four earlier bids. The “best and final” joint offer of £40 a share in cash, submitted Wednesday, values Imperial at about <strong>£30.2 billion</strong> (Reuters put it at $38.37 billion) and adds dividend payments for shareholders until 2028. Imperial shares rose 4.85% to £38.35 early Thursday.</p>
+    <p>Chair John Rishton said the board “will need to be satisfied” on deliverability before recommending anything. The deadline for a firm offer was extended from December 24 to January 15. Investor Framtiden Holdings said £52 a share would be “minimum reasonable value.” If completed, the deal would remove one of the FTSE 100’s founding members from the London market.</p>
+    <a class="cta" href="https://www.theguardian.com/business/2026/dec/24/imperial-brands-takeover-offer-altria-japanese-tobacco-ftse" target="_blank" rel="noopener">The Guardian &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-imperial-brands-says-minded" data-term="story-2026-12-24-imperial-brands-says-minded"></div></details>
+  </article>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Wed Dec 23 close</span></div>
+
+  <div class="tx stk num">
+    <div class="day">Equities, rates, crypto &amp; commodities</div>
+    <div class="row">
+      <div class="av" style="background:#1c2536">SP</div>
+      <div class="mid"><div class="n">S&amp;P 500</div><div class="px">7,378.44 · +60.37 pts · VIX 15.68</div></div>
+      <span class="pct up">+0.82%</span>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#1c2536">IX</div>
+      <div class="mid"><div class="n">Nasdaq Composite</div><div class="px">25,028.96 · +282.98 pts · Chip rebound</div></div>
+      <span class="pct up">+1.14%</span>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#1c2536">DJ</div>
+      <div class="mid"><div class="n">Dow Jones</div><div class="px">50,106.46 · +325.23 pts · Back above 50,000</div></div>
+      <span class="pct up">+0.65%</span>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#25252d">10</div>
+      <div class="mid"><div class="n">U.S. 10Y Treasury</div><div class="px">5.03% · +1 bp on the day · Early Thu ~5.01%</div></div>
+      <span class="pct nt">5.03%</span>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#242d26">BR</div>
+      <div class="mid"><div class="n">Brent Crude</div><div class="px">$90.65 / bbl · WTI $81.29 (-3.62%)</div></div>
+      <span class="pct dn">-3.46%</span>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#332b1c">AU</div>
+      <div class="mid"><div class="n">Gold (Comex futures)</div><div class="px">$3,602.60 / oz · Largest one-day gain since Dec 17</div></div>
+      <span class="pct up">+0.38%</span>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#3a281c">BT</div>
+      <div class="mid"><div class="n">Bitcoin (BTC)</div><div class="px">~$47,800 Thursday morning · ~$47,000–48,000 range across sources</div></div>
+      <span class="pct up">+1.6% 24h</span>
+    </div>
+  </div>
+
+  <article class="story">
+    <div class="k">Global Markets · CNBC · Dow Jones</div>
+    <h3>Futures edge higher on Christmas Eve as Asia closes mostly up and rare earth stocks slide after hours</h3>
+    <p>Early Thursday, Dow futures were up 0.31%, S&amp;P 500 futures 0.17% and Nasdaq-100 futures 0.06%, CNBC reported, after the White House announced the trade truce extension. In Asia, Japan’s Nikkei 225 closed up 0.7% at 60,615.39, South Korea’s Kospi rose 0.44% and Australia’s S&amp;P/ASX 200 gained 0.65%. Europe’s Stoxx 600 was up 0.22% in early trading. Oil fell more than 3% on Wednesday, with Brent’s largest one-day drop since December 11, after Trump said there was no immediate plan for strikes on Iran. U.S. stocks close at 1:00 p.m. ET on Thursday and are shut Friday.</p>
+    <a class="cta" href="https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html" target="_blank" rel="noopener">CNBC &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-futures-edge-higher-christmas" data-term="story-2026-12-24-futures-edge-higher-christmas"></div></details>
+  </article>
+
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">4 stories</span></div>
+
+  <article class="story">
+    <div class="k">Russia–Ukraine War · Al Jazeera · BBC · RFE/RL</div>
+    <h3>48-hour Christmas ceasefire between Russia and Ukraine begins after deadly strikes</h3>
+    <div class="meta num">
+      <span class="stat">Dec 24–25 pause</span>
+      <span class="stat">20+ killed in preceding day</span>
+      <span class="stat">First of 3 holiday truces</span>
+    </div>
+    <p>A 48-hour Christmas ceasefire between Russia and Ukraine took effect at 21:01 GMT on Wednesday (23:01 in Kyiv) and runs until the end of Friday, December 25. It followed nearly a day of Russian attacks that killed at least 20 people across Ukraine, including at least five in Kyiv and 11 in Zaporizhzhia, according to Al Jazeera; Moscow said it shot down more than 850 Ukrainian drones. The pause is the first of three U.S.-brokered holiday ceasefires, the last planned for January 5–7 over Orthodox Christmas.</p>
+    <p>President Zelenskyy said Ukraine would “respond in kind” to any Russian violations, and Russia’s Defense Ministry promised an “appropriate response” to any breach. Trump called the truce a step toward peace. Al Jazeera noted that U.S.-led negotiations have made no progress toward a permanent end to the war, and EU foreign policy chief Kaja Kallas said the “world will be watching how Russia respects” the agreement. Zelenskyy has called for the ceasefire to be extended to two weeks.</p>
+    <a class="cta" href="https://www.aljazeera.com/news/2026/12/24/russia-ukraine-begin-christmas-ceasefire-after-a-day-of-deadly-strikes" target="_blank" rel="noopener">Al Jazeera &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-48-hour-christmas-ceasefire" data-term="story-2026-12-24-48-hour-christmas-ceasefire"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Satellite Communications &amp; Warfare · Axios · Reuters · WSJ</div>
+    <h3>SpaceX acknowledges it throttled Starlink in Ukraine in October over “unauthorized” drone use</h3>
+    <p>SpaceX said Wednesday that it imposed speed limits on Starlink in Ukraine in mid-October after learning the Ukrainian military might be using the service for drone warfare, which it said did “not conform to the terms of the contract.” The company said it set the default limit for Starlink-based communications in Ukraine at 80 mph, described the unauthorized drone use as “extensive” and mostly through retail-purchased terminals, and said it later “voluntarily” lifted the limit “to protect Ukrainian civilians” while keeping it in Russian-controlled territory. SpaceX said it “fully briefed” Congress.</p>
+    <p>Ukrainian officials have said the restrictions disrupted defenses. Todd Harrison of the American Enterprise Institute said the “timing and sudden nature of this change and the lack of notice it gave Ukraine” suggested the company was using its market position “to unilaterally alter U.S. foreign policy.” The statement came days after Democrats filed a bill seeking accountability for the disruptions.</p>
+    <div class="take"><b>Why it matters (analysis)</b>The episode highlights how a single private operator’s terms of service can affect military operations, and it feeds a debate over government dependence on commercial satellite networks.</div>
+    <a class="cta" href="https://www.axios.com/2026/12/24/spacex-admits-throttling-ukraine-starlink" target="_blank" rel="noopener">Axios &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-spacex-acknowledges-throttled-starlink" data-term="story-2026-12-24-spacex-acknowledges-throttled-starlink"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Argentina · Investment Policy · Al Jazeera · AFP</div>
+    <h3>Argentina’s Congress approves “super RIGI” tax breaks for AI data centers and other new industries</h3>
+    <div class="meta num">
+      <span class="stat">$1B minimum investment</span>
+      <span class="stat">15% corporate tax rate</span>
+      <span class="stat">30-year stability guarantee</span>
+    </div>
+    <p>Argentina’s Chamber of Deputies on Tuesday approved the Incentive Regime for Large Investments in New Industries, known as the “super RIGI,” after the Senate passed it last week. It offers tax breaks for investments of at least <strong>$1 billion</strong> in AI data centers, semiconductors, biotechnology and lithium batteries. Eligible companies would pay a <strong>15% corporate income tax</strong>, versus 25% under the existing incentive regime and up to 35% under the standard regime, and receive exemptions from import and export duties and 30-year guarantees of tax and foreign-exchange stability.</p>
+    <p>Companies must invest at least $200 million within two years and source at least 20% of eligible purchases locally. Opposition lawmakers and environmental groups criticized the lack of clear limits on data centers’ water and electricity use, and a coalition of civil society groups plans to challenge the law in court. President Milei has said lowering taxes on an industry that does not yet exist can create jobs and exports.</p>
+    <a class="cta" href="https://www.aljazeera.com/economy/2026/12/23/argentina-approves-tax-breaks-to-attract-ai-data-centre-investment" target="_blank" rel="noopener">Al Jazeera &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-argentina-congress-approves-super" data-term="story-2026-12-24-argentina-congress-approves-super"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Europe &amp; South Asia · Reuters · Le Monde · The Guardian</div>
+    <h3>France moves its 2027 presidential election a week earlier; Bangladesh’s Sheikh Hasina plans to return from exile</h3>
+    <p>France will hold its presidential election on <strong>April 11 and 25, 2027</strong>, a week earlier than planned, the Élysée said Wednesday, to avoid holding the runoff the day after the May 1 Labour Day holiday. It is reported to be the first time the dates have been changed under the Fifth Republic.</p>
+    <p>In Bangladesh, an aide said ousted former Prime Minister <strong>Sheikh Hasina</strong> plans to return from exile in India on Saturday, December 26. Hasina was sentenced to death in absentia for crimes against humanity over the 2024 crackdown on protesters, and reports differ on whether she has the travel documents to cross by land.</p>
+    <a class="cta" href="https://www.rfi.fr/en/france/20261223-france-s-2027-presidential-election-date-moved-to-before-may-day-protests" target="_blank" rel="noopener">RFI &rarr;</a>
+    <a class="cta" href="https://www.theguardian.com/world/2026/dec/24/ousted-bangladesh-pm-sheikh-hasina-to-return-home" target="_blank" rel="noopener">The Guardian &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-france-moves-2027-presidential" data-term="story-2026-12-24-france-moves-2027-presidential"></div></details>
+  </article>
+
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">Coming days</span></div>
+
+  <div class="tx ahead">
+    <div class="row">
+      <div class="when"><div class="m">Thu</div><div class="d">24</div></div>
+      <div class="mid">
+        <div class="n">Christmas Eve early close (1:00 PM ET)</div>
+        <div class="s">U.S. stock markets close early and are shut Friday; bond trading also ends early. Thin holiday liquidity expected.</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Fri</div><div class="d">25</div></div>
+      <div class="mid">
+        <div class="n">Russia–Ukraine Christmas ceasefire ends</div>
+        <div class="s">The 48-hour pause runs until the end of December 25; both sides have pledged to respond to violations.</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Sat</div><div class="d">26</div></div>
+      <div class="mid">
+        <div class="n">Sheikh Hasina’s planned return to Bangladesh</div>
+        <div class="s">An aide said she plans to return on Saturday; travel-document questions remain.</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Jan</div><div class="d">10</div></div>
+      <div class="mid">
+        <div class="n">Original truce expiry now superseded; chip bill decision pending</div>
+        <div class="s">The U.S.–China truce now runs to July 10, 2027. Still open: whether Trump signs or vetoes the Export Controls Modernization Act, and China’s response.</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Jan</div><div class="d">15</div></div>
+      <div class="mid">
+        <div class="n">Altria and Japan Tobacco deadline for a firm Imperial Brands offer</div>
+        <div class="s">Extended from December 24 to allow further discussions.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-12-24"></div>
+  </section>
+
+  <footer>
+    Daily Brief · Thursday, December 24, 2026 · Built for Matias Ricci<br>
+    Sources: Reuters, BBC, Politico, CNN, CNBC, AP, BEA, U.S. Labor Department, The Register, CSO Online, Cloudflare, FreightWaves, Mastercard, Axios, Al Jazeera, The Guardian, RFI, Texas Attorney General, FTC, OpenAI, Mujin, FundingData.
+  </footer>
+</main>
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
