@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Saturday, Dec 26, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Saturday · Sat 26 Dec</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Russia resumes strikes on Kyiv minutes after ceasefire expires, Amazon negotiates AI shopping-agent fees, and bitcoin fades below $50k</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">December 26, 2026 · Fri 07:00 &rarr; Sat 07:00 ART</div>
+    <span class="pillbtn">12 min read</span>
+  </section>
+
+  <nav class="chips" aria-label="Sections">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#tech">Tech &amp; security</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </nav>
+
+  <div class="card lead">
+    <p><strong>The Christmas truce ended as abruptly as it began.</strong> Russian ballistic missiles hit Kyiv minutes after the 48-hour ceasefire expired at 23:00 Friday, killing at least one person, injuring 14, and knocking out water across a wide stretch of the capital, while Finland summoned Russia’s ambassador over a shot-down cruise missile and a second airspace breach.</p>
+    <p>In commerce and AI, the Financial Times reports Amazon is weighing deals to admit OpenAI and Meta shopping agents for a fee after losing citation share to rivals that opened up. Meanwhile, UK Boxing Day spend is forecast to slip 2%, Circle’s $100M Variational commitment led holiday-week crypto VC, and bitcoin pulled back under $50,000 after briefly topping $50,600 on Christmas Day.</p>
+  </div>
+
+  <div class="tiles">
+    <div class="tile">
+      <div class="k">Finland airspace</div>
+      <div class="v num">2 breaches</div>
+      <div class="s r">Kh-101 shootdown + Fri jet</div>
+    </div>
+    <div class="tile">
+      <div class="k">Amazon AI share</div>
+      <div class="v num">&lt;3%</div>
+      <div class="s r">Down from ~62% on ChatGPT</div>
+    </div>
+    <div class="tile">
+      <div class="k">Bitcoin (Sat AM)</div>
+      <div class="v num">$49.2k</div>
+      <div class="s r">Off $50.6k Christmas high</div>
+    </div>
+    <div class="tile">
+      <div class="k">UK Boxing Day</div>
+      <div class="v num">&pound;3.7B</div>
+      <div class="s r">&minus;2% YoY forecast spend</div>
+    </div>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 deep reads</span></div>
+
+  <article class="feat">
+    <span class="lbl">Global &middot; Lead story</span>
+    <h3>Russia resumes missile strikes across Ukraine minutes after Christmas ceasefire expires, as Finland protests airspace breaches</h3>
+    <div class="by">BBC News &middot; Reuters &middot; France 24 &middot; The Guardian</div>
+    <p>Russia restarted missile and drone attacks across Ukraine just minutes after the U.S.-brokered 48-hour Christmas truce expired at 23:00 local time Friday. Kyiv Mayor Vitali Klitschko said at least one person was killed and 14 were injured, seven seriously, while strikes cut water service across a large swathe of the capital and damaged a high-rise and an educational building in the Dniprovsky district.</p>
+    <p>Overnight strikes were also reported in Vinnytsia, Zaporizhzhia — where a nine-storey apartment block was hit, injuring five — and the Black Sea port of Odessa. Russia’s defence ministry said its air defences intercepted 87 Ukrainian drones overnight. Moscow had declined requests to extend the pause continuously across the holiday period; two additional 48-hour truces remain scheduled for New Year and Orthodox Christmas (January 5&ndash;7).</p>
+    <p>Separately, Finland’s foreign ministry summoned Russia’s ambassador Friday over what it called a “serious and exceptional” violation of NATO airspace. Finnish authorities said an object shot down by fighter jets near Pihtipudas in central Finland on December 23 was “highly likely” a Russian Kh-101 cruise missile carrying explosives — and hours later reported a second suspected airspace violation by a Russian military aircraft over the Gulf of Finland near Porvoo.</p>
+    <div class="scen">
+      <div class="r">
+        <div><div class="n">Kyiv strike toll</div><div class="d">Ballistic missiles hit minutes after 23:00 truce expiry; water cut</div></div>
+        <div class="a num">1 killed, 14 hurt</div>
+      </div>
+      <div class="r">
+        <div><div class="n">Remaining holiday truces</div><div class="d">New Year and Jan 5&ndash;7 Orthodox Christmas windows</div></div>
+        <div class="a num">2 &times; 48h</div>
+      </div>
+      <div class="r">
+        <div><div class="n">Finland airspace incidents</div><div class="d">Dec 23 Kh-101 shootdown + Dec 25 military plane near Porvoo</div></div>
+        <div class="a num">2 in 1 wk</div>
+      </div>
+    </div>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      The speed of Friday night’s barrage underscores how fragile time-boxed pauses are without an underlying political settlement: both militaries used the 48-hour window to reposition rather than de-escalate. Finland’s shootdown of a suspected Kh-101 deep inside its territory also raises the risk of accidental NATO&ndash;Russia spillover on the alliance’s longest border with Russia.
+    </div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/cqlyyvv34eydo">BBC News &rarr;</a>
+    <a class="cta" href="https://www.france24.com/en/europe/20261225-finland-summons-russian-ambassador-after-serious-and-exceptional-violation-of-country-s-airspace">France 24 &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-russia-resumes-missile-strikes" data-term="story-2026-12-26-russia-resumes-missile-strikes"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">AI &amp; commerce &middot; Deep dive</span>
+    <h3>Amazon weighs opening its store to OpenAI and Meta shopping agents &mdash; on its terms and for a fee</h3>
+    <div class="by">Financial Times &middot; CryptoBriefing &middot; BrightEdge</div>
+    <p>After more than a year of blocking external AI shopping bots from crawling and transacting on its site, Amazon is negotiating potential partnerships with OpenAI and Meta, the Financial Times reported Friday. The talks follow Amazon’s first external agent integration, announced December 21 with startup Instinct, which allows Instinct’s assistant to recommend products from Amazon’s catalogue while requiring shoppers to complete checkout inside Amazon’s own app or website.</p>
+    <p>The standoff centers on who captures the economics of product discovery. Amazon blocked Meta’s Muse agent — which reportedly has more than 10 million users in selected markets — in September 2026 over identification rules, and CEO Andy Jassy has insisted any third-party agent tie-in must involve a “fair exchange of value.” According to the FT, Amazon wants fees that reflect the value of its product and pricing data, while Meta currently routes traffic to brands for free with plans to introduce commissions later.</p>
+    <p>Staying walled off has already carried a measurable cost. Data from SEO firm BrightEdge shows Amazon accounted for nearly 62% of ChatGPT shopping citations on Cyber Monday last year, but fell to under 3% this year after blocking outside agents — while Walmart took the opposite tack and opened its catalogue to third-party assistants. Yet letting agents complete purchases off-site threatens Amazon’s high-margin advertising business, which generates roughly a tenth of its ~$830 billion in annual revenue through sponsored listings shoppers see on the way to checkout.</p>
+    <div class="scen">
+      <div class="r">
+        <div><div class="n">Amazon’s ChatGPT citation share</div><div class="d">Cyber Monday YoY drop after blocking outside agents (BrightEdge)</div></div>
+        <div class="a num" style="color:var(--red)">62% &rarr; &lt;3%</div>
+      </div>
+      <div class="r">
+        <div><div class="n">Ad revenue at stake</div><div class="d">Sponsored listings represent ~10% of Amazon’s ~$830B revenue</div></div>
+        <div class="a num">~$83B</div>
+      </div>
+      <div class="r">
+        <div><div class="n">The Instinct template</div><div class="d">External agent recommends; checkout stays inside Amazon</div></div>
+        <div class="a num">Dec 21</div>
+      </div>
+    </div>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      This is the consumer-side mirror of enterprise software vendors charging per-call fees when outside agents touch their data. Models are becoming interchangeable, but proprietary catalogues, fulfillment, and checkout relationships are not. If Amazon’s Instinct-style split — discovery outside, checkout and ad attribution inside — becomes the standard, agent makers will have to pay for catalogue access rather than disintermediating retail ad networks for free.
+    </div>
+    <a class="cta" href="https://www.ft.com/content/6489947b-c3c4-41b2-a175-f8d1b5427191?syn-25a6b1a6=1">Financial Times &rarr;</a>
+    <a class="cta" href="https://cryptobriefing.com/amazon-discusses-meta-openai-agent-tie-ins/">CryptoBriefing &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-amazon-weighs-opening-store" data-term="story-2026-12-26-amazon-weighs-opening-store"></div></details>
+  </article>
+
+  <!-- AI & AGENTS -->
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">2 stories</span></div>
+
+  <article class="story">
+    <div class="k">Enterprise agents &middot; China</div>
+    <h3>Baidu opens desktop beta for proactive agent Xiaoda as enterprise platform Dazi passes 7,000 companies</h3>
+    <div class="meta">
+      <span class="stat num">7,000+ enterprises</span>
+      <span class="stat num">130&times; sandbox usage</span>
+      <span class="stat num">10,000 FDEs in 2027</span>
+    </div>
+    <p>Baidu unveiled Xiaoda, a desktop AI assistant designed to monitor business operations continuously and advance workplace tasks without waiting for new prompts, at its Shanghai agent conference. The company said its enterprise agent platform, Dazi, now serves over 7,000 companies across more than 70 industry workflows, and integrated Dazi with its Miaoda app builder so teams can convert recurring agent tasks into reusable internal software.</p>
+    <p>Baidu also reported that external model usage on its Qianfan platform grew 30-fold over the past year while cloud sandbox usage jumped more than 130-fold. To close the deployment gap, it plans to train more than 10,000 forward-deployed engineers in 2027.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      The 130&times; jump in sandbox usage and the plan to train 10,000 forward-deployed engineers point to the same bottleneck across enterprise AI: raw model capability is outrunning execution infrastructure and hands-on workflow integration.
+    </div>
+    <a class="cta" href="https://technode.com/2026/12/25/baidu-unveils-proactive-ai-assistant-as-its-enterprise-agent-platform-reaches-7000-companies/">TechNode &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-baidu-opens-desktop-beta" data-term="story-2026-12-26-baidu-opens-desktop-beta"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Open source &middot; 3D &amp; video</div>
+    <h3>Nvidia open-sources nano-code2video, an agent harness that builds editable 3D scenes from code</h3>
+    <div class="meta">
+      <span class="stat">Apache 2.0</span>
+      <span class="stat">GPT-6.3 Astra demo</span>
+      <span class="stat num">96 min / 10s clip</span>
+    </div>
+    <p>Nvidia researcher Yukang Chen’s team released <code>nano-code2video</code> (v0.1.0, Apache 2.0) on GitHub, an open-source agent harness that generates 3D scenes by writing executable scene code rather than diffusing raw pixels. In its showcase 4K rally-car demo paired with GPT-6.3 Astra, agents model geometry, lighting, and camera paths so creators can open and modify the underlying scene afterward.</p>
+    <p>Early benchmark tests reported by i10x highlight the current cost of that precision: generating a 10-second 3D clip takes roughly 96 minutes of iterative agent execution.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Pixel-level video models still struggle with exact continuity and post-production edits. Code-driven 3D agents solve editability cleanly, but 96 minutes per 10 seconds shows programmatic video generation remains a high-latency, high-token workflow for now.
+    </div>
+    <a class="cta" href="https://cryptobriefing.com/nvidia-open-sources-nano-code2video-agent/">CryptoBriefing &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-nvidia-open-sources-nano" data-term="story-2026-12-26-nvidia-open-sources-nano"></div></details>
+  </article>
+
+  <!-- OPS & COMMERCE -->
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">2 stories</span></div>
+
+  <article class="story">
+    <div class="k">Retail &middot; UK</div>
+    <h3>UK Boxing Day sales forecast to dip 2% to &pound;3.7 billion as squeezed households shift online</h3>
+    <div class="meta">
+      <span class="stat num">&pound;3.7B Boxing Day</span>
+      <span class="stat num">&minus;2% YoY</span>
+      <span class="stat num">&minus;0.8% Dec 25&ndash;31</span>
+    </div>
+    <p>Fewer shoppers are expected on UK high streets for Boxing Day sales, with total Boxing Day spending forecast at &pound;3.7 billion — down 2% from 2025 — and overall post-Christmas retail sales from December 25 to December 31 projected to edge down 0.8%, according to figures reported by The Guardian. Bloomberg separately noted that while more Britons plan to hunt Boxing Day deals, spending is tilting toward essentials rather than discretionary splurges, with a growing share completed online from home.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Physical store chains rely on Boxing Day footfall to clear seasonal inventory without shipping costs. A softer high-street turnout combined with online bargain hunting shifts clearance volume into parcel networks just as reverse-logistics demand peaks.
+    </div>
+    <a class="cta" href="https://www.theguardian.com/business/2026/dec/26/fewer-shoppers-expected-on-uk-high-streets-for-boxing-day-sales-as-households-squeezed">The Guardian &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-uk-boxing-day-sales" data-term="story-2026-12-26-uk-boxing-day-sales"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Reverse logistics &middot; Europe</div>
+    <h3>European warehouses brace for costlier January returns wave as B2C e-commerce hits &euro;961 billion</h3>
+    <div class="meta">
+      <span class="stat num">&euro;961B EU B2C</span>
+      <span class="stat">Up from &euro;911B</span>
+      <span class="stat">New EU customs fees</span>
+    </div>
+    <p>With European B2C e-commerce turnover forecast to reach &euro;961 billion in 2026 — up from &euro;911 billion last year according to Ecommerce Europe and EuroCommerce — logistics operators warn that a heavier January returns wave could erode festive profits. Rising warehouse labor and transport costs, new EU customs charges on cross-border parcels, and stricter inventory compliance rules are raising the penalty for slow inspection and restocking.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Strong top-line holiday GMV can mask margin compression until January, when returned seasonal goods miss their resale window and cross-border customs friction turns free returns into a direct P&amp;L drag.
+    </div>
+    <a class="cta" href="https://www.mhwmagazine.co.uk/news/warehouses-brace-for-post-christmas-returns-surge-as-costs-climb_103362.html">MHW Magazine &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-european-warehouses-brace-costlier" data-term="story-2026-12-26-european-warehouses-brace-costlier"></div></details>
+  </article>
+
+  <!-- TECH & SECURITY -->
+  <div class="sec" id="tech"><h2>Startups &amp; tech</h2><span class="ct">2 stories</span></div>
+
+  <article class="story">
+    <div class="k">Cybersecurity &middot; Banking</div>
+    <h3>Asian and UK banks scramble against holiday wave of AI-assisted cyberattacks</h3>
+    <div class="meta">
+      <span class="stat">Mumbai to Manila</span>
+      <span class="stat">Record UK finance attacks</span>
+    </div>
+    <p>Financial institutions across Asia — from Mumbai to Manila, alongside lenders in Australia — are on heightened alert after a holiday wave of cyberattacks and digital disruptions, Bloomberg reported. The surge tracks findings from the Financial Times and Reuters that cyberattacks on UK and global financial firms have reached record levels as attackers adopt AI tooling to automate reconnaissance, phishing, and exploit chains during thin holiday staffing windows.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Automated offensive tooling removes the human-hours bottleneck that once limited how many institutions attackers could probe at once, turning holiday skeleton-crew periods into prime operational risk windows for financial infrastructure.
+    </div>
+    <a class="cta" href="https://www.bloomberg.com/news/newsletters/2026-12-24/asia-banks-scramble-to-fend-off-a-holiday-hacking-spree">Bloomberg &rarr;</a>
+    <a class="cta" href="https://www.ft.com/content/b4f0ece7-1fa9-44a6-8714-b6f81f147769?syn-25a6b1a6=1">Financial Times &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-asian-uk-banks-scramble" data-term="story-2026-12-26-asian-uk-banks-scramble"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Infrastructure &middot; U.S.</div>
+    <h3>Winter storms leave 150,000+ without power and disrupt U.S. holiday air travel</h3>
+    <div class="meta">
+      <span class="stat num">150,000+ outages</span>
+      <span class="stat num">~500 flight delays</span>
+    </div>
+    <p>High-wind storms and a sharp cold front sweeping across the U.S. East Coast and New England left at least 150,000 homes and businesses without power on Christmas Day — concentrated heavily in Maine, according to poweroutage.us — while stranding holiday travelers across both coasts. FlightAware recorded nearly 500 flight delays and about 60 cancellations nationwide in a single four-hour window on December 25, with cleanup and hazardous road warnings extending into Saturday.</p>
+    <a class="cta" href="https://www.nvdaily.com/associated_press_national/ap-news-in-brief-at-12-04-a-m-est/article_a7a272b9-5c4d-5a63-8e4a-5be7479e49db.html">Associated Press &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-winter-storms-leave-150" data-term="story-2026-12-26-winter-storms-leave-150"></div></details>
+  </article>
+
+  <!-- DEALS -->
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">5 transactions</span></div>
+
+  <div class="tx">
+    <div class="day">Christmas week &middot; Disclosed rounds</div>
+    <a class="row" href="https://crypto.news/crypto-vc-funding-variational-vperp-118m/">
+      <div class="av" style="background:#1e3a5f">VR</div>
+      <div class="mid">
+        <div class="n">Variational Research</div>
+        <div class="s">Circle &middot; Part of broader $300M strategic partnership (~85% of week’s $118M crypto VC)</div>
+      </div>
+      <div class="amt"><div class="a num">$100M</div><div class="s">Strategic</div></div>
+    </a>
+    <a class="row" href="https://crypto.news/crypto-vc-funding-variational-vperp-118m/">
+      <div class="av" style="background:#2d3a4b">VP</div>
+      <div class="mid">
+        <div class="n">VPERP</div>
+        <div class="s">Private &amp; strategic investors &middot; Decentralized perpetuals DEX ahead of mainnet</div>
+      </div>
+      <div class="amt"><div class="a num">$15M</div><div class="s">Private</div></div>
+    </a>
+    <a class="row" href="https://beinsure.com/news/sablefell-raises-e6-5-mn-to-develop-ai-powered-cybersecurity-defences/">
+      <div class="av" style="background:#263e38">SF</div>
+      <div class="mid">
+        <div class="n">Sablefell</div>
+        <div class="s">Balderton Capital, Revent, Seedcamp, EF &middot; UK AI cyber defence for critical infra</div>
+      </div>
+      <div class="amt"><div class="a num">&euro;6.5M</div><div class="s">Pre-seed</div></div>
+    </a>
+    <a class="row" href="https://dealroom.co/news/184912-tencent-leads-early-vc-round-in-istanbul-s-garawell-games/">
+      <div class="av" style="background:#3d2c3e">GG</div>
+      <div class="mid">
+        <div class="n">Garawell Games</div>
+        <div class="s">Tencent, Laton Ventures &middot; Istanbul mobile studio (&gt;1B downloads) shifting to self-publishing</div>
+      </div>
+      <div class="amt"><div class="a num">Undisc.</div><div class="s">Minority</div></div>
+    </a>
+    <a class="row" href="https://crypto.news/crypto-vc-funding-variational-vperp-118m/">
+      <div class="av" style="background:#2b2f3a">OR</div>
+      <div class="mid">
+        <div class="n">Orderly</div>
+        <div class="s">Private OTC sale of ORDER tokens &middot; On-chain liquidity infrastructure</div>
+      </div>
+      <div class="amt"><div class="a num">$3M</div><div class="s">OTC token</div></div>
+    </a>
+  </div>
+
+  <div class="card">
+    <p style="font-size:14px;color:#c9c9d0;line-height:1.5"><strong>Deal-flow note:</strong> Even in a thin Christmas week, capital stayed concentrated in two themes: on-chain trading and liquidity infrastructure (all $118M of disclosed crypto VC went to decentralized trading rails, anchored by Circle’s $100M commitment to Variational) and European AI cyber defence, where Sablefell’s &euro;6.5M pre-seed led by Balderton brings six comparable 2026 European AI-cyber rounds tracked by Beinsure to &euro;44.4M.</p>
+  </div>
+
+  <!-- MARKETS -->
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Holiday close &amp; 24/7</span></div>
+
+  <div class="tx stk">
+    <div class="day">Crypto &amp; metals (Sat AM) &middot; Equities (last close)</div>
+    <div class="row">
+      <div class="av" style="background:#2a251d">BTC</div>
+      <div class="mid"><div class="n">Bitcoin</div><div class="px num">$49,230 &middot; Hit $50,600+ Fri</div></div>
+      <div class="pct dn num">&minus;1.3%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#332b18">XAU</div>
+      <div class="mid"><div class="n">Gold Spot</div><div class="px num">$3,636.70 / oz &middot; Sat 04:34 ET</div></div>
+      <div class="pct up num">+1.53%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#27292f">XAG</div>
+      <div class="mid"><div class="n">Silver Spot</div><div class="px num">$42.46 / oz &middot; Sat AM</div></div>
+      <div class="pct dn num">&minus;0.40%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#1e2636">N225</div>
+      <div class="mid"><div class="n">Nikkei 225</div><div class="px num">60,247.34 &middot; Fri Dec 25 close</div></div>
+      <div class="pct dn num">&minus;0.60%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#2c1e24">SSEC</div>
+      <div class="mid"><div class="n">Shanghai Comp</div><div class="px num">3,568.51 &middot; CSI 300 &minus;2.2% wk</div></div>
+      <div class="pct dn num">&minus;0.40%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#1b2c25">SPX</div>
+      <div class="mid"><div class="n">S&amp;P 500</div><div class="px num">Thu Dec 24 close &middot; US closed Fri</div></div>
+      <div class="pct up num">+0.71%</div>
+    </div>
+  </div>
+
+  <article class="story">
+    <div class="k">Crypto &amp; metals</div>
+    <h3>Bitcoin’s Christmas breakout above $50,600 fades back under $50,000 in thin trading</h3>
+    <p>Bitcoin surged nearly 5% on Christmas Day to a two-week high above $50,600 in light holiday liquidity, led across large-cap tokens by a 15% jump in Zcash and a 2.5% rise in the CoinDesk 20 Index, CoinDesk reported. By Saturday morning, BTC had eased back to roughly $49,230. Spot gold held firm at $3,636.70 per troy ounce (+1.53%).</p>
+    <a class="cta" href="https://www.coindesk.com/markets/2026/12/25/bitcoin-climbs-toward-usd50-000-as-oil-slides-and-tech-stocks-bounce">CoinDesk &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-bitcoin-christmas-breakout-above" data-term="story-2026-12-26-bitcoin-christmas-breakout-above"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Asia equities</div>
+    <h3>Tokyo and Shanghai retreat in thin Christmas session as U.S. chip bill clouds trade-truce relief</h3>
+    <p>With U.S., European, and Hong Kong markets shut for Christmas Friday, Tokyo’s Nikkei 225 slipped 0.6% to 60,247.34 and the Shanghai Composite shed 0.4% to 3,568.51, while the U.S. dollar weakened slightly against the yen. China’s blue-chip CSI 300 closed near an 18-month low, down 2.2% on the week, as President Trump’s plan to sign tighter U.S. chip export controls overshadowed confirmation that Washington and Beijing extended their broader trade truce through July 2027.</p>
+    <a class="cta" href="https://www.independent.co.uk/news/shares-tokyo-china-shanghai-japan-b3108329.html">AP / Independent &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-tokyo-shanghai-retreat-thin" data-term="story-2026-12-26-tokyo-shanghai-retreat-thin"></div></details>
+  </article>
+
+  <!-- GLOBAL -->
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">2 stories</span></div>
+
+  <article class="story">
+    <div class="k">East Africa &middot; Security</div>
+    <h3>Ethiopia calls Sudan border clashes “alarming” and denies attacks came from its territory</h3>
+    <p>Ethiopia said Saturday it is alarmed by escalating fighting along its western border between the Sudanese Armed Forces (SAF) and the paramilitary Rapid Support Forces (RSF), while denying Sudanese accusations that attacks were launched from Ethiopian soil, Reuters reported. Sudan’s army said RSF fighters crossed from Ethiopia at dawn Friday to strike SAF positions in eastern Gadarif state near Gallabat before being repelled — a day after Ethiopian Prime Minister Abiy Ahmed warned the RSF to stay away from the frontier.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Cross-border clashes in Gadarif risk pulling Ethiopia directly into Sudan’s civil war, threatening agricultural supply corridors and refugee stability across the Horn of Africa.
+    </div>
+    <a class="cta" href="https://www.reuters.com/world/africa/ethiopia-calls-sudan-border-conflict-alarming-denies-attacks-came-its-territory-2026-12-26/">Reuters &rarr;</a>
+    <a class="cta" href="https://www.aljazeera.com/news/2026/12/25/sudan-says-army-clashing-with-rsf-fighters-who-crossed-border-from-ethiopia">Al Jazeera &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ethiopia-calls-sudan-border" data-term="story-2026-12-26-ethiopia-calls-sudan-border"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Vatican &middot; Diplomacy</div>
+    <h3>Pope Leo XIV calls for “awakening of conscience” over children in Ukraine, Gaza, and Sudan</h3>
+    <p>In his traditional Christmas Day address from Vatican City, Pope Leo XIV urged political leaders to end the suffering of children caught in conflicts across Ukraine, Gaza, and Sudan, calling for renewed diplomatic pressure toward durable ceasefires rather than brief humanitarian pauses.</p>
+    <a class="cta" href="https://www.nvdaily.com/associated_press_national/ap-news-in-brief-at-12-04-a-m-est/article_a7a272b9-5c4d-5a63-8e4a-5be7479e49db.html">Associated Press &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-pope-leo-xiv-calls" data-term="story-2026-12-26-pope-leo-xiv-calls"></div></details>
+  </article>
+
+  <!-- AHEAD -->
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">3 dates</span></div>
+
+  <div class="tx ahead">
+    <div class="row">
+      <div class="when"><div class="m">Dec</div><div class="d">28</div></div>
+      <div class="mid"><div class="n">U.S. and European markets reopen; Sheikh Hasina plans return</div><div class="s">Final three trading sessions of 2026 open Monday, with chip stocks in focus. Separately, Bangladesh’s Awami League moved ousted PM Sheikh Hasina’s planned land-border return from India via Benapole from Dec 26 to Monday morning, Dec 28. <a href="https://www.cnn.com/2026/12/25/asia/ousted-bangladesh-pm-sheikh-hasina-to-return-intl-latam">CNN</a></div></div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Dec</div><div class="d">31</div></div>
+      <div class="mid"><div class="n">Second 48-hour Russia&ndash;Ukraine holiday truce window</div><div class="s">New Year pause runs Dec 31&ndash;Jan 1, followed by Jan 5&ndash;7 for Orthodox Christmas — a key test after Friday’s immediate resumption of strikes.</div></div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Jan</div><div class="d">18</div></div>
+      <div class="mid"><div class="n">Meta penalties start in the Netherlands</div><div class="s">Daily fines apply if the Dutch court’s orders halting camera-glasses sales and unauthorized AI training on resident footage are not met.</div></div>
+    </div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-12-26"></div>
+  </section>
+
+  <footer>
+    Daily Brief &middot; Saturday, December 26, 2026 &middot; Built for Matias Ricci<br>
+    Sources: BBC News, Reuters, France 24, The Guardian, Financial Times, CryptoBriefing, BrightEdge, TechNode, MHW Magazine, Bloomberg, Associated Press, Crypto.news, Beinsure, Dealroom, CoinDesk, GoldPrice, Al Jazeera, CNN.
+  </footer>
+</main>
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
