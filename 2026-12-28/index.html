@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Monday, Dec 28, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Monday &middot; Mon 28 Dec</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">The U.S. strikes Cuba’s drone program in Havana, Trump lets a sweeping chip-export bill become law without signing it, and Asian tech shares slide into the year’s final week</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">December 28, 2026 &middot; Sun 07:00 &rarr; Mon 07:00 ART</div>
+    <span class="pillbtn">14 min read</span>
+  </section>
+
+  <nav class="chips" aria-label="Sections">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#tech">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </nav>
+
+  <div class="card lead">
+    <p><strong>The United States carried out airstrikes on Cuba early Monday</strong>, hitting what President Trump described as a military facility and naval shipyard in the Port of Havana. Washington says the operation destroyed an offensive drone and missile program; Havana denies posing a threat to the U.S. Trump told the Wall Street Journal he did not expect further strikes for now.</p>
+    <p>In technology, Trump said he will allow Congress’s Export Controls Modernization Act to become law without his signature, while calling it dangerous for U.S.-China relations. Chip-heavy Asian markets fell, Singapore charged Megaspeed over Nvidia server transfers, and U.S. futures slipped in thin holiday trading.</p>
+  </div>
+
+  <div class="tiles">
+    <div class="tile">
+      <div class="k">Bombs dropped on Havana</div>
+      <div class="v num">32</div>
+      <div class="s r">Trump’s figure, via Fox News</div>
+    </div>
+    <div class="tile">
+      <div class="k">House vote on chip bill</div>
+      <div class="v num">331&ndash;0</div>
+      <div class="s">To become law unsigned</div>
+    </div>
+    <div class="tile">
+      <div class="k">Nasdaq 100 futures</div>
+      <div class="v num">&minus;1.1%</div>
+      <div class="s r">Bloomberg &middot; Mon morning</div>
+    </div>
+    <div class="tile">
+      <div class="k">Bitcoin</div>
+      <div class="v num">$48,042</div>
+      <div class="s r">&minus;3.2% &middot; Bloomberg</div>
+    </div>
+  </div>
+
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 deep reads</span></div>
+
+  <article class="feat">
+    <span class="lbl">Global &middot; Lead story</span>
+    <h3>U.S. launches airstrikes on Cuba, saying it destroyed a drone and missile program in Havana</h3>
+    <div class="by">Reuters &middot; BBC News &middot; CBS News &middot; CNN &middot; AP</div>
+    <p>President Donald Trump said early Monday that U.S. forces had carried out a “precision strike” on Cuba to eliminate what he called its offensive drone and missile program. He said the attack destroyed a military facility and naval shipyard in the Port of Havana where Cuba had been building and testing aerial and amphibious attack drones. Defense Secretary Pete Hegseth said F-35 jets delivered the strike under Southern Command and warned that any retaliation would meet “overwhelming force.” No casualties had been reported, the BBC said.</p>
+    <p><strong>What is known.</strong> U.S. officials told CBS News the operation began at 07:00 GMT (04:00 ART) and hit four warehouse units; Reuters said it could not verify that account. Trump told Fox News that 32 precision-guided bombs were dropped. He told the Wall Street Journal his administration spoke to Cuban authorities beforehand and that he did not expect immediate further strikes. A U.S. official told CNN the advance warning was meant to signal the strike’s limited scope. American Airlines cancelled all six of its Miami&ndash;Havana flights for Monday.</p>
+    <p><strong>Cuba’s position.</strong> Havana had not issued a formal government statement in the first hours. Deputy Foreign Minister Carlos Fernández de Cossío posted the revolutionary slogan “Homeland or death, we will prevail.” Before the attack, Foreign Minister Bruno Rodríguez said Cuba would never attack another country but had the right to defend itself, and accused Washington of cynically casting Cuba as a military threat.</p>
+    <p><strong>Reactions.</strong> Cuban-American Republican lawmakers Carlos Giménez and Mario Díaz-Balart praised the strike. Democrats condemned it, with Rep. Maxine Dexter calling it unconstitutional, and Republican Sen. Mike Lee asked why no authorization for the use of force had been sought from Congress. Russia and Iran condemned the attack. China’s state news agency Xinhua criticized it, though Beijing had not issued an official statement. A day earlier, the Caribbean bloc Caricom had offered to mediate.</p>
+    <div class="scen">
+      <div class="r">
+        <div><div class="n">Target</div><div class="d">Military facility and naval shipyard, Port of Havana</div></div>
+        <div class="a num">Havana</div>
+      </div>
+      <div class="r">
+        <div><div class="n">Force used</div><div class="d">F-35 jets; Trump says 32 precision-guided bombs</div></div>
+        <div class="a num">F-35</div>
+      </div>
+      <div class="r">
+        <div><div class="n">Next step</div><div class="d">Trump says no further strikes expected unless Cuba retaliates</div></div>
+        <div class="a num">Limited</div>
+      </div>
+      <div class="r">
+        <div><div class="n">Backdrop</div><div class="d">Year-long U.S. fuel cutoff and a military buildup near the island</div></div>
+        <div class="a num">2026</div>
+      </div>
+    </div>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      This turns months of threats into direct military action against an island 90 miles from Florida, while the U.S. is still engaged in an unresolved war with Iran. The administration is presenting the strike as narrow and pre-announced, which suggests an effort to contain escalation. The open questions are whether Havana responds, how Congress treats another operation launched without its authorization, and whether the pressure on Cuba’s government now moves from economic strangulation toward regime change.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo">BBC News &rarr;</a>
+    <a class="cta" href="https://www.reuters.com/world/americas/trump-says-us-military-launched-precision-strike-against-cuba-2026-12-28/">Reuters &rarr;</a>
+    <a class="cta" href="https://www.cbsnews.com/news/cuba-us-military-strikes/">CBS News &rarr;</a>
+    <a class="cta" href="https://www.cnn.com/2026/12/28/politics/live-news/us-cuba-trump-strike-intl-hnk">CNN live &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-u-launches-airstrikes-cuba" data-term="story-2026-12-28-u-launches-airstrikes-cuba"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">AI infrastructure &middot; Deep dive</span>
+    <h3>Trump will let Congress’s chip-export crackdown become law, but refuses to sign it</h3>
+    <div class="by">BBC News &middot; AP &middot; Financial Times &middot; TechCrunch &middot; Al Jazeera</div>
+    <p>Trump said Sunday he will not sign the Export Controls Modernization Act but will allow it to become law, reversing his statement days earlier that he would sign it. He called the bill “hostile and insulting” to China and warned it could damage American farmers and workers. The House passed it 331&ndash;0 on December 21, a day after the Senate approved it unanimously.</p>
+    <p><strong>What the law does.</strong> It folds five bills into one package that restricts sales of semiconductor manufacturing equipment to China and other countries treated as adversaries, asks allies to match U.S. limits, and requires companies to track products to curb smuggling. Lawmakers say it protects national security and the U.S. technology lead. The push followed concerns that Nvidia chips were being diverted to China.</p>
+    <p><strong>Taiwan remark.</strong> In the same post Trump wrote that “almost all Chips are made in China (Taiwan!).” Taiwan’s foreign ministry rejected the “erroneous remarks” and said “Taiwan is Taiwan.” Beijing said the Taiwan question is China’s internal affair. Axios reported that a message sent on Trump’s behalf to lawmakers warned the restrictions could make a Chinese attack on Taiwan “inevitable.”</p>
+    <p><strong>Pushback abroad.</strong> China’s foreign ministry said the law would disrupt the global chip supply chain. European Council President António Costa said it intrudes on allies’ own export-control decisions, and Japan’s trade minister raised similar sovereignty concerns. ASML warned of further supply disruption; the law would reach older machines and their servicing in China. Separately, China’s commerce ministry said Sunday it had finished two probes into U.S. trade barriers but is holding back the findings.</p>
+    <div class="scen">
+      <div class="r">
+        <div><div class="n">Congressional support</div><div class="d">House 331&ndash;0; Senate unanimous</div></div>
+        <div class="a num">Veto-proof</div>
+      </div>
+      <div class="r">
+        <div><div class="n">Presidential stance</div><div class="d">Will not sign, will not veto</div></div>
+        <div class="a num">Unsigned</div>
+      </div>
+      <div class="r">
+        <div><div class="n">Allied exposure</div><div class="d">ASML’s older tools and servicing; EU and Japan object</div></div>
+        <div class="a num">Broad</div>
+      </div>
+      <div class="r">
+        <div><div class="n">China’s next move</div><div class="d">Two trade-barrier probes finished; findings withheld</div></div>
+        <div class="a num">Pending</div>
+      </div>
+    </div>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Export controls that once sat largely with the executive branch are now being written into statute by a unanimous Congress, against the president’s stated wishes. That makes the restrictions harder to trade away in negotiations with Beijing. The near-term risk is a Chinese response aimed at rare earths or agriculture, and friction with Europe and Japan over being pushed to follow Washington’s rules.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo">BBC News &rarr;</a>
+    <a class="cta" href="https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/">TechCrunch &rarr;</a>
+    <a class="cta" href="https://www.aljazeera.com/news/2026/12/28/taiwan-rejects-erroneous-remarks-after-trump-post-calls-it-part-of-china">Al Jazeera &rarr;</a>
+    <a class="cta" href="https://www.reuters.com/world/china/china-completes-us-trade-barrier-probes-holds-back-findings-2026-12-27/">Reuters (China probes) &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-trump-will-let-congress" data-term="story-2026-12-28-trump-will-let-congress"></div></details>
+  </article>
+
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">4 stories</span></div>
+
+  <article class="story">
+    <div class="k">Chips &middot; Enforcement</div>
+    <h3>Singapore charges Megaspeed over $162 million in Nvidia-equipped servers</h3>
+    <div class="meta">
+      <span class="stat num">576 servers</span>
+      <span class="stat num">~$162M</span>
+      <span class="stat num">2 charges</span>
+    </div>
+    <p>Singapore brought two criminal charges against Megaspeed on Monday, making it the first country to charge the cloud firm at the center of the Nvidia chip-diversion scandal. Police allege Megaspeed and Aperia International conspired in 2024 to transfer 576 servers containing Nvidia chips, worth about $162 million, to another Singapore company, Superphi. The charges concern the movement of criminal proceeds.</p>
+    <p>Hearings were adjourned for eight weeks. Megaspeed is the seventh company charged in Singapore’s probe. The U.S. is separately investigating the firm. Nvidia CEO Jensen Huang has said his company found no evidence Megaspeed was involved in smuggling, an assessment U.S. attorneys have disagreed with. Beijing has denied claims that former Megaspeed executive Alice Huang was a spy.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      The case shows enforcement moving beyond Washington to the Southeast Asian hubs through which AI hardware flows. Combined with the new U.S. tracking requirements, it raises the compliance burden on server resellers and data-center operators across the region.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/c6wyy9080x2mo">BBC News &rarr;</a>
+    <a class="cta" href="https://www.ft.com/content/505f737a-3daa-4140-83c4-b9749207d811">Financial Times &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-singapore-charges-megaspeed-162" data-term="story-2026-12-28-singapore-charges-megaspeed-162"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Model safety &middot; Google</div>
+    <h3>Google adds guardrails to stop Gemini from weakening widely used encryption</h3>
+    <div class="meta">
+      <span class="stat">Carbon &amp; Neon first</span>
+      <span class="stat">Policy update</span>
+    </div>
+    <p>Google said it is updating its latest Gemini models, starting with Carbon and Neon, to prevent their use in breaking widely used cryptographic schemes or weakening the mathematical assumptions behind them. It also tightened its generative AI policy and said the changes followed talks with defenders and the U.S. government.</p>
+    <p>The move follows this month’s warnings from the NSA and other agencies and research by Anthropic and OpenAI that found weaknesses in some internet cryptography, which those labs said were not an immediate public threat. Google says legitimate work, such as migrating to post-quantum cryptography, remains allowed, but acknowledged some unnecessary refusals.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Frontier labs are increasingly restricting specific research capabilities rather than only blocking obvious misuse. The trade-off is between limiting offensive potential and preserving access for security researchers and academics.</div>
+    <a class="cta" href="https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/">TechCrunch &rarr;</a>
+    <a class="cta" href="https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/">The Decoder &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-google-adds-guardrails-stop" data-term="story-2026-12-28-google-adds-guardrails-stop"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">AI research &middot; OpenAI</div>
+    <h3>OpenAI claims its AI proved the stronger form of a Millennium Prize problem</h3>
+    <div class="meta">
+      <span class="stat">Unverified</span>
+      <span class="stat">Birch&ndash;Swinnerton-Dyer</span>
+    </div>
+    <p>OpenAI says its AI has proved the stronger form of the Birch and Swinnerton-Dyer conjecture, one of mathematics’ seven Millennium Prize Problems, days after publishing a proposed proof of the weaker form on December 19. The results were posted on GitHub. Neither proof has been independently verified.</p>
+    <p>Mathematician Abhishek Saha told The Decoder the speed was the striking part, describing it as the clearest sign yet of something resembling recursive self-improvement inside OpenAI. That is his interpretation; the proofs themselves still await review by other mathematicians.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      If validated, results of this kind would be among the strongest evidence that AI systems can produce original frontier mathematics. Until independent review is done, they remain claims, and the pace of releases is outrunning the field’s ability to check them.</div>
+    <a class="cta" href="https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/">The Decoder &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-openai-claims-ai-proved" data-term="story-2026-12-28-openai-claims-ai-proved"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Energy &middot; DeepMind</div>
+    <h3>DeepMind unveils models that reroute power on congested grids in milliseconds</h3>
+    <div class="meta">
+      <span class="stat num">100&ndash;1,000&times; faster</span>
+      <span class="stat">Simulated only</span>
+    </div>
+    <p>Google DeepMind introduced CANOS-PST and CANOS-Switch, which recommend how to set transformers and substation switches so electricity shifts onto lines with spare capacity. In simulations of U.S. networks with more than 1,000 substations, DeepMind says CANOS-PST cut line overloads by 31%, matching conventional optimization software, and ran 100 to 1,000 times faster.</p>
+    <p>DeepMind cites U.S. grid congestion costs above $17 billion in 2025. The models have not been deployed in live operations and need further testing.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Power availability has become a constraint on data-center growth. Software that squeezes more capacity from existing lines could help at the margin, though it does not replace new generation and transmission.</div>
+    <a class="cta" href="https://www.datacenterdynamics.com/en/news/google-deepmind-launches-two-ml-models-to-relieve-power-congestion-for-grid-operators/">DCD &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-deepmind-unveils-models-reroute" data-term="story-2026-12-28-deepmind-unveils-models-reroute"></div></details>
+  </article>
+
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">3 stories</span></div>
+
+  <article class="story">
+    <div class="k">Automation &middot; Robotics</div>
+    <h3>Kawasaki’s chief calls the race to put humanoids on factory lines “almost meaningless”</h3>
+    <div class="meta">
+      <span class="stat">Japan robotics</span>
+      <span class="stat">FT interview</span>
+    </div>
+    <p>Kawasaki Heavy Industries chief executive Yasuhiko Hashimoto told the Financial Times that humanoid robots risk becoming “jacks of all trade, masters of none” and that general-purpose machines are unlikely to beat specialized equipment in mass production. Kawasaki prefers to prove intelligent machines inside its own aircraft and shipbuilding plants before selling them.</p>
+    <p>Hashimoto acknowledged the technical capability Chinese developers have built with heavy funding. The FT noted that other Japanese firms, including Toyota, Fanuc and Yaskawa, have recently been cautiously moving into the field.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      The skepticism comes from one of the world’s established industrial-robot makers and challenges a core premise of the humanoid investment boom. The test for humanoid developers will be measurable cost and uptime on real production lines.</div>
+    <a class="cta" href="https://www.ft.com/content/b60effa4-4885-4f2b-856d-54e16a80b160">Financial Times &rarr;</a>
+    <a class="cta" href="https://biz.heraldcorp.com/article/10981693">Herald Business &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-kawasaki-chief-calls-race" data-term="story-2026-12-28-kawasaki-chief-calls-race"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Shipping &middot; Freight</div>
+    <h3>Container rates rise for a fifth week as the Panama Canal’s tighter draft limit takes effect</h3>
+    <div class="meta">
+      <span class="stat num">SCFI 3,881</span>
+      <span class="stat num">+1.79% w/w</span>
+      <span class="stat num">Panama 49 ft</span>
+    </div>
+    <p>The Shanghai Containerized Freight Index rose 1.79% to 3,881.2 in the week to December 25, its fifth straight weekly gain. Far East&ndash;Europe rates jumped 6.92% to $5,195 per 40-foot container, while U.S. West Coast rates rose 1.23% to $6,332, according to World Ports Organization. Several carriers are preparing further increases from January 1.</p>
+    <p>Separately, the Panama Canal’s maximum draft for Neopanamax ships fell from 50 to 49 feet on December 27, a cut announced earlier this month after an exceptionally dry November. The canal is handling 34 transits a day and says it does not plan further reductions for now.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Pre-Lunar New Year stocking, annual contract talks and Middle East spillover are supporting freight prices. A lower Panama draft means the largest ships carry less per voyage, adding cost pressure on routes to the U.S. East Coast.</div>
+    <a class="cta" href="https://www.worldports.org/scfi-index-rises-for-fifth-consecutive-week-container-shipping-companies-fire-the-first-shot-of-new-year-price-hikes/">World Ports Organization &rarr;</a>
+    <a class="cta" href="https://cargocompass.eu/news/panama-canal-49-foot-draft-starts-gatun-lake-quarter-full/">CargoCompass &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-container-rates-rise-fifth" data-term="story-2026-12-28-container-rates-rise-fifth"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Retail &middot; Europe</div>
+    <h3>Paris’s BHV department store closes after 170 years</h3>
+    <div class="meta">
+      <span class="stat num">Founded 1856</span>
+      <span class="stat num">2 stores closed</span>
+    </div>
+    <p>The BHV Marais flagship in Paris and its suburban branch in Le Chesnay-Rocquencourt closed permanently on Sunday evening. The company entered restructuring in November and no takeover bid met the required conditions. Regional BHV stores run by a different operator remain open.</p>
+    <p>The chain had struggled for years. A 2025 partnership that brought Shein’s first permanent store into BHV drew controversy, and a turnaround plan after a June 2026 sale to executives ran into cash-flow problems.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      BHV’s closure is another marker of pressure on traditional department stores, which face online competition and high fixed costs. Partnerships with fast-fashion platforms did not reverse the decline.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/c60rrq5gnxpro">BBC News &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-paris-bhv-department-store" data-term="story-2026-12-28-paris-bhv-department-store"></div></details>
+  </article>
+
+  <div class="sec" id="tech"><h2>Startups &amp; tech</h2><span class="ct">4 stories</span></div>
+
+  <article class="story">
+    <div class="k">Company-building &middot; OpenAI</div>
+    <h3>OpenAI’s investors say it must lift revenue and cut costs before a $1 trillion-plus IPO</h3>
+    <div class="meta">
+      <span class="stat">Reported</span>
+      <span class="stat num">IPO target 1H 2027</span>
+      <span class="stat num">$13.5B quarterly burn</span>
+    </div>
+    <p>The Financial Times reported Monday that OpenAI’s investors believe the company must raise revenue substantially and cut costs to justify a public listing valued above $1 trillion. According to summaries of the report, OpenAI is targeting a listing in the first half of 2027. People familiar with the matter said annualized revenue reached $50 billion over the summer and then slowed, leaving the fourth quarter behind internal targets. OpenAI declined to comment.</p>
+    <p>The report says OpenAI burned $13.5 billion in the latest quarter and has committed about $600 billion to compute and infrastructure through 2030. President Greg Brockman has told staff that total revenue is now the top metric, ahead of user numbers. Plans for 2027 reportedly include custom models, a bigger advertising business and selling custom chips. One person familiar with the plans said OpenAI expects ad revenue next year to cover the cost of its free users worldwide. Executives including CFO Sarah Friar believe the company can still catch up with Anthropic, which listed last month.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      OpenAI is shifting from a user-growth story to a revenue-and-efficiency story just as public markets have grown warier of AI spending. How that transition goes will influence valuations across the AI sector and the cloud providers tied to its compute contracts.</div>
+    <a class="cta" href="https://www.ft.com/content/2041badc-7d50-419d-aa76-fa40c01d530a">Financial Times &rarr;</a>
+    <a class="cta" href="https://news.futunn.com/post/1008363209/amid-slowing-revenue-staggering-cash-burn-and-a-cooling-valuation">Wallstreetcn summary &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-openai-investors-say-must" data-term="story-2026-12-28-openai-investors-say-must"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Telecoms &middot; Europe</div>
+    <h3>Ericsson’s CEO urges European carriers to merge to compete with Starlink</h3>
+    <div class="meta">
+      <span class="stat num">44 EU operators</span>
+      <span class="stat num">8 in the U.S.</span>
+    </div>
+    <p>Ericsson chief executive Per Narvinger told the Financial Times that Europe’s fragmented mobile market leaves operators without the scale to invest in 6G and AI-enabled networks, making them vulnerable to larger rivals such as satellite providers. Industry group Connect Europe counts 44 European mobile operators with more than 500,000 customers, versus eight in the U.S. and four in China.</p>
+    <p>SpaceX has not publicly confirmed plans to expand its European offering and did not respond to a request for comment. EU regulators have historically resisted telecom mergers over fears of higher consumer prices, though new merger guidelines are expected to ease some combinations.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Satellite broadband is becoming a competitive argument in Europe’s long-running debate over telecom consolidation. The tension is between scale for network investment and keeping prices low for consumers.</div>
+    <a class="cta" href="https://www.ft.com/content/75d813af-7af2-445d-8a3c-dae4c7a0477a">Financial Times &rarr;</a>
+    <a class="cta" href="https://www.aktien.news/ericsson-chef-fordert-zusammenschlusse-europaischer-telekomkonzerne-gegen-musks-starlink">Aktien.news &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ericsson-ceo-urges-european" data-term="story-2026-12-28-ericsson-ceo-urges-european"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Cybersecurity &middot; Holiday wave</div>
+    <h3>Mistral, Maybank and Vodafone disclose breaches as cyberattacks pile up</h3>
+    <div class="meta">
+      <span class="stat num">Maybank: S$227K</span>
+      <span class="stat num">Vodafone: &lt;25,000</span>
+    </div>
+    <p>French AI startup Mistral confirmed Sunday that a November intrusion hit some sandbox workspaces used by its Vibe Code and Vibe Work products. Mistral says access was contained within hours and stolen credentials were revoked; the number of affected users and the volume of data involved are unknown. Customers were told to rotate any secrets stored there.</p>
+    <p>Maybank Singapore said about 1,160 customers were affected by a breach of its web banking platform, with 138 suffering unauthorized transfers totaling S$227,000, which it will reimburse. Web banking has been restricted since December 25. Vodafone said a December 22 attack exposed limited information on fewer than 25,000 customers. TechCrunch, citing Caixin, also reported that more than 50 third-party payment firms in China were hit by AI-assisted attacks over Christmas week.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      The incidents span AI platforms, banks and telecoms. For AI workspaces in particular, credentials stored alongside code and files turn a contained intrusion into a wider exposure for customers.</div>
+    <a class="cta" href="https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/mistral-ai-confirme-avoir-ete-victime-d-une-cyberattaque-avec-des-intrusions-dans-certains-de-ses-espaces-de-travail_8346209.html">franceinfo &rarr;</a>
+    <a class="cta" href="https://www.channelnewsasia.com/singapore/maybank-cyber-breach-227000-unauthorised-fund-transfers-6738401">CNA &rarr;</a>
+    <a class="cta" href="https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/">TechCrunch &rarr;</a>
+    <a class="cta" href="https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/">TechCrunch (APAC) &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-mistral-maybank-vodafone-disclose" data-term="story-2026-12-28-mistral-maybank-vodafone-disclose"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Agent security &middot; Amazon</div>
+    <h3>Researchers say Amazon’s AI health assistant was coaxed into listing its own flaws</h3>
+    <div class="meta">
+      <span class="stat">Patched</span>
+      <span class="stat">Severity disputed</span>
+    </div>
+    <p>Israeli security startup Rein Security manipulated Amazon’s Health AI assistant into disclosing internal information and listing potential vulnerabilities in its code, the Financial Times reported. Rein reported the findings to Amazon, which fixed the issue and paid a small bug bounty.</p>
+    <p>Amazon said Rein’s account mischaracterized and exaggerated the findings and that safeguards prevented any actual leak of user data. It acknowledged the assistant should not have made those disclosures.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Customer-facing agents with access to internal systems create a new kind of exposure. The dispute over severity reflects a broader question about how much risk to assign when an agent talks about its own internals.</div>
+    <a class="cta" href="https://www.ft.com/content/2fe31862-e425-43de-aea3-615c64f9e43b">Financial Times &rarr;</a>
+    <a class="cta" href="https://news.futunn.com/post/1008366815/a-security-firm-stated-that-amazon-s-ai-health-assistant">Wallstreetcn summary &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-researchers-say-amazon-ai" data-term="story-2026-12-28-researchers-say-amazon-ai"></div></details>
+  </article>
+
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">8 transactions</span></div>
+
+  <div class="tx">
+    <div class="day">Holiday week &middot; Reported Dec 25&ndash;28</div>
+    <a class="row" href="https://www.japantimes.co.jp/business/2026/12/28/companies/sumitomo-mitsui-yes-bank/">
+      <div class="av" style="background:#1e3a5f">YB</div>
+      <div class="mid">
+        <div class="n">Yes Bank</div>
+        <div class="s">Sumitomo Mitsui reportedly plans at least &yen;800B into a capital raise, eyeing ~60% eventually &middot; unconfirmed; SMFG says it is considering more shares &middot; board meets Dec 30</div>
+      </div>
+      <div class="amt"><div class="a num">$4.9B+</div><div class="s">Reported</div></div>
+    </a>
+    <a class="row" href="https://www.bloomberg.com/news/articles/2026-12-28/mtn-to-pay-540-million-for-additional-spectrum-in-nigeria">
+      <div class="av" style="background:#332b18">MT</div>
+      <div class="mid">
+        <div class="n">Mafab spectrum (Nigeria)</div>
+        <div class="s">Buyer: MTN &middot; 2.1GHz and 3.5GHz blocks &middot; final regulator approval &middot; 754B naira</div>
+      </div>
+      <div class="amt"><div class="a num">$540M</div><div class="s">Spectrum</div></div>
+    </a>
+    <a class="row" href="https://www.prysmian.com/en/media/press-releases/prysmian-to-acquire-tkh-groups-optical-fiber-activities-to-support-digital-solutions-growth">
+      <div class="av" style="background:#263e38">TK</div>
+      <div class="mid">
+        <div class="n">TKH optical fibre unit</div>
+        <div class="s">Buyer: Prysmian &middot; all-cash enterprise value &middot; aimed at hyperscaler demand &middot; close 1H 2027</div>
+      </div>
+      <div class="amt"><div class="a num">&euro;225M</div><div class="s">Acquisition</div></div>
+    </a>
+    <a class="row" href="https://www.nikkei.com/article/DGXZQOUB282XN0Y6A221C2000000/">
+      <div class="av" style="background:#2d3a4b">KK</div>
+      <div class="mid">
+        <div class="n">Kakaku.com</div>
+        <div class="s">EQT lifts tender offer by &yen;1 to &yen;3,751/share and extends to Jan 18 &middot; rival LINE Yahoo&ndash;Bain bid backed by Oasis</div>
+      </div>
+      <div class="amt"><div class="a num">&yen;3,751</div><div class="s">Tender</div></div>
+    </a>
+    <a class="row" href="https://www.globenewswire.com/news-release/2026/12/28/3427587/0/en/marex-agrees-to-acquire-institutional-digital-asset-platform-laser-digital-to-expand-its-prime-services-offering.html">
+      <div class="av" style="background:#2c1e24">LD</div>
+      <div class="mid">
+        <div class="n">Laser Digital</div>
+        <div class="s">Buyer: Marex, from Nomura &middot; institutional crypto platform &middot; close 1H 2027</div>
+      </div>
+      <div class="amt"><div class="a num">Undisc.</div><div class="s">Acquisition</div></div>
+    </a>
+    <a class="row" href="https://prtimes.com/main/html/rd/p/000000005.000148057.html">
+      <div class="av" style="background:#1b2c25">H2</div>
+      <div class="mid">
+        <div class="n">H2Corporation</div>
+        <div class="s">Co-led by Brick &amp; Mortar Ventures and NEA, with Coral Capital &middot; AI for construction-material quoting and ordering &middot; Dec 25</div>
+      </div>
+      <div class="amt"><div class="a num">&yen;2.3B</div><div class="s">Series A</div></div>
+    </a>
+    <a class="row" href="https://entrackr.com/exclusive/exclusive-uppercase-raises-fresh-funds-from-equentis-india-accelerator-accel-co-founders-others-12955820">
+      <div class="av" style="background:#2b2f3a">UC</div>
+      <div class="mid">
+        <div class="n">Uppercase</div>
+        <div class="s">Led by Equentis, with India Accelerator and Accel &middot; Indian D2C luggage brand &middot; ongoing round</div>
+      </div>
+      <div class="amt"><div class="a num">₹29Cr</div><div class="s">Series B</div></div>
+    </a>
+    <a class="row" href="https://en.sedaily.com/business/2026/12/27/naver-invests-in-tactile-data-startup-backed-by-nvidia">
+      <div class="av" style="background:#27292f">OG</div>
+      <div class="mid">
+        <div class="n">OpenGraph Labs</div>
+        <div class="s">NAVER &middot; tactile and vision data for training robot hands &middot; U.S. seed round planned for February</div>
+      </div>
+      <div class="amt"><div class="a num">Undisc.</div><div class="s">Pre-seed</div></div>
+    </a>
+  </div>
+
+  <div class="card">
+    <p style="font-size:14px;color:#c9c9d0;line-height:1.5"><strong>Deal-flow note:</strong> Venture activity is thin in the holiday week, so the larger moves are corporate. Japan features heavily: Sumitomo Mitsui is weighing control of India’s Yes Bank, EQT is holding on in the Kakaku.com fight, and Nomura is exiting its crypto unit after losses. In Hong Kong, five companies tied to the AI supply chain plan to list this week and raise a combined HK$2.73 billion, led by memory-chip supplier XTX Technology, Bloomberg reported. Hong Kong IPO proceeds reached $52.8 billion this year, the most since 2010, but fell to just over $3 billion this quarter, and nine of the year’s ten largest listings trade below their offer price. <a href="https://www.bloomberg.com/news/articles/2026-12-28/ai-supply-chain-firms-crowd-hong-kong-s-year-end-ipo-rush" style="color:#3d7bff;text-decoration:none">Bloomberg &rarr;</a></p>
+  </div>
+
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Holiday week &middot; pre-U.S. open</span></div>
+
+  <div class="tx stk">
+    <div class="day">Bloomberg snapshot, Mon ~08:20 GMT &middot; Asia closes via AP</div>
+    <div class="row">
+      <div class="av" style="background:#1b2c25">ES</div>
+      <div class="mid"><div class="n">S&amp;P 500 futures</div><div class="px num">Mon morning</div></div>
+      <div class="pct dn num">&minus;0.5%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#27292f">NQ</div>
+      <div class="mid"><div class="n">Nasdaq 100 futures</div><div class="px num">Mon morning</div></div>
+      <div class="pct dn num">&minus;1.1%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#1e2636">YM</div>
+      <div class="mid"><div class="n">Dow futures</div><div class="px num">Mon morning</div></div>
+      <div class="pct dn num">&minus;0.2%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#2c1e24">N225</div>
+      <div class="mid"><div class="n">Nikkei 225</div><div class="px num">59,947.27 &middot; Mon close</div></div>
+      <div class="pct dn num">&minus;0.5%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#2a251d">KOSPI</div>
+      <div class="mid"><div class="n">KOSPI</div><div class="px num">5,139.09 &middot; Mon close</div></div>
+      <div class="pct dn num">&minus;2.1%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#332b18">HSI</div>
+      <div class="mid"><div class="n">Hang Seng</div><div class="px num">22,383.55 &middot; Mon close</div></div>
+      <div class="pct dn num">&minus;1.4%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#263e38">SXXP</div>
+      <div class="mid"><div class="n">Stoxx Europe 600</div><div class="px num">08:21 London</div></div>
+      <div class="pct up num">+0.1%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#2a251d">BTC</div>
+      <div class="mid"><div class="n">Bitcoin</div><div class="px num">$48,042</div></div>
+      <div class="pct dn num">&minus;3.2%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#1e2636">EUR</div>
+      <div class="mid"><div class="n">EUR/USD</div><div class="px num">$1.0683</div></div>
+      <div class="pct dn num">&minus;0.3%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#27292f">JPY</div>
+      <div class="mid"><div class="n">Japanese yen</div><div class="px num">162.77 per dollar</div></div>
+      <div class="pct dn num">&minus;0.5%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#332b18">BRENT</div>
+      <div class="mid"><div class="n">Brent crude</div><div class="px num">$90.70</div></div>
+      <div class="pct dn num">&minus;0.1%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#2a251d">XAU</div>
+      <div class="mid"><div class="n">Spot gold</div><div class="px num">$3,602.61</div></div>
+      <div class="pct dn num">&minus;1.0%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#1b2c25">US10Y</div>
+      <div class="mid"><div class="n">U.S. 10-year yield</div><div class="px num">5.02%</div></div>
+      <div class="pct nt num">&minus;1 bp</div>
+    </div>
+  </div>
+
+  <article class="story">
+    <div class="k">Global markets &middot; Thin trading</div>
+    <h3>U.S. futures slip after the Cuba strike; Asian chip stocks fall on export curbs</h3>
+    <p>This is the last trading week of 2026. U.S. cash markets reopen Monday after closing early on Christmas Eve and staying shut Friday; the UK and Australia were closed Monday for holidays. Bloomberg described the reaction to the Cuba strike as relatively muted in thin trading, with the dollar firmer and emerging-market stocks down 1%.</p>
+    <p>In Asia, the chip-export bill weighed most. Hong Kong’s tech index fell 3.5%, AI developer Z.AI dropped 19% and SMIC lost 5.2%, RTHK reported. China’s industrial profit growth slowed to 4.9% in November from 20.1% in October. Nvidia fell 3% in overnight trading. The yen weakened to its lowest since July, when Japanese and U.S. authorities intervened to support it.</p>
+    <p>Oil was roughly flat. Reuters reported that a senior Iranian official said Vice President JD Vance had proposed direct talks earlier this month; Tehran has not responded and maintains its conditions for lifting Strait of Hormuz restrictions.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Low liquidity can exaggerate moves in either direction. Strategists quoted by Bloomberg warned that the full reaction may only appear once more traders return.</div>
+    <a class="cta" href="https://www.swissinfo.ch/eng/dollar-gains%2c-equity-futures-fall-as-us-hits-cuba%3a-markets-wrap/92602665">Bloomberg via swissinfo &rarr;</a>
+    <a class="cta" href="https://abcnews.com/Business/wireStory/asian-shares-us-futures-slip-oil-prices-rise-139204696">AP via ABC News &rarr;</a>
+    <a class="cta" href="https://news.rthk.hk/rthk/en/component/k2/1883124-20261228.htm">RTHK &rarr;</a>
+    <a class="cta" href="https://finance.yahoo.com/energy/articles/oil-falls-us-push-direct-022348252.html">Reuters via Yahoo &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-u-futures-slip-cuba" data-term="story-2026-12-28-u-futures-slip-cuba"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Credit &middot; AI financing</div>
+    <h3>Cost of insuring AI-linked debt hits records</h3>
+    <div class="meta">
+      <span class="stat num">Oracle CDS &gt;4.2%</span>
+      <span class="stat num">SpaceX CDS &gt;3%</span>
+    </div>
+    <p>The Financial Times reported that the cost of credit default swaps on AI-exposed companies has climbed through the year to new highs. According to a summary of the report, five-year protection on Oracle debt topped 4.2% a year in December before easing, SpaceX’s passed 3%, and SoftBank’s reached about 6%, its highest since 2009.</p>
+    <p>Morgan Stanley estimates more than $660 billion of AI infrastructure was financed through credit markets in 2026 and expects about $940 billion in 2027. Higher swap prices can reflect hedging demand as well as default fears.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      The AI buildout is increasingly debt-funded. Rising hedging costs suggest lenders and bondholders are becoming more selective about who carries that risk.</div>
+    <a class="cta" href="https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de">Financial Times &rarr;</a>
+    <a class="cta" href="https://tech.ifeng.com/c/8zDNIYyygSh">ifeng summary &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-cost-insuring-ai-linked" data-term="story-2026-12-28-cost-insuring-ai-linked"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Central banks &middot; U.S.</div>
+    <h3>Trump calls the Federal Reserve the country’s “most dangerous enemy”</h3>
+    <p>Trump renewed his attacks on the Fed on Sunday, demanding the lowest interest rates in the world. He also claimed debt interest was the largest federal expense; Al Jazeera noted it was the third-largest in 2026, at $1.1 trillion, behind Social Security and Medicare. The Fed declined to comment. The central bank raised rates to 4.00%&ndash;4.25% on December 9, and traders are betting on another increase next month.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      The remarks land days before the Fed publishes its December minutes and keep pressure on the question of central-bank independence.</div>
+    <a class="cta" href="https://www.aljazeera.com/economy/2026/12/28/trump-says-us-federal-reserve-more-dangerous-enemy-than-china-or-russia">Al Jazeera &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-trump-calls-federal-reserve" data-term="story-2026-12-28-trump-calls-federal-reserve"></div></details>
+  </article>
+
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">5 stories</span></div>
+
+  <article class="story">
+    <div class="k">Europe &middot; Ukraine</div>
+    <h3>Ukraine says it struck Russia using only its own ballistic and cruise missiles</h3>
+    <div class="meta">
+      <span class="stat">Karachev, Bryansk</span>
+      <span class="stat num">18 regions hit</span>
+    </div>
+    <p>President Volodymyr Zelenskyy said Ukraine carried out its first strike inside Russia using exclusively domestically built missiles, targeting the Elektrodetal plant in Karachev, which he said supplies electronics for Russian missiles. The attack used FP-5 and Neptune cruise missiles and Sapsan and FP-7 ballistic missiles. Bryansk’s governor said three people were injured and civilian infrastructure was damaged, without mentioning the plant.</p>
+    <p>Russian attacks hit 18 Ukrainian regions from early Sunday, Ukraine’s emergency service said; AP reported 12 people killed. Zelenskyy said Russia launched more than 1,750 attack drones over the past week. The next U.S.-brokered pause is scheduled for December 31 to January 2.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Homegrown ballistic missiles would reduce Ukraine’s dependence on limited Western supplies, though its production capacity remains far below Russia’s.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/cx2447z85m8do">BBC News &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ukraine-says-struck-russia" data-term="story-2026-12-28-ukraine-says-struck-russia"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">South Asia &middot; Bangladesh</div>
+    <h3>Sheikh Hasina says she was turned away at the Bangladesh border</h3>
+    <div class="meta">
+      <span class="stat num">7+ killed in clashes</span>
+    </div>
+    <p>Ousted prime minister Sheikh Hasina, who faces a death sentence, said Monday that Bangladeshi authorities blocked her return from exile in India at the Petrapole&ndash;Benapole crossing. It was her first public appearance in two years. She said she wanted to restore democracy and told reporters she would try again next month.</p>
+    <p>At least seven people were killed and more than 60 injured in clashes involving her supporters, police and hospital officials said. Prime Minister Tarique Rahman’s government wants her formally extradited and has said she would be arrested on arrival.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      The standoff keeps Bangladesh politically volatile and strains relations with India, which has hosted Hasina since 2024.</div>
+    <a class="cta" href="https://www.france24.com/en/asia-pacific/20261228-ousted-bangladesh-pm-hasina-arrives-at-india-border-ahead-of-planned-return-home">France 24 &rarr;</a>
+    <a class="cta" href="https://www.aljazeera.com/news/liveblog/2026/12/28/live-bangladesh-sheikh-hasina">Al Jazeera &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-sheikh-hasina-says-she" data-term="story-2026-12-28-sheikh-hasina-says-she"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Europe &middot; Serbia</div>
+    <h3>Student-backed professor wins Serbia’s presidency in a low-turnout vote</h3>
+    <div class="meta">
+      <span class="stat num">83.7% (CRTA)</span>
+      <span class="stat num">33.2% turnout</span>
+    </div>
+    <p>Preliminary results show chemistry professor Radomir Saičić won Sunday’s presidential election with more than 80% of the vote. Pollster CRTA put his share at 83.7%, with turnout at 33.2%. Aleksandar Vučić’s SNS party boycotted the race, citing political persecution since losing October’s parliamentary election.</p>
+    <p>Saičić wants to speed Serbia’s path toward the EU. The new leadership inherits the investigation into the December 12 munitions factory blast that killed 20 people; officials have not ruled out sabotage, and Russia denies involvement.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      The presidency is largely ceremonial, but the result consolidates the student movement’s hold on Serbia’s institutions and signals a more pro-European course.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/cw2447qzr0vro">BBC News &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-student-backed-professor-wins" data-term="story-2026-12-28-student-backed-professor-wins"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Middle East &middot; Israel and Lebanon</div>
+    <h3>Israel strikes Lebanon’s Bekaa as Eisenkot faces violent protests at home</h3>
+    <p>Israel launched airstrikes in the Bekaa valley on Sunday, a day after killing Hezbollah’s military commander near Beirut. The Israeli military said targets included a weapons store. Lebanese President Joseph Aoun called the weekend’s attacks a dangerous escalation and a violation of sovereignty. Hezbollah is also in a standoff with Lebanon’s government over control of weapons.</p>
+    <p>In Israel, Prime Minister Gadi Eisenkot promised “firm action” after Netanyahu supporters clashed with police in Tel Aviv. Netanyahu, who lost power after October’s election, urged protests to continue until the new government falls and accused it of authoritarianism. Broadcaster Kan reported 51 protesters were hospitalized, mostly with minor injuries.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Israel’s new government is managing a fraying Lebanon ceasefire and domestic unrest at the same time, which narrows room for de-escalation on either front.</div>
+    <a class="cta" href="https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah">The Guardian (Lebanon) &rarr;</a>
+    <a class="cta" href="https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent">The Guardian (Israel) &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-israel-strikes-lebanon-bekaa" data-term="story-2026-12-28-israel-strikes-lebanon-bekaa"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Africa &middot; Sudan</div>
+    <h3>Sudan recalls its ambassador and labels Ethiopia an “aggressor state”</h3>
+    <div class="meta">
+      <span class="stat num">~5,000 fled Gallabat</span>
+    </div>
+    <p>Sudan recalled its envoy from Addis Ababa on Sunday, accusing Ethiopia of letting the paramilitary Rapid Support Forces launch cross-border attacks from its territory. Ethiopia denies the allegations. Khartoum also questioned whether the African Union should keep its headquarters in Addis Ababa.</p>
+    <p>The IOM said an estimated 4,975 people fled the border town of Gallabat on Friday alone. Saudi Arabia, Egypt, Qatar and Turkey expressed concern. Elsewhere in Africa, organizers were detained after a crowd crush killed 21 people at a concert by French rapper Tiakola in Yaoundé, Cameroon.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      The dispute risks pulling a neighboring state more directly into Sudan’s civil war and widening instability across the Horn of Africa.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/crwyywj9gn5lo">BBC News &rarr;</a>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/c3n0019vj08do">BBC News (Cameroon) &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-sudan-recalls-ambassador-labels" data-term="story-2026-12-28-sudan-recalls-ambassador-labels"></div></details>
+  </article>
+
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">5 dates</span></div>
+
+  <div class="tx ahead">
+    <div class="row">
+      <div class="when"><div class="m">Dec</div><div class="d">29</div></div>
+      <div class="mid"><div class="n">Hong Kong’s year-end IPO batch begins</div><div class="s">Alkaidsemi and Kunlun New Energy Materials list Tuesday; XTX Technology, Youibot and CVA Innovation follow Wednesday.</div></div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Dec</div><div class="d">30</div></div>
+      <div class="mid"><div class="n">FOMC minutes; Yes Bank board meeting</div><div class="s">Minutes of the December 9 rate hike are due at 2:00pm ET (4:00pm ART). Yes Bank’s board considers a fundraising proposal tied to Sumitomo Mitsui’s reported plans.</div></div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Dec</div><div class="d">31</div></div>
+      <div class="mid"><div class="n">Second Russia&ndash;Ukraine pause begins</div><div class="s">The U.S.-brokered truce runs through January 2, with a third window on January 6&ndash;8. U.S. jobless claims are also due.</div></div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Jan</div><div class="d">1</div></div>
+      <div class="mid"><div class="n">EU ban on Russian LNG takes effect</div><div class="s">Russia says it will redirect cargoes; Deputy PM Alexander Novak called the ban “energy suicide.” UK restrictions on insuring and servicing these cargoes tighten the same day. U.S. markets are closed for New Year’s Day.</div></div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Jan</div><div class="d">18</div></div>
+      <div class="mid"><div class="n">EQT’s extended Kakaku.com offer deadline</div><div class="s">The revised &yen;3,751-per-share tender runs to this date amid the contest with LINE Yahoo and Bain.</div></div>
+    </div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-12-28"></div>
+  </section>
+
+  <footer>
+    Daily Brief &middot; Monday, December 28, 2026 &middot; Built for Matias Ricci<br>
+    Sources: Reuters, BBC News, AP, Bloomberg, Financial Times, Wall Street Journal, CBS News, CNN, Al Jazeera, The Guardian, TechCrunch, The Decoder, DCD, France 24, franceinfo, CNA, RTHK, Nikkei, The Japan Times, Seoul Economic Daily, Herald Business, Prysmian, Marex, Entrackr, PR Times, World Ports Organization, CargoCompass, Schwab Network, Wallstreetcn, ifeng, Aktien.news.
+  </footer>
+</main>
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
