@@ -126,6 +126,29 @@
   }
 
   
+/* X section */
+  .xt{background:var(--s1);border-radius:24px;padding:18px 20px 16px;margin-bottom:12px}
+  .xt .hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .xt .av{width:42px;height:42px;font-size:14px;letter-spacing:-.01em}
+  .xt .who{flex:1;min-width:0}
+  .xt .who .n{font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .xt .who .h{font-size:13px;color:var(--t2);font-weight:500}
+  .xt .tm{flex:none;font-size:12px;color:var(--t3);font-weight:600}
+  .xt .role{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .xt .txt{color:#e9e9ee;font-size:15px;line-height:1.5;white-space:pre-line}
+  .xt .qt{background:var(--s2);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:13.5px;color:#c9c9d0;line-height:1.45;white-space:pre-line}
+  .xt .qt b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:3px}
+  .xt .qt a{color:var(--t2)}
+  .xt .eng{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .xt .why{font-size:13.5px;color:var(--t2);margin-top:12px;line-height:1.45}
+  .xt .why b{color:#d6d6dc;font-weight:600}
+  .xi{background:var(--s1);border-radius:24px;padding:18px 20px;margin-bottom:12px}
+  .xi .top2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .xi .ang{font-size:13px;color:var(--t2);margin-bottom:10px}
+  .xi .draft{background:var(--s2);border-radius:18px;padding:14px 16px;font-size:16px;line-height:1.45;color:#fff;letter-spacing:-.005em}
+  .xi .src{font-size:12.5px;color:var(--t2);margin-top:12px}
+  .xnote{font-size:12.5px;color:var(--t3);padding:0 6px 4px;line-height:1.45;margin-bottom:8px}
+
   /* feedback (giscus) */
   .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
   .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
@@ -159,6 +182,7 @@
   <nav class="chips" aria-label="Sections">
     <a class="chip on" href="#featured">Featured</a>
     <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#x">On X</a>
     <a class="chip" href="#ops">Ops &amp; commerce</a>
     <a class="chip" href="#tech">Startups &amp; tech</a>
     <a class="chip" href="#deals">Deals</a>
@@ -306,6 +330,122 @@
     <a class="cta" href="https://restofworld.org/2026/chinas-ai-data-center-boom-is-drawing-in-non-tech-companies-and-debt/">Rest of World &rarr;</a>
   
     <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-chinese-toy-textile-food" data-term="story-2026-12-29-chinese-toy-textile-food"></div></details>
+  </article>
+
+  <div class="sec" id="x"><h2>On X</h2><span class="ct">5 posts &middot; 3 ideas</span></div>
+  <div class="xnote">Posts from roughly the last 24 hours, mostly AI, agents and infrastructure. Engagement counts as of about 9:20 AM PT, Dec 29.</div>
+
+  <article class="xt">
+    <div class="hd"><div class="av" style="background:#3a3a44">AO</div><div class="who"><div class="n">Addy Osmani</div><div class="h">@addyosmani</div></div><div class="tm">Mon 9:27 PM PT</div></div>
+    <div class="role">Claude Code team at Anthropic</div>
+    <div class="txt">I want to say that we're sorry.
+
+This system fingerprinting check in the Claude apps is something we should have been way more transparent about and the code was broader than it needed to be. That wasn't okay at all, whatever our reasons were.
+
+People have every right to be upset based on the code they found, and the lack of communication from us. You shouldn't have to rely on extra tools or scripts to understand how Claude is using your data. I don't think that's right and you deserve a better developer experience.
+
+Many of you have asked how this happened. Humans here decide what we ship and this change shouldn't have gone out the way it did. We're strengthening how we review changes before they ship. We'll still need to test ways to prevent fraud and we'll find ways to be more transparent when we do.
+
+The tests are off for everyone.
+
+I know some of you trust us less now. I get it and an apology won't fix that alone. We'll work really hard to earn that back and it's going to be my top priority going into the new year.</div>
+    <div class="qt"><b>Quoting his earlier post linking Anthropic's update</b><a href="https://x.com/addyosmani/status/2137717905844519226">An update on the anti-fraud device check we tested in the Claude Desktop app</a></div>
+    <div class="eng"><span class="stat num">5,207 likes</span><span class="stat num">565 reposts</span><span class="stat num">3,820 replies</span><span class="stat num">1,691 quotes</span><span class="stat num">2.87M views</span></div>
+    <div class="why"><b>Why it's worth reading:</b> The most direct apology from inside Anthropic on the undisclosed device check covered in today's featured story. It admits the code was broader than needed, says people decided what shipped, and promises tighter review, while drawing 3,820 replies.</div>
+    <a class="cta" href="https://x.com/addyosmani/status/2137782466043654191">View on X &rarr;</a>
+  </article>
+
+  <article class="xt">
+    <div class="hd"><div class="av" style="background:#2f4a6b">AC</div><div class="who"><div class="n">Andrew Curran</div><div class="h">@AndrewCurran_</div></div><div class="tm">Tue 7:15 AM PT</div></div>
+    <div class="role">Writer on AI</div>
+    <div class="txt">DeepMind gas been hacked. An attacker "exploited a vulnerability involving an employee credential" to obtain copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Google also says there have been a number of other exfiltration attempts "from other AI companies."</div>
+    <div class="eng"><span class="stat num">1,064 likes</span><span class="stat num">98 reposts</span><span class="stat num">105 replies</span><span class="stat num">86 quotes</span><span class="stat num">103K views</span></div>
+    <div class="why"><b>Why it's worth reading:</b> One of the first widely shared posts on Google confirming a breach of a cloud testing environment over Christmas. Reuters has since reported the same theft of code from two Gemini 4 models. The post quotes Google saying other AI companies also faced exfiltration attempts.</div>
+    <a class="cta" href="https://x.com/AndrewCurran_/status/2137930633947291908">View on X &rarr;</a>
+    <a class="cta" href="https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/">Reuters &rarr;</a>
+  </article>
+
+  <article class="xt">
+    <div class="hd"><div class="av" style="background:#1f5f8b">AL</div><div class="who"><div class="n">Aaron Levie</div><div class="h">@levie</div></div><div class="tm">Mon 10:06 PM PT</div></div>
+    <div class="role">CEO of Box</div>
+    <div class="txt">Been in software for 25 years and in less than 1 year the entire thing has flipped.
+
+The entirety of creating software since the beginning was that you were constrained on how hard it was to write code, so shipping could never outrun the design and planning process even if you tried your hardest. The long pole was generally always the time it took to build what you were imagining.
+
+Now it's all inverted. Writing the code is going to become the fastest part of the whole exercise, and the planning and then delivery will be trying to keep up for dear life. 2 major bottlenecks are emerging: (1) knowing the right, coherent things to build for your customers a few steps ahead of the coding, and (2) getting product to customers in a safe, secure, and reliable way.
+
+There will be a huge premium on the companies that can build systems that support the front and back end of delivering software into market at agent speed. And inevitably this is going to fundamentally change most of the practices of a tech company.
+
+Product management (or equivalent) has to move about 10X quicker than before, somehow staying extremely close to customer problems and coming up with coherent approaches to how it all comes together. Design systems are going to be gold because you can't be bottlenecked on UX.
+
+Your testing, code review, and security infra have to be wildly upgraded to ensure you're not slowed down after the coding agents are done. And even product marketing and adoption is fundamentally different because the release planning cycles of the past no longer work.
+
+Tech companies are going to look entirely different in the next year, basically time to rethink everything.</div>
+    <div class="qt"><b>Quoting Gergely Orosz</b><a href="https://x.com/GergelyOrosz/status/2137592420065759511">"We can ship faster than we can plan." Either speed up so you still plan faster than you ship or slow down shipping. Shipping without planning (aka without thinking much) is how you inevitably hurt your business. Lots of AI-native startups will find out soon. Some already are.</a></div>
+    <div class="eng"><span class="stat num">3,213 likes</span><span class="stat num">329 reposts</span><span class="stat num">334 replies</span><span class="stat num">145 quotes</span><span class="stat num">362K views</span></div>
+    <div class="why"><b>Why it's worth reading:</b> A clear operator's argument that coding agents move the constraint to product decisions, review, security and delivery, and that the teams around the code have to change with them.</div>
+    <a class="cta" href="https://x.com/levie/status/2137792466636152922">View on X &rarr;</a>
+  </article>
+
+  <article class="xt">
+    <div class="hd"><div class="av" style="background:#3d5a3a">HC</div><div class="who"><div class="n">Harrison Chase</div><div class="h">@hwchase17</div></div><div class="tm">Mon 4:33 PM PT</div></div>
+    <div class="role">Co-founder and CEO of LangChain</div>
+    <div class="txt">2027 is the year of agent governance</div>
+    <div class="qt"><b>Quoting Dean Sacoransky, building the AI deployment company Mixture of Experts</b><a href="https://x.com/deansacoransky/status/2137705214212010476">2025: can the model do it
+2026: can the model do it for hours
+2027: is the model allowed to do it
+
+auth, permissions &amp; connector access are the largest barriers to output</a></div>
+    <div class="eng"><span class="stat num">149 likes</span><span class="stat num">20 reposts</span><span class="stat num">110 replies</span><span class="stat num">17 quotes</span><span class="stat num">12K views</span></div>
+    <div class="why"><b>Why it's worth reading:</b> A short post that drew 110 replies, framing next year around whether agents are allowed to act: authentication, permissions and access to connected tools, rather than raw model capability.</div>
+    <a class="cta" href="https://x.com/hwchase17/status/2137708657597112398">View on X &rarr;</a>
+  </article>
+
+  <article class="xt">
+    <div class="hd"><div class="av" style="background:#5a3d5a">MS</div><div class="who"><div class="n">Mustafa Suleyman</div><div class="h">@mustafasuleyman</div></div><div class="tm">Tue 8:02 AM PT</div></div>
+    <div class="role">CEO of Microsoft AI</div>
+    <div class="txt">X Article: "15 Predictions for AI in 2027" (excerpt)
+
+We are living through the arrival of a force completely unlike us, an alien intelligence that's on track to be far smarter and more capable than any human by the end of 2027. [...]
+
+Frontier labs will break away with 100x more compute. [...] The top 3 labs will spend at least 3-4 GW on training (that's roughly $30-40B on annual running costs alone). [...]
+
+RSI causes an 'intelligence take off'. Swarms of thousands of AI researchers are already here. [...]
+
+Open weight models fall behind. The top labs are pulling up the ladder and will crack down on distillation. [...]
+
+Frontier API access will be gated by risk-based KYC. MAI, OAI, GDM and ANT already whitelist who can use advanced cyber models. Those limits are spreading to the most powerful biology models and even large general purpose models for AI training. [...]
+
+SSAs will arrive. Self-sustaining agents (SSAs) that can run whole companies will autonomously earn money and spend it on the compute they need, making them much harder to switch off. [...] (An agent that earns its own income and pays its own way should be banned outright).
+
+The list also predicts a cyberattack on critical infrastructure, world leaders agreeing to a pause, a serious loss-of-control incident, an AI rights movement, first use of a U.S.-China AI hotline, AI doing most digital knowledge-work tasks, and a tax on tokens.</div>
+    <div class="eng"><span class="stat num">917 likes</span><span class="stat num">178 reposts</span><span class="stat num">72 replies</span><span class="stat num">93 quotes</span><span class="stat num">1,184 bookmarks</span></div>
+    <div class="why"><b>Why it's worth reading:</b> A lab CEO laying out a detailed, openly worried agenda for 2027, including identity checks on who gets frontier model access and agents that earn and spend on their own.</div>
+    <a class="cta" href="https://x.com/mustafasuleyman/status/2137942334503370810">View on X &rarr;</a>
+  </article>
+
+  <div class="sec" id="x-ideas"><h2>Tweet ideas</h2><span class="ct">3 suggestions for @matiasriccib</span></div>
+  <div class="xnote">Suggestions only. Nothing has been posted or drafted on X.</div>
+
+  <article class="xi">
+    <div class="top2"><span class="lbl">Quote post</span><span class="lbl">Agent governance</span></div>
+    <div class="ang">Angle: after "is the model allowed to do it" comes "allowed as whom", since an agent acting through a borrowed login is hard to tell apart from the person.</div>
+    <div class="draft">Can the model do it. Can it do it for hours. Is it allowed to do it. Next question: allowed as whom? An agent on a borrowed login is hard to tell apart from the person.</div>
+    <div class="src">Quotes <a href="https://x.com/hwchase17/status/2137708657597112398">Harrison Chase on agent governance</a></div>
+  </article>
+
+  <article class="xi">
+    <div class="top2"><span class="lbl">Reply</span><span class="lbl">Shipping vs. planning</span></div>
+    <div class="ang">Angle: coding agents made writing code the fast part, so planning and safe delivery are now where teams wait.</div>
+    <div class="draft">Writing code used to be the slow part. Now it's planning and shipping safely. The agents finished early and are waiting on the meeting.</div>
+    <div class="src">Replies to <a href="https://x.com/levie/status/2137792466636152922">Aaron Levie on software flipping</a></div>
+  </article>
+
+  <article class="xi">
+    <div class="top2"><span class="lbl">Standalone post</span><span class="lbl">Know your agent</span></div>
+    <div class="ang">Angle: Suleyman's prediction that frontier API access gets gated by risk-based KYC, extended to agents.</div>
+    <div class="draft">Frontier API access gated by risk-based KYC. Know your customer, then know your agent. Somewhere a compliance team just added a column.</div>
+    <div class="src">Source: <a href="https://x.com/mustafasuleyman/status/2137942334503370810">Mustafa Suleyman, 15 Predictions for AI in 2027</a></div>
   </article>
 
   <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">4 stories</span></div>
