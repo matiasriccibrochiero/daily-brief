@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Tuesday, Dec 29, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+  
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Tuesday &middot; Tue 29 Dec</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Cuba cuts ties with the U.S. as Trump threatens further action, Anthropic pulls an undisclosed device-tracking test, and oil rises after another strike on a tanker in Hormuz</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">December 29, 2026 &middot; Mon 07:00 &rarr; Tue 07:00 ART</div>
+    <span class="pillbtn">18 min read</span>
+  </section>
+
+  <nav class="chips" aria-label="Sections">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#tech">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </nav>
+
+  <div class="card lead">
+    <p><strong>Cuba severed diplomatic relations with the United States</strong> after Monday’s strike on Havana and ordered American diplomats to leave. President Trump said the U.S. could take further action if Cuba’s leaders do not respond as Washington wants. Cuba denies developing offensive weapons, and Democrats who will control Congress from January 3 plan a resolution to block further military action.</p>
+    <p>In technology, Anthropic apologized for an undisclosed test that collected device data from some Claude users, and China’s top legislature began reviewing a comprehensive AI law. U.S. stocks closed slightly lower on Monday before Asian markets rose on Tuesday.</p>
+  </div>
+
+  <div class="tiles">
+    <div class="tile">
+      <div class="k">U.S.–Cuba relations</div>
+      <div class="v num">Severed</div>
+      <div class="s r">Restored in 2015</div>
+    </div>
+    <div class="tile">
+      <div class="k">RobbyAnt Series A</div>
+      <div class="v num">¥6B</div>
+      <div class="s">About $840M &middot; Reuters</div>
+    </div>
+    <div class="tile">
+      <div class="k">S&amp;P 500</div>
+      <div class="v num">7,418.97</div>
+      <div class="s r">&minus;0.2% &middot; Mon close</div>
+    </div>
+    <div class="tile">
+      <div class="k">Brent crude</div>
+      <div class="v num">$91.27</div>
+      <div class="s g">+1.2% &middot; Reuters</div>
+    </div>
+  </div>
+
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 deep reads</span></div>
+
+  <article class="feat">
+    <span class="lbl">Global &middot; Lead story</span>
+    <h3>Cuba cuts diplomatic ties with the U.S. as Trump threatens further action and Democrats plan a war powers vote</h3>
+    <div class="by">The Guardian &middot; BBC News &middot; Al Jazeera &middot; AP</div>
+    <p>Cuba severed diplomatic relations with the United States on Monday and ordered American diplomats out of Havana, hours after U.S. F-35 jets struck a military facility and naval shipyard in the Port of Havana. The two countries restored diplomatic relations in 2015. Cuba has not retaliated militarily. President Miguel Díaz-Canel said one person was injured and called the attack “completely unjustified,” while saying Cuba would respond forcefully to any further aggression and work to prevent escalation.</p>
+    <p><strong>Washington’s case.</strong> President Donald Trump said Cuba had been “covertly building” aerial drones, missiles and unmanned underwater attack systems that posed a “direct threat” to the U.S. homeland. Unlike his initial remarks suggesting the strike was limited, he later warned that if Cuba’s leaders “don’t come up with the right answers, we’re not finished,” citing U.S. actions in Venezuela and Iran. Incoming White House press secretary Mike Waltz added a second rationale: preventing Cuba from using cheap drones to threaten liquefied natural gas exports passing through the Straits of Florida.</p>
+    <p><strong>Havana’s case.</strong> Díaz-Canel called the U.S. justification false and said Cuba has neither acquired nor developed offensive weapons to attack U.S. territory. Foreign Minister Bruno Rodríguez said the targeted site held no offensive weapons. Thousands marched in Havana to condemn the strike. Trump said his administration had held talks with Cuban leaders; Díaz-Canel denied any talks were taking place, saying Cuba would not negotiate under pressure.</p>
+    <p><strong>Congress and the world.</strong> Democratic lawmakers said a closed-door briefing showed no evidence of an imminent threat. Hakeem Jeffries, who is set to lead the House when Democrats take control of both chambers on January 3, said Democrats will introduce a war powers resolution next week to prohibit military hostilities against Cuba. Chuck Schumer also pointed to Congress’s control over military funding. Trump said Congress had been told beforehand; Democrats and some Republicans disputed the extent of that notice. Senate Majority Leader John Thune and several Florida Republicans backed the operation.</p>
+    <p>UN Secretary-General António Guterres said the strike violated international law and urged maximum restraint. France, China, Russia and Iran condemned it, while Australia said it does not support the escalation and EU officials questioned its legal basis. China’s foreign minister, Wang Yi, repeated Beijing’s objection on Tuesday but in the same speech called 2026 a “historic” year for U.S.-China relations.</p>
+    <div class="scen">
+<div class="r"><div><div class="n">U.S. position</div><div class="d">Strike destroyed a threat to the homeland; more action possible</div></div><div class="a num">Further strikes</div></div>
+<div class="r"><div><div class="n">Cuba’s position</div><div class="d">Denies offensive program; expelled U.S. diplomats</div></div><div class="a num">Ties cut</div></div>
+<div class="r"><div><div class="n">Known casualties</div><div class="d">Reported by Cuba’s president</div></div><div class="a num">1 injured</div></div>
+<div class="r"><div><div class="n">Next diplomatic test</div><div class="d">Emergency UN Security Council meeting, requested by Russia and China</div></div><div class="a num">Tue 12:00</div></div>
+</div>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      The dispute has moved from a single military strike to a question of whether the U.S. is seeking to remove Cuba’s government. Breaking diplomatic ties also removes a direct channel for managing misunderstandings between the two countries. The administration says it acted to eliminate a security threat; Cuba and many allied governments say the evidence has not been shown. Meanwhile, the confrontation sets up an immediate clash with the incoming Congress, which has previously struggled to limit U.S. military operations in Iran through binding legislation.</div>
+    <a class="cta" href="https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike">The Guardian &rarr;</a>
+    <a class="cta" href="https://www.aljazeera.com/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks">Al Jazeera &rarr;</a>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/cwe99ne5gngdo">BBC News &rarr;</a>
+    <a class="cta" href="https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties">Al Jazeera (China) &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-cuba-cuts-diplomatic-ties" data-term="story-2026-12-29-cuba-cuts-diplomatic-ties"></div></details>
+  </article>
+
+  <article class="feat">
+    <span class="lbl">AI &middot; Deep dive</span>
+    <h3>Anthropic apologizes and removes an undisclosed Claude test that collected device information</h3>
+    <div class="by">Anthropic &middot; Indian Express &middot; Techmeme</div>
+    <p>Anthropic said Monday that it has removed a fraud-prevention test from Claude Desktop and is deleting the data it collected, after users discovered the component and criticized the company for not disclosing it. The company says the desktop test ran from December 15 to 27 on fewer than 10% of Free, Pro, Max and Ultra accounts using the app. Its iOS and Android apps included code related to a similar test, which is also now turned off.</p>
+    <p><strong>What Anthropic says happened.</strong> The company said it had seen a surge in fake accounts created in bulk and resold to people who had been banned or who live in unsupported regions. The test, internally called Umber Finch, gathered device identifiers such as machine IDs and hardware serial numbers, mostly hashed on the device before being sent. It also collected hardware details, operating system and antivirus status, whether a VPN or proxy was in use, time zone and country settings, and whether the computer was remotely accessed or managed by an employer or school.</p>
+    <p><strong>What Anthropic says it did not do.</strong> The company says the check did not read chats, documents or keystrokes and could not control a device. It says the test never ran on Team or Enterprise plans, API accounts or the terminal version of Claude Code, although a personal account used on a work computer could have been included. Deletion is subject to limited legal retention requirements.</p>
+    <p><strong>The criticism.</strong> The discovery became the most discussed technology story of the day on Hacker News, where some users described the software as a trojan. Critics focused on the lack of notice and on the breadth of the information collected. Anthropic acknowledged that the code “was broader than the test required” and could have allowed access to data it did not collect. Addy Osmani of Anthropic’s Claude Code team wrote that the company should have been far more transparent.</p>
+    <div class="scen">
+<div class="r"><div><div class="n">Desktop test period</div><div class="d">Disabled for all users; app update removes inactive code</div></div><div class="a num">Dec 15–27</div></div>
+<div class="r"><div><div class="n">Personal desktop accounts</div><div class="d">No Team, Enterprise or API accounts, Anthropic says</div></div><div class="a num">&lt;10%</div></div>
+<div class="r"><div><div class="n">Mobile apps</div><div class="d">Similar test on iOS and Android also stopped</div></div><div class="a num">Included</div></div>
+<div class="r"><div><div class="n">Next commitment</div><div class="d">More transparency for similar tests in future</div></div><div class="a num">Pending</div></div>
+</div>
+    <p><strong>Remaining questions.</strong> Anthropic has not published the exact number of affected users. Its account of what was collected is, for now, the main official description, and the company has not specified the mechanism it will use to notify users about future tests. A separate, unproven allegation circulating on social media, that Anthropic stole researchers’ work, drew attention at the same time; there is no verified link between that claim and this test.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      AI assistants increasingly run as desktop applications with access to local files and other programs, which makes undisclosed data collection more sensitive than in a web chat. Detecting account farms is a legitimate security problem for AI companies, particularly where access restrictions are tied to export rules and regional availability. The episode shows the trade-off between enforcing those rules and retaining user trust, especially when personal AI accounts are also used on employer-managed devices.</div>
+    <a class="cta" href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude">Anthropic &rarr;</a>
+    <a class="cta" href="https://indianexpress.com/article/technology/artificial-intelligence/what-is-anthropic-umber-finch-experiment-claude-user-privacy-11025282/">Indian Express &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-anthropic-apologizes-removes-undisclosed" data-term="story-2026-12-29-anthropic-apologizes-removes-undisclosed"></div></details>
+  </article>
+
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">4 stories</span></div>
+
+  <article class="story">
+    <div class="k">Regulation &middot; China</div>
+    <h3>China’s top legislature takes up a comprehensive draft AI law</h3>
+    <div class="meta"><span class="stat num">81 articles</span><span class="stat num">6 chapters</span><span class="stat num">First reading</span></div>
+    <p>China submitted a draft artificial intelligence law to the Standing Committee of the National People’s Congress on Monday for its first reading, Xinhua reported. The state news agency described it as a foundational framework covering AI development, governance and international cooperation. Until now, China’s AI rules have largely addressed specific areas, such as recommendation algorithms, synthetic media and generative AI services.</p>
+    <p>The draft proposes a national coordination mechanism, safety controls across an AI system’s life cycle and a tiered regulatory approach that varies by category. It also sets legal liabilities for failing to meet safety obligations or creating serious safety risks. Xinhua said the text aims to support domestic innovation and expand applications while leaving flexibility for different industries. The legislature has not enacted the bill, and its provisions could change during review.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      A single national law would give developers and foreign companies operating in China a more unified set of obligations. How the tiers are defined, and how penalties are enforced, will determine whether the law mainly consolidates existing rules or adds significant new compliance costs.</div>
+    <a class="cta" href="https://english.news.cn/20261228/ebfa38b2af2a49fe80665f24cfbca2f3/c.html">Xinhua &rarr;</a>
+    <a class="cta" href="https://www.reuters.com/technology/china-submits-draft-ai-bill-top-legislature-first-review-xinhua-reports-2026-12-28/">Reuters &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-china-top-legislature-takes" data-term="story-2026-12-29-china-top-legislature-takes"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Chips &middot; U.S. policy</div>
+    <h3>Pentagon removes Chinese memory maker CXMT from its military-linked company list</h3>
+    <div class="meta"><span class="stat num">CXMT</span><span class="stat num">Court-driven</span><span class="stat num">Can relist</span></div>
+    <p>The U.S. Defense Department disclosed Monday that it had removed ChangXin Memory Technologies, China’s largest DRAM maker, from the Section 1260H list of Chinese military companies. The department cited an August 18 ruling by the U.S. Court of Appeals for the D.C. Circuit in a separate case brought by lidar maker Hesai, which challenged how companies were added to the list. CXMT had also sued the Pentagon this year.</p>
+    <p>The removal was procedural, and the notice said the department retains the ability to relist CXMT on additional grounds. Separate export controls remain in place. Apple has previously explored sourcing Chinese memory amid a shortage and tested CXMT chips for devices sold in China, according to earlier Financial Times reporting; Commerce Secretary Howard Lutnick opposed the idea in August. Apple announced an $8.5 billion memory deal with Micron on December 16.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      The change comes in the same week Congress tightened restrictions on China’s access to chip technology, showing that different parts of U.S. policy are moving for different reasons. Delisting removes one reputational and commercial hurdle for customers, but political opposition in Washington to using Chinese memory has not gone away.</div>
+    <a class="cta" href="https://www.reuters.com/technology/us-removes-cxmt-pentagons-list-chinese-military-companies-notice-shows-2026-12-28/">Reuters &rarr;</a>
+    <a class="cta" href="https://9to5mac.com/2026/12/28/department-of-defense-removes-potential-apple-memory-supplier-from-military-blocklist/">9to5Mac &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-pentagon-removes-chinese-memory" data-term="story-2026-12-29-pentagon-removes-chinese-memory"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Agents &middot; Banking</div>
+    <h3>UK financial regulator warns consumers not to give bank logins to AI agents</h3>
+    <div class="meta"><span class="stat num">1 in 8</span><span class="stat num">16% used agents</span><span class="stat num">HSBC blocks</span></div>
+    <p>Britain’s Financial Conduct Authority told consumers on Tuesday not to share banking passwords, login details, bank statements or other personal documents with AI agents. It advised them to check what an agent can access, limit permissions and understand which actions it can take without asking for approval. The regulator also warned that sharing credentials can breach a bank’s terms and affect the help a customer receives if something goes wrong. HSBC does not allow customers to use AI agents to access online banking or make payments.</p>
+    <p>In an FCA-cited survey of nearly 700 UK adults, about one in eight said they would let an agent invest £100 for them without approving each transaction. Nearly a third of 18- to 24-year-olds had used a personal AI agent, compared with 16% of adults overall. The FCA distinguished direct password sharing from regulated open-banking connections, which let approved apps access account information without receiving a customer’s password.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Personal agents are being designed to complete purchases and financial tasks, but banks generally treat use of a customer’s own login as access by the customer. That leaves unresolved who bears the loss when an agent makes a mistake or is manipulated. Delegated, limited permissions are the likely route for agents to gain broader access to financial accounts.</div>
+    <a class="cta" href="https://www.reuters.com/legal/litigation/uk-watchdog-tells-consumers-not-share-bank-details-with-ai-agents-2026-12-29/">Reuters &rarr;</a>
+    <a class="cta" href="https://www.livemint.com/ai/uk-watchdog-warns-consumers-against-sharing-bank-passwords-with-ai-agents-what-are-risks-11798517229113.html">Mint &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-uk-financial-regulator-warns" data-term="story-2026-12-29-uk-financial-regulator-warns"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">AI infrastructure &middot; China</div>
+    <h3>Chinese toy, textile and food companies pile into debt-funded AI data centers</h3>
+    <div class="meta"><span class="stat num">36.8%</span><span class="stat num">$1B toy deal</span><span class="stat num">Canceled orders</span></div>
+    <p>Dozens of Chinese companies outside the technology sector have announced plans to buy AI chips and rent out computing capacity, often using borrowed money, Rest of World reported Monday. They include a toymaker, a sanitation firm and a food-seasoning producer. Toymaker Goldlok announced computing deals totaling 6.8 billion yuan, about $1 billion over five years, and expected its liabilities-to-assets ratio to rise from about 42% to 80%.</p>
+    <p>Some projects have already stalled. Aerospace equipment maker Maixinlin canceled an 890 million yuan purchase of 128 servers this month after the supplier missed delivery deadlines. Only 36.8% of China’s available AI computing capacity was used in 2025, according to data from the China Academy of Information and Communications Technology. A Communist Party school newspaper warned in November that local authorities and companies had “blindly purchased chips” for unprofitable data centers.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      China faces two problems at once: a shortage of the most advanced chips and an oversupply of less capable computing equipment. If companies outside the industry absorb scarce hardware, leading AI labs may find it harder to expand, while lenders and shareholders take on the risk of poorly utilized assets.</div>
+    <a class="cta" href="https://restofworld.org/2026/chinas-ai-data-center-boom-is-drawing-in-non-tech-companies-and-debt/">Rest of World &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-chinese-toy-textile-food" data-term="story-2026-12-29-chinese-toy-textile-food"></div></details>
+  </article>
+
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">4 stories</span></div>
+
+  <article class="story">
+    <div class="k">Delivery &middot; Lawsuit</div>
+    <h3>Investor alleges UniUni and Gofo divided parcel markets; Gofo says claims are without merit</h3>
+    <div class="meta"><span class="stat num">80% of revenue</span><span class="stat num">&gt;1M parcels</span><span class="stat num">Allegations</span></div>
+    <p>Oakmount Holdings, an investor in failed delivery startup UniUni, alleges in a California federal lawsuit that UniUni and rival Gofo agreed to split North American last-mile delivery markets. Oakmount claims that in exchange for UniUni leaving the U.S., which accounted for 80% of its revenue, Gofo agreed to dissolve its Canadian network. Gofo told FreightWaves the claims “are without merit” and that it will defend itself vigorously.</p>
+    <p>UniUni shut down its U.S. operations on December 16, during the holiday rush. FreightWaves previously estimated that more than one million parcels could have been stranded. UniUni has since entered receivership and closed in Canada as well. Both companies grew by offering low-cost delivery to online merchants, including sellers on Chinese marketplaces. Oakmount says UniUni has not repaid a $15 million bridge loan.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Budget delivery startups allowed online retailers to reduce their reliance on FedEx, UPS and national postal services. UniUni’s collapse shows the cost to merchants when a thinly capitalized carrier fails suddenly, and a more concentrated market gives the remaining alternatives greater influence over prices.</div>
+    <a class="cta" href="https://www.freightwaves.com/news/failed-parcel-carrier-uniuni-schemed-with-gofo-to-curb-competition-suit-claims">FreightWaves &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-investor-alleges-uniuni-gofo" data-term="story-2026-12-29-investor-alleges-uniuni-gofo"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Trade &middot; North America</div>
+    <h3>Automakers await clarity on Trump’s threatened 50% tariffs on Canadian vehicles three days before deadline</h3>
+    <div class="meta"><span class="stat num">Jan 1</span><span class="stat num">25% &rarr; 50%</span><span class="stat num">No order yet</span></div>
+    <p>President Trump threatened in August to double tariffs on Canadian vehicles, auto parts and steel to 50% on January 1. As of Monday, he had issued no executive order or proclamation setting out how the increase would work, CBC News reported. It is also unclear whether parts that qualify under the Canada-U.S.-Mexico trade agreement would remain exempt.</p>
+    <p>The administration has presented tariffs as a way to bring auto production into the United States. Industry analysts say parts and components cross the border repeatedly, so higher duties would also raise costs for U.S. factories. Erin Keating of Cox Automotive told CBC that manufacturers could exhaust a small stock of parts within weeks and that plants could come to a standstill. She and other analysts doubt Trump will follow through this week, and the U.S. ambassador to Canada has suggested extending the deadline if trade talks progress.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Even without a final decision, uncertainty affects purchasing and production planning across an integrated industry. A decision to proceed would likely raise vehicle prices and could prompt retaliation from Canada; another extension would leave companies waiting into 2027.</div>
+    <a class="cta" href="https://www.cbc.ca/news/world/analysis-trump-auto-tariffs-doubling-canada-us-manufacturing-9.7474854">CBC News &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-automakers-await-clarity-trump" data-term="story-2026-12-29-automakers-await-clarity-trump"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">E-commerce &middot; Returns</div>
+    <h3>Retailers shift more of the cost of returns to shoppers with shipping and restocking fees</h3>
+    <div class="meta"><span class="stat num">68%</span><span class="stat num">15% cost</span><span class="stat num">$850B</span></div>
+    <p>More U.S. retailers are charging for returns as post-Christmas returns arrive, the New York Post reported Monday. According to returns platform Loop, 68% of the 5,000 merchants it tracks now charge for returns, up from 43% five years ago. Best Buy, for example, charges either a $45 restocking fee or 15% on opened returns in select categories.</p>
+    <p>U.S. shoppers returned $850 billion worth of merchandise in 2025, up from $309 billion in 2019, according to the National Retail Federation. A joint survey by the federation and ReturnPro estimated that processing a return costs a retailer an average of 15% of the item’s selling price. Retailers say stricter policies are needed to limit costs and curb excessive returns; shoppers cited in the report described unexpected fees, particularly for large items.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Free and easy returns helped persuade consumers to shop online for products they could not inspect. Charging for them improves retailers’ margins but makes the total cost of buying online less predictable. The change also affects startups that built services around generous reverse-logistics policies.</div>
+    <a class="cta" href="https://nypost.com/2026/12/28/lifestyle/retailers-crack-down-on-return-policies-higher-shipping-restocking-fees-explained/">New York Post &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-retailers-shift-more-cost" data-term="story-2026-12-29-retailers-shift-more-cost"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Logistics &middot; Costs</div>
+    <h3>U.S. finance chiefs cite freight costs as a leading threat to margins and plan 2027 price increases</h3>
+    <div class="meta"><span class="stat num">4%</span><span class="stat num">58%</span><span class="stat num">Fuel costs</span></div>
+    <p>U.S. companies expect freight, fuel and energy costs to weigh on their margins in 2027, according to surveys summarized by FreightWaves on Monday. In a November poll of 24 finance chiefs at mid-sized and large manufacturers by the Manufacturers Alliance, 58% named freight and logistics among the top pressures on margins. The share citing tariffs as a pressure on production costs fell to 58% from 82% earlier in the year.</p>
+    <p>A broader survey of 488 executives by Duke University and the Richmond and Atlanta Federal Reserve banks, released December 16, found that finance chiefs plan to raise prices by a median 4% in 2027. Richmond Fed President Tom Barkin said he expects a significant push on prices in the first quarter and that a higher-than-normal share of those increases would persist.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Businesses facing higher transportation costs must choose between absorbing them and passing them to customers. Broad price increases early in 2027 would add to the inflation pressures the Federal Reserve is trying to contain with higher interest rates.</div>
+    <a class="cta" href="https://www.freightwaves.com/news/freight-costs-are-now-a-top-margin-threat-cfos-plan-to-raise-prices-by-4-in-2027">FreightWaves &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-u-finance-chiefs-cite" data-term="story-2026-12-29-u-finance-chiefs-cite"></div></details>
+  </article>
+
+  <div class="sec" id="tech"><h2>Startups &amp; tech</h2><span class="ct">4 stories</span></div>
+
+  <article class="story">
+    <div class="k">Robotics &middot; Funding</div>
+    <h3>Ant Group’s robotics company RobbyAnt raises 6 billion yuan to commercialize its robot models</h3>
+    <div class="meta"><span class="stat num">¥6B</span><span class="stat num">20+ investors</span><span class="stat num">Founded 2024</span></div>
+    <p>RobbyAnt, the robotics company founded by Ant Group in December 2024, said Tuesday it raised 6 billion yuan in a Series A round from more than 20 investors. Reuters put the amount at $840 million, while Bloomberg used a currency conversion of $898 million. Ant Group invested again, alongside China Telecom’s AI fund, automation company Inovance, Lens Technology, Legend Capital and others.</p>
+    <p>RobbyAnt did not disclose a valuation. Two sources told Reuters it was valued at more than 20 billion yuan. The money will go to its LingBot robot models and their commercial deployment. The company says its models are used for factory loading, cable sorting and parcel handling. Its chief executive, Zhu Xing, told employees the field is moving from technical trials to delivery but has not settled on a common approach to models and data.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      The round is far larger than the other startup financings announced over the past day. It shows that Chinese investors are still committing large sums to shared software for robots, even as some manufacturers question how quickly humanoid robots will become useful on factory lines.</div>
+    <a class="cta" href="https://www.reuters.com/world/asia-pacific/ant-group-founded-ai-firm-robbyant-raises-840-million-funding-round-2026-12-29/">Reuters &rarr;</a>
+    <a class="cta" href="https://www.bloomberg.com/news/articles/2026-12-29/ant-unit-robbyant-raises-898-million-for-humanoid-expansion">Bloomberg &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ant-group-robotics-company" data-term="story-2026-12-29-ant-group-robotics-company"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Cybersecurity &middot; Software supply chain</div>
+    <h3>Ansible Galaxy stays offline after a breach as Springer Nature plans a phased return from a cyberattack</h3>
+    <div class="meta"><span class="stat num">Offline since Dec 26</span><span class="stat num">1,026 versions checked</span><span class="stat num">Dec 24</span></div>
+    <p>The Ansible community confirmed Monday a security incident at Ansible Galaxy, the public registry for automation code used to manage servers and cloud systems. The site has been offline since December 26. Security firm Lava said an attacker exploited a previously unknown vulnerability on December 7 and that it reported the breach to Red Hat on December 26. StepSecurity reported that Ansible has rotated credentials and invalidated all sessions.</p>
+    <p>StepSecurity separately examined 1,026 collection versions published between December 7 and 26 and said it found no malicious changes, while cautioning that its review covered only what public mirrors preserved. Separately, publisher Springer Nature said it plans to restore its websites in phases after a cyberattack detected on December 24 took Nature and its other sites offline, along with paper submission and peer-review systems. The publisher says it has no evidence that customer data or research records were affected.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Automation registries are especially sensitive because the code they distribute often runs with administrative privileges. Springer Nature’s outage, meanwhile, has interrupted both access to published research and the process of submitting new work. Both incidents began during the holiday period, when security teams are often smaller.</div>
+    <a class="cta" href="https://lava.security/blog/ansible-galaxy-compromise">Lava &rarr;</a>
+    <a class="cta" href="https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure">StepSecurity &rarr;</a>
+    <a class="cta" href="https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack">The Verge &rarr;</a>
+    <a class="cta" href="https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/">Ars Technica &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ansible-galaxy-stays-offline" data-term="story-2026-12-29-ansible-galaxy-stays-offline"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Startups &middot; Defense</div>
+    <h3>U.S. defense startups fear closures or consolidation as Pentagon contracts lag venture funding</h3>
+    <div class="meta"><span class="stat num">Half</span><span class="stat num">Slower orders</span><span class="stat num">Jan Congress</span></div>
+    <p>Silicon Valley defense startups are worried about closures and consolidation because government contracts have not kept pace with investment, Politico reported. Investors have poured tens of billions of dollars into the sector since Trump returned to office. A November report from the Hoover Institution found that half of U.S. defense tech startups had received no Pentagon revenue.</p>
+    <p>The Pentagon’s top technology official, Emil Michael, warned earlier this month that companies expecting orders in 2027 might not receive them until 2028. Startups also point to procurement rules that favor established contractors. A Democratic-led Congress takes office in January, adding uncertainty about future defense spending priorities.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Defense is a market with one dominant buyer, and long procurement cycles can exhaust a startup before it receives a production contract. If funding conditions tighten, larger defense companies and better-funded startups are likely to be the buyers of smaller firms and their technology.</div>
+    <a class="cta" href="https://www.politico.com/news/2026/12/27/defense-industry-fears-01227551">Politico &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-u-defense-startups-fear" data-term="story-2026-12-29-u-defense-startups-fear"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Coding agents &middot; Apple</div>
+    <h3>OpenAI lets Codex users preview iPhone apps inside ChatGPT without setting up Xcode</h3>
+    <div class="meta"><span class="stat num">Codex Cloud</span><span class="stat num">SwiftUI subset</span><span class="stat num">Mac still needed</span></div>
+    <p>OpenAI added live previews of iPhone and iPad apps to Codex Cloud on Monday. Users can describe an app in ChatGPT, including from an iPhone, see a working preview in a browser beside the conversation and ask for changes. The preview supports a subset of Apple’s SwiftUI interface framework.</p>
+    <p>Building, signing and installing a native app still requires a Mac running Xcode, Apple’s development software. Apple added Codex to Xcode in February. Earlier this year Apple raised objections to how some AI coding apps, including Replit, handled previews on iPhones; OpenAI’s browser-based approach keeps the prototype separate from an installed native app.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Removing setup steps widens the group of people who can prototype mobile software. Distribution and native installation remain controlled by Apple, so the platform owner still decides much of what happens between a prototype and a released app.</div>
+    <a class="cta" href="https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/">9to5Mac &rarr;</a>
+    <a class="cta" href="https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/">SiliconANGLE &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-openai-lets-codex-users" data-term="story-2026-12-29-openai-lets-codex-users"></div></details>
+  </article>
+
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">8 transactions</span></div>
+
+  <div class="tx">
+    <div class="day">Holiday week &middot; Reported Dec 28&ndash;29</div>
+    <a class="row" href="https://www.reuters.com/world/asia-pacific/ant-group-founded-ai-firm-robbyant-raises-840-million-funding-round-2026-12-29/">
+      <div class="av" style="background:#1e3a5f">RA</div>
+      <div class="mid"><div class="n">RobbyAnt</div><div class="s">Ant Group, China Telecom AI fund, Inovance and 20+ investors in total &middot; robot AI models &middot; 6B yuan</div></div>
+      <div class="amt"><div class="a num">$840M</div><div class="s">Series A</div></div>
+    </a>
+    <a class="row" href="https://www.scmp.com/business/markets/article/3379611/chip-designer-alkaidsemi-doubles-hong-kong-debut-kunlun-new-energy-reverses-gains">
+      <div class="av" style="background:#332b18">AK</div>
+      <div class="mid"><div class="n">Alkaidsemi</div><div class="s">Hong Kong IPO &middot; Chinese chip designer &middot; closed first day up 94.3% at HK$51.30</div></div>
+      <div class="amt"><div class="a num">HK$499M</div><div class="s">IPO</div></div>
+    </a>
+    <a class="row" href="https://www.scmp.com/business/markets/article/3379611/chip-designer-alkaidsemi-doubles-hong-kong-debut-kunlun-new-energy-reverses-gains">
+      <div class="av" style="background:#263e38">KL</div>
+      <div class="mid"><div class="n">Kunlun New Energy</div><div class="s">Hong Kong IPO &middot; battery electrolyte supplier &middot; closed first day down 15.8%</div></div>
+      <div class="amt"><div class="a num">HK$400M</div><div class="s">IPO</div></div>
+    </a>
+    <a class="row" href="https://www.wsgr.com/en/insights/firm-advises-cypher-games-on-dollar75-million-series-b.html">
+      <div class="av" style="background:#2d3a4b">CG</div>
+      <div class="mid"><div class="n">Cypher Games</div><div class="s">Co-led by The Raine Group and MIT Investment Company, with Play Ventures and e2vc &middot; Istanbul mobile games</div></div>
+      <div class="amt"><div class="a num">$75M</div><div class="s">Series B</div></div>
+    </a>
+    <a class="row" href="https://www.bloomberg.com/news/articles/2026-12-29/chinese-ai-companion-app-barred-by-apple-scores-1-billion-value">
+      <div class="av" style="background:#2c1e24">TC</div>
+      <div class="mid"><div class="n">Tipsy Chat</div><div class="s">Reportedly led by 5Y Capital with Makers Fund &middot; AI companion app &middot; valuation above $1B &middot; unconfirmed by companies</div></div>
+      <div class="amt"><div class="a num">~$30M</div><div class="s">Reported</div></div>
+    </a>
+    <a class="row" href="https://www.prnewswire.com/news-releases/aniai-raises-15m-in-series-a-round-to-scale-robot-grills-and-automation-to-us-foodservice-kitchens-in-a-flat-top-footprint-302974906.html">
+      <div class="av" style="background:#1b2c25">AN</div>
+      <div class="mid"><div class="n">Aniai</div><div class="s">DI Dongil &middot; restaurant grill robots &middot; new manufacturing joint venture</div></div>
+      <div class="amt"><div class="a num">$15M</div><div class="s">Series A</div></div>
+    </a>
+    <a class="row" href="https://www.unite.ai/nanotrix-raises-several-hundred-million-rmb-in-pre-a-and-pre-a-plus-rounds/">
+      <div class="av" style="background:#2b2f3a">NT</div>
+      <div class="mid"><div class="n">NanoTrix</div><div class="s">Vision Plus Capital, SenseTime Guoxiang Capital and others &middot; AI inference chips &middot; several hundred million yuan</div></div>
+      <div class="amt"><div class="a num">Undisc.</div><div class="s">Pre-A</div></div>
+    </a>
+    <a class="row" href="https://www.unite.ai/indramind-agrees-to-acquire-graphexts-ai-analytics-assets/">
+      <div class="av" style="background:#27292f">GX</div>
+      <div class="mid"><div class="n">Graphext assets</div><div class="s">Buyer: Indra’s IndraMind &middot; four AI analytics products and related intellectual property, not the whole company</div></div>
+      <div class="amt"><div class="a num">Undisc.</div><div class="s">Asset deal</div></div>
+    </a>
+  </div>
+
+  <div class="card">
+    <p style="font-size:14px;color:#c9c9d0;line-height:1.5"><strong>Deal-flow note:</strong> RobbyAnt accounts for most of the disclosed venture money. Elsewhere, Turkey’s Cypher Games raised what Dealroom counted as the country’s largest round of 2026, bringing its total funding to $119 million. The two Hong Kong listings, which Reuters said raised a combined $115.25 million, drew heavy retail demand but moved in opposite directions: investors favored the chip designer, while Kunlun’s international portion of its offering was only 0.32 times subscribed, according to the South China Morning Post. <a href="https://www.reuters.com/markets/asia/chinese-chip-designer-alkaidsemi-battery-materials-maker-kunlun-rise-hong-kong-2026-12-29/">Reuters &rarr;</a></p>
+  </div>
+
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Holiday week &middot; pre-U.S. open</span></div>
+
+  <div class="tx stk">
+    <div class="day">U.S. closes via AP and CNBC &middot; Tuesday moves via Reuters and CNBC</div>
+    <div class="row">
+      <div class="av" style="background:#1e3a5f;font-size:14px">SPX</div>
+      <div class="mid"><div class="n">S&amp;P 500</div><div class="px num">7,418.97 &middot; Mon close</div></div>
+      <div class="pct dn num">−0.2%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#332b18;font-size:14px">NDX</div>
+      <div class="mid"><div class="n">Nasdaq Composite</div><div class="px num">25,090.63 &middot; Mon close</div></div>
+      <div class="pct dn num">−0.4%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#263e38;font-size:14px">DJI</div>
+      <div class="mid"><div class="n">Dow Jones</div><div class="px num">50,481.92 &middot; Mon close</div></div>
+      <div class="pct dn num">−0.1%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#2d3a4b;font-size:14px">RUT</div>
+      <div class="mid"><div class="n">Russell 2000</div><div class="px num">2,692.19 &middot; Mon close</div></div>
+      <div class="pct dn num">−0.3%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#2c1e24;font-size:11px">N225</div>
+      <div class="mid"><div class="n">Nikkei 225</div><div class="px num">Tue Asia session</div></div>
+      <div class="pct up num">+0.9%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#1b2c25;font-size:14px">KS</div>
+      <div class="mid"><div class="n">South Korea stocks</div><div class="px num">Tue Asia session</div></div>
+      <div class="pct up num">+1.1%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#2b2f3a;font-size:14px">ES</div>
+      <div class="mid"><div class="n">S&amp;P 500 futures</div><div class="px num">Tue morning</div></div>
+      <div class="pct nt num">Flat</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#27292f;font-size:14px">NG</div>
+      <div class="mid"><div class="n">U.S. natural gas</div><div class="px num">$2.96 per MMBtu &middot; Mon intraday</div></div>
+      <div class="pct dn num">−14%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#1e3a5f;font-size:11px">BRENT</div>
+      <div class="mid"><div class="n">Brent crude</div><div class="px num">$91.27 &middot; Tue</div></div>
+      <div class="pct up num">+1.2%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#332b18;font-size:14px">XAU</div>
+      <div class="mid"><div class="n">Spot gold</div><div class="px num">$3,609 &middot; Tue</div></div>
+      <div class="pct up num">+0.4%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#263e38;font-size:14px">BTC</div>
+      <div class="mid"><div class="n">Bitcoin</div><div class="px num">$48,966 &middot; Mon UTC close, Argus</div></div>
+      <div class="pct dn num">−0.6%</div>
+    </div>
+    <div class="row">
+      <div class="av" style="background:#2d3a4b;font-size:11px">US10Y</div>
+      <div class="mid"><div class="n">U.S. 10-year yield</div><div class="px num">5.096% &middot; Tue morning</div></div>
+      <div class="pct nt num">+6 bp</div>
+    </div>
+  </div>
+
+  <article class="story">
+    <div class="k">Equities &middot; Global</div>
+    <h3>Wall Street dips after the Cuba strike; Asian shares rebound as Cuba holds off</h3>
+    <div class="meta"><span class="stat num">S&amp;P −0.2%</span><span class="stat num">Cruise −2% to −4%</span><span class="stat num">Asia +1.0%</span></div>
+    <p>U.S. stocks opened the holiday-shortened week lower on Monday. Tesla and Oracle each fell about 2%, Meta and Alphabet fell around 1%, and Micron and Qualcomm also declined as investors continued to weigh tighter chip export controls. The largest U.S. cruise operators lost between 2% and 4%, and airline shares slipped. The S&amp;P 500 remains up 8.4% for the year, according to AP.</p>
+    <p>Asian shares recovered on Tuesday, with MSCI’s broad index of Asia-Pacific stocks outside Japan up 1% in Reuters’ report. U.S. natural gas fell nearly 14% on Monday to $2.96 per million British thermal units amid forecasts for warmer weather and ample supply. Oil rose Tuesday after two more tankers were struck in the Strait of Hormuz.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      The modest equity moves suggest investors are treating the Cuba strike, for now, as a contained event. Travel companies with exposure to the Caribbean and energy markets are showing more direct sensitivity to the military actions in Cuba and the continuing risks in the Gulf.</div>
+    <a class="cta" href="https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html">AP via Yahoo Finance &rarr;</a>
+    <a class="cta" href="https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html">CNBC &rarr;</a>
+    <a class="cta" href="https://www.reuters.com/world/china/global-markets-global-markets-2026-12-29/">Reuters &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-wall-street-dips-cuba" data-term="story-2026-12-29-wall-street-dips-cuba"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Bonds &middot; Federal Reserve</div>
+    <h3>Treasury yields rise after weak auctions ahead of the Federal Reserve’s minutes</h3>
+    <div class="meta"><span class="stat num">10-yr 5.096%</span><span class="stat num">Fed 4–4.25%</span><span class="stat num">83%</span></div>
+    <p>The U.S. 10-year Treasury yield rose 6 basis points to 5.096% early Tuesday, and the 30-year yield rose to 5.5%, CNBC reported. Monday’s auctions of two-year and five-year notes sold at higher yields than anticipated just before the sales, a sign of subdued demand. The Treasury is scheduled to sell $44 billion of seven-year notes on Tuesday.</p>
+    <p>The Federal Reserve publishes minutes on Wednesday from its December meeting, when it raised its benchmark rate to 4%–4.25%. November’s headline PCE inflation rate was 3.8%, above forecasts of 3.7%. CME’s FedWatch tool showed an 83% probability of another quarter-point increase in January. The dollar has gained 8% in 2026, its largest annual rise since 2022, Reuters reported.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Higher government bond yields increase borrowing costs for companies and households and make bonds more competitive with stocks. With little geopolitical buying of Treasuries on Monday, investors appear focused on inflation and on how much new debt the government will issue early next year.</div>
+    <a class="cta" href="https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html">CNBC &rarr;</a>
+    <a class="cta" href="https://www.reuters.com/world/china/global-markets-global-markets-2026-12-29/">Reuters &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-treasury-yields-rise-weak" data-term="story-2026-12-29-treasury-yields-rise-weak"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Finance &middot; Cybersecurity &middot; Reported</div>
+    <h3>China’s biggest banks plan to raise cybersecurity spending by up to 15%, Reuters reports</h3>
+    <div class="meta"><span class="stat num">10–15%</span><span class="stat num">3 state banks</span><span class="stat num">2027</span></div>
+    <p>Industrial and Commercial Bank of China, Agricultural Bank of China and China Construction Bank plan to increase cybersecurity spending by roughly 10% to 15% in 2027, Reuters reported, citing people familiar with the plans. The banks had not commented when Reuters published its report.</p>
+    <p>The money is intended for stronger identity checks, protection of connections to outside software and trials of newer encryption against future computing threats. The plans follow recent attacks in which hackers used AI to reach company accounts linked to more than 50 Chinese payment firms, often through accounting software connected directly to banks.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      The reported budgets show financial institutions responding to attacks that pass through suppliers rather than through the banks themselves. If other large banks follow, security spending could remain a growing expense for the financial sector and a source of demand for cybersecurity vendors.</div>
+    <a class="cta" href="https://www.reuters.com/world/chinese-banks-raise-cybersecurity-spending-2027-ai-hacking-fears-mount-sources-2026-12-28/">Reuters &rarr;</a>
+    <a class="cta" href="https://thenextweb.com/news/china-banks-cybersecurity-ai-hackers-payment-firms">The Next Web &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-china-biggest-banks-plan" data-term="story-2026-12-29-china-biggest-banks-plan"></div></details>
+  </article>
+
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">5 stories</span></div>
+
+  <article class="story">
+    <div class="k">Middle East &middot; Iran</div>
+    <h3>Qatari gas carrier is hit in the Strait of Hormuz as Iran dismisses U.S. proposal for talks</h3>
+    <div class="meta"><span class="stat num">4th incident</span><span class="stat num">No injuries</span><span class="stat num">Dec 5 message</span></div>
+    <p>Qatari shipping company Nakilat said its liquefied natural gas carrier Bu Samra was hit by multiple unidentified objects while crossing the Strait of Hormuz on Monday. No crew members were injured, and the company said it would assess possible environmental damage. It was the fourth such incident involving a Qatari gas carrier in Gulf waters this month. Nakilat did not say who was responsible; Qatar had blamed Iran for a December 22 attack on another carrier.</p>
+    <p>Separately, Iran’s foreign ministry said a reported December 5 message from Vice President JD Vance and Treasury Secretary Scott Bessent seeking direct talks was propaganda meant to prepare for another U.S. attack. The U.S. said the initiative was intended to avoid escalation. Iran says it responded by repeating its conditions, which include lifting sanctions. President Trump, meanwhile, said the U.S. has “total control” of the strait, CNBC reported.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Qatar is one of the world’s largest exporters of liquefied natural gas, and repeated incidents raise shipping and insurance risks for buyers in Asia and Europe. The public disagreement over talks reduces the prospect of a near-term agreement to secure the waterway.</div>
+    <a class="cta" href="https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz">Al Jazeera &rarr;</a>
+    <a class="cta" href="https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks">The Guardian &rarr;</a>
+    <a class="cta" href="https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html">CNBC &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-qatari-gas-carrier-hit" data-term="story-2026-12-29-qatari-gas-carrier-hit"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Europe &middot; Russia and Ukraine</div>
+    <h3>Putin acknowledges Russian missile entered Finland, as new strikes kill four in Ukraine</h3>
+    <div class="meta"><span class="stat num">4 killed</span><span class="stat num">Kh-101</span><span class="stat num">Dec 31 truce</span></div>
+    <p>Russian President Vladimir Putin acknowledged Monday that a Russian Kh-101 cruise missile entered Finnish airspace last week, blaming a technical malfunction. Finland shot the object down on December 23. Putin told Finnish President Alexander Stubb that Russia would investigate and work to prevent a recurrence. Stubb said Putin had apologized and called such an apology rare. Putin also confirmed that a Russian military plane had spent three minutes over the Gulf of Finland in Finnish airspace.</p>
+    <p>Russian attacks killed four people in Ukraine and cut power in Kyiv, AP reported. Ukrainian officials warned that Russia may launch a major missile attack before a planned New Year truce from December 31 to January 2. Russia’s Defense Ministry said its air defenses downed 198 Ukrainian drones. Moscow and Kyiv have accused each other of violating the previous Christmas ceasefire.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      The admission closes a question of responsibility for an incursion into NATO territory, but it does not change the broader course of the war. Another round of heavy attacks before the New Year would test whether short, U.S.-backed pauses can contribute to wider negotiations.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/c9m223jg817po">BBC News &rarr;</a>
+    <a class="cta" href="https://japannews.yomiuri.co.jp/news-services/ap/20261229-366309/">AP via The Japan News &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-putin-acknowledges-russian-missile" data-term="story-2026-12-29-putin-acknowledges-russian-missile"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Africa &middot; Sudan and Ethiopia</div>
+    <h3>UN warns of civilian casualties and wider regional conflict as fighting grows on Sudan–Ethiopia border</h3>
+    <div class="meta"><span class="stat num">55,000+ refugees</span><span class="stat num">150,000+ displaced</span><span class="stat num">Gedaref</span></div>
+    <p>UN humanitarian chief Tom Fletcher said he had received “alarming” reports of civilian casualties and thousands of people fleeing fighting in Sudan’s eastern state of Gedaref. More than 55,000 refugees and over 150,000 displaced people already in the state are at risk, he said. Secretary-General António Guterres called for an immediate end to cross-border attacks.</p>
+    <p>Sudan’s army says it is fighting Rapid Support Forces fighters who crossed from Ethiopia and says Ethiopia is allowing those attacks. Ethiopia denies supporting them. Sudan recalled its ambassador on Sunday. The UN estimates that nearly 5,000 people fled the border town of Gallabat on Friday alone.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Sudan’s civil war, which began in April 2023, has already created one of the world’s largest humanitarian crises. Direct involvement by Ethiopia would spread the conflict further across the Horn of Africa and make it harder to deliver aid.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/cqkggny12j9ro">BBC News &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-un-warns-civilian-casualties" data-term="story-2026-12-29-un-warns-civilian-casualties"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Middle East &middot; Gaza</div>
+    <h3>Gaza health officials say Palestinian death toll from the war has reached 75,000</h3>
+    <div class="meta"><span class="stat num">75,000</span><span class="stat num">1,850 since truce</span><span class="stat num">Oct 2025</span></div>
+    <p>Gaza’s Health Ministry said the Palestinian death toll since the start of the Israel-Hamas war has reached 75,000, AP reported. The ministry says 1,850 Palestinians have been killed since the ceasefire took effect in October 2025. The ministry’s count does not distinguish between civilians and militants; the ministry says women and children make up around half of those killed.</p>
+    <p>Israel says it is targeting Hamas and other militants who pose a threat and is responding to ceasefire violations, including occasional attacks. The war began with the Hamas-led attack on southern Israel on October 7, 2023, in which about 1,200 people were killed and 251 were taken hostage.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      The milestone underscores that deaths have continued more than a year after the ceasefire began. Gaza’s health system, housing and basic services remain heavily damaged, and continued fighting complicates efforts to rebuild.</div>
+    <a class="cta" href="https://www.washingtonpost.com/world/2026/12/28/israel-palestinians-hamas-war-death-toll/b9e1ec1a-02b7-11f2-8f0a-79edf4db0f21_story.html">AP via Washington Post &rarr;</a>
+    <a class="cta" href="https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail">Al Jazeera &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-gaza-health-officials-say" data-term="story-2026-12-29-gaza-health-officials-say"></div></details>
+  </article>
+
+  <article class="story">
+    <div class="k">Africa &middot; U.S. policy</div>
+    <h3>Trump’s proposed ban on money transfers to Somalia raises alarm over a major source of income</h3>
+    <div class="meta"><span class="stat num">$3B+</span><span class="stat num">~¼ of economy</span><span class="stat num">Proposed</span></div>
+    <p>President Trump announced on Sunday that he would soon issue an executive order to ban money transfers from the United States to Somalia, alleging that remittances from Somali immigrants routinely reach criminals and terrorists, AP reported. Somalia received more than $3 billion in personal remittances from around the world last year, nearly a quarter of its economy.</p>
+    <p>The proposed ban threatens a financial lifeline for families already facing hunger after cuts to international aid, AP reported. An East African regional bloc urged Washington and Mogadishu to hold talks and said regulated transfers are important to regional security.</p>
+    <div class="take">
+      <b>Analysis &middot; Why it matters</b>
+      Remittances are a direct source of food and income for many Somali households. Blocking formal channels could push transfers toward less transparent methods, which would make it harder for authorities to monitor illicit financing, the concern the administration cited.</div>
+    <a class="cta" href="https://www.reuters.com/business/finance/trump-seeks-ban-somalis-sending-money-us-somalia-2026-12-27/">Reuters &rarr;</a>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/cqm223kp3py8o">BBC News &rarr;</a>
+    <a class="cta" href="https://www.union-bulletin.com/news/national/ap-news-summary-at-3-32-a-m-est/article_7354f4ca-375a-5b06-9da0-8e76007b9d9d.html">AP &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-trump-proposed-ban-money" data-term="story-2026-12-29-trump-proposed-ban-money"></div></details>
+  </article>
+
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">5 dates</span></div>
+
+  <div class="tx ahead">
+    <div class="row">
+      <div class="when"><div class="m">Dec</div><div class="d">29</div></div>
+      <div class="mid"><div class="n">Emergency UN Security Council meeting on Cuba</div><div class="s">Requested by Russia and China; 12:00 ART (15:00 GMT). Trump is also due to meet leaders of the U.S.-led Shield of the Americas bloc at Mar-a-Lago.</div></div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Dec</div><div class="d">30</div></div>
+      <div class="mid"><div class="n">Federal Reserve minutes; Yes Bank board meeting</div><div class="s">Minutes of the December rate increase are due at 16:00 ART. Yes Bank’s board is scheduled to consider a fundraising proposal tied to Sumitomo Mitsui’s reported plans.</div></div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Dec</div><div class="d">31</div></div>
+      <div class="mid"><div class="n">Second Russia–Ukraine pause begins</div><div class="s">The truce is planned to run through January 2.</div></div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Jan</div><div class="d">1</div></div>
+      <div class="mid"><div class="n">New Year’s Day; trade measures and market closures</div><div class="s">Date Trump named for possible 50% tariffs on Canadian vehicles and parts. The EU ban on Russian LNG takes effect, and U.S. markets are closed.</div></div>
+    </div>
+    <div class="row">
+      <div class="when"><div class="m">Jan</div><div class="d">3</div></div>
+      <div class="mid"><div class="n">Democrats take control of both chambers of Congress</div><div class="s">Democratic leaders say they will introduce a resolution to prohibit further military hostilities against Cuba during the following week.</div></div>
+    </div>
+  </div>
+
+  <!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-12-29"></div>
+  </section>
+
+  <footer>
+    Daily Brief &middot; Tuesday, December 29, 2026 &middot; Built for Matias Ricci<br>
+    Sources: Reuters, BBC News, AP, The Guardian, Al Jazeera, CNBC, Bloomberg, Anthropic, Xinhua, Indian Express, 9to5Mac, Rest of World, FreightWaves, CBC News, New York Post, Lava, StepSecurity, The Verge, Ars Technica, Politico, SiliconANGLE, South China Morning Post, Wilson Sonsini, Unite.AI, Mint, The Next Web, Argus.
+  </footer>
+</main>
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
