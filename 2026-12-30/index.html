@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Wednesday, Dec 30, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+  
+/* X section */
+  .xt{background:var(--s1);border-radius:24px;padding:18px 20px 16px;margin-bottom:12px}
+  .xt .hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .xt .av{width:42px;height:42px;font-size:14px;letter-spacing:-.01em}
+  .xt .who{flex:1;min-width:0}
+  .xt .who .n{font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .xt .who .h{font-size:13px;color:var(--t2);font-weight:500}
+  .xt .tm{flex:none;font-size:12px;color:var(--t3);font-weight:600}
+  .xt .role{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .xt .txt{color:#e9e9ee;font-size:15px;line-height:1.5;white-space:pre-line}
+  .xt .qt{background:var(--s2);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:13.5px;color:#c9c9d0;line-height:1.45;white-space:pre-line}
+  .xt .qt b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:3px}
+  .xt .qt a{color:var(--t2)}
+  .xt .eng{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .xt .why{font-size:13.5px;color:var(--t2);margin-top:12px;line-height:1.45}
+  .xt .why b{color:#d6d6dc;font-weight:600}
+  .xi{background:var(--s1);border-radius:24px;padding:18px 20px;margin-bottom:12px}
+  .xi .top2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .xi .ang{font-size:13px;color:var(--t2);margin-bottom:10px}
+  .xi .draft{background:var(--s2);border-radius:18px;padding:14px 16px;font-size:16px;line-height:1.45;color:#fff;letter-spacing:-.005em}
+  .xi .src{font-size:12.5px;color:var(--t2);margin-top:12px}
+  .xnote{font-size:12.5px;color:var(--t3);padding:0 6px 4px;line-height:1.45;margin-bottom:8px}
+
+  
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Wednesday &middot; Wed 30 Dec</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Google discloses theft of Gemini code, South Korea blocks an $11B merger, and the UN condemns U.S. strikes on Cuba</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">December 30, 2026 &middot; Since Tue 07:00 ART</div>
+    <span class="pillbtn">26 min read</span>
+  </section>
+
+  <nav class="chips" aria-label="Sections">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#x">On X</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#tech">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </nav>
+
+  <div class="card lead">
+    <p><strong>Google says an attacker stole code from two Gemini 4 models</strong> during a Christmas intrusion into a testing environment. The company is working with the FBI and says it has found no sign that customer data, other models or unreleased systems were accessed.</p>
+    <p>Oracle has lined up as much as $15.7B in financing reportedly tied to OpenAI’s custom chips, and South Korea’s antitrust regulator blocked Naver’s planned takeover of crypto exchange operator Dunamu. U.S. stocks fell for a second day, while Trump said the U.S. is still talking with Cuba following criticism at the UN.</p>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">Gemini models affected</div><div class="v num">2</div><div class="s">Hydrogen and Carbon &middot; Google</div></div>
+    <div class="tile"><div class="k">Blocked Naver–Dunamu deal</div><div class="v num">$11B</div><div class="s">Value reported by Reuters</div></div>
+    <div class="tile"><div class="k">S&amp;P 500</div><div class="v num">7,393.40</div><div class="s r">&minus;0.34% &middot; Tue close</div></div>
+    <div class="tile"><div class="k">U.S. 10-year yield</div><div class="v num">5.06%</div><div class="s">Up more than 2 bp &middot; Tuesday</div></div>
+  </div>
+
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 deep reads</span></div>
+<article class="feat">
+    <span class="lbl">AI &middot; Lead story</span>
+    <h3>Google says an attacker stole code from two Gemini 4 models over Christmas</h3>
+    <div class="by">Google &middot; Reuters &middot; CNBC &middot; BBC News &middot; The Guardian</div>
+    <p>Google disclosed on Tuesday that an attacker broke into a standalone cloud testing environment on December 24 and 25 and obtained copies of code from versions of <strong>Gemini 4 Hydrogen and Gemini 4 Carbon</strong>. The attacker exploited what Google described as “a vulnerability involving an employee credential.” Alphabet also reported the incident to the Securities and Exchange Commission.</p><p>Both models were released in November, according to BBC News, but the code behind them was not public. BBC reported that Carbon is the more advanced of the two and that both are designed to carry out tasks autonomously for users. Google has not identified the attacker. It is working with the FBI, which declined to comment to the BBC.</p><p><strong>What Google says was not affected.</strong> Google says its security teams blocked the attacker and found no signs of model tampering, insider involvement, or unauthorized access to customer, user or training data. It also says it has no indication that other models, including unreleased next-generation ones, were accessed. Its products continue to operate normally, the company said.</p><p><strong>What remains unknown.</strong> Google did not say how much code was copied or specify whether the stolen material included model weights, the numerical parameters produced by training. Heidy Khlaaf, chief scientist at the AI Now Institute, told The Guardian that the risk is therefore difficult to assess. If the full weights were taken, she said, an attacker could potentially deploy and fine-tune the model itself. Google declined to comment further to The Guardian because of the law enforcement investigation. It also did not say whether AI was used in the attack.</p><p>Google placed the breach in a broader pattern of attempts to access, distill or steal AI model code from Google and other companies. Distillation uses the outputs of a more advanced model to help train another one, a method distinct from breaking into a company’s systems. U.S. companies and authorities have accused Chinese AI companies of distilling American models; China has denied this and attributed its companies’ progress to their own work and international cooperation.</p><p>Alphabet shares fell 1.6% on Tuesday, while CrowdStrike and Palo Alto Networks rose about 1.5%, CNBC reported. Isaac Evans, CEO of security company Semgrep, told The Guardian this was the first publicly known case of code theft from a leading AI company, while cautioning that Google may be better than others at detecting such leaks.</p>
+    <div class="scen"><div class="r"><div><div class="n">Intrusion</div><div class="d">Standalone cloud testing environment</div></div><div class="a num">Dec 24–25</div></div><div class="r"><div><div class="n">Customer and training data</div><div class="d">No unauthorized access found, Google says</div></div><div class="a num">None found</div></div><div class="r"><div><div class="n">Model weights</div><div class="d">Not specified in Google’s disclosure</div></div><div class="a num">Unknown</div></div><div class="r"><div><div class="n">Alphabet shares</div><div class="d">Tuesday close, CNBC</div></div><div class="a num">−1.6%</div></div></div>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Frontier AI companies have spent enormous sums training models whose internal code and parameters are among their most valuable assets. A breach at a company with Google’s security resources is likely to prompt customers and governments to ask how other labs protect similar systems, particularly as Congress prepares to question AI executives in February. The severity will depend on details Google has not released: copying some code from already released models would be considerably less damaging than obtaining everything needed to reproduce or run them.</div>
+    <a class="cta" href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Google &rarr;</a>
+    <a class="cta" href="https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html">CNBC &rarr;</a>
+    <a class="cta" href="https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas">The Guardian &rarr;</a>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/cw3dd82971jgo">BBC News &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-google-says-attacker-stole" data-term="story-2026-12-30-google-says-attacker-stole"></div></details>
+  </article>
+<article class="feat">
+    <span class="lbl">AI infrastructure &middot; Finance</span>
+    <h3>Oracle lines up to $15.7B from Broadcom, reportedly to buy OpenAI’s custom AI chips</h3>
+    <div class="by">CNBC &middot; The Information</div>
+    <p>Oracle has arranged to borrow up to <strong>$15.7 billion from Broadcom</strong> to buy Jalapeño, the custom AI chip OpenAI developed with Broadcom, The Information reported, citing two people familiar with the arrangement. Under the reported deal, Oracle could buy the chips and lease them to OpenAI. The companies themselves have not confirmed the purpose.</p><p>Oracle and Broadcom disclosed matching financing terms in separate regulatory filings, but neither filing named the other party or identified the chips. CNBC noted that the total purchase could be larger than the loan, according to The Information.</p><p>Oracle can draw on the funds through March 29, 2029, at a fixed annual interest rate of 5.5%. Each draw is repaid in quarterly installments over five years. Oracle reported no outstanding borrowing under the agreement as of November 30.</p><p><strong>The chips.</strong> OpenAI and Broadcom unveiled Jalapeño in June as OpenAI’s first custom AI chip. It is designed for inference, meaning the work of running an already trained model to answer requests. Nvidia’s graphics processors have so far made up most of the chips in Oracle’s data centers, The Information reported. That outlet also reported separate discussions about financing additional Nvidia chip purchases for OpenAI.</p><p><strong>The financing structure.</strong> The arrangement would connect three companies that already depend heavily on one another. Broadcom helped develop the chip and would finance Oracle’s purchase; Oracle would own the hardware; and OpenAI, which designed the chip, would use it. OpenAI agreed to buy about $300 billion of computing capacity from Oracle over roughly five years, The Wall Street Journal previously reported.</p><p>Oracle finance chief Hilary Maxson said this month that Oracle had secured the funding needed for its expansion through fiscal 2030, excluding refinancing of existing debt. Its plan relies partly on customer prepayments, financing from suppliers and hardware supplied by customers. Oracle disclosed $263 billion in additional lease commitments as of November 30, almost all for data centers.</p>
+    <div class="scen"><div class="r"><div><div class="n">Credit facility</div><div class="d">Reported lender: Broadcom</div></div><div class="a num">$15.7B</div></div><div class="r"><div><div class="n">Interest rate</div><div class="d">Fixed annual rate</div></div><div class="a num">5.5%</div></div><div class="r"><div><div class="n">Repayment</div><div class="d">Quarterly installments for each draw</div></div><div class="a num">5 years</div></div><div class="r"><div><div class="n">Drawn as of Nov. 30</div><div class="d">According to Oracle</div></div><div class="a num">$0</div></div></div>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Supplier financing lets cloud providers expand without paying for all new hardware upfront, and it gives chip companies a way to support sales of their products. It also ties the fortunes of the supplier, the cloud provider and the end customer more closely together. If demand for AI services grows as expected, leasing custom chips could give OpenAI a cheaper alternative to Nvidia hardware. If demand falls short, Oracle would still owe the debt. No funds had been drawn under this facility as of the latest reported date.</div>
+    <a class="cta" href="https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html">CNBC &rarr;</a>
+    <a class="cta" href="https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips">The Information &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-oracle-lines-15-7b" data-term="story-2026-12-30-oracle-lines-15-7b"></div></details>
+  </article>
+
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">3 stories</span></div>
+<article class="story">
+    <div class="k">Politics &middot; United States</div>
+    <h3>Five major tech CEOs to testify before the House on AI in February</h3>
+    <div class="meta"><span class="stat num">Feb. 9 hearing</span><span class="stat num">Incoming Democratic Congress</span></div>
+    <p>Anthropic’s Dario Amodei, Alphabet’s Sundar Pichai, Meta’s Mark Zuckerberg, OpenAI’s Sam Altman and SpaceX’s Elon Musk will appear before the House Energy and Commerce Committee on February 9, incoming chair Frank Pallone announced Tuesday. Pallone said Congress is ready to deliver “strong, enforceable guardrails” for AI.</p><p>Senator Bernie Sanders separately wrote to those executives and Microsoft’s Satya Nadella, asking them to testify about AI’s risks to the economy, retirees, schools and hospitals. Democrats, who won majorities in both chambers in November, take control of Congress in January.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The hearing will be an early test of what kind of federal AI rules the new Congress intends to pursue. Testimony from competing companies could also reveal disagreements within the industry over licensing, safety testing and liability.</div>
+    <a class="cta" href="https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html">CNBC &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-five-major-tech-ceos" data-term="story-2026-12-30-five-major-tech-ceos"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Semiconductors &middot; Export controls</div>
+    <h3>China accuses Taiwan’s governing party of betraying its chip industry over U.S. export law</h3>
+    <div class="meta"><span class="stat num">U.S.–China–Taiwan</span></div>
+    <p>China’s Taiwan Affairs Office said Wednesday that Taiwan’s ruling Democratic Progressive Party was undermining the island’s semiconductor industry by supporting a U.S. law that restricts China’s access to advanced AI chips. Spokesperson Zhu Fenglian said the restrictions would inevitably affect Taiwan’s own chip supply chain.</p><p>President Trump previously said he would not sign the legislation but would allow it to become law without his signature. Beijing has threatened countermeasures. Taiwan rejected Trump’s earlier suggestion that the legislation could make a Chinese invasion inevitable, and it maintains that its partnership with Washington helps deter Chinese pressure.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Taiwan’s manufacturers, led by TSMC, supply much of the world’s advanced computing hardware. Any Chinese countermeasures, or changes in compliance by Taiwanese firms, could affect the availability of chips and equipment well beyond the three governments involved.</div>
+    <a class="cta" href="https://www.reuters.com/world/china/china-blames-taiwan-betraying-its-own-interests-over-us-chip-bill-2026-12-30/">Reuters &rarr;</a>
+    <a class="cta" href="https://www.yahoo.com/news/articles/china-says-u-chip-curbs-055803429.html">Investing.com &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-china-accuses-taiwan-governing" data-term="story-2026-12-30-china-accuses-taiwan-governing"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Semiconductors &middot; Memory</div>
+    <h3>SK Hynix plans €6.53B purchase of ASML lithography machines</h3>
+    <div class="meta"><span class="stat num">€6.53B</span><span class="stat num">Paid as equipment arrives</span></div>
+    <p>South Korean memory maker SK Hynix said Wednesday it will buy deep ultraviolet lithography scanners from Dutch equipment maker ASML for €6.53 billion, or about $6.9 billion by Reuters’ calculation. SK Hynix said the purchase is intended to meet demand for memory chip production.</p><p>The company will pay in installments as each machine is acquired. Yonhap Infomax reported that the amount equals 5.3% of SK Hynix’s total assets at the end of 2025. Deep ultraviolet machines use light to print circuit patterns onto silicon wafers.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Memory is a critical component of AI servers, and prices have risen as manufacturers shift capacity toward AI-related products. SK Hynix is committing to expand supply even as chip shares fell on Tuesday amid broader concerns about AI spending.</div>
+    <a class="cta" href="https://www.reuters.com/world/asia-pacific/south-koreas-sk-hynix-acquire-duv-scanners-asml-69-billion-2026-12-30/">Reuters &rarr;</a>
+    <a class="cta" href="https://en.infomaxai.com/news/articleView.html?idxno=155307">Yonhap Infomax &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-sk-hynix-plans-6" data-term="story-2026-12-30-sk-hynix-plans-6"></div></details>
+  </article>
+
+  <div class="sec" id="x"><h2>On X</h2><span class="ct">5 posts &middot; 3 ideas</span></div>
+<div class="xnote">Posts from roughly the last 24 hours, mostly AI, agents and infrastructure. Engagement counts as fetched between about 1:53 and 1:55 AM PT, Dec 30.</div><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">Q</div><div class="who"><div class="n">Qwen</div><div class="h">@Alibaba_Qwen</div></div><div class="tm">Wed 12:05 AM PT</div></div>
+ <div class="role">Alibaba’s AI model team</div><div class="role" style="margin-top:4px">Excerpt</div>
+ <div class="txt">Today we are releasing Qwen-Image-3.5, a new image generation and editing model! 
+
+It supports text-to-image, image-to-image, and multi-turn editing, with a significant leap in visual intelligence, bringing deeper understanding, stronger reasoning, and more precise execution.
+
+Main upgrades:
+- Stable through 100+ edit rounds: pixel-level consistency holds even after a hundred rounds of changes.
+- Up to 10 reference images: fuse people, objects, scenes, and styles into one image, and edit exactly what you point to.
+- Native RGBA transparency: outputs four-channel transparent images directly, ready to drop into posters and game engines.
+- Multilingual and world-aware: renders dozens of languages natively for cross-market localization, with stronger world knowledge and reasoning.
+
+Price:
+- Input: $0.008 / image (both 1K and 2K)
+- Output: $0.012 / image (1K), $0.024 / image (2K)</div>
+ <div class="eng"><span class="stat num">3,635 likes</span><span class="stat num">353 reposts</span><span class="stat num">195 replies</span><span class="stat num">202 quotes</span><span class="stat num">149,646 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> The official announcement gives the new image model’s capabilities and pricing; these performance claims are Qwen’s own.</div>
+ <a class="cta" href="https://x.com/Alibaba_Qwen/status/2138184689110405281">View on X &rarr;</a>
+ </article><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">T</div><div class="who"><div class="n">Teortaxes</div><div class="h">@teortaxesTex</div></div><div class="tm">Tue 12:35 PM PT</div></div>
+ <div class="role">Independent commentator on AI and Chinese models</div>
+ <div class="txt">early prediction (I&#x27;m clueless): Google leak will end up a nothingburger except for serving as a &quot;wake-up call&quot; to harden lab security. Won&#x27;t appreciably affect the Chinese trajectory, even if it was &quot;China&quot; (state/labs). Also probably not full weights, if any weights.</div>
+ <div class="eng"><span class="stat num">381 likes</span><span class="stat num">12 reposts</span><span class="stat num">19 replies</span><span class="stat num">0 quotes</span><span class="stat num">16,024 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> A restrained reading of the Google breach, predicting limited long-term effects; the author presents it as an early estimate.</div>
+ <a class="cta" href="https://x.com/teortaxesTex/status/2138011074251088218">View on X &rarr;</a>
+ </article><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">K</div><div class="who"><div class="n">Chubby♨️</div><div class="h">@kimmonismus</div></div><div class="tm">Tue 12:57 PM PT</div></div>
+ <div class="role">Technology analyst</div><div class="role" style="margin-top:4px">Excerpt</div>
+ <div class="txt">I have now read every article I could find about the Google DeepMind hacking incident. Not once did Google deny that the weights were stolen. If they were confident that no one would have stolen the weights they would have said so.
+
+That makes it a much bigger incident.</div>
+ <div class="eng"><span class="stat num">649 likes</span><span class="stat num">34 reposts</span><span class="stat num">68 replies</span><span class="stat num">9 quotes</span><span class="stat num">28,233 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> The opposing view in the same debate, interpreting Google’s silence about model weights as a reason for greater concern. Google has not confirmed that weights were taken.</div>
+ <a class="cta" href="https://x.com/kimmonismus/status/2138016548162097419">View on X &rarr;</a>
+ </article><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">SW</div><div class="who"><div class="n">Simon Willison</div><div class="h">@simonw</div></div><div class="tm">Tue 5:30 PM PT</div></div>
+ <div class="role">Independent developer and co-creator of Django</div>
+ <div class="txt">Using OpenAI&#x27;s Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud which it then models and sends to the printer, is the most Tony Stark Jarvis experience I&#x27;ve ever had</div>
+ <div class="eng"><span class="stat num">1,917 likes</span><span class="stat num">76 reposts</span><span class="stat num">244 replies</span><span class="stat num">37 quotes</span><span class="stat num">67,467 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> A concrete example of a software agent operating desktop applications from spoken instructions.</div>
+ <a class="cta" href="https://x.com/simonw/status/2138085313545457866">View on X &rarr;</a>
+ </article><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">HC</div><div class="who"><div class="n">Harrison Chase</div><div class="h">@hwchase17</div></div><div class="tm">Tue 8:50 PM PT</div></div>
+ <div class="role">CEO of LangChain</div><div class="role" style="margin-top:4px">Excerpt</div>
+ <div class="txt">Getting locked in to a single model provider for anything remotely mission critical is one of the silliest things you can do
+
+Building with a provider sdk (like Claude agent sdk) is the fastest way to get locked in</div>
+ <div class="eng"><span class="stat num">84 likes</span><span class="stat num">7 reposts</span><span class="stat num">75 replies</span><span class="stat num">14 quotes</span><span class="stat num">7,380 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> Starts a debate about whether developers should use a model company’s own agent framework; LangChain sells tools that work across providers.</div>
+ <a class="cta" href="https://x.com/hwchase17/status/2138135708644917566">View on X &rarr;</a>
+ </article>
+  <div class="sec" id="x-ideas"><h2>Tweet ideas</h2><span class="ct">3 suggestions for @matiasriccib</span></div>
+<div class="xnote">Suggestions only. Nothing has been posted or drafted on X. Replies to these posts were checked for points already raised.</div><article class="xi">
+ <div class="top2"><span class="lbl">Suggested reply</span><span class="lbl">Shopping agents</span></div>
+ <div class="ang">Angle: Connect the failed IKEA purchase to the difficulty agents have using websites built for people.</div>
+ <div class="xt" style="background:none;padding:0;margin:0 0 10px"><div class="qt" style="margin:0"><b>Responding to sarah @chowtato</b>“An agent when it failed to purchase had the audacity to say “just simply purchase it yourself””</div></div>
+ <div class="draft">The IKEA one is a good example of why Meta and Sierra are working on Personal Agent Protocol. An agent can start by visiting the company website, see how that company lets agents connect, and open a session to check availability or handle a request directly instead of clicking through pages made for people. You still decide whether it gets read-only or write access. It only helps with companies that support it, and it wouldn’t fix an agent giving you bad safety information, but at least the agent would have a clearer way to finish the task.</div>
+ <div class="src">Reply to <a href="https://x.com/chowtato/status/2138067794675531888">sarah @chowtato</a> &middot; <a href="https://sierra.ai/blog/introducing-personal-agent-protocol">Sierra: Personal Agent Protocol</a></div>
+ </article><article class="xi">
+ <div class="top2"><span class="lbl">Suggested reply</span><span class="lbl">Agent gatekeepers</span></div>
+ <div class="ang">Angle: Separate the transaction a merchant keeps from the agent’s choice of which merchant to recommend.</div>
+ <div class="xt" style="background:none;padding:0;margin:0 0 10px"><div class="qt" style="margin:0"><b>Responding to idan levin @0xidanlevin</b>“agents will increasingly be the gatekeepers of all of that”</div></div>
+ <div class="draft">I think the main difference from social feeds is that an agent often comes back with one answer, so you never see the options it passed over. Retailers are already connecting directly through things like Google’s Universal Commerce Protocol, which lets people buy in AI Mode or Gemini while the retailer stays the merchant of record and keeps its customer data. That preserves the sale for the retailer, but the agent still decides which store comes up first. I’m curious whether you think agents will end up showing users the alternatives they considered.</div>
+ <div class="src">Reply to <a href="https://x.com/0xidanlevin/status/2138136918730654094">idan levin @0xidanlevin</a> &middot; <a href="https://developers.google.com/merchant/ucp">Google: Universal Commerce Protocol</a></div>
+ </article><article class="xi">
+ <div class="top2"><span class="lbl">Suggested reply</span><span class="lbl">Permissions</span></div>
+ <div class="ang">Angle: Add a second limit to time-based permissions: how much an agent is allowed to do.</div>
+ <div class="xt" style="background:none;padding:0;margin:0 0 10px"><div class="qt" style="margin:0"><b>Responding to Sathya @sathya_ui_dev</b>“saner default: access for this task, for an hour, then it expires.”</div></div>
+ <div class="draft">Expiry helps, and I’d pair it with a cap on what the agent can do during that hour. Stripe’s Shared Payment Tokens work this way for purchases: the agent gives a seller a token tied to the customer’s payment method, with a maximum amount and an expiration window. An agent can still do a fair amount of damage in an hour, so having both limits matters. Stripe’s version only covers sellers that accept these tokens, though, and most internal tools don’t have an equivalent built in.</div>
+ <div class="src">Reply to <a href="https://x.com/sathya_ui_dev/status/2138146434394525747">Sathya @sathya_ui_dev</a> &middot; <a href="https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens">Stripe: Shared Payment Tokens</a></div>
+ </article>
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">4 stories</span></div>
+<article class="story">
+    <div class="k">Last-mile delivery &middot; United States</div>
+    <h3>UPS wins court order to recover 170,000 parcels stranded by UniUni</h3>
+    <div class="meta"><span class="stat num">170,000 parcels</span><span class="stat num">Prescription medicines included</span></div>
+    <p>U.S. District Judge Fred Slaughter ordered the failed delivery startup UniUni to give UPS temporary access to closed sorting facilities so UPS can recover about 170,000 stranded packages, FreightWaves reported Tuesday. The order followed a request last week; some of the shipments contain prescription medicines.</p><p>UPS alleged that UniUni breached its contract and is seeking damages. UniUni stopped accepting U.S. shipments on December 16 after a liquidity crisis, leaving more than a million parcels behind by some estimates. A Canadian receiver is seeking U.S. recognition and protection from lawsuits. Supply Chain Dive separately reported Tuesday that UniUni is winding down and owes rival Gofo more than $34 million.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The case shows how a failure at a low-cost subcontracted carrier passes directly to the better-known company whose name the customer sees. Retailers and carriers that spread deliveries across several providers still need plans for recovering inventory if one of those providers shuts down.</div>
+    <a class="cta" href="https://www.freightwaves.com/news/ups-seeks-court-order-to-recover-170k-stranded-parcels-from-uniuni">FreightWaves &rarr;</a>
+    <a class="cta" href="https://www.supplychaindive.com/news/uniuni-winding-down-business-owes-gofo-over-34m/886794/">Supply Chain Dive &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ups-wins-court-order" data-term="story-2026-12-30-ups-wins-court-order"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Ports &middot; Regulation</div>
+    <h3>Federal regulator investigates truck appointments and gate fees at Los Angeles and Long Beach</h3>
+    <div class="meta"><span class="stat num">12 container terminals</span><span class="stat num">Public comment open</span></div>
+    <p>The Federal Maritime Commission has opened an investigation into access rules and traffic fees at the 12 container terminals of the Ports of Los Angeles and Long Beach. Since 2018, terminal operators have required truck appointments and charged a traffic mitigation fee during both peak and off-peak hours; off-peak access had previously been free.</p><p>The commission said available data indicate that mandatory appointments are less effective than free off-peak access at spreading truck traffic and reducing congestion at peak times. It is collecting comments from trucking companies, shippers and others. The investigation is nonadjudicatory and will examine whether the practices comply with the Shipping Act.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>These fees are paid by truckers and cargo owners moving goods through the country’s main container gateway. The inquiry does not itself change the fees, but its findings could put pressure on terminal operators to revise how they price access.</div>
+    <a class="cta" href="https://www.freightwaves.com/news/fmc-opens-investigation-into-truck-appointments-gate-fees-at-los-angeles-and-long-beach-ports">FreightWaves &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-federal-regulator-investigates-truck" data-term="story-2026-12-30-federal-regulator-investigates-truck"></div></details>
+  </article>
+<article class="story">
+    <div class="k">E-commerce &middot; Agentic shopping</div>
+    <h3>Everli is opening its online grocery network to customers’ AI agents</h3>
+    <div class="meta"><span class="stat num">Italy</span><span class="stat num">Multiple retailers</span></div>
+    <p>Italian online grocery platform Everli said Tuesday it is developing technology that would let consumers’ personal AI agents compare prices and products across retailers and place orders. Everli’s own shoppers would still pick and deliver the groceries.</p><p>The company plans to support open protocols including Anthropic’s Model Context Protocol and Google’s Universal Commerce Protocol. CEO Salvatore Palella called groceries “the biggest prize in agentic commerce” because households buy them so frequently. Everli described the capability as being under development.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>If shoppers delegate routine purchases to agents, grocery platforms will compete to be the system those agents can read and order from. Everli is positioning its network as a connection between many agents and many retailers, while keeping the physical delivery work.</div>
+    <a class="cta" href="https://www.pymnts.com/commerce/ecommerce/2026/everli-opens-online-grocery-network-to-ai-agents/">PYMNTS &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-everli-opening-online-grocery" data-term="story-2026-12-30-everli-opening-online-grocery"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Cross-border trade &middot; Logistics startups</div>
+    <h3>Sourcerer raises $5.8M seed round to automate importing with AI agents</h3>
+    <div class="meta"><span class="stat num">$5.8M</span><span class="stat num">Led by a16z speedrun</span></div>
+    <p>San Francisco startup Sourcerer raised a $5.8 million seed round led by a16z speedrun, with participation from Breakwater Ventures, Madrona Pioneer Fund, Launch and other investors. The company sells imported goods like a conventional supplier, while using AI agents for sourcing, quotes, quality checks, financing, freight and customs.</p><p>Sourcerer booked its first revenue in January 2026. It says it has signed several Fortune 500 customers and increased revenue sixteenfold since then; those figures have not been independently verified.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Rather than selling software to importers, Sourcerer takes on the importing work itself. That gives it more responsibility for errors in customs, quality and delivery, which will test how reliably agents can handle exceptions in international trade.</div>
+    <a class="cta" href="https://dealroom.co/news/185516-sourcerer-raises-5-8m-seed-to-automate-cross-border-trade/">Dealroom &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-sourcerer-raises-5-8m" data-term="story-2026-12-30-sourcerer-raises-5-8m"></div></details>
+  </article>
+
+  <div class="sec" id="tech"><h2>Startups &amp; tech</h2><span class="ct">4 stories</span></div>
+<article class="story">
+    <div class="k">Private equity &middot; Company-building</div>
+    <h3>AI-focused holding companies are challenging private equity for large buyouts</h3>
+    <div class="meta"><span class="stat num">$7.7B Baldwin buyout</span><span class="stat num">Reported by The Wall Street Journal</span></div>
+    <p>A new group of AI-focused holding companies is winning buyouts against established private-equity firms, The Wall Street Journal reported Tuesday, according to Dealroom. Michael J. Lee’s Sequence Holdings, about a year old, beat dozens of bidders to take insurance brokerage The Baldwin Group private for $7.7 billion, at $32.50 a share. Michael Dell’s family office committed $4.6 billion to the acquisition, which is expected to close in the first quarter of 2027.</p><p>These buyers say they intend to hold companies for the long term and embed engineering teams to change operations with AI. Josh Kushner’s Thrive Holdings is pursuing a similar strategy and agreed to acquire security company ADT.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The approach changes the usual AI startup model: instead of persuading an existing business to adopt new software, the buyer acquires the business and controls its operations. Whether those changes produce the expected savings remains unproven at this scale.</div>
+    <a class="cta" href="https://dealroom.co/news/185609-ai-holdcos-take-on-pe-with-7-7b-baldwin-buyout/">Dealroom &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ai-focused-holding-companies" data-term="story-2026-12-30-ai-focused-holding-companies"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Space &middot; Communications</div>
+    <h3>SpaceX asks U.S. regulators to approve a 605-satellite network around the Moon</h3>
+    <div class="meta"><span class="stat num">Up to 605 satellites</span><span class="stat num">FCC approval pending</span></div>
+    <p>SpaceX has applied to the Federal Communications Commission for permission to launch Lunarlink, a constellation of up to 605 satellites built on Starlink technology. SpaceX says the network would provide communications on the lunar surface and for crews traveling between Earth and the Moon, along with navigation and imagery.</p><p>The company said it will work with NASA on the network’s parameters. NASA has not said whether Lunarlink will be part of its Artemis program or planned Moon base, NASASpaceflight reported.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The proposal comes as the United States and China prepare to send more missions to the Moon. A dedicated communications network could become shared infrastructure for many lunar operators, while also extending SpaceX’s position in space communications beyond Earth orbit.</div>
+    <a class="cta" href="https://www.nasaspaceflight.com/2026/12/spacex-605-satellite-lunarlink-network-moon-space/">NASASpaceflight &rarr;</a>
+    <a class="cta" href="https://www.reuters.com/business/media-telecom/spacex-seeks-us-approval-lunarlink-moon-network-2026-12-29/">Reuters &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-spacex-asks-u-regulators" data-term="story-2026-12-30-spacex-asks-u-regulators"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Deep tech &middot; India</div>
+    <h3>Indian autonomous-driving startup Minus Zero winds down after five years</h3>
+    <div class="meta"><span class="stat num">Startup closure</span></div>
+    <p>Minus Zero, an autonomous-driving startup backed by Chiratae, is shutting down, cofounder and CEO Gagandeep Reehal said Tuesday. He cited limited capital, weak early customer demand and an ecosystem that was not ready for the technology, and took responsibility for recognizing the financial problem too late.</p><p>Reehal said frontier hardware and AI companies can take eight to ten years to reach product-market fit. He argued that India needs investors willing to wait longer, customers willing to buy early products and more domestic component suppliers. Minus Zero plans to open-source some of its work.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The closure contrasts with continued funding for robotics and physical AI elsewhere. It highlights the gap between financing a technical prototype and finding enough paying customers to sustain a hardware business through long development cycles.</div>
+    <a class="cta" href="https://inc42.com/buzz/chiratae-backed-minus-zero-winds-down-after-five-years/">Inc42 &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-indian-autonomous-driving-startup" data-term="story-2026-12-30-indian-autonomous-driving-startup"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Privacy &middot; Consumer technology</div>
+    <h3>Sony tells PlayStation users about AI training policy that took effect in September</h3>
+    <div class="meta"><span class="stat num">Effective Sept. 29</span></div>
+    <p>Sony notified PlayStation users last week of a privacy policy update allowing it to use personal information to develop and train AI and machine learning models. The Verge reported that the updated policy took effect on September 29 and does not give players a clear way to opt out.</p><p>Sony’s notice says the changes make its privacy policy more consistent and combine regional policies into a single global one. The notice also said users did not need to take any action for the changes to take effect. Sony had not answered The Verge’s question about whether users could opt out.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Consumer platforms hold large amounts of behavioral data that can be used to train AI. The timing of the notice, months after the policy took effect, raises questions about how clearly users were informed before their data could be used.</div>
+    <a class="cta" href="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training">The Verge &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-sony-tells-playstation-users" data-term="story-2026-12-30-sony-tells-playstation-users"></div></details>
+  </article>
+
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">9 transactions</span></div>
+<div class="tx"><div class="day">Reported Dec 29–30</div><a class="row" href="https://www.reuters.com/legal/litigation/south-korea-blocks-navers-11-billion-takeover-crypto-exchange-operator-2026-12-30/"><div class="av" style="background:#1e3a5f">N</div><div class="mid"><div class="n">Naver Financial / Dunamu</div><div class="s">South Korean regulator blocks takeover of Upbit operator; both companies express regret</div></div><div class="amt"><div class="a num">$11B</div><div class="s">Blocked</div></div></a><a class="row" href="https://dealroom.co/news/185609-ai-holdcos-take-on-pe-with-7-7b-baldwin-buyout/"><div class="av" style="background:#33302a">BG</div><div class="mid"><div class="n">The Baldwin Group</div><div class="s">Sequence Holdings to take insurer private at $32.50 a share; Michael Dell’s family office committed $4.6B</div></div><div class="amt"><div class="a num">$7.7B</div><div class="s">Buyout</div></div></a><a class="row" href="https://dealroom.co/news/185701-samsung-sdi-to-take-full-control-of-us-battery-venture-in-812m-stellanti/"><div class="av" style="background:#1d3d38">SS</div><div class="mid"><div class="n">Samsung SDI / Stellantis</div><div class="s">Samsung SDI to buy Stellantis’s 49% of their Indiana battery venture; remaining battery cooperation continues</div></div><div class="amt"><div class="a num">~$812M</div><div class="s">Acquisition</div></div></a><a class="row" href="https://dealroom.co/news/185665-wemade-hands-control-to-chinese-investors-in-691m-stake-sale/"><div class="av" style="background:#3d2a2a">W</div><div class="mid"><div class="n">Wemade</div><div class="s">Founder selling 39.33% stake to Hong Kong-linked NeoPulse; proceeds go to founder</div></div><div class="amt"><div class="a num">$691M</div><div class="s">Stake sale</div></div></a><a class="row" href="https://www.entrust.com/company/newsroom/entrust-acquires-plainid"><div class="av" style="background:#24344a">P</div><div class="mid"><div class="n">PlainID</div><div class="s">Acquired by Entrust for AI agent authorization; price estimated by Calcalist, terms undisclosed</div></div><div class="amt"><div class="a num">~$250M</div><div class="s">Acquisition</div></div></a><a class="row" href="https://dealroom.co/news/185662-chipmaker-xtx-jumps-98-in-hong-kong-debut-raising-67-9m/"><div class="av" style="background:#332b18">XT</div><div class="mid"><div class="n">Xin Tianxia</div><div class="s">Hong Kong IPO; Chinese memory-chip designer rose 98% on debut</div></div><div class="amt"><div class="a num">$67.9M</div><div class="s">IPO</div></div></a><a class="row" href="https://dealroom.co/news/185724-rerun-raises-36m-series-a-for-robotics-data-valued-at-185m/"><div class="av" style="background:#1d3d38">R</div><div class="mid"><div class="n">Rerun</div><div class="s">Stockholm robotics-data startup; valued at about $185M; Spark Capital likely lead, per Dealroom</div></div><div class="amt"><div class="a num">$36M</div><div class="s">Series A</div></div></a><a class="row" href="https://www.eu-startups.com/2026/12/consortium-led-by-founder-milan-daniels-and-omoda-brands-co-ceo-to-take-majority-stake-in-amsterdams-otrium/"><div class="av" style="background:#33302a">O</div><div class="mid"><div class="n">Otrium</div><div class="s">Founder and Omoda Brands co-CEO lead consortium buying control of Dutch online fashion outlet</div></div><div class="amt"><div class="a num">Undisclosed</div><div class="s">Control sale</div></div></a><a class="row" href="https://dealroom.co/news/185516-sourcerer-raises-5-8m-seed-to-automate-cross-border-trade/"><div class="av" style="background:#1e3a5f">S</div><div class="mid"><div class="n">Sourcerer</div><div class="s">a16z speedrun leads; cross-border trade automation</div></div><div class="amt"><div class="a num">$5.8M</div><div class="s">Seed</div></div></a></div>
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Holiday week &middot; pre-U.S. open</span></div>
+<div class="tx stk"><div class="day">U.S. moves via CNBC · Asian markets and gold via dpa</div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">SPX</div><div class="mid"><div class="n">S&amp;P 500</div><div class="px num">7,393.40 · Tue close</div></div><div class="pct dn num">−0.34%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">NDX</div><div class="mid"><div class="n">Nasdaq Composite</div><div class="px num">24,936.33 · Tue close</div></div><div class="pct dn num">−0.61%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">DJI</div><div class="mid"><div class="n">Dow Jones</div><div class="px num">50,455.94 · Tue close</div></div><div class="pct dn num">−0.05%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:11px">GOOGL</div><div class="mid"><div class="n">Alphabet</div><div class="px num">Following Google’s breach disclosure · Tue</div></div><div class="pct dn num">−1.6%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">HSI</div><div class="mid"><div class="n">Hang Seng</div><div class="px num">22,723.81 · Wed close</div></div><div class="pct up num">+1.01%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:11px">N225</div><div class="mid"><div class="n">Nikkei 225</div><div class="px num">61,060.46 · Wed close</div></div><div class="pct up num">+0.5%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:11px">KOSPI</div><div class="mid"><div class="n">Kospi</div><div class="px num">5,177.80 · Wed close</div></div><div class="pct dn num">−1.16%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">XAU</div><div class="mid"><div class="n">Gold</div><div class="px num">$3,565 per ounce · Wednesday</div></div><div class="pct up num">+0.6%</div></div></div><article class="story">
+    <div class="k">U.S. and Asian markets</div>
+    <h3>Wall Street falls for a second day as chip stocks slide and Treasury yields rise</h3>
+    <div class="meta"><span class="stat num">10-year: 5.06%</span><span class="stat num">Fed minutes today</span></div>
+    <p>U.S. stocks ended lower on Tuesday, with losses concentrated in technology. Micron fell 4%, and Oracle lost 2%, CNBC reported. The 10-year Treasury yield rose by more than two basis points to 5.06%. Investors were also weighing the conflict over Cuba and uncertainty about demand for AI.</p><p>Asian markets were mixed on Wednesday. Hong Kong and Tokyo rose, while Seoul fell as Samsung Electronics and SK Hynix declined. The U.S. dollar index stayed near a 22-month high. Brent crude fell to around $86 a barrel after industry data showed a significant rise in U.S. oil inventories, dpa reported.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Higher long-term bond yields raise borrowing costs for the companies financing AI infrastructure, which helps explain why semiconductor and cloud shares are reacting strongly to both yield moves and questions about AI returns.</div>
+    <a class="cta" href="https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html">CNBC &rarr;</a>
+    <a class="cta" href="https://dpa-international.com/economics/urn:newsml:dpa.com:20090101:261230-930-218120">dpa &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-wall-street-falls-second" data-term="story-2026-12-30-wall-street-falls-second"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Monetary policy &middot; United States</div>
+    <h3>Traders see high odds of another Federal Reserve rate increase in January</h3>
+    <div class="meta"><span class="stat num">Fed funds: 4%–4.25%</span><span class="stat num">85% odds of January hike</span></div>
+    <p>Investors saw an 85% probability early Tuesday of a quarter-point increase at the Federal Reserve’s January 26–27 meeting, according to CME FedWatch data cited by CNBC. At its December 8–9 meeting, the Fed unanimously raised its main rate by a quarter point to a range of 4% to 4.25%.</p><p>The Fed will release minutes from that meeting on Wednesday. The average 30-year fixed mortgage rate was 7.30% in the week ended December 18, down from a three-year high of 7.5% on October 9, according to the Mortgage Bankers Association.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The minutes may show how much agreement there was among policymakers about further increases. Another hike would add to pressure on borrowing for households and businesses, although mortgage rates also depend on longer-term bond yields.</div>
+    <a class="cta" href="https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html">CNBC &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-traders-see-high-odds" data-term="story-2026-12-30-traders-see-high-odds"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Financial regulation &middot; United States</div>
+    <h3>Judge halts single-stock perpetual contracts approved for Kalshi, Coinbase and Bitnomial</h3>
+    <div class="meta"><span class="stat num">Preliminary ruling</span><span class="stat num">CFTC vs. SEC jurisdiction</span></div>
+    <p>U.S. District Judge Lorna Schofield in Manhattan on Tuesday put on hold the Commodity Futures Trading Commission’s approval of perpetual contracts tied to individual stocks. These are leveraged bets on a company’s share price that do not expire. Kalshi, Bitnomial and Coinbase launched them this month; the CFTC has seven days to comply with the order.</p><p>The judge found that challengers were likely to show the contracts are security-based swaps, which fall under the Securities and Exchange Commission, rather than futures the CFTC can authorize. The case was brought by a coalition whose members include Cboe and Citadel Securities, with CME filing a brief in support.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The ruling draws a preliminary boundary around efforts to bring crypto-style leveraged products into U.S. stock trading. A final decision will determine which regulator oversees these products and what protections apply to retail traders.</div>
+    <a class="cta" href="https://www.reuters.com/legal/government/us-judge-blocks-kalshi-coinnbase-stock-perpetuals-2026-12-29/">Reuters &rarr;</a>
+    <a class="cta" href="https://decrypt.co/385762/cftc-overstepped-approving-stock-perps-kalshi-coinbase">Decrypt &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-judge-halts-single-stock" data-term="story-2026-12-30-judge-halts-single-stock"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Markets &middot; Media</div>
+    <h3>Judge finds paid early access to Trump’s Truth Social posts likely unconstitutional</h3>
+    <div class="meta"><span class="stat num">$100,000 per month</span></div>
+    <p>U.S. District Judge J. Paul Oetken ruled Tuesday that the service selling Wall Street firms early access to President Trump’s Truth Social posts likely violates the Constitution. According to The Guardian, subscribers paid $100,000 a month for the feed, known as Truth API. Trump is the largest shareholder in Truth Social’s parent company.</p><p>The Intercept and the Freedom of the Press Foundation brought the lawsuit. The judge rejected the argument that an advantage of milliseconds was too small to cause irreparable harm. The defendants’ lawyers did not immediately respond to requests for comment reported by The Guardian.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Financial firms already pay for faster access to many kinds of market data. This case differs because the information comes from the president and can itself move markets, raising questions about equal access to government information.</div>
+    <a class="cta" href="https://www.theguardian.com/us-news/2026/dec/29/trump-judge-truth-social-wall-street">The Guardian &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-judge-finds-paid-early" data-term="story-2026-12-30-judge-finds-paid-early"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Competition &middot; South Korea</div>
+    <h3>South Korea blocks Naver’s merger with the operator of Upbit</h3>
+    <div class="meta"><span class="stat num">$11B</span><span class="stat num">Share swap rejected</span></div>
+    <p>South Korea’s Fair Trade Commission rejected Naver Financial’s proposed acquisition of Dunamu, operator of the Upbit cryptocurrency exchange, on Wednesday. The regulator said combining Naver’s search and payment businesses with a company holding 70% of the country’s crypto trading market could harm competition, and that remedies would be difficult to monitor.</p><p>The commission overturned an examiner’s earlier recommendation to approve the deal with conditions. Naver, Naver Financial and Dunamu expressed “deep regret,” saying the decision would limit their ability to expand globally. The regulator said the companies could still cooperate through business agreements.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The decision signals strict scrutiny of combinations between large internet platforms and financial services, even when the companies do not directly compete in every market.</div>
+    <a class="cta" href="https://en.yna.co.kr/view/AEN20261230003551320">Yonhap &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-south-korea-blocks-naver" data-term="story-2026-12-30-south-korea-blocks-naver"></div></details>
+  </article>
+
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">5 stories</span></div>
+<article class="story">
+    <div class="k">Americas &middot; Follow-up</div>
+    <h3>Trump says U.S. is talking to Cuba daily as UN chief calls strikes a violation of international law</h3>
+    <div class="meta"><span class="stat num">UN Security Council</span><span class="stat num">No further strikes reported</span></div>
+    <p>President Trump said Secretary of State Marco Rubio was holding talks with Cuban officials on a daily basis and discussing U.S. terms, without giving details. Trump also warned that U.S. patience was not unlimited. At an emergency UN Security Council meeting, Secretary-General António Guterres called Monday’s strike on Havana a violation of international law and a dangerous escalation.</p><p>Trump repeated his accusation that Cuba was developing attack drones and suggested, without presenting evidence, that Iran could have supplied some weapons. He said the U.S. would never seek permission to defend itself. Cuba has denied developing weapons that threaten the United States. Several defense analysts told the BBC that the drones pictured in Havana were unlikely to pose more than a minimal threat.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Diplomatic contact alongside continued threats leaves both de-escalation and further military action possible. Congress is expected to take up the question when Democrats assume control in January.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo">BBC News &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-trump-says-u-talking" data-term="story-2026-12-30-trump-says-u-talking"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Europe &middot; Ukraine</div>
+    <h3>Russian attacks cut power across Ukraine and trap 223 miners ahead of New Year truce</h3>
+    <div class="meta"><span class="stat num">223 miners</span><span class="stat num">Ceasefire due Dec 30</span></div>
+    <p>Russian attacks early Wednesday caused power outages in Kyiv and nine other regions and killed at least one person, Al Jazeera reported. A blackout in Kryvyi Rih left 223 miners underground, regional officials said, and rescuers were working to bring them out.</p><p>The strikes came before a U.S.-brokered 48-hour ceasefire scheduled to begin at 21:01 GMT on Wednesday. Ukrainian President Volodymyr Zelenskyy had warned that Russia was preparing an attack before the truce. Both countries are also expected to begin exchanging 700 prisoners of war on Wednesday.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The attacks again targeted Ukraine’s energy system during winter. The limited truce and prisoner exchange are among the few areas of cooperation between the two sides.</div>
+    <a class="cta" href="https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground">Al Jazeera &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-russian-attacks-cut-power" data-term="story-2026-12-30-russian-attacks-cut-power"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Asia &middot; South China Sea</div>
+    <h3>China nears completion of a military runway on disputed Antelope Reef</h3>
+    <div class="meta"><span class="stat num">Nearly 2-mile runway</span><span class="stat num">Expected in 2027</span></div>
+    <p>Satellite images show China steadily building a military base on Antelope Reef in the Paracel Islands, less than 200 miles from Vietnam, The Guardian reported. A runway of nearly two miles could accommodate fighter jets, bombers and surveillance aircraft and is expected to be completed in 2027.</p><p>Gregory Poling of the Asia Maritime Transparency Initiative said the base would mainly improve China’s ability to pressure Vietnam, including its fishing vessels. China claims most of the South China Sea; a 2016 international tribunal rejected the legal basis for Beijing’s broad historic claims.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>A large share of global trade passes through the South China Sea. Additional military infrastructure increases the risk that encounters between patrol vessels, fishing boats and aircraft could escalate.</div>
+    <a class="cta" href="https://www.theguardian.com/world/2026/dec/30/china-nearing-completion-military-runway-disputed-south-china-sea">The Guardian &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-china-nears-completion-military" data-term="story-2026-12-30-china-nears-completion-military"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Europe &middot; Defense</div>
+    <h3>Türkiye says Russian S-400 missile systems have left the country, clearing a path toward F-35 jets</h3>
+    <div class="meta"><span class="stat num">NATO</span><span class="stat num">Destination not disclosed</span></div>
+    <p>Türkiye’s Defense Ministry said Wednesday that the country’s Russian-made S-400 air defense systems had departed and that it had informed the U.S. defense secretary. It said it would provide more details on Thursday.</p><p>The U.S. removed Türkiye from the F-35 program and imposed sanctions after Ankara bought the S-400s in 2019, citing risks to American aircraft. U.S. Secretary of State Marco Rubio must still certify to Congress that Türkiye no longer possesses the systems before an F-35 sale can proceed.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Removing the systems resolves a dispute that has strained relations between the two NATO allies for seven years. The destination of the missiles remains unknown, which could determine whether the move raises concerns elsewhere.</div>
+    <a class="cta" href="https://www.aljazeera.com/news/2026/12/30/turkiye-says-russian-made-s-400-missile-systems-leave-the-country">Al Jazeera &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-t-rkiye-says-russian" data-term="story-2026-12-30-t-rkiye-says-russian"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Middle East &middot; Yemen</div>
+    <h3>Houthis say Saudi strikes killed dozens in the Red Sea port city of Mokha</h3>
+    <div class="meta"><span class="stat num">Casualty claim unconfirmed</span></div>
+    <p>The Houthis said Saudi strikes killed dozens of people in Mokha, a port city on Yemen’s Red Sea coast, The New York Times reported Tuesday. Saudi Arabia had not commented on the claim when the Times published its report.</p><p>Yemen’s government began an operation months ago, with Saudi support, to retake Mokha from the Iran-backed Houthis.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Mokha lies near the Bab el-Mandeb strait, the southern entrance to the Red Sea. Renewed fighting there adds to risks for civilians and for shipping routes that connect Asia and Europe.</div>
+    <a class="cta" href="https://www.nytimes.com/2026/12/29/world/middleeast/saudi-strikes-mokha-yemen-houthis.html">The New York Times &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-houthis-say-saudi-strikes" data-term="story-2026-12-30-houthis-say-saudi-strikes"></div></details>
+  </article>
+
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">6 dates</span></div>
+<div class="tx ahead"><div class="row"><div class="when"><div class="m">Dec</div><div class="d">30</div></div><div class="mid"><div class="n">Federal Reserve minutes</div><div class="s">Release of minutes from the December 8–9 meeting</div></div></div><div class="row"><div class="when"><div class="m">Dec</div><div class="d">30</div></div><div class="mid"><div class="n">Ukraine–Russia ceasefire</div><div class="s">48-hour truce scheduled to begin at 6:01 PM ART</div></div></div><div class="row"><div class="when"><div class="m">Dec</div><div class="d">31</div></div><div class="mid"><div class="n">Türkiye on S-400s</div><div class="s">Defense ministry promised more details on Thursday</div></div></div><div class="row"><div class="when"><div class="m">Jan</div><div class="d">1</div></div><div class="mid"><div class="n">New Year’s Day</div><div class="s">U.S. stock markets closed Friday; date Trump named for threatened tariffs on Canadian vehicles</div></div></div><div class="row"><div class="when"><div class="m">Jan</div><div class="d">3</div></div><div class="mid"><div class="n">New U.S. Congress</div><div class="s">Democrats take control of the House and Senate</div></div></div><div class="row"><div class="when"><div class="m">Feb</div><div class="d">9</div></div><div class="mid"><div class="n">House AI hearing</div><div class="s">Leaders of five major technology companies to testify</div></div></div></div>
+<!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-12-30"></div>
+  </section>
+
+  <footer>
+    Tweet ideas now use explanatory replies that quote the specific line they respond to, following feedback on December 29.<br><br>
+    Daily Brief &middot; Wednesday, December 30, 2026 &middot; Built for Matias Ricci<br>
+    Sources: Google, Reuters, CNBC, BBC News, The Guardian, The Information, Investing.com, Yonhap, Yonhap Infomax, FreightWaves, Supply Chain Dive, PYMNTS, Dealroom, NASASpaceflight, Inc42, The Verge, Entrust, EU-Startups, dpa, Decrypt, Al Jazeera, The New York Times, Sierra, Stripe, X.
+  </footer>
+</main>
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
