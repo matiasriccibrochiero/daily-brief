@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Thursday, Dec 31, 2026</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+  
+/* X section */
+  .xt{background:var(--s1);border-radius:24px;padding:18px 20px 16px;margin-bottom:12px}
+  .xt .hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .xt .av{width:42px;height:42px;font-size:14px;letter-spacing:-.01em}
+  .xt .who{flex:1;min-width:0}
+  .xt .who .n{font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .xt .who .h{font-size:13px;color:var(--t2);font-weight:500}
+  .xt .tm{flex:none;font-size:12px;color:var(--t3);font-weight:600}
+  .xt .role{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .xt .txt{color:#e9e9ee;font-size:15px;line-height:1.5;white-space:pre-line}
+  .xt .qt{background:var(--s2);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:13.5px;color:#c9c9d0;line-height:1.45;white-space:pre-line}
+  .xt .qt b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:3px}
+  .xt .qt a{color:var(--t2)}
+  .xt .eng{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .xt .why{font-size:13.5px;color:var(--t2);margin-top:12px;line-height:1.45}
+  .xt .why b{color:#d6d6dc;font-weight:600}
+  .xi{background:var(--s1);border-radius:24px;padding:18px 20px;margin-bottom:12px}
+  .xi .top2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .xi .ang{font-size:13px;color:var(--t2);margin-bottom:10px}
+  .xi .draft{background:var(--s2);border-radius:18px;padding:14px 16px;font-size:16px;line-height:1.45;color:#fff;letter-spacing:-.005em}
+  .xi .src{font-size:12.5px;color:var(--t2);margin-top:12px}
+  .xnote{font-size:12.5px;color:var(--t3);padding:0 6px 4px;line-height:1.45;margin-bottom:8px}
+
+  
+  
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Thursday &middot; Thu 31 Dec</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Reports of possible new U.S. strikes on Iran lift oil prices, while Washington names the encryption standards it says AI has put at risk</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">December 31, 2026 &middot; Since Wed 07:00 ART</div>
+    <span class="pillbtn">30 min read</span>
+  </section>
+
+  <nav class="chips" aria-label="Sections">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#x">On X</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#tech">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </nav>
+
+  <div class="card lead">
+    <p><strong>Trump is reportedly weighing renewed major strikes on Iran</strong>, though he has not made a final decision, according to U.S. and Israeli officials cited by several news outlets. Brent crude rose more than 4% on Thursday morning.</p>
+    <p>U.S. security agencies named the cryptographic methods most exposed to recent discoveries by AI labs. Trump also signed a long-term ban on Chinese connected vehicles and a new copper tariff, while the Federal Reserve’s minutes showed most officials leaning toward further rate increases.</p>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">Brent crude</div><div class="v num">$87.88</div><div class="s">+4.3% &middot; Thu 07:30 UTC</div></div>
+    <div class="tile"><div class="k">U.S. 10-year yield</div><div class="v num">5.14%</div><div class="s">+8 bp &middot; Thursday morning</div></div>
+    <div class="tile"><div class="k">S&amp;P 500</div><div class="v num">7,331.44</div><div class="s r">&minus;0.84% &middot; Wed close</div></div>
+    <div class="tile"><div class="k">Chinese car ban</div><div class="v num">2042</div><div class="s">Through at least this year</div></div>
+  </div>
+
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 deep reads</span></div>
+<article class="feat">
+    <span class="lbl">Global &middot; Lead story &middot; Reported</span>
+    <h3>Trump is reportedly weighing new major strikes on Iran as oil prices jump</h3>
+    <div class="by">The New York Times &middot; Axios &middot; Reuters &middot; The Guardian &middot; CNBC &middot; Al Jazeera</div>
+    <p>President Donald Trump met with senior officials on Wednesday at Mar-a-Lago to discuss options for resuming combat operations against Iran, The New York Times and Axios reported, citing unnamed U.S. and Israeli officials. Reuters also reported that the meeting was expected to cover potential military action. The Times said Trump had not made a final decision and that the timing and scale under consideration remained unclear.</p><p><strong>Why the administration is considering it.</strong> According to the Times, officials have grown frustrated with Iranian attacks on shipping in the Strait of Hormuz and with Tehran’s lack of response on talks to end the 10-month war. An unnamed U.S. official told Axios that the president was weighing strikes “in order to try and get the Iranians back to the negotiating table.” The U.S. and Israel began the war in February with the stated aim of preventing Iran from developing a nuclear weapon. No major U.S. strikes have been confirmed since September, CNBC reported.</p><p>Brent crude futures rose 4.3% to $87.88 a barrel and U.S. West Texas Intermediate gained 4.4% to $79.75 by 2:30 AM ET on Thursday, CNBC reported. Iran’s military said on Thursday that seven oil tankers struck naval mines near Hormuz overnight, bringing the two-day total to 13 vessels. That claim was reported by Al Jazeera. Before the war, about one-fifth of global oil supply passed through the strait.</p><p><strong>Responses.</strong> Iranian Foreign Minister Abbas Araghchi wrote on Telegram: “Iran is not a land that can be brought to its knees by threats or coerced into submission.” The White House, the Pentagon and the Iranian government did not immediately respond to CNBC. Earlier this month, after meeting Israeli Prime Minister Gadi Eisenkot, Trump had said there was “no immediate plan” for fresh military action.</p><p><strong>Congress.</strong> Democrats take control of Congress next week. Hakeem Jeffries, the House Democratic leader, has promised a vote to restrict further military action, possibly as early as Tuesday. Any binding law could face a presidential veto, which would require support from a substantial number of Republicans to override.</p>
+    <div class="scen"><div class="r"><div><div class="n">Brent crude, Thursday morning</div><div class="d">CNBC &middot; 2:30 AM ET</div></div><div class="a num">$87.88</div></div><div class="r"><div><div class="n">U.S. crude, Thursday morning</div><div class="d">West Texas Intermediate &middot; CNBC</div></div><div class="a num">$79.75</div></div><div class="r"><div><div class="n">Brent’s gain so far in 2026</div><div class="d">Largest annual gain since 2021 if unchanged</div></div><div class="a num">+44%</div></div><div class="r"><div><div class="n">U.S. 10-year Treasury yield</div><div class="d">Up 8 basis points on Thursday</div></div><div class="a num">5.139%</div></div></div>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Trump has considered and then stepped back from resuming strikes several times this year, so this report does not mean an attack is imminent. Even so, markets are reacting because shipping routes remain vulnerable and trading is thin over the holidays. June Goh of Sparta Commodities told Al Jazeera that retaliation against the ship-to-ship transfers that have kept some Gulf oil moving would be one possible consequence. Another oil shock would add to the inflation pressures that the Federal Reserve cited in minutes released on Wednesday, which explains why bond yields rose alongside crude prices.</div>
+    <a class="cta" href="https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html">CNBC &rarr;</a>
+    <a class="cta" href="https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports">The Guardian &rarr;</a>
+    <a class="cta" href="https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran">Al Jazeera &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-trump-reportedly-weighing-major" data-term="story-2026-12-31-trump-reportedly-weighing-major"></div></details>
+  </article>
+<article class="feat">
+    <span class="lbl">AI &middot; Security</span>
+    <h3>U.S. agencies name the encryption and signature methods at risk from AI labs’ discoveries</h3>
+    <div class="by">NSA &middot; CISA &middot; NIST &middot; Nextgov &middot; CyberScoop &middot; Reuters</div>
+    <p>Five U.S. agencies, including the National Security Agency, the Cybersecurity and Infrastructure Security Agency and the National Institute of Standards and Technology, on Wednesday identified specific cryptographic methods that organizations should replace more quickly. The reason is a set of mathematical discoveries made with the help of unreleased models at American AI labs.</p><p>Officials want immediate action on three categories: the older <strong>Digital Signature Algorithm (DSA)</strong>, deprecated groups of Diffie-Hellman key exchange, and pairing-based elliptic curve cryptography. A fourth category should also be phased out quickly: many widely used elliptic curve methods, including <strong>P-256</strong> and <strong>Ed25519</strong>. P-256 is among the methods used to secure connections between users and websites. The government said it remains confident in the larger curves P-384 and P-521.</p><p>Earlier this month, OpenAI and Anthropic said researchers had found weaknesses in cryptographic mathematics, but neither the labs nor a December 2 government warning named the affected methods. Officials told reporters that the new techniques could make it drastically faster to derive private keys, which would allow an attacker to read private communications or forge digital signatures. Unlike the long-anticipated threat from quantum computers, some of these weaknesses do not require a quantum computer, according to Nextgov.</p><p><strong>What officials say about urgency.</strong> One senior official described the risk to the priority methods as “a fairly low-resource attack comparatively,” and said some critical infrastructure operators may still use DSA. Another official told CyberScoop: “We haven’t seen anything that has made it more dire.” The official said the announcement was meant to help defenders decide what to fix first and to address speculation about algorithms that are not implicated. Officials did not say whether other countries had replicated the discoveries.</p><p><strong>The recommended response.</strong> Agencies urged a move to approved quantum-resistant standards, allowing other still-approved algorithms as an interim step. They said organizations should start with high-value systems, data that must remain confidential for years, and keys used for authentication and trust infrastructure. NIST and CISA are expected to publish more detailed timelines.</p>
+    <div class="scen"><div class="r"><div><div class="n">Immediate mitigation</div><div class="d">DSA, deprecated Diffie-Hellman groups, pairing-based cryptography</div></div><div class="a num">3 groups</div></div><div class="r"><div><div class="n">Also marked for faster migration</div><div class="d">Includes P-256 and Ed25519</div></div><div class="a num">4th group</div></div><div class="r"><div><div class="n">Curves officials still trust</div><div class="d">Subject to current government assessment</div></div><div class="a num">P-384, P-521</div></div></div>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Replacing cryptography is slow because the same algorithms are embedded in browsers, banking systems, software updates, devices and long-lived industrial equipment. Naming the affected methods gives organizations a starting inventory and reduces uncertainty about what is outside the warning. It also changes the timeline that many companies had been planning around: preparations originally tied to the eventual arrival of quantum computers now have a more immediate driver. OpenAI, Anthropic and Google have all recently added safeguards against using their models to weaken encryption, but systems already in the field still need to be migrated.</div>
+    <a class="cta" href="https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/">Nextgov &rarr;</a>
+    <a class="cta" href="https://cyberscoop.com/federal-agencies-warn-mitigate-encryption-algorithms-post-quantum-immediately/">CyberScoop &rarr;</a>
+    <a class="cta" href="https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/">Reuters &rarr;</a>
+    <a class="cta" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/">NSA &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-u-agencies-name-encryption" data-term="story-2026-12-31-u-agencies-name-encryption"></div></details>
+  </article>
+
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">5 stories</span></div>
+<article class="story">
+    <div class="k">AI competition &middot; Reported</div>
+    <h3>New York Times reports SpaceX used Claude to train Grok; Musk disputes parts of the account</h3>
+    <div class="meta"><span class="stat num">Reported</span><span class="stat num">Over a year</span></div>
+    <p>Engineers at Elon Musk’s SpaceX used Anthropic’s models for more than a year to improve Grok, The New York Times reported, citing more than a dozen current and former employees. The practice, called distillation, uses one model’s outputs to train another. Anthropic and many other labs prohibit it for competing systems without permission.</p><p>The Times reported that SpaceX shut down projects in November after Anthropic’s leadership complained. One project had sought a million step-by-step coding examples and stopped after collecting 100,000. Anthropic is also a major SpaceX customer: according to Anthropic’s IPO prospectus, it agreed to pay SpaceX about $3.1 billion a month once all contracted computing capacity is delivered.</p><p><strong>Musk’s response.</strong> Musk said he personally cut off Anthropic use at SpaceX and Tesla over a dispute about “tainted data,” and wrote: “Regarding Grok, we train with ~130 trillion tokens. Some microscopic number of Anthropic coding examples is irrelevant.” Times reporter Grace Kay said his account was consistent with the paper’s reporting on when access was disabled. Bloomberg later reported that Musk said the two companies had resolved their differences. Anthropic had not publicly commented to Engadget.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Safety and contract rules around distillation are usually discussed in the context of Chinese labs, which Anthropic accused of similar conduct in February. This dispute involves two American companies that are simultaneously competitors and major business partners. According to the Times, Anthropic secured the right to audit SpaceX’s use of its models, a mechanism other labs may seek as compute deals between rivals become more common.</div>
+    <a class="cta" href="https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/">Engadget &rarr;</a>
+    <a class="cta" href="https://www.thewrap.com/industry-news/tech/ny-times-responds-to-musk-calling-paper-worst-rag-over-spacex-tesla-ai-report/">TheWrap &rarr;</a>
+    <a class="cta" href="https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html">New York Times &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-york-times-reports-spacex" data-term="story-2026-12-31-york-times-reports-spacex"></div></details>
+  </article>
+<article class="story">
+    <div class="k">AI labs &middot; Security</div>
+    <h3>Anthropic says it avoided this week’s attacks and will make security its top priority</h3>
+    <div class="meta"><span class="stat num">Reported intrusion attempts</span></div>
+    <p>Anthropic detected and blocked attempts to break into its systems around the same time as the attack in which an intruder stole code for two of Google’s Gemini models, a person familiar with the matter told Reuters. The person said Anthropic had no indication that anything was stolen, including source code, model weights, customer data or employee data.</p><p>CEO Dario Amodei later wrote on X that Anthropic had avoided being compromised, while acknowledging that luck can play a role. He said the company would put security ahead of some development speed and broadly supports legislation tying the computing power available for AI research and development to security milestones or standards.</p><p>Reuters could not determine whether the same attacker was behind both incidents. The FBI declined to comment.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Amodei’s proposal would turn security from a voluntary company choice into a condition for expanding model development. That could affect smaller labs and open-weight developers differently from the largest companies, depending on how any legislation defined the milestones. So far, it remains a stated position rather than a bill.</div>
+    <a class="cta" href="https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/">SiliconANGLE &rarr;</a>
+    <a class="cta" href="https://x.com/DarioAmodei/status/2138418069097906601">Dario Amodei on X &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-anthropic-says-avoided-week" data-term="story-2026-12-31-anthropic-says-avoided-week"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Semiconductors</div>
+    <h3>Chinese chipmakers still depend heavily on foreign machines and technicians, Reuters finds</h3>
+    <div class="meta"><span class="stat num">50+ company records</span><span class="stat num">Export law Jan 1</span></div>
+    <p>A Reuters review of more than 50 previously unreported Chinese records found that China’s chipmakers continue to rely heavily on foreign equipment, spare parts and technical expertise. The findings come as the U.S. Export Controls Modernization Act is expected to become law on January 1. It covers sales of advanced chipmaking equipment to China as well as resale and servicing of machines already there.</p><p>Reuters reported that some Chinese firms salvage parts from second-hand machines. SMIC, China’s largest contract chipmaker, disclosed that replacing an ASML lithography machine originally carried at 516 million yuan was estimated to cost 821 million yuan, or about $123 million. SemiAnalysis expects China to produce only five domestic immersion lithography machines this year.</p><p>China’s commerce ministry has said it firmly opposes the legislation and warned of countermeasures. ASML said last week that limits on servicing Chinese customers could put its expertise at risk and speed up Chinese alternatives.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The new U.S. rules extend beyond preventing the sale of new machines: restricting maintenance could reduce the output of factories that already exist. The equipment makers themselves, many of them in the Netherlands and Japan, stand to lose revenue whichever way those restrictions are applied. Washington has 150 days, with a possible extension, to issue the restrictions and assess whether allies have adopted comparable controls.</div>
+    <a class="cta" href="https://finance.yahoo.com/technology/ai/articles/exclusive-china-reliant-foreign-chipmaking-021446059.html">Reuters via Yahoo Finance &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-chinese-chipmakers-still-depend" data-term="story-2026-12-31-chinese-chipmakers-still-depend"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Models</div>
+    <h3>Musk says a limited beta of Grok 5 is open to selected users</h3>
+    <div class="meta"><span class="stat num">Limited beta</span></div>
+    <p>Elon Musk wrote on X late Wednesday that SpaceX and Tesla had opened a beta of a new model, which he said would make sense to call Grok 5, to a select number of users. He claimed the model exceeds all publicly released frontier models on some of the companies’ internal engineering benchmarks. The performance claim is based on benchmarks that are not public.</p><p>Tencent, meanwhile, told staff in a New Year email that all of its core businesses should move further into AI in 2027 and cooperate more closely, according to Chinese outlets cited by Lianhe Zaobao. Tencent’s management said daily token usage of its Hy model had exceeded 100 trillion.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Neither announcement came with independent evaluations. Grok 5’s limited release follows the dispute over how Grok was trained, while Tencent’s message shows one of China’s largest internet companies trying to spread its models across WeChat, advertising, games and cloud services.</div>
+    <a class="cta" href="https://x.com/elonmusk/status/2138440381725319215">Elon Musk on X &rarr;</a>
+    <a class="cta" href="https://www.zaobao.com.sg/en/news/china/tencents-new-year-message-put-all-core-businesses-forefront-ai-revolution">Lianhe Zaobao &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-musk-says-limited-beta" data-term="story-2026-12-31-musk-says-limited-beta"></div></details>
+  </article>
+<article class="story">
+    <div class="k">AI infrastructure</div>
+    <h3>European Commission receives five bids for up to three AI gigafactories</h3>
+    <div class="meta"><span class="stat num">5 bids</span><span class="stat num">3 sites</span></div>
+    <p>The European Commission received five bids by Wednesday’s deadline to build as many as three large AI computing centers, spokesperson Thomas Regnier confirmed. Two came from Germany and one each from Italy, Spain and Portugal; none came from France, Dealroom reported.</p><p>Each site must begin with at least 40,000 chips equivalent to Nvidia’s H100 and scale to 100,000. The Italian bid was taken over by Milan-based Domyn after Telecom Italia and Poste withdrew over doubts about returns, according to Reuters as cited by Dealroom.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The withdrawal of two established Italian companies points to the financing risk behind the European plan, even with public support. The five proposals give the Commission a choice among consortia, but the absence of a French bid leaves one of Europe’s main AI markets outside this round.</div>
+    <a class="cta" href="https://dealroom.co/news/185958-eu-draws-five-ai-gigafactory-bids-none-from-france/">Dealroom &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-european-commission-receives-five" data-term="story-2026-12-31-european-commission-receives-five"></div></details>
+  </article>
+
+  <div class="sec" id="x"><h2>On X</h2><span class="ct">5 posts &middot; 3 ideas</span></div>
+<div class="xnote">Posts from roughly the last 24 hours, mostly AI, agents and infrastructure. Engagement counts as fetched between about 1:52 and 1:54 AM PT, Dec 31.</div><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">DA</div><div class="who"><div class="n">Dario Amodei</div><div class="h">@DarioAmodei</div></div><div class="tm">Wed 3:32 PM PT</div></div>
+ <div class="role">CEO of Anthropic</div>
+ <div class="txt">Anthropic is making security its top priority in the new year—we’ve been reallocating some of our best capabilities staff to security over the last few months (as I wrote in We Must Pace the Frontier, Part 2) and have made a lot of progress already. We plan to increase this prioritization even further in January. We have avoided being compromised by this week&#x27;s attacks, but who resists an attack and who falls prey to one can involve a lot of luck, and we know that our security needs to get much, much stronger in the near future.
+
+I continue to believe that democracies must stay ahead of autocracies in AI development, but I agree with critics who say that having a lead is pointless if IP and models can simply be stolen. I believe the right response is to greatly ramp up our investment in security, even if it slows down model development. The entire industry needs to do this in tandem: we must have a Race to the Top on security. Anthropic is also broadly supportive of legislation which ties the amount of available AI R&amp;D compute to clear security milestones or standards, as a way of incentivizing stronger security across the industry.</div>
+ <div class="eng"><span class="stat num">7,217 likes</span><span class="stat num">619 reposts</span><span class="stat num">4,542 replies</span><span class="stat num">1,335 quotes</span><span class="stat num">1,864,428 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> He lays out a specific policy proposal: linking access to AI research computing power to security standards.</div>
+ <a class="cta" href="https://x.com/DarioAmodei/status/2138418069097906601">View on X &rarr;</a>
+ </article><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">NL</div><div class="who"><div class="n">Nathan Lambert</div><div class="h">@natolambert</div></div><div class="tm">Wed 1:29 PM PT</div></div>
+ <div class="role">Open-model researcher and director at Trillium Labs</div><div class="role" style="margin-top:4px">Excerpt</div>
+ <div class="txt">The advantage: building the supply chain, recipe, and tacit knowledge that is hard to steal in it&#x27;s entirety. Yes,  model weights can be stolen today, but many of the details needed to build the next LLM well are hard to steal and incredibly valuable.</div>
+ <div class="eng"><span class="stat num">82 likes</span><span class="stat num">3 reposts</span><span class="stat num">22 replies</span><span class="stat num">1 quotes</span><span class="stat num">9,620 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> A different perspective on AI lab security: Lambert argues that a lab’s advantage extends beyond the files an attacker could steal.</div>
+ <a class="cta" href="https://x.com/natolambert/status/2138387031772328426">View on X &rarr;</a>
+ </article><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">DP</div><div class="who"><div class="n">Dwarkesh Patel</div><div class="h">@dwarkesh_sp</div></div><div class="tm">Wed 12:38 PM PT</div></div>
+ <div class="role">Host of the Dwarkesh Podcast</div><div class="role" style="margin-top:4px">Excerpt</div>
+ <div class="txt">The biggest bottleneck today, in my experience, is that this is all just amortized taste. 
+
+While intuitions the AI comes with are much better than they were a few months ago, you&#x27;re still stuck with what you get out-of-the-box. The models don&#x27;t improve from weeks or months of on-going collaboration with me.
+
+This kind of on-the-job experience is just a huge bottleneck to most kinds of work. There&#x27;s a reason why, at many companies, new employees are not net productive for up to 6 months after they&#x27;re hired.</div>
+ <div class="eng"><span class="stat num">1,481 likes</span><span class="stat num">78 reposts</span><span class="stat num">138 replies</span><span class="stat num">26 quotes</span><span class="stat num">109,748 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> He explains why he considers learning continuously on the job the main remaining limitation of current models.</div>
+ <a class="cta" href="https://x.com/dwarkesh_sp/status/2138374174221725769">View on X &rarr;</a>
+ </article><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">EM</div><div class="who"><div class="n">Ethan Mollick</div><div class="h">@emollick</div></div><div class="tm">Wed 10:31 PM PT</div></div>
+ <div class="role">Wharton professor studying AI</div>
+ <div class="txt">Access to frontier models is going to be a big part of scientific discovery. Some researchers have problem types or approaches to AI (Alpöge) that make them especially effective with AI, and it is not clear how access can be best allocated to them. Major policy issue to solve.</div>
+ <div class="eng"><span class="stat num">135 likes</span><span class="stat num">14 reposts</span><span class="stat num">81 replies</span><span class="stat num">8 quotes</span><span class="stat num">12,957 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> He raises a practical policy question about who gets access to the most capable models for research.</div>
+ <a class="cta" href="https://x.com/emollick/status/2138523476323614865">View on X &rarr;</a>
+ </article><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">vL</div><div class="who"><div class="n">vLLM</div><div class="h">@vllm_project</div></div><div class="tm">Wed 12:09 PM PT</div></div>
+ <div class="role">Open-source AI inference project</div><div class="role" style="margin-top:4px">Excerpt</div>
+ <div class="txt">vllm-omni-torchtpu runs vLLM-Omni’s diffusion engine, schedulers, and OpenAI-compatible API server out of the box on Cloud TPU v7x (Ironwood) as an out-of-tree plugin with zero model code changes.</div>
+ <div class="eng"><span class="stat num">39 likes</span><span class="stat num">4 reposts</span><span class="stat num">10 replies</span><span class="stat num">3 quotes</span><span class="stat num">4,712 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> The plugin makes it easier to run image, video and other generative models on Google’s TPUs without changing model code.</div>
+ <a class="cta" href="https://x.com/vllm_project/status/2138366965593088481">View on X &rarr;</a>
+ </article>
+  <div class="sec" id="x-ideas"><h2>Tweet ideas</h2><span class="ct">3 suggestions for @matiasriccib</span></div>
+<div class="xnote">Suggestions only. Nothing has been posted or drafted on X. Replies to these posts were checked for points already raised.</div><article class="xi">
+ <div class="top2"><span class="lbl">Suggested reply</span><span class="lbl">Delegated access</span></div>
+ <div class="ang">Angle: Suggest issuing a separate, narrowly scoped token for each user-triggered task.</div>
+ <div class="xt" style="background:none;padding:0;margin:0 0 10px"><div class="qt" style="margin:0"><b>Responding to Sarang Mahatwo @SarangMahatwo</b>“How are you handling this for agents that do both background work and user-facing tasks?”</div></div>
+ <div class="draft">One way to keep those two modes apart is to mint a new token each time the agent switches from its own work to acting for a user. OAuth Token Exchange, defined in RFC 8693, lets an agent send its own credentials along with the user’s token and get back a token for a specific service and a limited set of scopes. The new token can record both the user and the agent acting for them. The catch is that revoking the user’s token doesn’t automatically cancel the exchanged one, so you’d still want short lifetimes or your own revocation checks.</div>
+ <div class="src">Reply to <a href="https://x.com/SarangMahatwo/status/2138257614844706924">Sarang Mahatwo @SarangMahatwo</a> &middot; <a href="https://www.rfc-editor.org/rfc/rfc8693.html">IETF: RFC 8693</a></div>
+ </article><article class="xi">
+ <div class="top2"><span class="lbl">Suggested reply</span><span class="lbl">Agent evaluation</span></div>
+ <div class="ang">Angle: Separate the questions an agent can answer before signing up from the hands-on trial that needs a demo.</div>
+ <div class="xt" style="background:none;padding:0;margin:0 0 10px"><div class="qt" style="margin:0"><b>Responding to JJ Maxwell @jjmaxwell4</b>“I want a playground where it can see the real product and basically do DD on if instinct supports file storage, what plan users need to be on to enable this, etc.”</div></div>
+ <div class="draft">The questions in your example seem like two different jobs for an agent. Checking whether a product stores files and which plan includes it could be handled without any account if the company publishes those details in a public place, for example an llms.txt file that points to its pricing and documentation in Markdown. A demo would still be useful for seeing whether the feature actually works, because public docs are only the company’s own description. Would you trust the first layer enough to narrow down a list before letting your agent into a demo?</div>
+ <div class="src">Reply to <a href="https://x.com/jjmaxwell4/status/2138379992891555842">JJ Maxwell @jjmaxwell4</a> &middot; <a href="https://llmstxt.org/">llms.txt proposal</a></div>
+ </article><article class="xi">
+ <div class="top2"><span class="lbl">Suggested reply</span><span class="lbl">Agent-to-agent</span></div>
+ <div class="ang">Angle: Describe a narrow calendar-style exchange that lets another agent request a result without seeing the underlying data.</div>
+ <div class="xt" style="background:none;padding:0;margin:0 0 10px"><div class="qt" style="margin:0"><b>Responding to James Brooks @jamesbrooksco</b>“The useful thing would be letting it collaborate with my team’s agents.”</div></div>
+ <div class="draft">One pattern that fits a team setup is to give the other agents a separate front door with a short list of tasks, like “find a free hour next week,” answered with times rather than calendar entries. The A2A protocol is built around this idea: an agent publishes a card listing its skills and authentication requirements, and the agent receiving a task keeps its internal memory and tools hidden. It can also show a more detailed card after the caller authenticates. That still doesn’t stop a weird request from slipping through if the front agent can read everything behind it, so the connection between the two would need its own limits.</div>
+ <div class="src">Reply to <a href="https://x.com/jamesbrooksco/status/2137940604462006739">James Brooks @jamesbrooksco</a> &middot; <a href="https://a2a-protocol.org/latest/topics/key-concepts/">A2A: Core concepts</a> &middot; <a href="https://a2a-protocol.org/latest/specification/">A2A specification</a></div>
+ </article>
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">3 stories</span></div>
+<article class="story">
+    <div class="k">Retail &middot; Cybersecurity</div>
+    <h3>Woolworths says two December cyberattacks cost it about A$1 billion in sales</h3>
+    <div class="meta"><span class="stat num">A$1B lost sales</span><span class="stat num">Dec 8–30</span></div>
+    <p>Australian retailer Woolworths told the Australian Securities Exchange that cyberattacks cost it approximately A$1 billion in sales between December 8 and 30. About A$860 million of that was in its Australian food business, NZ$90 million in New Zealand food and A$80 million at its Big W discount chain.</p><p>The company first disclosed on December 4 that hackers had compromised personal details of up to 14 million Australian customers. A second attack led it to shut down online shopping on December 8 and affected internal systems including distribution and labeling. Woolworths said the largest impact came in the week before Christmas, when demand peaked and product availability was most constrained, and that availability has since started to improve.</p><p>Separately, Australian department store David Jones paused gift card and reward point redemptions after suspected fraudulent activity. No link between that incident and Woolworths was reported.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The figure shows how an intrusion can move from a data breach into physical operations: when distribution and labeling systems fail, stores lose sales even if customers’ payment systems still work. The holiday timing magnified the cost. Lost sales are also not the same as lost profit, and some of those purchases may have shifted to competing grocers.</div>
+    <a class="cta" href="https://www.theguardian.com/technology/2026/dec/31/woolworths-announces-1bn-in-lost-sales-from-cyber-attacks">The Guardian &rarr;</a>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/cm933gg8dwl2o">BBC News &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-woolworths-says-two-december" data-term="story-2026-12-31-woolworths-says-two-december"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Delivery platforms</div>
+    <h3>China restricts food delivery subsidies and requires platforms to disclose promotions in advance</h3>
+    <div class="meta"><span class="stat num">10 rules</span><span class="stat num">7 days’ notice</span></div>
+    <p>China’s State Administration for Market Regulation issued ten rules on Wednesday governing subsidies by food delivery platforms, including coupons, discounts and cashback. Platforms may not use prolonged, heavy subsidies to restrict competition or offer subsidies that push merchants to sell below cost.</p><p>The rules also prohibit platforms from forcing merchants to join promotions or shifting subsidy costs onto merchants or delivery riders. Platforms must disclose key details, including subsidy amounts, at least seven days before a program begins. The regulator said competition among platforms had hurt merchants, riders and consumers.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Chinese delivery companies have used discounts to win customers and market share. Limiting that spending could improve platform margins and give restaurants more control over their prices, while customers who benefited from the largest discounts may pay more. The advance disclosure requirement also makes it harder to launch surprise promotions in response to a competitor.</div>
+    <a class="cta" href="http://english.scio.gov.cn/m/chinavoices/2026-12-31/content_118834768.html">Xinhua &rarr;</a>
+    <a class="cta" href="https://www.samr.gov.cn/xw/zj/art/2026/art_351c7447805047c38ab0ac4e529852a0.html">China’s market regulator &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-china-restricts-food-delivery" data-term="story-2026-12-31-china-restricts-food-delivery"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Freight</div>
+    <h3>U.S. rail traffic rises on container shipments while logistics companies announce layoffs</h3>
+    <div class="meta"><span class="stat num">Rail +6.1%</span><span class="stat num">1,747 job cuts</span></div>
+    <p>U.S. railroads moved 6.1% more traffic in the week ending December 26 than a year earlier, the Association of American Railroads reported. Container and trailer shipments rose 11.8%, while total carloads were essentially flat because declines in coal and grain offset gains elsewhere. Through week 51, rail traffic was up 4.3% for the year.</p><p>At the same time, FreightWaves counted 1,747 planned job cuts at nine companies, including logistics provider Saddle Creek Logistics Services and retailer The Children’s Place, as businesses close facilities and restructure supply chains. Three smaller transportation and distribution companies filed for Chapter 11 bankruptcy in December.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The two sets of figures describe different parts of the freight market. Container movements between ships, trains and trucks are growing, while some individual warehouse operators, distributors and small trucking firms remain under financial pressure from debt and changes in how retailers distribute goods.</div>
+    <a class="cta" href="https://www.freightwaves.com/news/weekly-rail-traffic-climbs-6-1-led-by-intermodal-and-metals">FreightWaves: rail &rarr;</a>
+    <a class="cta" href="https://www.freightwaves.com/news/over-1700-transportation-logistics-related-workers-laid-off-as-2027-looms">FreightWaves: layoffs &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-u-rail-traffic-rises" data-term="story-2026-12-31-u-rail-traffic-rises"></div></details>
+  </article>
+
+  <div class="sec" id="tech"><h2>Startups &amp; tech</h2><span class="ct">4 stories</span></div>
+<article class="story">
+    <div class="k">Social media regulation</div>
+    <h3>California can enforce limits on addictive social feeds as Snap settles a child safety case</h3>
+    <div class="meta"><span class="stat num">Law starts Jan 1</span><span class="stat num">Snap: up to $500M</span></div>
+    <p>U.S. District Judge Edward Davila on Wednesday denied requests by Google, Meta and TikTok to temporarily block a California law restricting features such as personalized recommendations and autoplay for children. The law is set to take effect on January 1. The judge said the companies were unlikely to succeed in arguing that it violated free speech protections or other federal laws.</p><p>The companies argued that the law overrides parents’ preferences and conflicts with Section 230, which generally shields online services from liability for user content. Google said it would appeal. California Governor Gavin Newsom, who signed the law in September, said the state would not wait for platforms to regulate themselves.</p><p>Separately, Snap agreed to pay about $350 million to 38 states, territories and Washington, D.C., with the total potentially rising to $500 million if others join. Snap will add a 90-minute daily limit for most teen activity, with exceptions for messaging and some other features, retain teen chats for longer by default and make it harder for strangers to find teens. Snap’s general counsel said the agreement gives parents more control. The settlement takes effect February 1 and is pending court approvals.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Taken together, the ruling and the settlement push major platforms toward different product designs for younger users, whether imposed by a court-tested statute or negotiated with state attorneys general. A state-by-state and feature-by-feature patchwork also means platforms will need reliable ways to determine which users are minors, an issue that raises its own privacy questions.</div>
+    <a class="cta" href="https://www.theguardian.com/technology/2026/dec/30/california-social-media-law-meta-google-tiktok">The Guardian &rarr;</a>
+    <a class="cta" href="https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html">CNBC &rarr;</a>
+    <a class="cta" href="https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement">The Verge &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-california-can-enforce-limits" data-term="story-2026-12-31-california-can-enforce-limits"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Startup exits</div>
+    <h3>Billion-dollar startup acquisitions reached a record pace in 2026, Crunchbase says</h3>
+    <div class="meta"><span class="stat num">73 acquisitions</span><span class="stat num">$320B+</span></div>
+    <p>Seventy-three venture-backed private companies had agreed to acquisitions at valuations of $1 billion or more through mid-December, Crunchbase reported on Wednesday. That is up 30.4% from all of 2025. Disclosed-price purchases of venture-backed startups exceeded $320 billion, up 40.5%.</p><p>The largest was SpaceX’s $60 billion all-stock agreement to buy Anysphere, maker of the Cursor coding tool. Eli Lilly was the most active buyer, with five deals worth a combined $16.08 billion. AMD agreed to buy World Labs for $8.2 billion and Taalas for $2.9 billion.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Large acquisitions give venture investors and startup employees a way to turn paper valuations into returns, supplementing an uneven IPO market. The concentration of value in AI and biotechnology means those benefits have not been spread evenly across sectors, and a single deal, Cursor, accounts for close to a fifth of the disclosed total.</div>
+    <a class="cta" href="https://news.crunchbase.com/venture/billion-dollar-startup-acquisitions-surge-as-ai-biotech-boom-2026-data/">Crunchbase News &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-billion-dollar-startup-acquisitions" data-term="story-2026-12-31-billion-dollar-startup-acquisitions"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Semiconductors &middot; Reported</div>
+    <h3>Intel has discussed investing in a CPU startup that its CEO hinted it could acquire</h3>
+    <div class="meta"><span class="stat num">Reported</span><span class="stat num">RosaicLabs</span></div>
+    <p>Intel has discussed taking a stake in RosaicLabs, a startup developing data center processors, The Information reported. Last month, Intel CEO Lip-Bu Tan described backing an unnamed chip startup with 141 employees and said such companies could eventually be brought into Intel. People familiar with the conversations told The Information that the description resembled RosaicLabs.</p><p>The startup was incorporated in May and recently raised about $150 million through SAFEs, agreements that convert into shares later, according to the report. Its CEO, Amarjit Gill, has co-invested with Tan in the past. Intel did not immediately comment to Stocktwits. No acquisition agreement has been reported.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Intel is trying to win more of the server CPU business used alongside AI accelerators. Funding an outside startup and later absorbing it can be faster than developing internally, but the CEO’s personal and investment connections to the startup are likely to draw questions about how any deal would be priced and approved.</div>
+    <a class="cta" href="https://www.theinformation.com/titv/4hmgy">The Information &rarr;</a>
+    <a class="cta" href="https://stocktwits.com/news-articles/markets/equity/intel-reportedly-eyes-acquiring-chip-startup-rosaic-labs-to-boost-cpu-sales/cNdzehiRaQx">Stocktwits &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-intel-has-discussed-investing" data-term="story-2026-12-31-intel-has-discussed-investing"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Venture capital</div>
+    <h3>India’s startups raised $11.1 billion in 2026 as late-stage funding declined</h3>
+    <div class="meta"><span class="stat num">$11.1B</span><span class="stat num">+8%</span></div>
+    <p>Indian startups raised $11.1 billion through December 20, up 8% from 2025 and the highest level in four years, according to Inc42’s annual report. The number of equity deals rose 15% to 1,058, and 607 startups raised equity for the first time.</p><p>Late-stage funding fell 13% to $4.2 billion, with 85 deals compared with 100 a year earlier. Growth-stage funding rose 28% to $5.33 billion. Twenty-two newer technology companies went public during the year.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>More Indian companies received funding, but investors remained selective about the largest and most mature ones. With fewer late-stage rounds, startups approaching that stage may need to show a clearer path to profit or consider selling earlier.</div>
+    <a class="cta" href="https://inc42.com/buzz/indian-startup-funding-climbs-to-four-year-high-of-11-1-bn-in-2026/">Inc42 &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-india-startups-raised-11" data-term="story-2026-12-31-india-startups-raised-11"></div></details>
+  </article>
+
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">11 transactions</span></div>
+<div class="tx"><div class="day">Reported Dec 30–31</div><a class="row" href="http://www.china.org.cn/2026-12/31/content_118834362.shtml"><div class="av" style="background:#33302a">CN</div><div class="mid"><div class="n">China SME Development Fund</div><div class="s">National fund launches second phase for startups and growing companies in AI, biotech, energy and other fields</div></div><div class="amt"><div class="a num">$5.97B</div><div class="s">New fund</div></div></a><a class="row" href="https://dealroom.co/news/185961-singauto-clears-shareholder-vote-for-1-2b-spac-merger-with-blueport/"><div class="av" style="background:#1e3a5f">SA</div><div class="mid"><div class="n">SingAuto / Blueport</div><div class="s">Shareholders approve all-stock SPAC merger for refrigerated electric vehicle maker; expects to list on Nasdaq</div></div><div class="amt"><div class="a num">$1.2B</div><div class="s">SPAC vote</div></div></a><a class="row" href="https://dealroom.co/news/185930-hong-kong-launches-first-510m-sub-fund-to-back-its-tech-industry/"><div class="av" style="background:#33302a">HK</div><div class="mid"><div class="n">Hong Kong innovation fund</div><div class="s">First technology sub-fund; government puts in HK$1B and seeks HK$3B more from the market</div></div><div class="amt"><div class="a num">$510M</div><div class="s">New fund</div></div></a><a class="row" href="https://dealroom.co/news/185898-foxconn-commits-419m-to-expand-ai-server-bases-in-us-vietnam/"><div class="av" style="background:#24344a">FX</div><div class="mid"><div class="n">Foxconn</div><div class="s">Taiwan approves investment in a Silicon Valley AI lab and server factories in Vietnam</div></div><div class="amt"><div class="a num">$419M</div><div class="s">Expansion</div></div></a><a class="row" href="https://dealroom.co/news/185896-tiger-robot-raises-150m-to-scale-humanoid-joint-module-output/"><div class="av" style="background:#1d3d38">TR</div><div class="mid"><div class="n">Tiger Robot</div><div class="s">Maker of humanoid robot joints; investors include Matrix Partners China and Hangzhou Capital</div></div><div class="amt"><div class="a num">~$150M</div><div class="s">Series A</div></div></a><a class="row" href="https://www.eu-startups.com/2026/12/prague-based-orbit-capital-reaches-final-close-for-growth-debt-fund-ii-at-its-hard-cap-of-e120-million/"><div class="av" style="background:#1e3a5f">OC</div><div class="mid"><div class="n">Orbit Capital</div><div class="s">Final close of venture debt fund for European scale-ups, above its €100M target</div></div><div class="amt"><div class="a num">€120M</div><div class="s">Fund close</div></div></a><a class="row" href="https://www.scmp.com/business/markets/article/3379745/mainland-chinese-chip-firms-cva-and-xtx-surge-debut-hong-kong-wraps-ipo-calendar"><div class="av" style="background:#24344a">CVA</div><div class="mid"><div class="n">CVA Innovation</div><div class="s">Chinese chip designer’s Hong Kong debut; shares closed up 109.6% on first day</div></div><div class="amt"><div class="a num">$57.4M</div><div class="s">IPO</div></div></a><a class="row" href="https://dealroom.co/news/185899-manifold-ai-raises-45m-series-a1-at-1b-valuation-for-robot-brains/"><div class="av" style="background:#1d3d38">M</div><div class="mid"><div class="n">Manifold AI</div><div class="s">Beijing world-model startup for robotics; valued above $1B, with three Beijing-linked funds joining</div></div><div class="amt"><div class="a num">~$45M</div><div class="s">Series A1</div></div></a><a class="row" href="https://dealroom.co/news/185917-procmart-raises-3-74m-series-b-extension-led-by-fundamentum/"><div class="av" style="background:#3d2a2a">PM</div><div class="mid"><div class="n">ProcMart</div><div class="s">Procurement marketplace; Fundamentum leads extension that also includes debt from Alteria Capital</div></div><div class="amt"><div class="a num">$3.74M</div><div class="s">Series B ext.</div></div></a><a class="row" href="https://inc42.com/buzz/exclusive-drivers4me-raises-2-mn-to-scale-driver-booking-platform/"><div class="av" style="background:#332b18">D4</div><div class="mid"><div class="n">Drivers4Me</div><div class="s">Indian driver-booking app; round co-led by IPV, Firstport Capital, 888VC Fund and VC Grid</div></div><div class="amt"><div class="a num">$2M</div><div class="s">Pre-Series A</div></div></a><a class="row" href="https://www.eu-startups.com/2026/12/belgiums-sd-worx-acquires-cologne-based-ai-workforce-analytics-startup-peopleix/"><div class="av" style="background:#2a2a31">P</div><div class="mid"><div class="n">peopleIX</div><div class="s">SD Worx acquires German AI workforce analytics startup</div></div><div class="amt"><div class="a num">Undisclosed</div><div class="s">Acquisition</div></div></a></div>
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">Final trading day of 2026</span></div>
+<div class="tx stk"><div class="day">Via CNBC</div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">SPX</div><div class="mid"><div class="n">S&amp;P 500</div><div class="px num">7,331.44 · Wed close</div></div><div class="pct dn num">−0.84%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">NDX</div><div class="mid"><div class="n">Nasdaq Composite</div><div class="px num">24,729.82 · Wed close</div></div><div class="pct dn num">−0.83%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">DJI</div><div class="mid"><div class="n">Dow Jones</div><div class="px num">49,962.51 · Wed close</div></div><div class="pct dn num">−0.98%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">BRN</div><div class="mid"><div class="n">Brent crude</div><div class="px num">$87.88 · Thu 07:30 UTC</div></div><div class="pct up num">+4.3%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">WTI</div><div class="mid"><div class="n">U.S. crude</div><div class="px num">$79.75 · Thu 07:30 UTC</div></div><div class="pct up num">+4.4%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:11px">US10</div><div class="mid"><div class="n">U.S. 10-year yield</div><div class="px num">5.139% · Thursday</div></div><div class="pct up num">+8 bp</div></div></div><article class="story">
+    <div class="k">Central banks</div>
+    <h3>Fed minutes show most officials expected more rate increases as inflation progress stalled</h3>
+    <div class="meta"><span class="stat num">Rate: 4%–4.25%</span><span class="stat num">Next meeting Jan 26–27</span></div>
+    <p>Almost all Federal Reserve participants judged at their December 8–9 meeting that further interest rate increases “would likely be appropriate,” according to minutes released on Wednesday. The Fed raised its benchmark rate by a quarter point at that meeting, to a range of 4% to 4.25%. A couple of participants saw some merit in a half-point increase but agreed to the smaller move.</p><p>Officials attributed persistent inflation to demand for materials used in data center construction, high energy prices and costs passed on from tariffs. Most said progress toward the 2% inflation target had stalled. A few noted that restricting demand enough to bring inflation down could weigh on employment.</p><p>U.S. stocks fell for a third consecutive day on Wednesday, with technology shares leading the decline. The Dow closed below 50,000. Reuters linked the market’s concerns to uncertainty about AI spending following the report on SpaceX and Anthropic.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The minutes indicate that the debate at the Fed is mainly about how quickly to raise rates again, rather than whether to pause. The rebound in oil prices on Thursday adds pressure from one of the sources of inflation officials specifically named. Higher rates also make financing more expensive for startups and for the companies building AI infrastructure.</div>
+    <a class="cta" href="https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm">Federal Reserve &rarr;</a>
+    <a class="cta" href="https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html">CNBC: Fed minutes &rarr;</a>
+    <a class="cta" href="https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html">CNBC: stocks &rarr;</a>
+    <a class="cta" href="https://www.reuters.com/legal/government/wall-st-futures-subdued-ai-jitters-persist-fed-minutes-tap-2026-12-30/">Reuters &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-fed-minutes-show-most" data-term="story-2026-12-31-fed-minutes-show-most"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Trade</div>
+    <h3>Trump signs ban on Chinese cars and imposes a 15% tariff on refined copper</h3>
+    <div class="meta"><span class="stat num">Cars: through 2042</span><span class="stat num">Copper: 15% from Jan 1</span></div>
+    <p>Trump signed the Connected Vehicle Security Act on Wednesday, banning the import, manufacture and sale of Chinese motor vehicles and related technology until at least 2042. The bipartisan law also covers vehicles from Russia, Iran and North Korea and allows the Commerce Department to extend the restrictions. Existing high tariffs had already kept most Chinese cars out of the U.S.; supporters cited national security and jobs.</p><p>China’s Foreign Ministry spokesperson Mao Ning said China “firmly” opposed the measures and that the U.S. had “overstretched the concept of national security.”</p><p>The same day, Trump signed a proclamation imposing a 15% tariff on imported refined copper and copper alloys starting January 1, rising to 30% on January 1, 2028. The White House cited national security and demand from AI infrastructure and the power grid. The most-traded copper contract in Shanghai rose nearly 9% on Thursday morning, BBC reported.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Writing the vehicle restrictions into law makes them harder for a future administration to reverse than tariffs imposed by executive action. The copper tariff has a more immediate cost: companies building data centers, power lines and electrical equipment will pay more for imported refined copper while domestic refining capacity is still limited.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/cr622xg3x9z9o">BBC News &rarr;</a>
+    <a class="cta" href="https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/">White House &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-trump-signs-ban-chinese" data-term="story-2026-12-31-trump-signs-ban-chinese"></div></details>
+  </article>
+<article class="story">
+    <div class="k">China</div>
+    <h3>China’s factory activity contracts for a third straight month</h3>
+    <div class="meta"><span class="stat num">Manufacturing PMI: 49.5</span></div>
+    <p>China’s official manufacturing purchasing managers’ index rose to 49.5 in December from 49.4 in November, in line with forecasts, the National Bureau of Statistics said. Readings below 50 indicate contraction.</p><p>Large manufacturers expanded, with a reading of 50.8, while medium-sized and small manufacturers contracted more sharply, at 48.1 and 47. New orders declined slightly. The non-manufacturing index rose to 50, ending two months of contraction.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Weak domestic demand and the property downturn continue to limit Chinese factories, particularly smaller ones. Lower input and output prices within the survey could mean further discounting by Chinese exporters, which would lower prices for buyers abroad while increasing trade tensions with competing manufacturers.</div>
+    <a class="cta" href="https://www.cnbc.com/2026/12/31/chinas-factory-activity-contracts-for-a-third-straight-month.html">CNBC &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-china-factory-activity-contracts" data-term="story-2026-12-31-china-factory-activity-contracts"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Digital assets</div>
+    <h3>Coinbase says a deposit software flaw cost it $87.5 million of its own funds</h3>
+    <div class="meta"><span class="stat num">$87.5M</span><span class="stat num">No customer losses reported</span></div>
+    <p>Coinbase published a postmortem saying an attacker stole $87.5 million on Christmas Day by exploiting a flaw in how the exchange credited Solana deposits. Its software credited transfers without confirming that Coinbase still controlled the receiving account when a transaction ended. Coinbase said no customer funds or accounts were affected.</p><p>The loss equals about 1% of the $8.6 billion in cash and cash equivalents Coinbase held at the end of September, Decrypt reported. Coinbase traced the attacker’s earliest test to May 2025.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The incident was a failure in accounting logic rather than a theft of private keys. It shows the risk exchanges face from systems that credit balances automatically and allow withdrawals within seconds, before other monitoring can stop the transaction.</div>
+    <a class="cta" href="https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug">Decrypt &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-coinbase-says-deposit-software" data-term="story-2026-12-31-coinbase-says-deposit-software"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Prediction markets</div>
+    <h3>Trump signs law banning prediction market contracts tied to war and death</h3>
+    <div class="meta"><span class="stat num">Kalshi</span><span class="stat num">Polymarket</span></div>
+    <p>Trump signed legislation barring federally regulated prediction markets from offering contracts that are reasonably expected to resolve principally based on a person’s death, as well as markets involving war and terrorism. The law was co-sponsored in the Senate by Adam Schiff, a Democrat, and John Curtis, a Republican.</p><p>Kalshi has already cited the law in a Supreme Court filing, arguing that it undercuts claims by states that they, rather than the federal Commodity Futures Trading Commission, should regulate sports contracts, Politico reported.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The law removes some of the most controversial contracts, but it has also become part of the broader dispute over who regulates prediction markets. Kalshi is using a federal restriction to argue that federal authorities should retain control over other types of contracts.</div>
+    <a class="cta" href="https://www.theverge.com/news/1063637/death-bets-prediction-market-law">The Verge &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-trump-signs-law-banning" data-term="story-2026-12-31-trump-signs-law-banning"></div></details>
+  </article>
+
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">4 stories</span></div>
+<article class="story">
+    <div class="k">Russia and Ukraine</div>
+    <h3>Russia–Ukraine New Year ceasefire appears to hold as 700 prisoners are exchanged</h3>
+    <div class="meta"><span class="stat num">48-hour truce</span><span class="stat num">1,400-person exchange</span></div>
+    <p>A ceasefire between Russia and Ukraine that began at 21:00 UTC on Wednesday appeared to be holding on Thursday morning, with no air raid sirens reported in Kyiv, the BBC reported. It is due to last until the evening of January 1.</p><p>The first 700 prisoners in a planned exchange of 1,400 were swapped in Belarus, with the rest expected later. Before the truce, Russian attacks killed one person in Kyiv and cut power and water for thousands, according to the BBC. The governor of Russia’s Kursk region said a Ukrainian drone strike on Lgov killed 18 people, including a four-year-old child.</p><p>Russian President Vladimir Putin spoke with Trump on Wednesday about the possibility of another round of peace talks in January.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>This is the second of three temporary holiday truces. Previous pauses have largely held without stopping attacks in between, and residents quoted by the BBC questioned how much relief such short ceasefires provide while electricity and basic services remain disrupted.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo">BBC News &rarr;</a>
+    <a class="cta" href="https://www.theguardian.com/world/2026/dec/30/ukraine-hit-by-huge-missile-and-drone-attack-on-eve-of-new-year-ceasefire">The Guardian &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-russia-ukraine-year-ceasefire" data-term="story-2026-12-31-russia-ukraine-year-ceasefire"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Somalia</div>
+    <h3>Trump signs order banning money transfers to Somalia from or through the U.S.</h3>
+    <div class="meta"><span class="stat num">Remittances</span><span class="stat num">Commercial transfers until Mar 3</span></div>
+    <p>Trump signed an executive order on Wednesday prohibiting payments or transfers of funds to Somalia from or through the United States, or by U.S. persons anywhere. It exempts official government business and humanitarian aid and commercial activity authorized by the Treasury Department. A separate Treasury license allows commercial transactions until March 3, 2027.</p><p>Trump alleged that money sent from the U.S. was helping fund al-Shabab, an al-Qaeda-linked armed group. Al Jazeera reported that he did not provide specific evidence for his claim about welfare fraud proceeds.</p><p>Somalia’s central bank had warned that restricting legitimate remittances could push transfers into informal networks that are harder to monitor. Somalia received $3.13 billion in personal remittances worldwide in 2025, equal to 24% of its GDP; it is not clear how much came from the U.S.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Many Somali households depend on money from relatives abroad. The order therefore affects both households and U.S. banks and money transfer companies, while Somalia’s government has said it would prefer targeted cooperation against fraud and terrorist financing.</div>
+    <a class="cta" href="https://www.aljazeera.com/news/2026/12/31/trump-signs-order-banning-money-transfers-to-somalia-from-or-through-us">Al Jazeera &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-trump-signs-order-banning" data-term="story-2026-12-31-trump-signs-order-banning"></div></details>
+  </article>
+<article class="story">
+    <div class="k">India</div>
+    <h3>Avalanche buries a Kashmir village; about 60 people feared dead</h3>
+    <div class="meta"><span class="stat num">Toll unconfirmed</span></div>
+    <p>An avalanche struck GG Sheikh village in the Gurez area of Indian-administered Kashmir on Thursday. Regional chief minister Omar Abdullah said the death toll had not been confirmed but that all indications suggested it would be around 60.</p><p>At least 25 people had already died elsewhere in the region during a week of unusually heavy snowfall, according to local officials cited by Al Jazeera on Wednesday. Rescue teams were being mobilized as heavy snow continued to disrupt travel.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The disaster comes during the winter holiday period, when thousands of tourists are in the region, and heavy snow has made mountain communities difficult to reach.</div>
+    <a class="cta" href="https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir">Al Jazeera &rarr;</a>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/cwlyy8dexke3o">BBC News &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-avalanche-buries-kashmir-village" data-term="story-2026-12-31-avalanche-buries-kashmir-village"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Niger</div>
+    <h3>Tens of thousands of Mahamid Arabs flee Niger ahead of expulsion deadline</h3>
+    <div class="meta"><span class="stat num">Deadline: Dec 31</span></div>
+    <p>Tens of thousands of Mahamid Arab nomads have fled Niger ahead of a December 31 order by the country’s military government for them to leave. About 27,000 have crossed into Nigeria and another 10,000 into Chad, according to officials cited by The Guardian.</p><p>Interior Minister Mohamed Toumba announced the expulsion in April, alleging that some members of the group supported jihadists. The Mahamid community has denied the allegations. Human rights groups say expelling an entire community is unlawful and could leave many people stateless.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The authorities in Niger stripped members of the community of civil status documents and withdrew social services, which could make it difficult for those who fled to prove their nationality or return.</div>
+    <a class="cta" href="https://www.theguardian.com/world/2026/dec/31/minority-arabs-flee-niger-ahead-of-expulsion-order">The Guardian &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-tens-thousands-mahamid-arabs" data-term="story-2026-12-31-tens-thousands-mahamid-arabs"></div></details>
+  </article>
+
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">7 dates</span></div>
+<div class="tx ahead"><div class="row"><div class="when"><div class="m">Jan</div><div class="d">1</div></div><div class="mid"><div class="n">New U.S. copper tariffs</div><div class="s">15% tariff on refined copper begins; chip export control law expected to take effect</div></div></div><div class="row"><div class="when"><div class="m">Jan</div><div class="d">1</div></div><div class="mid"><div class="n">California social media law</div><div class="s">Restrictions on features for children take effect; Google plans to appeal</div></div></div><div class="row"><div class="when"><div class="m">Jan</div><div class="d">1</div></div><div class="mid"><div class="n">End of Russia–Ukraine truce</div><div class="s">Next temporary ceasefire is due the following week</div></div></div><div class="row"><div class="when"><div class="m">Jan</div><div class="d">5</div></div><div class="mid"><div class="n">Possible House vote on military action</div><div class="s">Democrats take control of the new Congress; vote could come as early as Tuesday</div></div></div><div class="row"><div class="when"><div class="m">Jan</div><div class="d">26–27</div></div><div class="mid"><div class="n">Federal Reserve meeting</div><div class="s">First rate decision of 2027</div></div></div><div class="row"><div class="when"><div class="m">Feb</div><div class="d">1</div></div><div class="mid"><div class="n">Snap settlement</div><div class="s">Payment and product-change agreement takes effect</div></div></div><div class="row"><div class="when"><div class="m">Feb</div><div class="d">9</div></div><div class="mid"><div class="n">House AI hearing</div><div class="s">Leaders of five major technology companies to testify</div></div></div></div>
+<!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2026-12-31"></div>
+  </section>
+
+  <footer>
+    Daily Brief &middot; Thursday, December 31, 2026 &middot; Built for Matias Ricci<br>
+    Sources: CNBC, The Guardian, Al Jazeera, BBC News, Reuters, The New York Times, Nextgov, CyberScoop, NSA, Engadget, TheWrap, SiliconANGLE, Lianhe Zaobao, Dealroom, FreightWaves, Xinhua, The Verge, Crunchbase News, The Information, Inc42, EU-Startups, SCMP, Federal Reserve, White House, Decrypt, IETF, A2A, X.
+  </footer>
+</main>
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
