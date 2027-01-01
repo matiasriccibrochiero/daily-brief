@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Friday, Jan 1, 2027</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+  
+/* X section */
+  .xt{background:var(--s1);border-radius:24px;padding:18px 20px 16px;margin-bottom:12px}
+  .xt .hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .xt .av{width:42px;height:42px;font-size:14px;letter-spacing:-.01em}
+  .xt .who{flex:1;min-width:0}
+  .xt .who .n{font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .xt .who .h{font-size:13px;color:var(--t2);font-weight:500}
+  .xt .tm{flex:none;font-size:12px;color:var(--t3);font-weight:600}
+  .xt .role{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .xt .txt{color:#e9e9ee;font-size:15px;line-height:1.5;white-space:pre-line}
+  .xt .qt{background:var(--s2);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:13.5px;color:#c9c9d0;line-height:1.45;white-space:pre-line}
+  .xt .qt b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:3px}
+  .xt .qt a{color:var(--t2)}
+  .xt .eng{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .xt .why{font-size:13.5px;color:var(--t2);margin-top:12px;line-height:1.45}
+  .xt .why b{color:#d6d6dc;font-weight:600}
+  .xi{background:var(--s1);border-radius:24px;padding:18px 20px;margin-bottom:12px}
+  .xi .top2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .xi .ang{font-size:13px;color:var(--t2);margin-bottom:10px}
+  .xi .draft{background:var(--s2);border-radius:18px;padding:14px 16px;font-size:16px;line-height:1.45;color:#fff;letter-spacing:-.005em}
+  .xi .src{font-size:12.5px;color:var(--t2);margin-top:12px}
+  .xnote{font-size:12.5px;color:var(--t3);padding:0 6px 4px;line-height:1.45;margin-bottom:8px}
+
+  
+  
+  
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Friday &middot; Fri 1 Jan</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">Wall Street ends 2026 with its smallest gains since 2022, as new trade and health rules begin the year</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">January 1, 2027 &middot; Since Thu 07:00 ART</div>
+    <span class="pillbtn">31 min read</span>
+  </section>
+
+  <nav class="chips" aria-label="Sections">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#x">On X</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#tech">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </nav>
+
+  <div class="card lead">
+    <p><strong>U.S. stocks fell for a fourth straight day on December 31</strong> but still finished 2026 higher, with the S&amp;P 500 up 6.14% for the year. President Donald Trump also announced higher tariffs on Canadian cars and auto parts.</p>
+    <p>From today, Medicaid work requirements begin in the U.S., New York’s AI safety law takes effect, and the UK starts a generational ban on tobacco sales. It is a quiet news day for the New Year holiday.</p>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">S&amp;P 500 in 2026</div><div class="v num">+6.14%</div><div style="margin-top:8px"><span class="pct nt num" style="display:inline-block;min-width:0">Close 7,265.61</span></div></div>
+    <div class="tile"><div class="k">S&amp;P 500, Dec 31</div><div class="v num">&minus;0.90%</div><div style="margin-top:8px"><span class="pct dn num" style="display:inline-block;min-width:0">&minus;65.83 points</span></div></div>
+    <div class="tile"><div class="k">Brent crude</div><div class="v num">$90.33</div><div style="margin-top:8px"><span class="pct up num" style="display:inline-block;min-width:0">+7.0% Dec 31</span></div></div>
+    <div class="tile"><div class="k">Canadian auto tariff</div><div class="v num">35%</div><div class="s">Up from 25%; start date pending</div></div>
+  </div>
+
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 deep reads</span></div>
+<article class="feat">
+    <span class="lbl">Markets &middot; Lead story &middot; Year-end close</span>
+    <h3>Wall Street finishes 2026 higher, with its smallest annual gains since 2022</h3>
+    <div class="by">Reuters &middot; CNBC &middot; AP &middot; WSJ</div>
+    <p>The S&amp;P 500 closed its final session of 2026 down 0.90% at 7,265.61 on Thursday. The Dow Jones Industrial Average fell 0.88% to 49,520.78 and the Nasdaq Composite lost 0.96% to 24,493.17. All three indexes declined on each of the year’s last four trading days.</p><p>For the full year, the S&amp;P 500 gained 6.14%, the Nasdaq 5.38% and the Dow 3.03%, according to Reuters. Those were the smallest annual gains for all three since 2022; CNBC noted that the S&amp;P 500 had posted double-digit returns in each of the previous three years. Reuters also reported that the S&amp;P 500 fell in each of the last four months of the year, the first such run since 1957 for the index in its current form.</p><p><strong>What drove the final day.</strong> Brent crude settled 7% higher at $90.33 a barrel and U.S. West Texas Intermediate rose 5.9% to $80.87 after The New York Times reported that the White House was weighing major new strikes on Iran. The 10-year Treasury yield rose more than 14 basis points during Thursday’s session, CNBC reported. Several AI-linked stocks fell: Anthropic dropped more than 6% and CoreWeave about 4% in CNBC’s midday update. Copper miners were an exception, with Freeport-McMoRan closing 12.5% higher after Trump imposed a 15% tariff on refined copper imports starting today.</p><p><strong>A narrower market than the index suggests.</strong> Bespoke Investment Group counted a record 84 trading days in 2026 on which the S&amp;P 500 moved in the opposite direction to most of its stocks. The firm attributed this to the concentration of the index in a handful of very large companies.</p><p>Investors disagree on what comes next. David Wagner of Aptus Capital Advisors remained optimistic, saying the market had already priced in a lot of pessimism and pointing to continued strength in earnings. Wharton’s Jeremy Siegel warned that the Federal Reserve could tighten too much and slow the economy. Goldman Sachs expects one quarter-point rate increase in January followed by a first cut in November; the median December forecast from Fed officials included two increases in 2027.</p>
+    <div class="scen"><div class="r"><div><div class="n">S&amp;P 500</div><div class="d">Final close 7,265.61</div></div><div class="a num">+6.14%</div></div><div class="r"><div><div class="n">Nasdaq Composite</div><div class="d">Final close 24,493.17</div></div><div class="a num">+5.38%</div></div><div class="r"><div><div class="n">Dow Jones</div><div class="d">Final close 49,520.78</div></div><div class="a num">+3.03%</div></div><div class="r"><div><div class="n">Brent crude</div><div class="d">Final settle $90.33 a barrel</div></div><div class="a num">+48%</div></div></div>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The year ended with three pressures reinforcing one another: questions about returns on AI spending, higher energy prices and rising interest rates. Those pressures reach beyond investors, because Treasury yields influence borrowing costs for companies and households. U.S. markets are closed today for New Year’s Day, so the first trading reaction of 2027 comes next week.</div>
+    <a class="cta" href="https://www.reuters.com/business/wall-st-set-weakest-year-since-2022-ai-jitters-rate-hikes-dent-appetite-2026-12-31/">Reuters &rarr;</a>
+    <a class="cta" href="https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html">CNBC &rarr;</a>
+    <a class="cta" href="https://apnews.com/article/wall-street-stocks-dow-nasdaq-5100e06c7dfd3bae4fc2b18021c0b273">AP &rarr;</a>
+    <a class="cta" href="https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html">CNBC: oil &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-wall-street-finishes-2026" data-term="story-2027-01-01-wall-street-finishes-2026"></div></details>
+  </article>
+<article class="feat">
+    <span class="lbl">Trade &middot; Deep read</span>
+    <h3>Trump raises tariffs on Canadian cars and auto parts to 35%; Carney promises a response</h3>
+    <div class="by">White House &middot; CNBC &middot; The Guardian</div>
+    <p>President Donald Trump signed a proclamation on Thursday raising tariffs on Canadian passenger vehicles from 25% to 35% and setting a 35% tariff on core automobile parts imported from Canada. The new rate is below the 50% duty he had previously threatened to impose by today’s deadline.</p><p>The tariffs have not started yet. The White House said they will take effect within a week of the Commerce Department publishing a notice in the Federal Register. For vehicles and parts that qualify under the U.S.-Mexico-Canada Agreement, the tariff applies only to the value of content that does not come from the United States, so a vehicle assembled in Canada from many U.S.-made components would be taxed on a smaller share of its price.</p><p><strong>Washington’s case.</strong> The White House said the increase responds to Canadian actions that “undermine the national security of the American automotive industry,” specifically citing Canada’s retaliatory tariffs. It is using Section 232 of the Trade Expansion Act of 1962, the national security authority behind the initial 25% auto tariffs of 2025. The Supreme Court struck down Trump’s broader “liberation day” tariffs in February, but Section 232 duties have proved more durable, CNBC reported.</p><p><strong>Ottawa’s case.</strong> Prime Minister Mark Carney called the tariffs “entirely unjustified” and said they violate the trilateral trade agreement. He argued that disrupting supply chains and raising costs would hurt U.S. manufacturers, suppliers, workers and families, and said Canada would act quickly to protect its own workers and businesses if the tariffs take effect. Efforts to negotiate a new bilateral deal collapsed over the summer.</p><p>The decision lands on the same week that the U.S. set a 15% tariff on refined copper imports, which starts today. Both measures raise the cost of inputs for manufacturers that build vehicles and other goods across North American borders.</p>
+    <div class="scen"><div class="r"><div><div class="n">Previous tariff on Canadian cars</div><div class="d">In place since 2025</div></div><div class="a num">25%</div></div><div class="r"><div><div class="n">New tariff</div><div class="d">Cars and core auto parts</div></div><div class="a num">35%</div></div><div class="r"><div><div class="n">Previously threatened</div><div class="d">Deadline had been January 1</div></div><div class="a num">50%</div></div><div class="r"><div><div class="n">Refined copper imports</div><div class="d">From January 1, 2027; 30% from 2028</div></div><div class="a num">15%</div></div></div>
+    <div class="take"><b>Analysis &middot; Why it matters</b>North American auto production depends on parts crossing the U.S.–Canada border, sometimes more than once, before a vehicle is finished. Going to 35% rather than 50% limits the immediate shock, but the content-based calculation adds paperwork and makes the origin of each component more important. Canadian retaliation would spread the cost to other U.S. exporters.</div>
+    <a class="cta" href="https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-action-to-bolster-the-american-automobile-sector-by-increasing-tariffs-on-canadian-passenger-vehicles-and-core-automobile-parts/">White House &rarr;</a>
+    <a class="cta" href="https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html">CNBC &rarr;</a>
+    <a class="cta" href="https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts">The Guardian &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-trump-raises-tariffs-canadian" data-term="story-2027-01-01-trump-raises-tariffs-canadian"></div></details>
+  </article>
+
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">4 stories</span></div>
+<article class="story">
+    <div class="k">Privacy &middot; AI agents</div>
+    <h3>OpenAI fixes a bug that sent users’ local code changes to its servers despite opt-outs</h3>
+    <div class="meta"><span class="stat num">Introduced in June</span><span class="stat num">Fixed Dec 31</span></div>
+    <p>Security startup Mooth reported on Thursday that OpenAI’s desktop app packaged users’ uncommitted code changes and untracked local files and sent them to an OpenAI analytics endpoint when working in a Git repository. Mooth said the app could send up to 1 MiB after each prompt, even when users had turned off model training and analytics.</p><p>Thibault Sottiaux of OpenAI said a June release of the Codex app introduced the bug because the code handling Git changes bypassed the usual checks. He said the data went unused, and that OpenAI enforces training opt-outs on its servers regardless of what the app sends. OpenAI disabled the feature, and SiliconANGLE reported that it removed the uploaded data. The company says it will audit its analytics and publish a list of what it collects when analytics are enabled.</p><p>Separately, Anthropic’s head of engineering, Rahul Patil, apologized for two privacy incidents disclosed in the past week and said the company had been too slow to tell users. A researcher had reported that Claude’s desktop app sent information including chat titles to fraud-detection firm Sift. Anthropic promised to publish privacy principles, audit its vendors and remove unnecessary data collection.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Coding agents and desktop assistants work directly with files that can contain trade secrets or credentials, so the settings controlling what leaves a computer are central to whether companies allow these tools. The two incidents also show the difference between controls: turning off training does not necessarily stop data from being transmitted in the first place.</div>
+    <a class="cta" href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">Mooth &rarr;</a>
+    <a class="cta" href="https://x.com/thsottiaux/status/2138705110570336332">OpenAI response &rarr;</a>
+    <a class="cta" href="https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/">SiliconANGLE &rarr;</a>
+    <a class="cta" href="https://x.com/AnthropicAI/status/2138823724597948788">Anthropic on X &rarr;</a>
+    <a class="cta" href="https://www.moneycontrol.com/news/trends/your-claude-chat-titles-may-have-been-shared-anthropic-cto-apologises-over-privacy-lapses-14114913.html">Moneycontrol &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-openai-fixes-bug-sent" data-term="story-2027-01-01-openai-fixes-bug-sent"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Open models</div>
+    <h3>River AI releases River-1-Base, a 2.66-trillion-parameter open-weight model</h3>
+    <div class="meta"><span class="stat num">52.8B active parameters</span><span class="stat num">1M-token context</span></div>
+    <p>River AI, a Palo Alto startup founded in April by former xAI researchers, released the full weights of River-1-Base on Thursday. The model has 2.66 trillion parameters but uses 52.8 billion for each token, and it can process up to one million tokens of context. River says a four-person team built it in about 60 days using 2,304 Nvidia GB300 chips and 15.42 trillion tokens of training data.</p><p>River claims the model outperforms models trained with two to ten times more computing power. Those comparisons come from the company. The license permits commercial use and modification, provided distributed derivatives include “River” in their name. Perplexity chief executive Aravind Srinivas said his company plans to start further training on the model and bring it to Perplexity Computer.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Publishing the weights lets other organizations run and customize a large model themselves, which adds competition to closed models sold through APIs. Using only a small fraction of the parameters reduces the computation per token, but the full set of 2.66 trillion parameters still has to be stored, so running it remains well beyond the reach of an ordinary laptop. As a base model, it also needs further training before it works like a finished assistant.</div>
+    <a class="cta" href="https://river.ai/river-1-base">River AI &rarr;</a>
+    <a class="cta" href="https://siliconangle.com/2026/12/31/river-ai-releases-cutting-edge-river-1-base-model-developed-in-60-days/">SiliconANGLE &rarr;</a>
+    <a class="cta" href="https://x.com/AravSrinivas/status/2138703493225722043">Aravind Srinivas on X &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-river-ai-releases-river" data-term="story-2027-01-01-river-ai-releases-river"></div></details>
+  </article>
+<article class="story">
+    <div class="k">AI infrastructure</div>
+    <h3>FCC authorizes Starcloud to deploy up to 88,000 data center satellites</h3>
+    <div class="meta"><span class="stat num">Up to 88,000 satellites</span><span class="stat num">Deployment by 2040</span></div>
+    <p>The U.S. Federal Communications Commission has approved a plan by Nvidia-backed Starcloud to put as many as 88,000 satellites equipped with AI processors into low Earth orbit. It is the second such authorization, after the FCC approved up to one million orbital data center satellites for SpaceX in November. FCC Chairman Brendan Carr said authorizing a second system would advance U.S. leadership.</p><p>GeekWire reported that Starcloud must begin deploying and operating the constellation by December 30, 2033, and finish by December 30, 2040. So far the company has launched one satellite, in November 2025, carrying a single Nvidia H100 chip. It plans to launch a second, with ten times the computing capacity, later this month.</p><p>Starcloud argues that solar-powered satellites can run AI workloads without adding to demand for electricity and water on Earth. Astronomers oppose very large constellations because satellites leave streaks in optical images and interfere with radio observations. The FCC said it had denied petitions seeking environmental conditions that it considers outside its authority.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The approval gives Starcloud regulatory room to compete with SpaceX in a market that barely exists yet. The schedule shows how far the proposal is from being realized: cooling processors in space, protecting them from radiation and repairing failed hardware remain difficult, and Starcloud depends on launch providers, including SpaceX, to get its satellites up.</div>
+    <a class="cta" href="https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/">SiliconANGLE &rarr;</a>
+    <a class="cta" href="https://www.geekwire.com/2026/fcc-authorizes-starcloud-88000-data-center-satellites/">GeekWire &rarr;</a>
+    <a class="cta" href="https://www.bloomberg.com/news/articles/2026-12-31/nvidia-backed-startup-wins-fcc-approval-for-orbital-data-centers">Bloomberg &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-fcc-authorizes-starcloud-deploy" data-term="story-2027-01-01-fcc-authorizes-starcloud-deploy"></div></details>
+  </article>
+<article class="story">
+    <div class="k">AI regulation</div>
+    <h3>New York’s AI safety law takes effect as major labs appoint outside auditors</h3>
+    <div class="meta"><span class="stat num">72-hour incident reports</span><span class="stat num">Up to $3M fines</span></div>
+    <p>New York’s Responsible AI Safety and Education Act, known as the RAISE Act, takes effect today. The largest AI developers must register with the state and publish their safety frameworks, and all frontier developers must report critical safety incidents and publish transparency reports, according to Governor Kathy Hochul’s office.</p><p>ZDNET reported that incidents must be reported within 72 hours, compared with 15 days under California’s SB 53, which took effect a year ago. Fines start at $1 million and can reach $3 million for subsequent violations, while California’s maximum is $1 million. The New York law defines critical harm to include the death or serious injury of 100 or more people, or at least $1 billion in damage, caused or materially enabled by a large developer’s frontier model.</p><p>At the federal level, Director of National Intelligence Jay Clayton told Semafor that the companies that signed the voluntary White House accord on AI, including OpenAI, Anthropic, Meta, Google, SpaceX, Nvidia, Amazon and Microsoft, had hired independent firms to monitor AI safety by a December 31 deadline. They also set up internal assurance teams and board-level committees.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The two developments reflect different approaches to AI oversight: mandatory state disclosure rules and a voluntary, industry-led arrangement at the federal level. The administration has presented self-policing as sufficient, while members of both parties have called for stricter rules. Semafor noted that outside AI audits have sometimes been criticized for being paid for by the industry or unable to examine models fully.</div>
+    <a class="cta" href="https://www.governor.ny.gov/news/governor-hochul-announces-new-policies-taking-effect-2027-protect-new-yorkers-against-online">New York governor &rarr;</a>
+    <a class="cta" href="https://www.zdnet.com/innovation/new-york-state-ai-regulation-raise-act-goes-into-effect/">ZDNET &rarr;</a>
+    <a class="cta" href="https://www.semafor.com/article/12/31/2026/ai-labs-hire-outside-safety-auditors-under-white-house-accord">Semafor &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-york-ai-safety-law" data-term="story-2027-01-01-york-ai-safety-law"></div></details>
+  </article>
+
+  <div class="sec" id="x"><h2>On X</h2><span class="ct">5 posts &middot; 3 ideas</span></div>
+<div class="xnote">Posts from roughly the last 24 hours, mostly AI, agents and infrastructure. Engagement counts as fetched at about 1:54 AM PT, Jan 1.</div><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">E</div><div class="who"><div class="n">elie</div><div class="h">@eliebakouch</div></div><div class="tm">Thu 5:16 PM PT</div></div>
+ <div class="role">Researcher at Prime Intellect</div>
+ <div class="txt">amazing results by river, excited to see more players innovating on pretraining in the open, most people really underestimate what&#x27;s possible today with lots of agents and a small very focused team of humans
+
+also, river 1 base arch is very well design
+
+https://t.co/Q9biK92qU0 https://t.co/2od3guWVhI https://t.co/3nqOBFZ8mF</div>
+ <div class="eng"><span class="stat num">361 likes</span><span class="stat num">25 reposts</span><span class="stat num">13 replies</span><span class="stat num">0 quotes</span><span class="stat num">12,921 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> A researcher in open AI explains why he sees River’s release as evidence that small teams using many agents can compete in model training.</div>
+ <a class="cta" href="https://x.com/eliebakouch/status/2138806641302688141">View on X &rarr;</a>
+ </article><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">DP</div><div class="who"><div class="n">Dylan Patel</div><div class="h">@dylan522p</div></div><div class="tm">Thu 4:40 PM PT</div></div>
+ <div class="role">Founder of SemiAnalysis, semiconductor and AI research</div>
+ <div class="txt">People keep saying Grok 5 is distilled from Anthropic
+It very clearly isn&#x27;t
+It scores very different in different domains on GDPx
+Vibes are also different using it
+The failure mode analysis we did, shows different intelligences failing in very different ways https://t.co/OjiYUkdk9C</div>
+ <div class="eng"><span class="stat num">4,042 likes</span><span class="stat num">307 reposts</span><span class="stat num">242 replies</span><span class="stat num">76 quotes</span><span class="stat num">1,648,279 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> Adds an evidence-based argument to the dispute over whether Grok 5 was distilled from Anthropic’s models, which yesterday’s brief covered.</div>
+ <a class="cta" href="https://x.com/dylan522p/status/2138797491889807412">View on X &rarr;</a>
+ </article><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">T</div><div class="who"><div class="n">Tibo</div><div class="h">@thsottiaux</div></div><div class="tm">Thu 10:33 AM PT</div></div>
+ <div class="role">Works on Codex and ChatGPT at OpenAI</div>
+ <div class="txt">On https://t.co/zSr65Ut903
+
+First, if you have training turned off in Codex, we don’t use your data to train our models. We enforce this on the server, regardless of what the client sends us. We’ve confirmed that this was respected here as well.
+
+Now, about the Git diffs. I just went through the code with the team. In June, we shipped a bug in the Codex app that caused it to send local code changes after a turn to our servers even when analytics was turned off. The code that handles Git diffs after a turn took a different path from the rest of our analytics and missed the relevant checks. The data reaches the servers, after which it goes unused. Overall, that’s a pretty unfortunate mistake and isn’t what you would expect to happen.
+
+We’ve disabled the feature and deployed a server-side change to discard these events. We’re also refactoring how we handle these settings so individual features can’t accidentally bypass them.
+
+As part of this, we’ll do an audit to see if we’ve missed anything else and will follow-up with publication of the list of analytics that is intended to be collected when the settings is on. Our intent here is that you can disable all data collection outside of what’s strictly necessary for the normal functioning of the agent.</div>
+ <div class="eng"><span class="stat num">12,462 likes</span><span class="stat num">667 reposts</span><span class="stat num">1,650 replies</span><span class="stat num">690 quotes</span><span class="stat num">1,961,770 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> OpenAI’s own distinction between sending code to its servers and using that code for training, in the company’s words.</div>
+ <a class="cta" href="https://x.com/thsottiaux/status/2138705110570336332">View on X &rarr;</a>
+ </article><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">GM</div><div class="who"><div class="n">Gary Marcus</div><div class="h">@GaryMarcus</div></div><div class="tm">Thu 7:42 PM PT</div></div>
+ <div class="role">AI researcher and critic of generative AI</div>
+ <div class="txt">We didn’t have AGI in 2026, and yet we had a ton of cyberattacks.
+
+There is no contradiction there. AGI means doing essentially anything a smart human can do, not doing a handful of carefully harnessed things well.
+
+Current AI can do the latter but not the former; the G in general , the middle word in Arificial General Intelligence, still isn’t there.</div>
+ <div class="eng"><span class="stat num">47 likes</span><span class="stat num">9 reposts</span><span class="stat num">11 replies</span><span class="stat num">2 quotes</span><span class="stat num">5,592 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> A skeptical counterpoint to the year-end optimism about AI capabilities, separating specialized performance from general intelligence.</div>
+ <a class="cta" href="https://x.com/GaryMarcus/status/2138843349960327246">View on X &rarr;</a>
+ </article><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">JL</div><div class="who"><div class="n">Jason Lemkin</div><div class="h">@jasonlk</div></div><div class="tm">Thu 7:04 AM PT</div></div>
+ <div class="role">Founder of SaaStr, software community and investor</div>
+ <div class="txt">The reality is most B2B vendors can’t deploy their agents successfully without FDEs
+
+Call them what you want … but without humans that know how to train the agent to be successful
+
+This puts so many in a pickle:
+
+- SMB players struggle to ‘afford’ it at all at &lt; $10k price points
+- Established leaders restrict FDEs to top accounts, put mediocre resources on rest
+- Many agents are left untrained, and perform poorly
+
+One established leader said to me “We just can’t afford FDEs.”
+
+Well-funded AI B2B start-ups just have a massive advantage here.  Even if their agents aren’t in fact better on evals etc. (and often they aren’t), they can do man-to-man coverage for their customers.
+
+Leads to massively more successful outcomes.
+
+Will this be ‘solved’ in 2027?  TBD</div>
+ <div class="eng"><span class="stat num">71 likes</span><span class="stat num">5 reposts</span><span class="stat num">90 replies</span><span class="stat num">9 quotes</span><span class="stat num">14,254 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> An operator’s view on why deploying AI agents for business customers still depends on expensive human implementation work.</div>
+ <a class="cta" href="https://x.com/jasonlk/status/2138652406237815034">View on X &rarr;</a>
+ </article>
+  <div class="sec" id="x-ideas"><h2>Tweet ideas</h2><span class="ct">3 suggestions for @matiasriccib</span></div>
+<div class="xnote">Suggestions only. Nothing has been posted or drafted on X. Replies to these posts were checked for points already raised.</div><article class="xi">
+ <div class="top2"><span class="lbl">Suggested reply</span><span class="lbl">Email authentication</span></div>
+ <div class="ang">Angle: Ask how the bar’s agent checked that the sender of a receipt request was entitled to that receipt.</div>
+ <div class="xt" style="background:none;padding:0;margin:0 0 10px"><div class="qt" style="margin:0"><b>Responding to Parth Gujare @ParthGujare_</b>“had my @instinct message a bar to get a receipt from team drinks, and the bar had muse respond immediately (they had a muse@ email alias tied to their domain)”</div></div>
+ <div class="draft">A dedicated alias is a pretty simple way for a business to make its agent reachable. The part I’m curious about is how the bar’s agent decided your agent was allowed to have that receipt. DMARC can confirm that a message really came from the domain in the From line, but it doesn’t verify the individual person behind an address. Did it just reply to you, or did it ask for something from the night of the dinner, like the card’s last four digits?</div>
+ <div class="src">Reply to <a href="https://x.com/ParthGujare_/status/2138346494059315322">Parth Gujare @ParthGujare_</a> &middot; <a href="https://www.rfc-editor.org/rfc/rfc9989.html">IETF: RFC 9989 (DMARC)</a></div>
+ </article><article class="xi">
+ <div class="top2"><span class="lbl">Suggested reply</span><span class="lbl">Prompt injection</span></div>
+ <div class="ang">Angle: Explain an architectural defense that limits what a poisoned email can make an agent do.</div>
+ <div class="xt" style="background:none;padding:0;margin:0 0 10px"><div class="qt" style="margin:0"><b>Responding to Asher Dale @asherdale</b>“One agent reads a poisoned email, does what it says, and passes it to the next agent it talks to.”</div></div>
+ <div class="draft">One approach to this is CaMeL, where the system works out the steps of a task from the user’s trusted request and doesn’t let outside content, like an incoming email, change that plan. It also checks policies each time the agent calls a tool, which limits where private data can go. That design has a cost: in the paper’s AgentDojo tests, CaMeL completed 77% of tasks with security guarantees, against 84% for the undefended system. Do you think teams will accept that tradeoff for agents that read email automatically?</div>
+ <div class="src">Reply to <a href="https://x.com/asherdale/status/2138649262439256244">Asher Dale @asherdale</a> &middot; <a href="https://arxiv.org/abs/2503.18813">CaMeL paper on arXiv</a></div>
+ </article><article class="xi">
+ <div class="top2"><span class="lbl">Suggested reply</span><span class="lbl">Messaging</span></div>
+ <div class="ang">Angle: Point out that reaching a business on WhatsApp and getting an automated response from it are different, because businesses have outbound messaging rules.</div>
+ <div class="xt" style="background:none;padding:0;margin:0 0 10px"><div class="qt" style="margin:0"><b>Responding to Varun Deshpande @thebitsian</b>“With AI agents, a phone number, an email address or a WhatsApp account is enough.”</div></div>
+ <div class="draft">Those channels do make it much easier to reach a business, but the channel itself still shapes what an automated conversation can look like. On WhatsApp’s Business Platform, a message from a customer opens a 24-hour window in which the business can reply freely to that customer. After that, it can only send pre-approved template messages, and only to users who opted in. For something like a quote that takes a couple of days to settle, do you expect agents to move the conversation over to email?</div>
+ <div class="src">Reply to <a href="https://x.com/thebitsian/status/2138334304606245139">Varun Deshpande @thebitsian</a> &middot; <a href="https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-messages">Meta: WhatsApp service messages</a></div>
+ </article>
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">4 stories</span></div>
+<article class="story">
+    <div class="k">Shipping &middot; Unconfirmed details</div>
+    <h3>Saudi-led coalition says Houthis are laying drifting mines in the southern Red Sea</h3>
+    <div class="meta"><span class="stat num">26 mines removed, coalition says</span></div>
+    <p>The Saudi-led coalition said on Thursday that Yemen’s Iran-aligned Houthis had begun deploying drifting naval mines near the southern Red Sea oil chokepoint, and that it had found and removed 26 mines so far. Coalition spokesman Turki al-Maliki called the activity “maritime terrorism.”</p><p>The Red Sea has become a crucial alternative route for Saudi oil exports while Iran attacks tankers in the Strait of Hormuz. Saudi Arabia has redirected millions of barrels a day through its East-West pipeline to terminals on the Red Sea coast.</p><p>Daniel Mueller, an analyst at maritime security firm Ambrey, told CNBC that the Houthis had mostly laid mines near their ports and coastline in the past, affecting local fishermen more than international shipping. He said it was unlikely they would have mined the Bab el-Mandeb Strait or the main shipping lanes.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>With Hormuz already restricted, a threat to the Red Sea would limit one of the few remaining routes for Gulf energy exports. Even an unconfirmed report of mines can raise insurance premiums and lead carriers to take longer routes around Africa.</div>
+    <a class="cta" href="https://www.cnbc.com/2026/12/31/houthi-mine-red-sea-saudi-arabia-iran-war.html">CNBC &rarr;</a>
+    <a class="cta" href="https://www.reuters.com/world/middle-east/saudi-led-coalition-says-yemens-houthis-have-begun-laying-naval-mines-southern-2026-12-31/">Reuters &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-saudi-led-coalition-says" data-term="story-2027-01-01-saudi-led-coalition-says"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Supply chains</div>
+    <h3>Record El Niño is expected to raise shipping and food costs in 2027</h3>
+    <div class="meta"><span class="stat num">WMO: through at least March</span><span class="stat num">Up to $3M to reroute a voyage</span></div>
+    <p>The World Meteorological Organization expects the strongest El Niño since modern records began in 1950 to continue through March 2027, with an 80% chance it will last until May, CNBC reported today. The organization associates El Niño with drought in southern Africa, Indonesia and parts of South Asia and Australia, and with heavy rain and floods in the southern United States, East Africa and parts of South America.</p><p>Low water at the Panama Canal has already reduced how deeply ships can sit in the water, meaning some vessels carry less cargo. Hapag-Lloyd told CNBC that rerouting or using land transport could add up to $3 million per vessel and voyage, a cost it said would most likely be passed on to customers. The canal’s authorities said in late December that they did not plan to reduce the number of transits further.</p><p>JPMorgan’s Sarah Kapnick cited European Central Bank research indicating that a strong El Niño can raise global food commodity prices by up to 9%, peaking about 16 months after the event begins. Bank of America analysts expect high fuel and fertilizer costs to make this one of the most expensive crop seasons on record. Maersk said El Niño could disrupt several parts of global supply chains at once, but that its relative predictability gives businesses time to adjust.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Shipping costs and food prices are being affected by the weather on top of the energy disruption caused by the Iran war. Countries that need both to import food and to pay more for freight are particularly exposed, and retailers may face higher prices well after the climate pattern itself fades.</div>
+    <a class="cta" href="https://www.cnbc.com/2027/01/01/el-nino-shipping-costs-food-prices-2027.html">CNBC &rarr;</a>
+    <a class="cta" href="https://pancanal.com/en/panama-canal-adopts-additional-measures-to-address-reduced-precipitation-in-the-canal-watershed/">Panama Canal Authority &rarr;</a>
+    <a class="cta" href="https://newsroompanama.com/2026/12/25/the-panama-canal-prepares-for-extreme-climate-change-in-2027/">Newsroom Panama &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-record-el-ni-o" data-term="story-2027-01-01-record-el-ni-o"></div></details>
+  </article>
+<article class="story">
+    <div class="k">E-commerce</div>
+    <h3>Zepto raises ₹444 crore from existing investors as its stock listing remains on hold</h3>
+    <div class="meta"><span class="stat num">₹444 crore</span><span class="stat num">10 investors</span></div>
+    <p>Indian quick-commerce company Zepto allotted convertible preference shares worth ₹444.36 crore on December 31, the first part of a pre-IPO placement, according to a public notice reported today. All of the investors already held shares in the company. Glade Brook led with about ₹239 crore, followed by Goodwater Capital and Avra Fund with about ₹48 crore each; General Catalyst, Nexus Venture Partners, Lightspeed and Y Combinator’s fund were also among the participants.</p><p>Zepto paused its IPO plans in July after a gap emerged between its private valuation of around $7 billion and the lower valuations expected by domestic mutual funds and institutional investors. A person involved in the transaction told Mint there was no immediate plan to revive the listing. Moneycontrol reported that Zepto had filed updated draft IPO papers. Zepto declined to comment to Mint.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Quick commerce depends on networks of small local warehouses and fast delivery, which require substantial spending to expand. A round funded entirely by existing backers keeps the company financed without setting a price in the public market, leaving the disagreement over its valuation unresolved.</div>
+    <a class="cta" href="https://www.livemint.com/companies/zepto-raises-444-crore-from-existing-backers-in-pre-ipo-round-listing-remains-elusive-11798778770354.html">Mint &rarr;</a>
+    <a class="cta" href="https://www.moneycontrol.com/news/business/ipo/zepto-files-updated-drhp-raises-rs-444-crore-in-pre-ipo-placement-fresh-issue-to-shrink-14114826.html">Moneycontrol &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-zepto-raises-444-crore" data-term="story-2027-01-01-zepto-raises-444-crore"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Delivery</div>
+    <h3>NAVER’s logistics unit buys delivery software startup Deliverus</h3>
+    <div class="meta"><span class="stat num">Same-day and dawn delivery</span></div>
+    <p>NAVER Logistics, the logistics subsidiary of South Korean internet company NAVER, said on December 30 that it had acquired Deliverus two days earlier, becoming its largest shareholder. Deliverus uses AI to analyze delivery data, calculate routes and predict arrival times, and had already been working with NAVER on its N Delivery service.</p><p>NAVER plans to use the technology to expand same-day and early-morning delivery. It wants those services to cover all of Seoul and plans to build more than ten large logistics centers by 2030. The company said it would continue working with its existing logistics partners.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Buying a supplier it already used gives NAVER more direct control over the last mile, the final and often most complicated stage of an online order. For online retailers, reliable delivery times are one of the main ways to compete with rivals that operate their own fulfillment networks.</div>
+    <a class="cta" href="https://en.sedaily.com/business/2026/12/30/naver-logistics-acquires-deliverus-to-strengthen-delivery">Seoul Economic Daily &rarr;</a>
+    <a class="cta" href="https://biz.chosun.com/en/en-it/2026/12/30/WAKZLDOE55DYXCYU3H6VSWIBXQ/">CHOSUNBIZ &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-naver-logistics-unit-buys" data-term="story-2027-01-01-naver-logistics-unit-buys"></div></details>
+  </article>
+
+  <div class="sec" id="tech"><h2>Startups &amp; tech</h2><span class="ct">4 stories</span></div>
+<article class="story">
+    <div class="k">Government &amp; startups</div>
+    <h3>FAA obtains an option to acquire up to 10% of air traffic AI startup Air Space Intelligence</h3>
+    <div class="meta"><span class="stat num">Up to 10%</span><span class="stat num">$875M contract</span></div>
+    <p>The U.S. Federal Aviation Administration said on Thursday that it had received a warrant giving it the right to acquire up to 10% of Air Space Intelligence, which won an $875 million FAA contract earlier this year to build AI tools for air traffic management. The FAA says the warrant came at no cost to taxpayers and is intended to let the public benefit from the agency’s investment. It is not obliged to exercise it.</p><p>Air Space Intelligence’s software uses real-time aircraft positions to help plan flights and anticipate congestion. The company raised $325 million in October at a $3 billion valuation, SiliconANGLE reported. The FAA would also gain priority access to some of the company’s systems.</p><p>Politico described government stakes of this kind as a departure from past practice outside financial crises and world wars, though one that has become more common recently.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Taking equity turns a government agency into both the customer and regulator of a contractor and a potential part-owner. Supporters can point to a financial return for taxpayers; the arrangement also raises questions about how the agency would weigh that interest when evaluating the contractor’s safety performance or choosing between suppliers.</div>
+    <a class="cta" href="https://www.faa.gov/newsroom/trumps-transportation-department-signs-groundbreaking-deal-air-space-intelligence-smart">FAA &rarr;</a>
+    <a class="cta" href="https://www.politico.com/news/2026/12/31/faa-stake-ai-contractor-01231919">Politico &rarr;</a>
+    <a class="cta" href="https://siliconangle.com/2026/12/31/the-faa-secures-the-option-to-buy-potential-10-stake-in-ai-startup-air-space-intelligence/">SiliconANGLE &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-faa-obtains-option-acquire" data-term="story-2027-01-01-faa-obtains-option-acquire"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Venture capital year in review</div>
+    <h3>Nearly 190 U.S. startups became unicorns in 2026, while private share sales provided liquidity</h3>
+    <div class="meta"><span class="stat num">183 new U.S. unicorns</span><span class="stat num">$7B OpenAI share sale</span></div>
+    <p>TechCrunch counted 183 U.S. venture-backed startups that reached valuations above $1 billion in 2026, using Crunchbase and PitchBook data, with new companies crossing that threshold in every month. The publication attributed much of the increase to investor enthusiasm for AI.</p><p>Public listings remained relatively scarce. According to a year-end compilation by Ollie Forsyth of PEAK, reported by Dealroom, OpenAI’s roughly $7 billion sale of employee shares was the largest of the year’s 30 biggest startup secondary transactions. ByteDance followed with up to $6 billion and Anthropic with $4.7 billion. Private share sales, known as secondaries, let employees and early investors sell to other private buyers without a public listing.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The number of new unicorns shows that private investors continued to assign high valuations to AI companies through the year. The growth of secondary sales helps retain employees who want to turn stock into cash, but it also allows the largest private companies to postpone the scrutiny and pricing that come with a public listing.</div>
+    <a class="cta" href="https://techcrunch.com/2026/12/31/nearly-190-new-unicorns-were-minted-in-2026-here-they-are/">TechCrunch &rarr;</a>
+    <a class="cta" href="https://dealroom.co/news/186025-openai-s-7b-staff-sale-tops-2026-secondaries-as-ipos-stay-scarce/">Dealroom &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-nearly-190-u-startups" data-term="story-2027-01-01-nearly-190-u-startups"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Cybersecurity</div>
+    <h3>Datadog says leaked employee credentials exposed data belonging to some partners</h3>
+    <div class="meta"><span class="stat num">Limited to some partner accounts, Datadog says</span></div>
+    <p>Cloud monitoring company Datadog confirmed on Thursday that an intruder gained access to accounts belonging to a small number of its partners after an employee’s credentials leaked. The Information first reported the incident. According to a notice described in that report, an unauthorized party used an application key stored in a Datadog system to access one partner’s API keys, organization settings and users’ names and email addresses.</p><p>Datadog said the issue had been fixed and that no other Datadog systems or customers were affected. The intruder’s access has been cut off, and no evidence was found of changes to accounts, SiliconANGLE reported. Datadog has not disclosed how the employee’s credentials leaked or how many partners were notified. Its shares finished Thursday down just under 1% after falling more than 4% earlier in the day.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Monitoring platforms hold credentials that connect them to many other companies, so a single compromised employee account can affect organizations beyond the vendor itself. Datadog’s statement limits the scope to its partner network, but outside parties cannot yet assess the full number of affected organizations.</div>
+    <a class="cta" href="https://www.reuters.com/technology/hackers-breached-datadog-system-accessed-partner-data-information-reports-2026-12-31/">Reuters &rarr;</a>
+    <a class="cta" href="https://siliconangle.com/2026/12/31/datadog-confirms-leaked-employee-credentials-gave-hackers-access-to-partner-accounts/">SiliconANGLE &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-datadog-says-leaked-employee" data-term="story-2027-01-01-datadog-says-leaked-employee"></div></details>
+  </article>
+<article class="story">
+    <div class="k">IPOs</div>
+    <h3>Oura revives IPO preparations with nearly doubled revenue and a return to profit</h3>
+    <div class="meta"><span class="stat num">$1.75B revenue</span><span class="stat num">$136.5M net income</span></div>
+    <p>Smart ring maker Oura filed updated IPO documents with the U.S. Securities and Exchange Commission on December 30. Revenue for the fiscal year through September 2026 was $1.747 billion, up from $908 million a year earlier, and net income rose to $136.5 million from $12,000. Oura sold 4.36 million rings, compared with 2.30 million the year before.</p><p>Hardware still accounts for most sales, at about $1.4 billion. Membership revenue more than doubled to $352 million. The filing left the share price and the size of the offering blank. Oura shelved plans for a Nasdaq debut in September.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Oura is a test of whether public investors will pay for a consumer hardware company that is growing a subscription business alongside device sales. Its profitability gives it a different profile from many startups that have postponed listings, but leaving the price range open means there is still no indication of when the offering will happen.</div>
+    <a class="cta" href="https://www.sec.gov/Archives/edgar/data/2133022/000162828026081480/oura-sx1a2.htm">SEC filing &rarr;</a>
+    <a class="cta" href="https://dealroom.co/news/186143-oura-revives-ipo-with-1-75b-revenue-profit-up-from-12k-to-136m/">Dealroom &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-oura-revives-ipo-preparations" data-term="story-2027-01-01-oura-revives-ipo-preparations"></div></details>
+  </article>
+
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">10 transactions</span></div>
+<div class="tx"><div class="day">Reported Dec 30, 2026 – Jan 1, 2027</div><a class="row" href="https://dealroom.co/news/186054-proofpoint-closes-6-3b-all-cash-buy-of-miami-s-varonis/"><div class="av" style="background:#1e3a5f;font-size:16px">V</div><div class="mid"><div class="n">Varonis</div><div class="s">Proofpoint completes all-cash acquisition, taking the data security company private</div></div><div class="amt"><div class="a num">$6.3B</div><div class="s">Acquisition</div></div></a><a class="row" href="https://dealroom.co/news/186142-zain-takes-over-mtn-syria-in-747m-bet-on-postwar-rebuild/"><div class="av" style="background:#24344a;font-size:16px">ZS</div><div class="mid"><div class="n">Zain Syria</div><div class="s">Kuwait’s Zain launches Syria operations under a 20-year license, serving more than 6 million customers; Syrian Sovereign Fund holds 25%</div></div><div class="amt"><div class="a num">$747M</div><div class="s">Telecom license</div></div></a><a class="row" href="https://dealroom.co/news/186064-alibaba-backed-nova-fusion-raises-350m-makes-first-plasma/"><div class="av" style="background:#1d3d38;font-size:16px">NF</div><div class="mid"><div class="n">Nova Fusion</div><div class="s">Shanghai fusion startup raises about 2.4 billion yuan from Alibaba, Meituan Longzhu, Hillhouse, Lenovo Capital and others</div></div><div class="amt"><div class="a num">$350M</div><div class="s">Funding</div></div></a><a class="row" href="https://www.livemint.com/companies/zepto-raises-444-crore-from-existing-backers-in-pre-ipo-round-listing-remains-elusive-11798778770354.html"><div class="av" style="background:#33302a;font-size:16px">Z</div><div class="mid"><div class="n">Zepto</div><div class="s">Indian quick-commerce company; Glade Brook leads pre-IPO placement by existing investors</div></div><div class="amt"><div class="a num">₹444 crore</div><div class="s">Pre-IPO</div></div></a><a class="row" href="https://dealroom.co/news/186143-oura-revives-ipo-with-1-75b-revenue-profit-up-from-12k-to-136m/"><div class="av" style="background:#2a2a31;font-size:16px">O</div><div class="mid"><div class="n">Oura</div><div class="s">Smart ring maker files updated IPO documents; price and size not yet disclosed</div></div><div class="amt"><div class="a num">$1.75B revenue</div><div class="s">IPO filing</div></div></a><a class="row" href="https://siliconangle.com/2026/12/31/the-faa-secures-the-option-to-buy-potential-10-stake-in-ai-startup-air-space-intelligence/"><div class="av" style="background:#1e3a5f;font-size:13px">ASI</div><div class="mid"><div class="n">Air Space Intelligence</div><div class="s">U.S. aviation regulator receives a warrant for up to 10% of the air traffic AI company</div></div><div class="amt"><div class="a num">Up to 10%</div><div class="s">Government warrant</div></div></a><a class="row" href="https://dealroom.co/news/186063-creditas-buys-spain-s-payflow-for-38-4m-enters-four-new-markets/"><div class="av" style="background:#332b18;font-size:16px">PF</div><div class="mid"><div class="n">Payflow</div><div class="s">Brazilian fintech Creditas completes acquisition of Spanish earned-wage access company</div></div><div class="amt"><div class="a num">€38.4M</div><div class="s">Acquisition</div></div></a><a class="row" href="https://dealroom.co/news/186141-finland-s-verda-draws-22m-nib-loan-to-expand-ai-compute/"><div class="av" style="background:#1d3d38;font-size:16px">VD</div><div class="mid"><div class="n">Verda</div><div class="s">Finnish AI cloud provider signs 4.5-year loan with Nordic Investment Bank for GPUs and networking</div></div><div class="amt"><div class="a num">€22M</div><div class="s">Loan</div></div></a><a class="row" href="https://dealroom.co/news/186076-aerosoarx-raises-15-1m-for-ai-drone-swarms-after-71-drone-flight/"><div class="av" style="background:#3d2a2a;font-size:16px">AX</div><div class="mid"><div class="n">AerosoarX</div><div class="s">Taiwanese drone maker funded by its largest shareholder to expand AI and coordinated drone systems</div></div><div class="amt"><div class="a num">$15.1M</div><div class="s">Early stage</div></div></a><a class="row" href="https://en.sedaily.com/business/2026/12/30/naver-logistics-acquires-deliverus-to-strengthen-delivery"><div class="av" style="background:#24344a;font-size:16px">D</div><div class="mid"><div class="n">Deliverus</div><div class="s">NAVER Logistics acquires South Korean last-mile delivery startup</div></div><div class="amt"><div class="a num">Undisclosed</div><div class="s">Acquisition</div></div></a></div>
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">3 stories &amp; closing data</span></div>
+<div class="tx stk"><div class="day">Daily moves on Dec 31 unless marked as full-year</div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">SPX</div><div class="mid"><div class="n">S&amp;P 500</div><div class="px num">7,265.61 · Dec 31 close · +6.14% in 2026</div></div><div class="pct dn num">−0.90%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:11px">IXIC</div><div class="mid"><div class="n">Nasdaq Composite</div><div class="px num">24,493.17 · Dec 31 close · +5.38% in 2026</div></div><div class="pct dn num">−0.96%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">DJI</div><div class="mid"><div class="n">Dow Jones</div><div class="px num">49,520.78 · Dec 31 close · +3.03% in 2026</div></div><div class="pct dn num">−0.88%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">BRN</div><div class="mid"><div class="n">Brent crude</div><div class="px num">$90.33 · Dec 31 settle · +48% in 2026</div></div><div class="pct up num">+7.0%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">WTI</div><div class="mid"><div class="n">U.S. crude</div><div class="px num">$80.87 · Dec 31 settle · nearly +41% in 2026</div></div><div class="pct up num">+5.9%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">SXX</div><div class="mid"><div class="n">STOXX 600</div><div class="px num">Pan-European index · full-year 2026</div></div><div class="pct up num">+11.9%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:11px">FTSE</div><div class="mid"><div class="n">FTSE 100</div><div class="px num">10,954 · full-year 2026</div></div><div class="pct up num">+10.3%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">XAU</div><div class="mid"><div class="n">Gold</div><div class="px num">Full-year 2026, via The Guardian</div></div><div class="pct dn num">−17.6%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">BTC</div><div class="mid"><div class="n">Bitcoin</div><div class="px num">Full-year 2026, via The Guardian</div></div><div class="pct dn num">−42%</div></div></div><article class="story">
+    <div class="k">Europe</div>
+    <h3>European shares outperform U.S. stocks for a second consecutive year</h3>
+    <div class="meta"><span class="stat num">STOXX 600 +11.9%</span><span class="stat num">Gold −17.6%</span></div>
+    <p>The pan-European STOXX 600 gained 11.9% in 2026, beating the S&amp;P 500 for the second year in a row and only the fourth time in the index’s 40-year history, Reuters reported. Britain’s FTSE 100 rose 10.3% to 10,954, its sixth consecutive annual gain, matching its longest such run.</p><p>Neil Wilson, a strategist at Saxo, cited AI infrastructure investment, corporate turnarounds, strong insurance and energy companies and a wave of mergers. Oil producers benefited from higher crude prices: Shell rose 43% and BP 35% over the year, The Guardian reported. Gold fell 17.6%, its worst year since 2023, partly because central banks raised interest rates to fight inflation linked to the Iran war. Bitcoin dropped 42%.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Europe’s larger weighting toward energy, financial companies and other established industries helped it in a year when investors grew more uncertain about U.S. technology valuations. The declines in gold and bitcoin show that assets often treated as protection against inflation did not consistently serve that role while interest rates were rising.</div>
+    <a class="cta" href="https://www.reuters.com/markets/europe/european-stocks-muted-year-end-trade-set-yearly-gain-2026-12-31/">Reuters &rarr;</a>
+    <a class="cta" href="https://www.theguardian.com/business/2026/dec/31/ftse-100-shares-up-despite-war-rising-interest-rates">The Guardian &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-european-shares-outperform-u" data-term="story-2027-01-01-european-shares-outperform-u"></div></details>
+  </article>
+<article class="story">
+    <div class="k">U.S. health policy &middot; From today</div>
+    <h3>Medicaid work requirements begin as many states delay enforcement</h3>
+    <div class="meta"><span class="stat num">80 hours a month</span><span class="stat num">18.5M adults</span></div>
+    <p>New federal rules require certain adults aged 19 to 64 to complete at least 80 hours a month of work, community service or another qualifying activity to remain eligible for Medicaid, the public health insurance program for people with low incomes. The requirement, part of the 2025 tax and spending law signed by President Trump, begins today. The Centers for Medicare &amp; Medicaid Services lists exemptions including pregnant people, people who are disabled or medically frail, and parents or caretakers of children under 14. The Bipartisan Policy Center estimates that 18.5 million adults a year will be affected.</p><p>Twenty states and Washington, D.C., have applied for temporary exemptions to delay implementation, CNBC reported, citing the Medicaid and CHIP Payment and Access Commission. Thirty states and D.C. have chosen to delay enforcement until June 30, 2027, according to KFF, using an optional grace period that federal officials announced in November.</p><p>States are required to check existing records before asking recipients for additional documents. Gaps in wage records and problems with eligibility systems could cause people who still qualify to lose coverage. Arizona, for example, reported that 37 of 128 issues found in testing remained unresolved, including 11 classified as critical.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The start date is national, but the practical experience will differ considerably by state over the next six months. How accurately states can verify eligibility will determine both how much the government saves and how many eligible people lose health coverage because of administrative errors.</div>
+    <a class="cta" href="https://www.cms.gov/newsroom/fact-sheets/medicaid-community-engagement-requirement-certain-individuals-interim-final-rule-comment-period-cms">CMS &rarr;</a>
+    <a class="cta" href="https://www.cnbc.com/2026/12/31/medicaid-work-requirements-eligibility.html">CNBC &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-medicaid-work-requirements-begin" data-term="story-2027-01-01-medicaid-work-requirements-begin"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Energy &middot; From today</div>
+    <h3>Household energy prices in Great Britain rise 26% under new price cap</h3>
+    <div class="meta"><span class="stat num">£1,723 → £2,166</span><span class="stat num">£100 one-off payments</span></div>
+    <p>A new energy price cap set by British regulator Ofgem took effect today, raising domestic energy costs by 26% for households on variable tariffs in England, Scotland and Wales. Ofgem said a typical household paying by direct debit would pay £2,166 a year, up from £1,723, if the increase lasted a full year. The cap applies from January through March.</p><p>The BBC reported that the increase mainly reflects higher wholesale gas prices caused by the Iran war. The government will begin making one-off payments of £100 to more than 20 million households on Monday. Charities warned that debt and illness could still rise; National Debtline said its clients who were behind on energy bills typically owed £2,505, up 12% from a year earlier.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The increase brings the cost of the war directly into household budgets during winter. The government’s fixed payment offsets only part of the rise for a typical household, and spending more on heating leaves consumers with less money for other purchases.</div>
+    <a class="cta" href="https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027">Ofgem &rarr;</a>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo">BBC &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-household-energy-prices-great" data-term="story-2027-01-01-household-energy-prices-great"></div></details>
+  </article>
+
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">5 stories</span></div>
+<article class="story">
+    <div class="k">Middle East</div>
+    <h3>Trump says nothing imminent is planned against Iran, which says it is ready to fight</h3>
+    <div class="meta"><span class="stat num">Iran foreign minister: “locked and loaded”</span></div>
+    <p>President Donald Trump told reporters at Mar-a-Lago that there was “nothing imminent” planned against Iran, following reports that he was considering renewed strikes. He also accused Tehran of “misbehaving,” the BBC reported. On Thursday, Iranian Foreign Minister Abbas Araghchi said Iran’s armed forces were “locked and loaded to confront any new aggression.”</p><p>The United States and Israel began the war with an attack on Iran in February 2026. All-out hostilities have ended, but the two sides continue to exchange intermittent strikes, and shipping through the Strait of Hormuz remains severely restricted. A preliminary agreement reached in June to end the war and reopen the strait collapsed within weeks.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Trump’s comment lowers the immediate expectation of a major attack without ruling one out. With oil prices having risen sharply on the earlier reports, any further signal from either government is likely to move energy markets.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o">BBC &rarr;</a>
+    <a class="cta" href="https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html">CNBC &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-trump-says-nothing-imminent" data-term="story-2027-01-01-trump-says-nothing-imminent"></div></details>
+  </article>
+<article class="story">
+    <div class="k">UK public health &middot; From today</div>
+    <h3>UK begins lifelong tobacco sales ban for anyone born after 2008</h3>
+    <div class="meta"><span class="stat num">Born on or after Jan 1, 2009</span></div>
+    <p>It became illegal today across the United Kingdom to sell cigarettes and other tobacco products to anyone born on or after January 1, 2009, in shops or online. The cutoff date will not change, so people in that group will never legally be able to buy tobacco. Adults are also prohibited from buying these products on their behalf. Vapes remain subject to a separate minimum sales age of 18.</p><p>The Guardian reported that the UK is only the second country to introduce a generational tobacco sales ban, after the Maldives in 2025. About five million people aged 18 or over still smoke in the UK, and smoking is responsible for about 75,000 deaths a year. The government has committed up to £30 million a year through 2028/29 to enforcement against illicit and underage sales.</p><p>Health officials and charities welcomed the change. Health Secretary Yvette Cooper said the measure had cross-party support in Parliament, which approved it last April.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Over time, retailers will need to check identification for an increasingly wide range of adult customers, because two adults of similar ages may be treated differently based on their birth year. The size of the illicit tobacco trade will be one measure of how effective the policy is.</div>
+    <a class="cta" href="https://www.gov.uk/government/news/historic-day-in-fight-against-harms-of-smoking">UK government &rarr;</a>
+    <a class="cta" href="https://www.theguardian.com/society/2027/jan/01/uk-new-smoking-tobacco-ban-sales-anyone-born-after-2008">The Guardian &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-uk-begins-lifelong-tobacco" data-term="story-2027-01-01-uk-begins-lifelong-tobacco"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Sudan</div>
+    <h3>Drone strike on hotel kills Al Jazeera cameraman in eastern Sudan</h3>
+    <div class="meta"><span class="stat num">Responsibility unconfirmed</span></div>
+    <p>Al Jazeera cameraman Al-Tayeb Hassan was killed in a drone strike on the Al-Rabwa hotel in Gedaref, near Sudan’s border with Ethiopia, Al Jazeera said. His colleagues told the network that several drones targeted the hotel, with a second drone hitting his room as they tried to evacuate him.</p><p>Citing Sudanese military sources, Al Jazeera said the drone belonged to the Rapid Support Forces. The BBC said the group had not commented on the allegation. Reporters Without Borders condemned the attack as a war crime and called for an investigation. Sudan’s civil war began in April 2023 and has killed at least 150,000 people.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The killing highlights the risks to journalists covering a war that has received limited international attention, and it adds to tensions along the border with Ethiopia, where the Sudanese army accuses the Rapid Support Forces of operating from across the frontier. Ethiopia denies allowing such attacks.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o">BBC &rarr;</a>
+    <a class="cta" href="https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan">Al Jazeera &rarr;</a>
+    <a class="cta" href="https://rsf.org/en/sudan-rsf-condemns-drone-attack-killed-al-jazeera-cameraman-al-tayeb-hassan-gedaref-and-calls">Reporters Without Borders &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-drone-strike-hotel-kills" data-term="story-2027-01-01-drone-strike-hotel-kills"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Russia &amp; Ukraine</div>
+    <h3>Russia–Ukraine New Year truce appears to hold despite reports of violations</h3>
+    <div class="meta"><span class="stat num">48-hour ceasefire</span></div>
+    <p>The 48-hour New Year ceasefire between Russia and Ukraine appeared to be holding on Friday, AFP reported. Both sides had reported violations, but the BBC said earlier that the truce was largely holding as the countries exchanged more prisoners. NHK reported that there had been no reports of major Russian missile attacks since the ceasefire began.</p><p>The pause comes as Ukrainians face winter power outages. The Guardian reported before the New Year that Ukraine expected to enter 2027 with electricity cut off in many areas and under the threat of renewed attacks once the ceasefire ends.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>A short reduction in fighting gives civilians some relief, but both countries continue to prepare for the resumption of the war. Whether the truce can be extended will indicate if diplomatic efforts have made any progress.</div>
+    <a class="cta" href="https://www.afp.com/en/russia-ukraine-new-year-truce-appears-hold">AFP &rarr;</a>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo">BBC &rarr;</a>
+    <a class="cta" href="https://www3.nhk.or.jp/nhkworld/news/20270101de99949/">NHK &rarr;</a>
+    <a class="cta" href="https://www.theguardian.com/world/2026/dec/31/ukraine-new-year-power-outages-threat-attacks-ceasefire-ends">The Guardian &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-russia-ukraine-year-truce" data-term="story-2027-01-01-russia-ukraine-year-truce"></div></details>
+  </article>
+<article class="story">
+    <div class="k">United States</div>
+    <h3>California storm postpones the Rose Parade for the first time because of weather</h3>
+    <div class="meta"><span class="stat num">Rescheduled to Jan 2</span></div>
+    <p>Organizers postponed Pasadena’s Rose Parade to January 2 because of a powerful storm, the first postponement due to weather in the event’s 137-year history. The storm has caused flooding, evacuations and water rescues, the collapse of a beach pier and the cancellation of other New Year’s celebrations. More than 35,000 customers statewide were without electricity and dozens of flights were delayed on Thursday morning, the BBC reported.</p><p>The National Weather Service warned that the core of the storm would pass over the Los Angeles area late Thursday and Friday, bringing a high risk of flooding, severe storms, wind and mountain snow. The Weather Prediction Center raised its flash flood warning for parts of Los Angeles and surrounding areas to the highest level.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The timing coincides with the strong El Niño, which is associated with heavy rain in the southern United States. Continued storms increase the risk to emergency services and transportation in a region where heavy rainfall can quickly overwhelm drainage and destabilize hillsides.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/cm2kkvd35dldo">BBC &rarr;</a>
+    <a class="cta" href="https://www.nbcnews.com/news/us-news/rose-parade-postponed-giant-storm-drenches-california-rcna617128">NBC News &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-california-storm-postpones-rose" data-term="story-2027-01-01-california-storm-postpones-rose"></div></details>
+  </article>
+
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">6 dates</span></div>
+<div class="tx ahead"><div class="row"><div class="when"><div class="m">Jan</div><div class="d">2</div></div><div class="mid"><div class="n">Rose Parade</div><div class="s">Rescheduled Pasadena parade</div></div></div><div class="row"><div class="when"><div class="m">Jan</div><div class="d">4</div></div><div class="mid"><div class="n">U.S. markets reopen</div><div class="s">First trading day of 2027 on Monday, after the New Year holiday</div></div></div><div class="row"><div class="when"><div class="m">Jan</div><div class="d">4</div></div><div class="mid"><div class="n">UK energy payments</div><div class="s">Government begins one-off £100 payments to more than 20 million households</div></div></div><div class="row"><div class="when"><div class="m">Jan</div><div class="d">26–27</div></div><div class="mid"><div class="n">Federal Reserve meeting</div><div class="s">First rate decision of 2027</div></div></div><div class="row"><div class="when"><div class="m">Feb</div><div class="d">9</div></div><div class="mid"><div class="n">House AI hearing</div><div class="s">Leaders of five major technology companies to testify</div></div></div><div class="row"><div class="when"><div class="m">Jun</div><div class="d">30</div></div><div class="mid"><div class="n">Medicaid grace period</div><div class="s">End of the delay in enforcement chosen by 30 states and Washington, D.C.</div></div></div></div>
+<!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2027-01-01"></div>
+  </section>
+
+  <footer>
+    Daily Brief &middot; Friday, January 1, 2027 &middot; Built for Matias Ricci<br>
+    Sources: Reuters, CNBC, AP, WSJ, White House, The Guardian, BBC News, Al Jazeera, AFP, NHK, Mooth, OpenAI, Anthropic, River AI, SiliconANGLE, GeekWire, Bloomberg, ZDNET, Semafor, Dealroom, TechCrunch, Politico, FAA, SEC, Mint, Moneycontrol, Seoul Economic Daily, CHOSUNBIZ, CMS, Ofgem, NBC News, IETF, arXiv, Meta, X.
+  </footer>
+</main>
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
