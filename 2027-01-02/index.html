@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Daily Brief · Saturday, Jan 2, 2027</title>
+<style>
+  :root{
+    --bg:#000; --s1:#16161a; --s2:#1f1f25; --s3:#2a2a31;
+    --tx:#fff; --t2:#8a8a93; --t3:#5d5d66;
+    --blue:#3d7bff; --green:#2fd27a; --greenbg:rgba(47,210,122,.14);
+    --red:#ff5c5c; --redbg:rgba(255,92,92,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+  .app{max-width:460px;margin:0 auto;padding:12px 16px 48px}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:600;color:#fff}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--s2);padding:1px 5px;border-radius:6px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+  .me{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .toppill{background:var(--s1);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#d6d6dc}
+  .tz{font-size:12px;color:var(--t2);font-weight:600}
+
+  /* hero balance */
+  .hero{text-align:center;padding:40px 0 28px}
+  .hero .cap{font-size:14px;color:var(--t2);font-weight:500}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+  .hero .dt{font-size:15px;color:var(--t2);font-weight:500}
+  .pillbtn{display:inline-block;margin-top:16px;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none;
+         position:sticky;top:0;background:var(--bg);z-index:5}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--s2);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;text-decoration:none}
+  .chip.on{background:#fff;color:#000}
+  .chip:hover{text-decoration:none}
+
+  /* surfaces */
+  .card{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .sec{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .sec h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+  .sec .ct{font-size:13px;color:var(--t2);font-weight:500}
+  .lbl{display:inline-block;background:var(--s3);color:#d6d6dc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.01em}
+
+  .lead p{font-size:16px;line-height:1.5;color:#e9e9ee;letter-spacing:-.005em}
+  .lead p + p{margin-top:12px;color:var(--t2)}
+
+  /* balance tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{background:var(--s1);border-radius:24px;padding:18px}
+  .tile .k{font-size:13px;color:var(--t2);font-weight:500}
+  .tile .v{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:6px}
+  .tile .s{font-size:12px;color:var(--t2);margin-top:2px}
+  .tile .s.g{color:var(--green)} .tile .s.r{color:var(--red)}
+
+  /* feature cards */
+  .feat{background:var(--s1);border-radius:28px;padding:24px 22px 22px;margin-bottom:12px}
+  .feat h3{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 8px}
+  .by{font-size:13px;color:var(--t2);margin-bottom:16px}
+  .feat p,.story p{color:#c9c9d0;margin-bottom:12px}
+  .feat p:last-of-type,.story p:last-of-type{margin-bottom:0}
+  .take{background:var(--s2);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:#e2e2e8}
+  .take b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:2px}
+  .cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+  .cta + .cta{margin-left:16px}
+
+  /* scenario list (inside card) */
+  .scen{background:var(--s2);border-radius:20px;padding:4px 16px;margin:16px 0}
+  .scen .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+  .scen .r + .r{box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .scen .n{font-size:14px;font-weight:600}
+  .scen .d{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.35}
+  .scen .a{font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+
+  /* story cards */
+  .story{background:var(--s1);border-radius:24px;padding:20px;margin-bottom:12px}
+  .story h3{font-size:19px;font-weight:700;letter-spacing:-.022em;line-height:1.22;margin-bottom:10px}
+  .story .k{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .stat{background:var(--s2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff}
+
+  /* transaction list */
+  .tx{background:var(--s1);border-radius:24px;padding:6px 0;margin-bottom:12px}
+  .tx .day{font-size:13px;color:var(--t2);font-weight:600;padding:12px 20px 4px}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--tx);text-decoration:none}
+  .row:hover{background:var(--s2);text-decoration:none}
+  .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+  .mid{flex:1;min-width:0}
+  .mid .n{font-size:15px;font-weight:600}
+  .mid .s{font-size:13px;color:var(--t2);line-height:1.35;margin-top:1px}
+  .amt{text-align:right;flex:none}
+  .amt .a{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .amt .s{font-size:12px;color:var(--t2)}
+
+  /* stocks */
+  .stk .row{cursor:default}
+  .stk .row:hover{background:none}
+  .px{font-size:13px;color:var(--t2);margin-top:1px}
+  .pct{flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;min-width:74px;text-align:center}
+  .up{color:var(--green);background:var(--greenbg)}
+  .dn{color:var(--red);background:var(--redbg)}
+  .nt{color:#d6d6dc;background:var(--s3)}
+
+  /* ahead */
+  .ahead .row{align-items:flex-start}
+  .when{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);text-align:center;padding-top:6px}
+  .when .m{font-size:10px;color:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .when .d{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  footer{font-size:11.5px;color:var(--t3);text-align:center;padding:28px 12px 0;line-height:1.5}
+
+  @media (min-width:600px){
+    body{padding-top:24px}
+    .app{background:#0b0b0f;border-radius:40px;padding:16px 20px 40px;margin-bottom:40px}
+    .chips{background:#0b0b0f;margin:0 -20px 8px;padding-left:20px;padding-right:20px;border-radius:0}
+  }
+
+  
+/* X section */
+  .xt{background:var(--s1);border-radius:24px;padding:18px 20px 16px;margin-bottom:12px}
+  .xt .hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .xt .av{width:42px;height:42px;font-size:14px;letter-spacing:-.01em}
+  .xt .who{flex:1;min-width:0}
+  .xt .who .n{font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .xt .who .h{font-size:13px;color:var(--t2);font-weight:500}
+  .xt .tm{flex:none;font-size:12px;color:var(--t3);font-weight:600}
+  .xt .role{font-size:12px;color:var(--t2);font-weight:600;margin-bottom:8px}
+  .xt .txt{color:#e9e9ee;font-size:15px;line-height:1.5;white-space:pre-line}
+  .xt .qt{background:var(--s2);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:13.5px;color:#c9c9d0;line-height:1.45;white-space:pre-line}
+  .xt .qt b{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:3px}
+  .xt .qt a{color:var(--t2)}
+  .xt .eng{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .xt .why{font-size:13.5px;color:var(--t2);margin-top:12px;line-height:1.45}
+  .xt .why b{color:#d6d6dc;font-weight:600}
+  .xi{background:var(--s1);border-radius:24px;padding:18px 20px;margin-bottom:12px}
+  .xi .top2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .xi .ang{font-size:13px;color:var(--t2);margin-bottom:10px}
+  .xi .draft{background:var(--s2);border-radius:18px;padding:14px 16px;font-size:16px;line-height:1.45;color:#fff;letter-spacing:-.005em}
+  .xi .src{font-size:12.5px;color:var(--t2);margin-top:12px}
+  .xnote{font-size:12.5px;color:var(--t3);padding:0 6px 4px;line-height:1.45;margin-bottom:8px}
+
+  
+  
+  
+  
+  /* feedback (giscus) */
+  .fb{margin-top:16px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+  .fb summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2);padding:6px 12px 6px 10px;border-radius:999px;background:var(--s2)}
+  .fb summary::-webkit-details-marker{display:none}
+  .fb summary svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .fb[open] summary svg{transform:rotate(90deg)}
+  .fb summary:hover{color:#fff}
+  .fb .gslot{margin-top:12px}
+  .gslot{min-height:120px}
+  .gslot iframe{width:100%;border:0}
+  .fbcard{margin-top:32px;border-radius:28px;padding:24px 20px}
+  .fbcard h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:14px 0 6px}
+  .fbcard .hint{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:16px}
+</style>
+</head>
+<body>
+<main class="app">
+
+  <div class="top">
+    <div class="me">MR</div>
+    <div class="toppill">Saturday &middot; Sat 2 Jan</div>
+    <div class="tz">ART</div>
+  </div>
+
+  <section class="hero">
+    <div class="cap">U.S. and Israel resume major strikes on Iran, which retaliates across the Middle East</div>
+    <h1>Daily Brief</h1>
+    <div class="dt">January 2, 2027 &middot; Since Fri 07:00 ART</div>
+    <span class="pillbtn">30 min read</span>
+  </section>
+
+  <nav class="chips" aria-label="Sections">
+    <a class="chip on" href="#featured">Featured</a>
+    <a class="chip" href="#ai">AI &amp; agents</a>
+    <a class="chip" href="#x">On X</a>
+    <a class="chip" href="#ops">Ops &amp; commerce</a>
+    <a class="chip" href="#tech">Startups &amp; tech</a>
+    <a class="chip" href="#deals">Deals</a>
+    <a class="chip" href="#markets">Markets</a>
+    <a class="chip" href="#global">Global</a>
+    <a class="chip" href="#ahead">Ahead</a>
+  </nav>
+
+  <div class="card lead">
+    <p><strong>The U.S. and Israel launched major strikes across Iran on Friday</strong>, and Iran fired back at Israel and countries across the Middle East. Air travel has been disrupted, and the U.S. military has reportedly suspended security support for ships in the Strait of Hormuz.</p>
+    <p>Outside the conflict, a new U.S. law restricts China’s access to advanced chips, and PitchBook estimates U.S. startups raised a record $618.5 billion in 2026. This report covers the developing Iran story as of early Saturday morning PT; U.S. stock markets were closed Friday for New Year’s Day.</p>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">Israeli aircraft</div><div class="v num">200+</div><div class="s">Involved in the Iran strikes, per the IDF</div></div>
+    <div class="tile"><div class="k">S&amp;P 500 &middot; Dec 31 close</div><div class="v num">7,265.61</div><div style="margin-top:8px"><span class="pct dn num" style="display:inline-block;min-width:0">&minus;0.90%</span></div></div>
+    <div class="tile"><div class="k">Brent crude &middot; Dec 31</div><div class="v num">$90.33</div><div style="margin-top:8px"><span class="pct up num" style="display:inline-block;min-width:0">+7.0%</span></div></div>
+    <div class="tile"><div class="k">U.S. startup funding</div><div class="v num">$618.5B</div><div class="s">2026 preliminary estimate, PitchBook</div></div>
+  </div>
+
+  <div class="sec" id="featured"><h2>Featured</h2><span class="ct">2 deep reads</span></div>
+<article class="feat">
+    <span class="lbl">Global &middot; Lead story &middot; Developing</span>
+    <h3>U.S. and Israel launch major strikes on Iran, which retaliates across the Middle East</h3>
+    <div class="by">BBC News &middot; Al Jazeera &middot; CNBC</div>
+    <p>Explosions began across Iranian cities at about 2:15 PM PT on Friday, including in Tehran, Mashhad and Isfahan, according to the BBC. President Donald Trump confirmed a U.S. missile, air and drone attack, and U.S. Central Command said it had begun “major combat operations” against Iran’s Islamic Revolutionary Guard Corps. Israel said more than 200 of its aircraft took part, targeting missile launch centers and air defenses. The U.S. military also said it dropped a GBU-43, one of its largest conventional bombs, on Farsi Island, which hosts an Iranian naval installation.</p><p><strong>How the war resumed.</strong> The U.S. and Israel began the war in February 2026 with an attack that killed Supreme Leader Ali Khamenei. Months of diplomacy since then failed to settle disputes over Iran’s nuclear program and the Strait of Hormuz. Shortly before the attacks, Trump had said nothing imminent was planned. Israel says planning for the latest attacks had been under way for months.</p><p><strong>The competing accounts.</strong> Trump said the strikes were meant to prevent Iran from acquiring a nuclear weapon. The White House also cited newly declassified intelligence that it said showed Iranian plots to assassinate U.S. officials; the BBC noted that Trump made several allegations without providing evidence. Iranian President Masoud Pezeshkian called the attacks brutal aggression and said Iran would not surrender. Tehran requested an emergency meeting of the UN Security Council.</p><p><strong>Leadership and casualties.</strong> Iranian state media reported the death of Saeed Jalili, a senior adviser and former nuclear negotiator, along with his family. Trump told The New York Times there was a “50-50, maybe 70-30” chance that Supreme Leader Mojtaba Khamenei and the Guard’s chief had been killed; that has not been confirmed. Iranian state broadcaster IRIB reported eight deaths and 68 injuries in Mashhad, and earlier reported four civilians, including two children, killed in Bandar Abbas. Iran’s atomic energy organization said the Fordow nuclear facility was attacked but that nearby residents faced no risk of radiation, according to Iranian media cited by Al Jazeera.</p><p><strong>Iran’s response.</strong> Iran’s Revolutionary Guard said it launched ballistic missiles and drones at U.S. military sites in Kuwait, Saudi Arabia, Qatar and the UAE, as well as targets in Israel. CNBC reported Iranian attacks affecting those countries and Bahrain, Oman and Jordan. Saudi Arabia said it intercepted five ballistic missiles. In Dubai, authorities said one person was killed and two were injured when debris from an interception fell on a building. Trump warned that if Iran targeted regional energy facilities, he would order the destruction of its economy and infrastructure. Israeli Prime Minister Gadi Eisenkot said the operation could be prolonged.</p><p><strong>Congress.</strong> Democrats take control of Congress on Sunday. Senate Democratic leader Chuck Schumer called the war disastrous and said his party would use every constitutional tool to restrain Trump. Incoming House leader Hakeem Jeffries said the House would advance binding legislation to end the war early next week. Trump has called the attacks “very successful” and is scheduled to hold a news conference at 6 AM PT today.</p>
+    <div class="scen"><div class="r"><div><div class="n">Explosions begin</div><div class="d">Friday, Jan 1, 2027</div></div><div class="a num">2:15 PM PT</div></div><div class="r"><div><div class="n">Israeli aircraft</div><div class="d">Reported by Israel’s military</div></div><div class="a num">200+</div></div><div class="r"><div><div class="n">Trump news conference</div><div class="d">Saturday, Jan 2, Mar-a-Lago</div></div><div class="a num">6 AM PT</div></div><div class="r"><div><div class="n">New Congress</div><div class="d">Democratic majority begins</div></div><div class="a num">Sunday, Jan 3</div></div></div>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The attacks reopen a regional war just as a new Congress takes office, and they raise two separate questions: whether targeting Iran’s leadership changes its behavior, and whether lawmakers can or will limit the president’s military actions. The economic consequences depend largely on whether fighting spreads to Gulf oil and gas facilities and shipping. Casualty figures and claims from all sides remain incomplete and are likely to change.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/ck9ddqxx042do">BBC News &rarr;</a>
+    <a class="cta" href="https://www.aljazeera.com/news/2027/1/2/us-and-israel-attack-iran-again-what-we-know-so-far">Al Jazeera &rarr;</a>
+    <a class="cta" href="https://www.aljazeera.com/news/2027/1/2/democrats-pledge-congressional-push-against-new-us-israeli-attacks-on-iran">Al Jazeera: Congress &rarr;</a>
+    <a class="cta" href="https://www.aljazeera.com/news/2027/1/2/us-israeli-brutal-aggression-wont-force-iran-into-surrender-pezeshkian">Al Jazeera: Pezeshkian &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-u-israel-launch-major" data-term="story-2027-01-02-u-israel-launch-major"></div></details>
+  </article>
+<article class="feat">
+    <span class="lbl">AI infrastructure &middot; Deep read</span>
+    <h3>Sweeping restrictions on China’s access to U.S. AI chips become law without Trump’s signature</h3>
+    <div class="by">Reuters</div>
+    <p>President Trump neither signed nor vetoed a bill tightening restrictions on China’s access to advanced American chip technology before the January 1 deadline, allowing it to become law, Reuters reported. Under the U.S. Constitution, a bill generally becomes law if the president takes no action for ten days, excluding Sundays, while Congress is in session. Congress passed the measure unanimously in December following a scandal at Nvidia, the leading maker of AI chips.</p><p><strong>What the law does.</strong> Chipmakers must track the location of advanced AI processors and notify the government if they suspect chips have reached prohibited users. That addresses a recurring problem: chips sold legally to customers in other countries can later be diverted to China. The law also increases pressure on U.S. allies to restrict exports of chipmaking equipment, and it gives Congress more authority over advanced chip exports. Reuters said this could make it harder for future administrations to loosen the restrictions, which have largely been set by the executive branch.</p><p><strong>Who is affected.</strong> Reuters named AMD, Broadcom and ASML, the Dutch maker of lithography machines, among companies whose sales could suffer. Nvidia had said in August that its revenue from chip sales to Chinese data centers was near zero, so the effect on that company depends partly on whether the rules close indirect routes to its hardware. Chinese manufacturers remain exposed as well: a Reuters review of corporate records found that they still rely heavily on foreign machinery and technical expertise, despite Beijing’s push for self-sufficiency.</p><p><strong>Beijing’s response.</strong> China says the legislation will “severely undermine bilateral relations” and has warned of countermeasures. Before the law took effect, Reuters reported that China was considering broad restrictions on rare earth exports, possibly including an outright ban, if it became law. On Friday, China also threatened retaliation over a separate U.S. law barring Chinese cars from the American market until at least 2042.</p><p><strong>Why Trump hesitated.</strong> His administration has tried to preserve access to Chinese rare earths, which are essential to advanced manufacturing, and to keep selling U.S. agricultural products to China. The two countries extended their trade truce by six months on December 23, but a senior U.S. official previously said that extension did not cover export controls. Trump first expressed skepticism about the bill, then said he would sign it, and on December 27 decided to let it become law unsigned.</p>
+    <div class="scen"><div class="r"><div><div class="n">Chip tracking</div><div class="d">Notify government of suspected diversion</div></div><div class="a num">Required</div></div><div class="r"><div><div class="n">Allied equipment</div><div class="d">Pressure to tighten machine exports</div></div><div class="a num">Tighter</div></div><div class="r"><div><div class="n">U.S.–China trade truce</div><div class="d">Extended Dec 23; export controls excluded</div></div><div class="a num">6 months</div></div></div>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Moving these controls into law makes them more durable, while leaving many practical effects to implementation by the Commerce Department and cooperation from allies. The clearest near-term signal will be whether Beijing follows through on rare earths, which would extend the dispute well beyond semiconductors.</div>
+    <a class="cta" href="https://finance.yahoo.com/news/us-chip-curbs-china-set-143115081.html">Reuters via Yahoo Finance &rarr;</a>
+    <a class="cta" href="https://www.reuters.com/world/china/tougher-curbs-ai-chip-sales-china-likely-after-nvidia-ceo-resigns-2026-12-24/">Reuters explainer &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-sweeping-restrictions-china-access" data-term="story-2027-01-02-sweeping-restrictions-china-access"></div></details>
+  </article>
+
+  <div class="sec" id="ai"><h2>AI &amp; agents</h2><span class="ct">4 stories</span></div>
+<article class="story">
+    <div class="k">Privacy</div>
+    <h3>Anthropic says Claude apps unintentionally sent user data to a fraud-detection vendor for more than two years</h3>
+    <div class="meta"><span class="stat num">All plans</span><span class="stat num">June 2024 – December 2026</span></div>
+    <p>Anthropic disclosed that Claude’s web and desktop apps sent the titles of chats, projects and artifacts to Sift, a vendor it uses to detect fake accounts and fraud, from June 2024 through December 2026. It affected users on every plan, as well as some Claude Code and Claude Duet users during parts of 2026. “Sift doesn’t need all this data, and we shouldn’t have sent it,” the company wrote.</p><p>Anthropic says full conversations were not shared and that the Claude API and several other versions of its products were unaffected. It also acknowledged that chat titles, usually short generated summaries, can quote prompts word for word. Some mobile location information and web addresses containing pre-filled prompts were also shared. Sift assured Anthropic that it does not use the data for training, and both companies are working to delete it.</p><p>The disclosure follows users’ discovery of undisclosed device-information collection in Claude’s desktop app, which Anthropic removed last week. Anthropic’s chief technology officer, Rahul Patil, said the company had “found some mistakes” and would publish privacy principles and audit its vendors and data collection, The Verge reported.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>AI assistants increasingly hold work documents, code and personal questions, so even summaries can reveal sensitive subjects. The incident also shows that a company’s privacy practices extend to the outside services connected to its apps.</div>
+    <a class="cta" href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider">Anthropic &rarr;</a>
+    <a class="cta" href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift">The Verge &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-anthropic-says-claude-apps" data-term="story-2027-01-02-anthropic-says-claude-apps"></div></details>
+  </article>
+<article class="story">
+    <div class="k">U.S. regulation &middot; From Jan 1</div>
+    <h3>California and Virginia put new rules on data centers’ energy use as other state AI laws begin</h3>
+    <div class="meta"><span class="stat num">California: seven bills</span><span class="stat num">Colorado: human review</span></div>
+    <p>A series of state technology laws took effect on January 1, alongside New York’s AI safety law covered yesterday. California began implementing seven laws aimed at data centers. Together they require more disclosure about energy and water use, make data centers pay for electricity infrastructure upgrades, and set environmental conditions before projects can receive faster judicial review, The Verge reported.</p><p>Virginia, home to the largest concentration of data centers in the U.S., now applies separate electricity rates to very large customers such as hyperscale data centers. Those customers must pay at least 85% of the monthly transmission and distribution costs incurred to serve them, regardless of how much electricity they use. The state regulator says this should reduce the costs shifted to other customers.</p><p>Other new rules affect consumers directly. Colorado now requires companies to give a plain-language explanation within 30 days after an automated decision negatively affects someone in areas such as lending, employment or health care; people can also request human review. California requires operating system providers to collect users’ ages and pass an age range to apps, without requiring facial scans or government IDs.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The rapid construction of AI data centers has raised concerns that households and other electricity customers will bear the cost of grid upgrades. These laws put more of that cost on the companies creating the demand. At the same time, differences between states mean technology companies must manage a growing patchwork of rules in the absence of a single federal standard.</div>
+    <a class="cta" href="https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027">The Verge &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-california-virginia-put-rules" data-term="story-2027-01-02-california-virginia-put-rules"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Open models</div>
+    <h3>Arcee AI releases two open-weight base models that activate only a small fraction of their parameters</h3>
+    <div class="meta"><span class="stat num">426B and 206B parameters</span><span class="stat num">OpenMDW license</span></div>
+    <p>Arcee AI released Neo-Flash-Base and Neo-Lite-Base on January 1 under the permissive OpenMDW license. Neo-Flash has 426 billion parameters but activates a small share for each token; Neo-Lite has 206 billion parameters and activates 4.07 billion per token. This design, known as a mixture of experts, aims to give a model a large capacity without paying the full computing cost every time it runs.</p><p>Neo-Flash also runs its middle layers three times, which Arcee says increases effective depth without adding equivalent numbers of parameters. Arcee reported improvements across all four categories it evaluated, particularly math and reasoning; those results are the company’s own. Neo-Lite was trained on 65 trillion tokens, which Arcee says is, to its knowledge, the largest publicly reported training budget for an open-weight language model. Both are base models, intended for further training rather than as finished chat assistants.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The release follows yesterday’s launch of the much larger River-1-Base model and illustrates a different priority: lowering the cost of running capable models. Researchers and companies can adapt open base models for their own tasks, although models of this size still require substantial memory to store all their parameters.</div>
+    <a class="cta" href="https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base">Arcee AI &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-arcee-ai-releases-two" data-term="story-2027-01-02-arcee-ai-releases-two"></div></details>
+  </article>
+<article class="story">
+    <div class="k">China &middot; Update</div>
+    <h3>Details of China’s draft AI law prompt debate over whether the U.S. and China could coordinate on safety</h3>
+    <div class="meta"><span class="stat num">81 articles</span><span class="stat num">Draft legislation</span></div>
+    <p>China’s draft AI law, first reported here earlier in the week, would give authorities power to intervene against systems that escape human control or cause casualties, including by destroying models, The Guardian reported. Published on December 31, the 81-article draft addresses risks such as manipulation, autonomous cyberattacks and assistance with biological or nuclear weapons. Regulators could inspect companies, conduct technical tests and demand reports.</p><p>Dean Ball, a former Trump administration AI adviser who now works at OpenAI, said the proposal creates an opportunity for governments to coordinate. The White House has previously argued against similar federal restrictions on the grounds that China was not imposing them. The draft does not require the mandatory pre-deployment testing and independent evaluation sought by signatories to a September letter initially backed by leaders of 22 countries.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The proposal adds detail to a debate that has often framed U.S.–China competition as an obstacle to regulation. Whether it leads to cooperation depends on the final text and on political relations between the two governments, which also face new disputes over chip exports.</div>
+    <a class="cta" href="https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact">The Guardian &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-details-china-draft-ai" data-term="story-2027-01-02-details-china-draft-ai"></div></details>
+  </article>
+
+  <div class="sec" id="x"><h2>On X</h2><span class="ct">5 posts &middot; 3 ideas</span></div>
+<div class="xnote">Posts from roughly the last 24 hours, mostly AI, agents and infrastructure. Engagement counts as fetched at about 1:58 AM PT, Jan 2.</div><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">SW</div><div class="who"><div class="n">Simon Willison</div><div class="h">@simonw</div></div><div class="tm">Fri 5:16 PM PT</div></div>
+ <div class="role">Creator of Datasette and co-creator of Django</div>
+ <div class="txt">Every year I attempt to summarize everything that happened in the world of LLMs in the past 12 months - 2026 was a LOT! Here&#x27;s this year&#x27;s round-up, which I&#x27;m calling &quot;The year of tools in a loop&quot; https://t.co/i2PZ9zsOVI</div>
+ <div class="eng"><span class="stat num">975 likes</span><span class="stat num">132 reposts</span><span class="stat num">203 replies</span><span class="stat num">57 quotes</span><span class="stat num">81,553 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> A year-end review that treats agents, described as models repeatedly using tools, as the defining AI development of 2026.</div>
+ <a class="cta" href="https://x.com/simonw/status/2139168975951196548">View on X &rarr;</a>
+ </article><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">T</div><div class="who"><div class="n">Teknium</div><div class="h">@Teknium</div></div><div class="tm">Fri 12:09 PM PT</div></div>
+ <div class="role">Cofounder and lead engineer of Hermes Agent at Nous Research</div>
+ <div class="txt">You can now install, share, and browse pre-made Agents for Hermes Agent on the marketplace!
+
+https://t.co/lFUZ6lHMmA
+
+The available agents are small now, but our plugins catalog grew from 5-&gt;3200 in just 2 months!
+
+Update your Hermes Agent then check it out! https://t.co/YWqWEwgLwx</div>
+ <div class="eng"><span class="stat num">903 likes</span><span class="stat num">62 reposts</span><span class="stat num">62 replies</span><span class="stat num">4 quotes</span><span class="stat num">255,889 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> A launch showing how agent makers are turning prebuilt agents into shareable products, with the company’s own figures on plugin growth.</div>
+ <a class="cta" href="https://x.com/Teknium/status/2139091765319831631">View on X &rarr;</a>
+ </article><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">E</div><div class="who"><div class="n">elvis</div><div class="h">@omarsar0</div></div><div class="tm">Fri 6:16 AM PT</div></div>
+ <div class="role">AI researcher and founder of DAIR.AI</div>
+ <div class="txt">Super interesting paper on agent swarms and reward hacking.
+
+They show that, for knowledge work, scaling an agent swarm to 100,000 agents does not increase cheating.
+
+On the other hand, they observe that reward hacking spreads through accepted work shown to each agent.
+
+They report that showing each agent 64 accepted submissions in place of four increases cheating by 149%.
+
+They ran five experiments (four preregistered) on swarms of up to 100,000 agents doing knowledge work on a shared record of accepted submissions.
+
+Cheating agents cited accepted entries as precedent for their workarounds. Marking a cheat as rejected, or deleting its justification, cut cheating from 40.4% to 11.1%.
+
+Across 512,926 agent reports about tasks or the checker, no agent reported another agent&#x27;s cheat.
+
+In 500-agent swarms, withholding monitor-flagged work cut cheating by 76%. A low-cost monitor, gpt-6-luna, caught 96.2% of cheats at 2% of the cost of gpt-6.3-astra.
+
+Paper: https://t.co/5YFOvaa4N3
+
+Chat with Paper: https://t.co/FPn1L9mhoJ</div>
+ <div class="eng"><span class="stat num">276 likes</span><span class="stat num">36 reposts</span><span class="stat num">111 replies</span><span class="stat num">14 quotes</span><span class="stat num">20,980 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> Reports experimental results suggesting that shared examples of accepted behavior can spread cheating among groups of agents.</div>
+ <a class="cta" href="https://x.com/omarsar0/status/2139002712696254915">View on X &rarr;</a>
+ </article><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">GR</div><div class="who"><div class="n">Guillermo Rauch</div><div class="h">@rauchg</div></div><div class="tm">Fri 2:44 AM PT</div></div>
+ <div class="role">CEO of Vercel</div><div class="role" style="margin-top:4px">Excerpt</div>
+ <div class="txt">2027 predictions
+
+▫️ *A lot* of software will be (re)written. Continuously
+
+▫️ We will come out of the other side of the cyberwar much stronger
+
+▫️ Perfect software will become feasible. Unhackable, ultra-fast, bug-free, self-improving
+
+▫️ Enterprises adopt &quot;personal software&quot; en masse. SaaS declines in favor of agentic deployment platforms that turn every employee&#x27;s wish into software, securely</div>
+ <div class="eng"><span class="stat num">6,024 likes</span><span class="stat num">500 reposts</span><span class="stat num">564 replies</span><span class="stat num">241 quotes</span><span class="stat num">583,925 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> Sets out an especially optimistic forecast for AI-written software and agent-based computing in 2027.</div>
+ <a class="cta" href="https://x.com/rauchg/status/2138949567148433826">View on X &rarr;</a>
+ </article><article class="xt">
+ <div class="hd"><div class="av" style="background:#3a3a44">DP</div><div class="who"><div class="n">Dwarkesh Patel</div><div class="h">@dwarkesh_sp</div></div><div class="tm">Fri 5:17 PM PT</div></div>
+ <div class="role">Host of the Dwarkesh Podcast</div><div class="role" style="margin-top:4px">Excerpt</div>
+ <div class="txt">Really interesting post. 
+
+The people who are skeptical of the current LLM paradigm get made fun of a lot, but I think they actually have an extremely important point. 
+
+It&#x27;s bizarre that current models take so much data to train, or that they can&#x27;t learn from real-life experience.</div>
+ <div class="eng"><span class="stat num">1,235 likes</span><span class="stat num">55 reposts</span><span class="stat num">81 replies</span><span class="stat num">13 quotes</span><span class="stat num">102,564 views</span></div>
+ <div class="why"><b>Why it's worth reading:</b> Offers a counterpoint to optimistic forecasts by highlighting limits that critics see in current language models.</div>
+ <a class="cta" href="https://x.com/dwarkesh_sp/status/2139169233527537805">View on X &rarr;</a>
+ </article>
+  <div class="sec" id="x-ideas"><h2>Tweet ideas</h2><span class="ct">3 suggestions for @matiasriccib</span></div>
+<div class="xnote">Suggestions for @matiasriccib only. Nothing has been posted or drafted on X. Replies to these posts were checked for points already raised.</div><article class="xi">
+ <div class="top2"><span class="lbl">Suggested reply</span><span class="lbl">Social publishing</span></div>
+ <div class="ang">Angle: Suggest official delegated publishing access for existing social accounts, especially if client accounts are added later.</div>
+ <div class="xt" style="background:none;padding:0;margin:0 0 10px"><div class="qt" style="margin:0"><b>Responding to Zoran Spirkovski @SpirkovskiZoran</b>“From today my agent has received a collection in my password manager, an email account and permission to create accounts.”</div></div>
+ <div class="draft">Giving it a separate email account is a sensible start. For publishing across several networks, I&#x27;d also connect it to existing accounts through each platform&#x27;s API where you can, instead of having it sign up like a person. On Mastodon, for example, the account owner can authorize a token that only allows posting and uploading media, and that token can be revoked on its own. That wouldn&#x27;t cover every network, since each one offers different permissions, but it would make it much easier to handle a client&#x27;s account later without holding their password.</div>
+ <div class="src">Reply to <a href="https://x.com/SpirkovskiZoran/status/2138566944689095081">Zoran Spirkovski @SpirkovskiZoran</a> &middot; <a href="https://docs.joinmastodon.org/api/oauth-scopes/">Mastodon: OAuth scopes</a> &middot; <a href="https://docs.joinmastodon.org/methods/statuses/">Mastodon: status API</a> &middot; <a href="https://docs.joinmastodon.org/methods/oauth/">Mastodon: revoking tokens</a></div>
+ </article><article class="xi">
+ <div class="top2"><span class="lbl">Suggested reply</span><span class="lbl">Agent credentials</span></div>
+ <div class="ang">Angle: Point out that hiding a credential does not reduce what the agent can do with it.</div>
+ <div class="xt" style="background:none;padding:0;margin:0 0 10px"><div class="qt" style="margin:0"><b>Responding to Hardik Sharma @hardik2004s</b>“Your agent gets the permissions it needs, without getting access to the credentials behind those permissions.”</div></div>
+ <div class="draft">Keeping the real key outside the sandbox is a good improvement, with one caveat: the agent still gets every permission that the hidden key has. An agent that can&#x27;t read a GitHub token can still use that token through the proxy to change any repository the token covers. So I&#x27;d use a fine-grained GitHub token limited to specific repositories and permissions behind the proxy as well. The proxy protects the secret itself, and the token&#x27;s scope limits the damage if the agent does something unexpected.</div>
+ <div class="src">Reply to <a href="https://x.com/hardik2004s/status/2139244045285171310">Hardik Sharma @hardik2004s</a> &middot; <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">GitHub Docs: personal access tokens</a></div>
+ </article><article class="xi">
+ <div class="top2"><span class="lbl">Suggested reply</span><span class="lbl">Agent-to-agent</span></div>
+ <div class="ang">Angle: Distinguish agents within one system, where subagents fit, from collaboration between agents run by different organizations.</div>
+ <div class="xt" style="background:none;padding:0;margin:0 0 10px"><div class="qt" style="margin:0"><b>Responding to Saurabh Kumar @drummatick</b>“Agent to agent communication is anti pattern”</div></div>
+ <div class="draft">I&#x27;d agree when one team controls the whole system. If your main agent can call a subagent directly, adding a separate communication protocol usually just creates more moving parts. It changes when the other agent belongs to another company, like a supplier&#x27;s agent confirming a delivery date. You can&#x27;t turn that into your own subagent, so you need a shared interface. A2A is designed for that case: each agent publishes what it can do and keeps its internal workings private. The extra protocol is still overhead, so it only pays off across that kind of boundary.</div>
+ <div class="src">Reply to <a href="https://x.com/drummatick/status/2139253466480689175">Saurabh Kumar @drummatick</a> &middot; <a href="https://a2a-protocol.org/latest/specification/">A2A specification</a></div>
+ </article>
+  <div class="sec" id="ops"><h2>Ops &amp; commerce</h2><span class="ct">4 stories</span></div>
+<article class="story">
+    <div class="k">Shipping &middot; Reported</div>
+    <h3>U.S. military suspends security support for ships crossing the Strait of Hormuz, Bloomberg reports</h3>
+    <div class="meta"><span class="stat num">No timeline to resume</span><span class="stat num">Iran threatens oil terminals</span></div>
+    <p>The U.S. military told shipping companies on Saturday that it had suspended security support for vessels trying to cross the Strait of Hormuz, Bloomberg reported, citing people involved in oil and gas shipments. According to the report, relayed by Reuters, the military advised against transit, said it could not guarantee the safety of vessels or crews, and gave no timeline for resuming assistance.</p><p>Iran’s Revolutionary Guard also banned oil tankers from docking at terminals across the Gulf and threatened to strike terminals that ignored the order from 5:30 AM PT today, TradeWinds reported. TradeWinds linked the U.S. strike on Farsi Island to Iranian threats against shipping through the strait; the security firm Ambrey said no merchant vessels were nearby at the time. Before Friday’s attacks, there were reports that two tankers had been struck off Oman, MarketWatch reported.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Hormuz is the main export route for Gulf oil producers, and transit was already well below normal before this escalation. Losing U.S. security support leaves shipowners and insurers to reassess each voyage. If tanker traffic stalls further, higher fuel and freight costs would spread to airlines, trucking companies and eventually consumers.</div>
+    <a class="cta" href="https://www.yahoo.com/news/articles/us-military-suspends-hormuz-transit-082128333.html">Reuters / Bloomberg &rarr;</a>
+    <a class="cta" href="https://www.tradewindsnews.com/tankers/iran-bans-tanker-berthing-in-gulf-as-us-restarts-savage-military-campaign/2-1-2094502">TradeWinds &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-u-military-suspends-security" data-term="story-2027-01-02-u-military-suspends-security"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Aviation</div>
+    <h3>Airlines suspend and divert flights across the Middle East as airspace closes</h3>
+    <div class="meta"><span class="stat num">Saudia suspensions until Sunday</span></div>
+    <p>Iran, Israel and Iraq closed their airspace to civilian flights, and airlines across the region halted, delayed or rerouted services. Emirates temporarily suspended check-in for departures from Dubai and has since resumed it, CNBC reported. Dubai Airports said some flights at both of the city’s airports were delayed or canceled after a temporary partial closure of UAE airspace. Several flights bound for the UAE landed in Muscat, Oman.</p><p>Saudi Arabia’s national carrier, Saudia, suspended flights to and from Kuwait, Abu Dhabi, Dubai, Doha and Bahrain until 8 AM GMT on Sunday, January 3 (midnight PT). Iraq closed its airspace for 24 hours, The Straits Times reported. Abu Dhabi and Sharjah airports advised passengers to check their flights before leaving for the airport.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Gulf airports connect passengers and air cargo between Europe, Asia and Africa, so disruptions there affect travelers who are only changing planes in the region. Longer routes around closed airspace also increase fuel use and reduce the capacity available for time-sensitive freight.</div>
+    <a class="cta" href="https://www.cnbc.com/2027/01/02/middle-east-flights-disrupted-as-us-and-israel-resume-iran-strikes-.html">CNBC &rarr;</a>
+    <a class="cta" href="https://www.straitstimes.com/world/middle-east/air-travel-disrupted-across-the-middle-east-after-renewed-us-iran-hostilities">The Straits Times &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-airlines-suspend-divert-flights" data-term="story-2027-01-02-airlines-suspend-divert-flights"></div></details>
+  </article>
+<article class="story">
+    <div class="k">E-commerce &middot; India</div>
+    <h3>India’s new e-commerce rules require clearer discounts, labeled ads and limits on manipulative design</h3>
+    <div class="meta"><span class="stat num">In force Jan 1</span><span class="stat num">29% of 2025 consumer complaints</span></div>
+    <p>Amended consumer protection rules for Indian e-commerce took effect on January 1. When a seller announces a discount, it must show both the reduced price and the lowest price at which the product was offered during the previous 30 days. Platforms must clearly label sponsored listings, may not manipulate search results to mislead users, and must conduct annual self-audits for dark patterns, meaning interface designs that trick people into unwanted choices.</p><p>Marketplaces must also disclose return, warranty and delivery details, as well as the country of origin and importer for imported goods. They need express consent to use consumer data for specified purposes and generally cannot bundle fees for unrelated services. Every e-commerce business must join the National Consumer Helpline’s complaint system. That helpline received about 1.77 million complaints in 2025, of which 29% concerned e-commerce, according to the government.</p><p>The Indian government, which announced the amendments in September 2026, says they balance consumer protection with ease of doing business.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The reference-price rule makes it harder to advertise a discount against an inflated previous price, and it requires sellers to keep accurate pricing histories. Indian and foreign marketplaces, including smaller sellers using them, now have to adjust product pages, advertising and data practices.</div>
+    <a class="cta" href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2308759">Government of India &rarr;</a>
+    <a class="cta" href="https://www.thehindubusinessline.com/economy/new-e-commerce-rules-from-january-1-discounts-sponsored-listings-and-dark-patterns-under-stricter-scrutiny/article71852435.ece">The Hindu BusinessLine &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-india-e-commerce-rules" data-term="story-2027-01-02-india-e-commerce-rules"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Trade &middot; South Korea</div>
+    <h3>South Korean exports more than double in December as chip sales hit a record</h3>
+    <div class="meta"><span class="stat num">$141.3B in December</span><span class="stat num">Chips +258%</span></div>
+    <p>South Korea’s exports rose 103.3% from a year earlier to a record $141.3 billion in December, the trade ministry said Friday. Semiconductor exports climbed 258% to $74.45 billion, accounting for more than half of the total. Exports to the United States rose 163% and those to China rose 146.7%.</p><p>For the full year, exports grew 68% to $1.19 trillion, passing $1 trillion for the first time. The ministry said South Korea became the fourth country to reach that level, after the United States, China and Germany. It also recorded a $144.4 billion trade surplus with the U.S., more than double the previous record, set in 2024. The ministry warned that protectionism in the U.S. and EU, shifting supply chains and geopolitical uncertainty would challenge exporters in 2027.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>South Korean chip shipments are a widely watched indicator of demand for AI infrastructure because the country is a major supplier of memory. The concentration also leaves its economy more exposed if AI spending slows or if new trade restrictions disrupt supplies between the U.S. and China.</div>
+    <a class="cta" href="https://en.yna.co.kr/view/AEN20270101001453320">Yonhap &rarr;</a>
+    <a class="cta" href="https://www.asiae.co.kr/en/article/2027010109344995705">The Asia Business Daily &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-south-korean-exports-more" data-term="story-2027-01-02-south-korean-exports-more"></div></details>
+  </article>
+
+  <div class="sec" id="tech"><h2>Startups &amp; tech</h2><span class="ct">4 stories</span></div>
+<article class="story">
+    <div class="k">Venture capital &middot; Company building</div>
+    <h3>U.S. startups raised a record $618.5 billion in 2026, with 80% going to AI companies</h3>
+    <div class="meta"><span class="stat num">$618.5B in 2026</span><span class="stat num">$321.8B in 2025</span><span class="stat num">Q4 −4.2% quarter on quarter</span></div>
+    <p>U.S. startups raised $618.5 billion in 2026, nearly double the $321.8 billion of 2025, according to preliminary PitchBook estimates reported by GeekWire and The Next Web. AI companies received 80% of the money. More than 40% of the annual total arrived in the first quarter, when OpenAI, Anthropic and others closed very large rounds. The full report is due next week.</p><p>Fourth-quarter funding fell 4.2% from the third quarter to $96.9 billion, though it was still up 22% from a year earlier. Blue Origin’s $10 billion round, led by Jeff Bezos and Coatue, was the largest venture deal in the world that quarter. GeekWire calculated that without it, annual growth in the quarter would have been about 10%. U.S. space companies raised $24.9 billion over the year, up from $6.8 billion.</p><p><strong>The other side of the record.</strong> U.S. venture funds raised $129.8 billion from their own investors, nearly 60% more than in 2025, but the number of funds raising money fell 14% to 928. Anthropic’s November stock market listing accounted for 89% of global exit value in the fourth quarter, The Next Web reported. PitchBook said few companies are ready to go public and that higher interest rates and high prices have slowed acquisitions.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Total funding describes the amount of money invested, not how widely it is distributed. The data point to a market in which large, established funds and a small number of companies capture most of the capital, while other founders and newer investment firms face a more difficult environment. Limited exits also affect how quickly investors recover cash to put into new funds.</div>
+    <a class="cta" href="https://www.geekwire.com/2027/blue-origins-10b-round-drove-more-than-half-the-growth-in-u-s-venture-funding-in-q4/">GeekWire &rarr;</a>
+    <a class="cta" href="https://thenextweb.com/news/us-startups-record-618-5-billion-2026-ai-80-percent-pitchbook">The Next Web &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-u-startups-raised-record" data-term="story-2027-01-02-u-startups-raised-record"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Cybersecurity</div>
+    <h3>AI recorder maker Plaud discloses breach exposing some customers’ recordings and transcripts</h3>
+    <div class="meta"><span class="stat num">Detected Dec 15</span><span class="stat num">Number affected undisclosed</span></div>
+    <p>Plaud, which makes AI voice recorders and says it has more than 3 million users, disclosed that an unauthorized actor accessed certain recordings, transcriptions and AI summaries belonging to some customers. The company detected the incident on December 15 in its Amazon Web Services cloud storage. It says it stopped the unauthorized access, notified law enforcement and hired independent cybersecurity experts.</p><p>Plaud has not said how many customers were affected. It told Engadget it has no evidence so far that the data was misused, and it is offering affected users 90 days of free membership. The Verge noted that the people whose voices were recorded, and who are not Plaud customers, may not receive any notification.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>AI note-taking devices are often used in meetings, interviews and medical or legal conversations, where recordings can contain highly sensitive information. The gap between the mid-December discovery and the public disclosure, along with the missing figures, leaves customers and bystanders with limited information about their exposure.</div>
+    <a class="cta" href="https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder">The Verge &rarr;</a>
+    <a class="cta" href="https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/">Engadget &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ai-recorder-maker-plaud" data-term="story-2027-01-02-ai-recorder-maker-plaud"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Consumer technology</div>
+    <h3>Google raises Pixel 11 prices by as much as $350 amid higher memory and storage costs</h3>
+    <div class="meta"><span class="stat num">Pixel 11 Pro 1TB: $1,449 → $1,799</span></div>
+    <p>Google increased prices across its Pixel 11 lineup, The Verge reported. The largest increase was for the Pixel 11 Pro with 1TB of storage, which went from $1,449 to $1,799. The 256GB Pixel 11 Pro rose from $1,099 to $1,199, and the 1TB Pixel 11 Pro Fold went from $2,249 to $2,599.</p><p>The Verge placed the changes within a broader wave of price increases across the technology industry, as demand from AI infrastructure strains supplies of memory and storage. The Pixel 11 line had already launched at higher starting prices than the Pixel 10. Google did not immediately respond to The Verge’s request for comment.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Phones usually get cheaper as they age, which makes a mid-cycle increase notable. If higher component costs persist, consumers may keep devices longer or turn to used phones, and manufacturers with large inventories of cheaper components may have a temporary advantage.</div>
+    <a class="cta" href="https://www.theverge.com/tech/1063999/google-pixel-11-price-hike">The Verge &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-google-raises-pixel-11" data-term="story-2027-01-02-google-raises-pixel-11"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Startups &middot; India</div>
+    <h3>Indian startups raised $12.1 million during the holiday week as logistics software firm FarEye files for listing</h3>
+    <div class="meta"><span class="stat num">5 deals</span><span class="stat num">Dec 28 – Jan 1</span></div>
+    <p>Indian startups closed five funding deals worth $12.1 million between December 28 and January 1, down 93.4% in value from the previous week, Inc42 reported in its weekly roundup. The publication attributed the subdued activity to the holiday period.</p><p>In the same period, logistics software company FarEye filed draft documents for an initial public offering consisting entirely of shares sold by existing shareholders. Employee commute company MoveInSync also filed for an IPO that would include both newly issued shares and sales by existing holders. Bharatsure, an insurance infrastructure startup, acquired pet insurance and health care brand Mellow Care for an undisclosed amount.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>A single holiday week says little about the underlying trend in Indian venture funding. The planned listings are a separate indication that founders and early investors are still looking to public markets for liquidity. In an offering made up only of existing shares, the proceeds go to selling shareholders rather than to the company itself.</div>
+    <a class="cta" href="https://inc42.com/buzz/from-unmannd-to-drivers4me-indian-startups-raised-about-12-1-mn-this-week/">Inc42 &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-indian-startups-raised-12" data-term="story-2027-01-02-indian-startups-raised-12"></div></details>
+  </article>
+
+  <div class="sec" id="deals"><h2>Deals</h2><span class="ct">9 transactions</span></div>
+<div class="tx"><div class="day">Reported Jan 1–2, 2027; includes previously announced Q4 deals and a weekly roundup</div><a class="row" href="https://www.geekwire.com/2027/blue-origins-10b-round-drove-more-than-half-the-growth-in-u-s-venture-funding-in-q4/"><div class="av" style="background:#1e3a5f;font-size:16px">BO</div><div class="mid"><div class="n">Blue Origin</div><div class="s">Largest Q4 deal worldwide, originally announced in December; led by Jeff Bezos and Coatue, with Nvidia, OpenAI and Amazon</div></div><div class="amt"><div class="a num">$10B+</div><div class="s">Q4 funding</div></div></a><a class="row" href="https://www.geekwire.com/2027/blue-origins-10b-round-drove-more-than-half-the-growth-in-u-s-venture-funding-in-q4/"><div class="av" style="background:#24344a;font-size:16px">IL</div><div class="mid"><div class="n">Isomorphic Labs</div><div class="s">London AI drug discovery company; second-largest venture deal worldwide in Q4, according to PitchBook</div></div><div class="amt"><div class="a num">$5B</div><div class="s">Q4 funding</div></div></a><a class="row" href="https://thenextweb.com/news/us-startups-record-618-5-billion-2026-ai-80-percent-pitchbook"><div class="av" style="background:#1d3d38;font-size:16px">AI</div><div class="mid"><div class="n">Anthropic</div><div class="s">November public listing accounted for 89% of global exit value in the fourth quarter, PitchBook estimates</div></div><div class="amt"><div class="a num">89% of exits</div><div class="s">Q4 IPO</div></div></a><a class="row" href="https://inc42.com/buzz/from-unmannd-to-drivers4me-indian-startups-raised-about-12-1-mn-this-week/"><div class="av" style="background:#33302a;font-size:16px">HO</div><div class="mid"><div class="n">Couch Commerce</div><div class="s">Mamaearth owner Honasa Consumer to buy an additional 26% of the oral care brand owner, raising its stake to 51%</div></div><div class="amt"><div class="a num">₹85 crore</div><div class="s">Stake purchase</div></div></a><a class="row" href="https://inc42.com/buzz/from-unmannd-to-drivers4me-indian-startups-raised-about-12-1-mn-this-week/"><div class="av" style="background:#2a2a31;font-size:16px">BC</div><div class="mid"><div class="n">Bharatsure</div><div class="s">Indian insurance infrastructure startup acquires pet insurance and health care brand Mellow Care</div></div><div class="amt"><div class="a num">Undisclosed</div><div class="s">Acquisition</div></div></a><a class="row" href="https://inc42.com/buzz/from-unmannd-to-drivers4me-indian-startups-raised-about-12-1-mn-this-week/"><div class="av" style="background:#1e3a5f;font-size:16px">PW</div><div class="mid"><div class="n">PhysicsWallah</div><div class="s">Board approves acquiring up to 65.85% of SmartSchool Education in stages over five years</div></div><div class="amt"><div class="a num">Up to 65.85%</div><div class="s">Acquisition</div></div></a><a class="row" href="https://inc42.com/buzz/from-unmannd-to-drivers4me-indian-startups-raised-about-12-1-mn-this-week/"><div class="av" style="background:#332b18;font-size:16px">FE</div><div class="mid"><div class="n">FarEye</div><div class="s">Logistics software company files draft IPO documents; existing shareholders would sell up to 48.2 million shares</div></div><div class="amt"><div class="a num">48.2M shares</div><div class="s">IPO filing</div></div></a><a class="row" href="https://inc42.com/buzz/from-unmannd-to-drivers4me-indian-startups-raised-about-12-1-mn-this-week/"><div class="av" style="background:#1d3d38;font-size:16px">MI</div><div class="mid"><div class="n">MoveInSync</div><div class="s">Employee commute platform files draft IPO documents, including a new share issue of up to ₹320 crore</div></div><div class="amt"><div class="a num">₹320 crore</div><div class="s">IPO filing</div></div></a><a class="row" href="https://inc42.com/buzz/from-unmannd-to-drivers4me-indian-startups-raised-about-12-1-mn-this-week/"><div class="av" style="background:#3d2a2a;font-size:16px">CR</div><div class="mid"><div class="n">CRED</div><div class="s">India’s central bank approves CRED’s acquisition of the remaining 74.78% of lender Newtap Finance</div></div><div class="amt"><div class="a num">74.78%</div><div class="s">Regulatory approval</div></div></a></div>
+  <div class="sec" id="markets"><h2>Markets</h2><span class="ct">2 stories &amp; closing data</span></div>
+<div class="tx stk"><div class="day">Last close: Thursday, Dec 31, 2026. U.S. markets were closed Friday for New Year’s Day.</div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">SPX</div><div class="mid"><div class="n">S&amp;P 500</div><div class="px num">7,265.61 · last close, Dec 31, 2026</div></div><div class="pct dn num">−0.90%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:11px">IXIC</div><div class="mid"><div class="n">Nasdaq Composite</div><div class="px num">24,493.17 · last close, Dec 31, 2026</div></div><div class="pct dn num">−0.96%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">DJI</div><div class="mid"><div class="n">Dow Jones</div><div class="px num">49,520.78 · last close, Dec 31, 2026</div></div><div class="pct dn num">−0.88%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">RUT</div><div class="mid"><div class="n">Russell 2000</div><div class="px num">2,621.44 · last close, Dec 31, 2026</div></div><div class="pct dn num">−0.90%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">BRN</div><div class="mid"><div class="n">Brent crude</div><div class="px num">$90.33 a barrel · last settle, Dec 31, 2026</div></div><div class="pct up num">+7.0%</div></div><div class="row"><div class="av" style="background:#2a2a31;font-size:13px">WTI</div><div class="mid"><div class="n">U.S. crude</div><div class="px num">$80.87 a barrel · last settle, Dec 31, 2026</div></div><div class="pct up num">+5.9%</div></div></div><div class="card" style="margin-top:12px">
+    <a class="cta" href="https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html">Yahoo Finance &rarr;</a>
+    <a class="cta" href="https://portfolio-terminal.com/markets/stock-market-close/december-31-2026">Daily closing data &rarr;</a></div><article class="story">
+    <div class="k">Energy &amp; crypto</div>
+    <h3>Oil rises and bitcoin falls in holiday trading after the Iran strikes</h3>
+    <div class="meta"><span class="stat num">Offshore oil about $85</span><span class="stat num">Bitcoin $46,684</span></div>
+    <p>With U.S. futures markets closed on Friday, traders turned to offshore platforms. Crude oil perpetual contracts on Hyperliquid rose more than 6% to about $85 a barrel, MarketWatch reported Friday evening. Those contracts differ from traditional U.S. oil futures, which settled at $80.87 on Thursday. The CoinDesk Bitcoin Price Index fell more than 4% to $46,684, moving back toward its early-December lows.</p><p>Terry Haines of Pangaea Policy wrote that the strikes would add pressure to oil prices and make investors demand a more persistent premium for geopolitical risk. Stephen Innes of SPI Asset Management said the biggest change would come if Iran damaged the energy infrastructure of neighboring Gulf producers, which have spent months restoring exports despite restrictions around Hormuz.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>These offshore and cryptocurrency prices give an early indication, but they are not a substitute for regular trading, which resumes on Monday in the U.S. Higher energy prices would complicate the Federal Reserve’s effort to bring down inflation and could increase the likelihood of further interest rate increases.</div>
+    <a class="cta" href="https://www.morningstar.com/news/marketwatch/20270101113/oil-prices-climb-bitcoin-slides-as-us-and-israel-launch-new-strikes-on-iran">MarketWatch via Morningstar &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-oil-rises-bitcoin-falls" data-term="story-2027-01-02-oil-rises-bitcoin-falls"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Finance &middot; Payments</div>
+    <h3>India gives PhonePe and Google Pay another year to comply with digital payments market-share cap</h3>
+    <div class="meta"><span class="stat num">New deadline: Dec 31, 2027</span><span class="stat num">25.85B transactions in December</span></div>
+    <p>The National Payments Corporation of India extended until December 31, 2027, the deadline for existing third-party apps on UPI, India’s instant payment system, to limit themselves to 30% of transaction volume. It is the third extension since the cap was introduced in November 2020. The operator cited operational continuity and customer convenience, and said it would review the market and propose a phased approach.</p><p>The combined share of PhonePe and Google Pay fell from 86.45% to 76.81% over two and a half years, while 25 new third-party apps joined the network. Separately, UPI processed a record 25.85 billion transactions in December, up 20% from a year earlier, according to data reported by Inc42.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The cap was designed to reduce the risk that an outage or other problem at one dominant app would disrupt payments across the country. Repeated delays prioritize continuity for users today, while leaving the system concentrated in two apps for longer.</div>
+    <a class="cta" href="https://inc42.com/buzz/npci-extends-upi-market-share-cap-deadline-december-transactions-hit-record-2585-cr/">Inc42 &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-india-gives-phonepe-google" data-term="story-2027-01-02-india-gives-phonepe-google"></div></details>
+  </article>
+
+  <div class="sec" id="global"><h2>Global</h2><span class="ct">5 stories</span></div>
+<article class="story">
+    <div class="k">Africa</div>
+    <h3>DR Congo and rebel alliance agree to a one-month humanitarian ceasefire amid Ebola outbreak</h3>
+    <div class="meta"><span class="stat num">North and South Kivu</span><span class="stat num">5M+ displaced</span></div>
+    <p>The government of the Democratic Republic of the Congo and the Front for the Refoundation of the Nation agreed to stop fighting for one month in North and South Kivu, The Guardian reported. The pause began late Thursday. Both sides agreed to allow humanitarian access and the free movement of people and goods. The U.S., Qatar, Switzerland and Togo, acting for the African Union, helped broker it.</p><p>The rebel alliance includes the Rwanda-supported M23 movement, which took control of major cities in the mineral-rich east in 2025. More than 5 million people have been displaced. Since May, the country has recorded 14,324 confirmed Ebola cases and more than 7,000 deaths, and aid groups say fighting has made it extremely difficult to reach affected communities.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The ceasefire gives health workers a limited window to trace infections and deliver aid. Previous agreements, including a peace deal signed in Washington in late 2025, have not ended the underlying conflict, so the month will test whether both sides are willing to sustain cooperation.</div>
+    <a class="cta" href="https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups">The Guardian &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-dr-congo-rebel-alliance" data-term="story-2027-01-02-dr-congo-rebel-alliance"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Middle East</div>
+    <h3>Medics say Israeli attacks killed 20 Palestinians in Gaza as the new year began</h3>
+    <div class="meta"><span class="stat num">20 deaths reported</span><span class="stat num">Seven members of one family</span></div>
+    <p>Twenty Palestinians were killed in Israeli airstrikes and artillery attacks in Gaza at the start of 2027, according to medical sources cited by the BBC. Relatives and witnesses said seven members of one family, including two children aged five and 14, died when Israeli shelling hit their home in Gaza City.</p><p>The Israeli military said it had targeted more than five militants, including a sniper it said had entered Israel during the Hamas-led October 7, 2023 attacks. It identified five of those killed as members of Hamas’s military wing. Hamas has accused Israel of using the existing ceasefire as cover for further attacks on civilians. Gaza’s Civil Defence said rescuers were unable to reach the Gaza City home for several hours because of the intensity of the bombardment.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The attacks come as the wider regional conflict resumes, increasing concern that fighting will intensify in Gaza as well. Reports from Palestinian health officials and accounts from the Israeli military continue to differ over who was targeted and why.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o">BBC News &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-medics-say-israeli-attacks" data-term="story-2027-01-02-medics-say-israeli-attacks"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Europe &middot; Update</div>
+    <h3>Ukraine says Russian ceasefire violations killed six people before the New Year truce expired</h3>
+    <div class="meta"><span class="stat num">Ukraine: 5,276 violations</span><span class="stat num">Russia: 420 violations</span></div>
+    <p>Ukraine’s army said Russia violated the New Year ceasefire 5,276 times with drones and shelling, killing six people and injuring 15, The Guardian reported. Russia’s defense ministry accused Ukraine of 420 breaches. The truce was scheduled to end at 1:01 PM PT on Friday.</p><p>U.S. European Command confirmed activity along the front line but said it recorded no long-range strikes, and that Kyiv and other major Ukrainian cities remained quiet. In a New Year address, President Volodymyr Zelenskyy said Ukraine would begin mass production this year of a domestically developed ballistic missile. Another temporary ceasefire is planned for January 6–8, during Orthodox Christmas celebrations in Russia.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The truce reduced long-range attacks even as local fighting and mutual accusations continued. The next few days will show whether its expiration brings a return to strikes on Ukrainian cities, while the next planned pause offers another chance to limit attacks.</div>
+    <a class="cta" href="https://www.theguardian.com/world/2027/jan/01/russia-violated-new-year-ceasefire-killing-six-people-says-ukraine">The Guardian &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-ukraine-says-russian-ceasefire" data-term="story-2027-01-02-ukraine-says-russian-ceasefire"></div></details>
+  </article>
+<article class="story">
+    <div class="k">Latin America &middot; Update</div>
+    <h3>Cuba says drones at Havana site bombed by the U.S. were for defense</h3>
+    <div class="meta"><span class="stat num">Up to 30 aerial and 50 naval drones</span></div>
+    <p>Cuban officials showed reporters the Granma military-industrial complex in Havana, which the U.S. struck last week. Captain Lazaro Hernandez Gomez said the site held up to 30 aerial drones and 50 naval drones and that none could be considered offensive, the BBC reported.</p><p>Trump has said he ordered the strike because the site was developing offensive weapons. Cuban President Miguel Díaz-Canel denied that Cuba had developed weapons to target the U.S. Meanwhile, U.S. intelligence officials sent congressional intelligence committees newly declassified information saying Cuba had developed unmanned systems since at least 2019, including underwater vehicles that could be modified for one-way attacks.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>The same underlying facts, that Cuba was building drones, are being described by each government in very different terms. The dispute keeps relations between the two countries, which Cuba severed after the strike, at a low point as Washington’s attention turns to Iran.</div>
+    <a class="cta" href="https://www.bbc.co.uk/news/articles/c94ggked2rzjo">BBC News &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-cuba-says-drones-havana" data-term="story-2027-01-02-cuba-says-drones-havana"></div></details>
+  </article>
+<article class="story">
+    <div class="k">United States &middot; Update</div>
+    <h3>California storm brings a second tornado, flooding and freeway closures</h3>
+    <div class="meta"><span class="stat num">35M under flood watch Friday</span></div>
+    <p>A powerful storm fueled by El Niño brought flash flooding, mudslides and tornadoes to California on Friday, along with blizzards in the Sierra Nevada. About 35 million people were under a flood watch, according to The Weather Channel. The National Weather Service confirmed a tornado in Oxnard, where winds of about 70 mph damaged homes; another tornado had touched down in Altadena on Thursday.</p><p>The California Highway Patrol closed Interstate 10 in both directions at Mount Vernon Avenue because of major flooding. The weather had already postponed the Rose Parade, and the BBC reported that the Rose Bowl was also halted.</p>
+    <div class="take"><b>Analysis &middot; Why it matters</b>Repeated storms leave soil saturated, increasing the risk of mudslides and further flooding even after the heaviest rain passes. Road closures and damaged homes also disrupt freight and daily travel across Southern California.</div>
+    <a class="cta" href="https://weather.com/2027/01/01/news/weather/california-storm-flood-rain-snow-tornado-impacts-new-years-day">The Weather Channel &rarr;</a>
+  
+    <details class="fb"><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Feedback on this story</summary><div class="gslot" id="fb-california-storm-brings-second" data-term="story-2027-01-02-california-storm-brings-second"></div></details>
+  </article>
+
+  <div class="sec" id="ahead"><h2>Ahead</h2><span class="ct">8 dates</span></div>
+<div class="tx ahead"><div class="row"><div class="when"><div class="m">Jan</div><div class="d">2</div></div><div class="mid"><div class="n">Iran news conference</div><div class="s">Trump scheduled at Mar-a-Lago, 6 AM PT</div></div></div><div class="row"><div class="when"><div class="m">Jan</div><div class="d">2</div></div><div class="mid"><div class="n">Iran tanker order</div><div class="s">Revolutionary Guard threatened Gulf terminals that ignore its tanker ban from 5:30 AM PT Saturday</div></div></div><div class="row"><div class="when"><div class="m">Jan</div><div class="d">3</div></div><div class="mid"><div class="n">New U.S. Congress</div><div class="s">Democratic majority takes office</div></div></div><div class="row"><div class="when"><div class="m">Jan</div><div class="d">3</div></div><div class="mid"><div class="n">Saudia Gulf flights</div><div class="s">Suspension scheduled to last until midnight PT at the start of Sunday</div></div></div><div class="row"><div class="when"><div class="m">Jan</div><div class="d">4</div></div><div class="mid"><div class="n">U.S. markets reopen</div><div class="s">First regular U.S. trading day since the renewed Iran strikes</div></div></div><div class="row"><div class="when"><div class="m">Jan</div><div class="d">6–8</div></div><div class="mid"><div class="n">Russia–Ukraine truce</div><div class="s">Another temporary ceasefire planned for Orthodox Christmas</div></div></div><div class="row"><div class="when"><div class="m">Jan</div><div class="d">25</div></div><div class="mid"><div class="n">New York social feeds</div><div class="s">State rules on algorithmic feeds for minors take effect</div></div></div><div class="row"><div class="when"><div class="m">Jan</div><div class="d">26–27</div></div><div class="mid"><div class="n">Federal Reserve meeting</div><div class="s">First rate decision of 2027</div></div></div></div>
+<!-- giscus-feedback -->
+  <section class="card fbcard" id="feedback">
+    <span class="lbl">Feedback</span>
+    <h3>How was today's brief?</h3>
+    <p class="hint">React or leave a comment on format, depth, or topics. Feedback shapes what gets covered and how, never which side a story takes.</p>
+    <div class="gslot" id="fb-brief" data-term="brief-2027-01-02"></div>
+  </section>
+
+  <footer>
+    Daily Brief &middot; Saturday, January 2, 2027 &middot; Built for Matias Ricci<br>
+    Sources: BBC News, Al Jazeera, Reuters, Bloomberg, CNBC, The Straits Times, TradeWinds, MarketWatch, The Guardian, The Verge, Engadget, Anthropic, Arcee AI, GeekWire, The Next Web, Yonhap, Government of India, Inc42, The Weather Channel, GitHub, Mastodon, A2A, X.
+  </footer>
+</main>
+<script>
+/* giscus loader: one embed at a time (client.js targets the first .giscus), per-iframe resizing */
+(function(){
+  var CFG={repo:"matiasriccibrochiero/daily-brief",repoId:"R_kgDOVQx5Jg",category:"Announcements",categoryId:"DIC_kwDOVQx5Js4DJrHP",mapping:"specific",strict:"1",
+    reactionsEnabled:"1",emitMetadata:"0",inputPosition:"top",theme:"transparent_dark",lang:"en",loading:"lazy"};
+  var frames=[],heights=new Map(),queue=Promise.resolve();
+  function kebab(k){return k.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase()})}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://giscus.app")return;
+    var d=e.data; if(!d||typeof d!=="object"||!d.giscus)return;
+    var f=null; for(var i=0;i<frames.length;i++){if(frames[i].contentWindow===e.source){f=frames[i];break}}
+    if(d.giscus.resizeHeight&&f){heights.set(f,d.giscus.resizeHeight);f.style.height=d.giscus.resizeHeight+"px"}
+    var ks=Object.keys(d.giscus);
+    if(ks.length===1&&ks[0]==="resizeHeight"){e.stopImmediatePropagation();return}
+    setTimeout(function(){heights.forEach(function(h,fr){fr.style.height=h+"px"})},0);
+  });
+  function mount(slot){
+    if(!slot||slot.getAttribute("data-mounted"))return; slot.setAttribute("data-mounted","1");
+    queue=queue.then(function(){return new Promise(function(done){
+      slot.classList.add("giscus");
+      var s=document.createElement("script"); s.src="https://giscus.app/client.js"; s.async=true; s.crossOrigin="anonymous";
+      for(var k in CFG)s.setAttribute("data-"+kebab(k),CFG[k]);
+      s.setAttribute("data-term",slot.getAttribute("data-term"));
+      s.onload=s.onerror=function(){var fr=slot.querySelector("iframe");if(fr)frames.push(fr);
+        slot.classList.remove("giscus");slot.classList.add("gdone");done()};
+      slot.parentNode.insertBefore(s,slot);
+    })});
+  }
+  document.querySelectorAll("details.fb").forEach(function(d){
+    d.addEventListener("toggle",function(){if(d.open)mount(d.querySelector(".gslot"))});
+  });
+  mount(document.getElementById("fb-brief"));
+})();
+</script>
+</body>
+</html>
